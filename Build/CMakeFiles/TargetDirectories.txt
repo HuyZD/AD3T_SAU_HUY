@@ -1,0 +1,3 @@
+/mnt/AD3T/loc/Build/CMakeFiles/rebuild_cache.dir
+/mnt/AD3T/loc/Build/CMakeFiles/edit_cache.dir
+/mnt/AD3T/loc/Build/CMakeFiles/AD3T.bin.dir
