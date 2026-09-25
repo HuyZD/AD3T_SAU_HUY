@@ -40,30 +40,18 @@ extern void PsaStatReq(char *buf, int *source_id, int *dest_id, short *band,
 extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
                       short chan, char cmd);
 extern unsigned short swap2(unsigned short sval_in);
-extern void UART_Puts(int idx, u8 *buf, int len);
-extern int UART_ReturnChar(int idx);
-extern void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr);
-extern int UART_clear(int idx);
-extern void resetUartFifo(int branch);
-extern void UART_PutChar(int idx, char data);
 
-extern int UART_GetFd(int idx);
+
+extern void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr);
+
+
+
+extern int UART_GetFd(UART_TYPE idx);
 extern void TopoAckReceived(uint32_t source_id);
 extern void UpdateMuTopology(unsigned char *buf);
 extern void UpdateDauTopology(unsigned char *buf);
 extern void PrintTopology(void);
 
-static const uint32_t g_uart_device_id[UART_NUM] =
-{
-    DAU1,
-    DAU2,
-    DAU3,
-    MU,
-    SAU_S1,
-    SAU_S2,
-    SAU_S3,
-    SAU_S4
-};
 
 static uint64_t get_time_ms(void)
 {
@@ -119,7 +107,7 @@ static void ForwardPacketToLMT(char *packet, int len)
     if (packet == NULL || len <= 0)
         return;
 
-    UART_Puts(0, (u8 *)packet, len);
+    uartWrites(UART_CLI, (u8 *)packet, len);
 
 }
 
@@ -530,7 +518,7 @@ static void HandleUartRx(int uart_idx)
 
     while (1)
     {
-        ch = UART_ReturnChar(uart_idx );
+        ch = uartRead(uart_idx);
 
         if (ch < 0)
             break;
@@ -582,7 +570,7 @@ static int IrServerPollInit(void)
         printf("[IR] UART%d fd=%d device=0x%08X\n",
                i,
                fd,
-               g_uart_device_id[i]);
+               uartName(i));
     }
 
     return 0;
@@ -654,18 +642,6 @@ void IrServerRun(void)
     int ret;
 
     ParserInitAll();
-
-
-    /*
-     * Reset UART state.
-     *
-     * Keep your existing project behavior.
-     */
-    for (int i = 1; i <= UART_NUM; i++)
-    {
-        resetUartFifo(i);
-        UART_clear(i);
-    }
 
 
     /*

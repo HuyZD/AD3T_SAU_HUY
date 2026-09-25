@@ -1,111 +1,222 @@
 #include <stdint.h>
 #include "stddefs.h"
 #include "uart.h"
+#include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <errno.h>
+#include <string.h>
+#include <termios.h>
 
-/*
-0: CLI
-1: DAU1
-2: DAU2
-3: DAU3
-4: MU
-5: SAU1
-6: SAU2
-7: SAU3
-8: SAU4
-*/
+typedef char UART_DEV_NAME[16];
 
-static int uart_fd[UART_NUM + 1];
+static UART_DEV_NAME uart_dev_name[UART_DEV_MAX] = {
+    "/dev/ttyO0",  // CLI
+    "/dev/ttyO1",  // UART_MU_SAU
+    "/dev/ttyO2",  // UART_DAU
+    "/dev/ttyO4",  // UART_MODEM
+    "/dev/ttyO5",  // UART_MODEM
+};
 
-int UART_GetFd(int idx)
+// This array is used for file descriptors each for one UART device.
+static int uart_dev_fd[UART_DEV_MAX];
+
+// This array is used for file descriptors each for one UART type.
+// Serveral FDs can be the same uart_dev_fd
+static int uart_fd[UART_NUM];
+
+static UART_DEV_NAME uart_names[UART_NUM] = 
 {
-    if (idx < 1 || idx > UART_NUM)
+    "CLI", "MU", "SAU1", "SAU2", "SAU3", "SAU4", "DAU1", "DAU2", "DAU3", "MOD", "MODAT"
+};
+
+static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read); 
+
+int UART_GetFd(UART_TYPE idx)
+{
+    if (idx < 0 || idx >= UART_NUM)
         return -1;
 
     return uart_fd[idx];
 }
 
-void SendHandler();
-void RecvHandler();
 
-int getbytes(char *buf, int cnt) {
-  int i;
-
-  for (i = 0; i < cnt; i++) {
-    buf[i] = (char)getchar();
-  }
-  return (i);
-}
-
-int getchar(void){
-
-}
-
-int init_Uart(void) {
-  
-}
-
-void resetUartFifo(int branch) { 
-
- }
-
-
-void UART_PutChar(int idx, char data) {
-
-}
-  
-void UART_Puts(int idx, u8 *buf, int len) {
- 
-}
-
-int UART_ReturnChar(int idx) {
-  int ch;
-
-  return ch;
-}
-
-int UART_ReturnCharWithBlock(int idx, char *ch) {
- 
-  return 1;
-}
-
-int UART_empty(int idx) {
- 
-}
-
-int UART_clear(int idx) {
-  
-}
-
-int init_Uart_DEBUG(void) {
-  
-}
-
-
-
-void SendHandler() {
- 
-}
-
-
-void RecvHandler()
+int init_UartDev(void) 
 {
-   
+    int index;
+    struct termios tty; 
+
+    // Initialize the file descriptors for each UART device.
+    for (index = 0; index < UART_DEV_MAX; index++) {
+        // Open UART device
+        uart_dev_fd[index] = open(uart_dev_name[index], O_RDWR | O_NOCTTY | O_SYNC);
+        if (uart_dev_fd[index] < 0) {
+            perror("Failed to open UART device");
+            return -1;
+        }
+
+        if (tcgetattr(uart_dev_fd[index], &tty) != 0) {
+          fprintf(stderr, "tcgetattr: %s\n", strerror(errno));
+          close(uart_dev_fd[index]);
+          uart_dev_fd[index] = -1;
+          return -1;
+        }
+    
+        /*
+        * Input/output baud rate is 115200
+        */
+        cfsetispeed(&tty, 115200);
+        cfsetospeed(&tty, 115200);
+
+        /*
+        * 8 data bits
+        */
+        tty.c_cflag &= ~CSIZE;
+        tty.c_cflag |= CS8;
+
+        /*
+        * No parity
+        */
+        tty.c_cflag &= ~PARENB;
+
+        /*
+        * 1 stop bit
+        */
+        tty.c_cflag &= ~CSTOPB;
+
+        /*
+        * No hardware flow control
+        */
+        tty.c_cflag &= ~CRTSCTS;
+
+        /*
+        * Enable receiver
+        * Ignore modem control lines
+        */
+        tty.c_cflag |= (CLOCAL | CREAD);
+
+        /*
+        * Raw input/output mode
+        */
+        tty.c_lflag &= ~(ICANON | ECHO | ECHOE | ISIG);
+
+        tty.c_iflag &= ~(IXON | IXOFF | IXANY);
+
+        tty.c_oflag &= ~OPOST;
+
+        /*
+        * read() behavior:
+        *
+        * VMIN = 0
+        * VTIME = 10 -> 1 second timeout
+        *
+        * read() returns when data is available or timeout occurs.
+        */
+        tty.c_cc[VMIN]  = 0;
+        tty.c_cc[VTIME] = 10;
+
+        // tty.c_cc[VMIN]  = 1: for reading, wait until at least one character arrives
+        //tty.c_cc[VMIN]  = 1;
+        //tty.c_cc[VTIME] = 0;
+
+        /*
+        * Apply configuration
+        */
+        if (tcsetattr(uart_dev_fd[index], TCSANOW, &tty) != 0) {
+            fprintf(stderr, "tcsetattr: %s\n", strerror(errno));
+            close(uart_dev_fd[index]);
+            uart_dev_fd[index] = -1;
+            return -1;
+        }
+
+        /*
+        * Flush old data
+        */
+        tcflush(uart_dev_fd[index], TCIOFLUSH);
+    }
+
+    return 0;
 }
 
-void UART0_PutChar(char data) { 
+int init_Uart(void)
+{
+    int res;
 
- }
+    // Initialize the UART devices
+    res = init_UartDev();
 
-void UART0_Puts(u8 *buf, int len) {
- 
+    if (res == 0)
+    {
+        // Map the file descriptor for UART to its device as
+        // several UART file descriptors share the same device
+        uart_fd[UART_CLI] = uart_dev_fd[UART_DEV_CLI];
+        uart_fd[UART_MU] = uart_dev_fd[UART_DEV_MU_SAU];
+        uart_fd[UART_SAU_SL1] = uart_dev_fd[UART_DEV_MU_SAU];
+        uart_fd[UART_SAU_SL2] = uart_dev_fd[UART_DEV_MU_SAU];
+        uart_fd[UART_SAU_SL3] = uart_dev_fd[UART_DEV_MU_SAU];
+        uart_fd[UART_SAU_SL4] = uart_dev_fd[UART_DEV_MU_SAU];
+        uart_fd[UART_DAU_1] = uart_dev_fd[UART_DEV_DAU];
+        uart_fd[UART_DAU_2] = uart_dev_fd[UART_DEV_DAU];
+        uart_fd[UART_DAU_3] = uart_dev_fd[UART_DEV_DAU];
+        uart_fd[UART_MODEM] = uart_dev_fd[UART_DEV_MODEM];
+        uart_fd[UART_MODEM_AT] = uart_dev_fd[UART_DEV_MODEM_AT];
+    }
+
+    return res;
 }
 
-int UART0_ReturnChar(void) {
-  int ch;
+int uartWrites(UART_TYPE uart_index, u8 *buf, int len)
+{
+    ssize_t n = write(uart_fd[uart_index], buf, len);
+    logUartStr(uart_index, buf, len, false);
 
-  return ch;
+    if (n < 0)
+    {
+      return -1;
+    }
+
+    return 0;
 }
 
-int UART0_empty(void) {
- 
+int uartReads(UART_TYPE uart_index, u8 *buf, int len)
+{
+    ssize_t n = read(uart_fd[uart_index], buf, len);
+
+    logUartStr(uart_index, buf, n, true);
+
+    return n;
+}
+
+char uartRead(UART_TYPE uart_index)
+{
+  char c = 0;
+
+  read(uart_fd[uart_index], &c, 1);
+
+  return c;
+}
+
+char* uartName(UART_TYPE uart_index)
+{
+  return uart_names[uart_index];
+}
+
+static void logUart(UART_TYPE uart_index, u8 *buf, int len, bool read)
+{
+  printf("%s [%s]:", (read?"-->":"<--"), uart_names[uart_index]);
+  for (int i = 0; i < len; i++)
+  {
+    printf("0x%02x ", buf[i]);
+  }
+  printf("\r\n");
+}
+
+static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read)
+{
+  printf("%s [%s]:", (read?"-->":"<--"), uart_names[uart_index]);
+  for (int i = 0; i < len; i++)
+  {
+    printf("%c", buf[i]);
+  }
+  printf("\r\n");
 }

@@ -182,10 +182,23 @@ int main()
 
 // 	init_udp();
 
-	snmp_test();	/* Testing SNMP via ethernet*/
+	// snmp_test();	/* Testing SNMP via ethernet*/
 	init_console();
 
-// 	init_uart4();
+ 	int res = init_Uart();
+	if (res == 0)
+	{
+		printf("UART init done successfully\r\n");
+	}
+	else
+	{
+		printf("UART init failed\r\n");
+	}
+
+	printf("------- Starting UART test --------------\r\n");
+
+	// UART Loopback test
+	TestLoopback();
 
 //  	/* Web UI */
 // 	init_webUdp();
