@@ -291,7 +291,7 @@ Sanity(int argc, char *argv[])
 	}
 	else if (strcmp(arg1, "conf") == 0) {		
 		extern init_fpga(void);
-//		init_fpga();
+		init_fpga();
 	}
 	else if (strcmp(arg1, "i2c") == 0) {		
 		

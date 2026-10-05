@@ -2,9 +2,9 @@
 #ifndef __FPGA_H__
 #define __FPGA_H__
 
-#define 		INIT_LATENCY		1000 //100 //
+#define 		INIT_LATENCY		100 //100 //
 
-#define 		FPGA_BASE_ADDR	0x08000000			//(CS0=>0x08000000), (CS1=>0x08000000), (CS2=>0x0A000000)
+#define 		FPGA_BASE_ADDR	0x08000000			//(CS0=>0x08000000), (CS1=>0x09000000), (CS2=>0x0A000000)
 #define 		FPGA_ADDR_SIZE	(16*1024*1024) 		//0x100000  //16 MByte
 
 //#define 		CPLD_BASE_ADDR	0x09000000

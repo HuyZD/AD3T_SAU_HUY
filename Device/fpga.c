@@ -188,6 +188,8 @@ int	init_fpga(void)
 #else // link
 	sprintf(f_name,"/firmware/fpga");
 
+	sprintf(f_name, "top_AD3T_DFE_US.bin");
+
 //	sprintf(f_name,"./top_RBLN_DFE_15P_V0.11.bin");
 
 	//sprintf(f_name,"./fpga");
@@ -202,7 +204,7 @@ int	init_fpga(void)
 	fseek(pFile, 0, SEEK_END);
 	f_size = ftell(pFile);
 	rewind(pFile);
-	printf("FPGA f_buffer Size = [0x%x]\n", f_size);
+	printf("FPGA file name %s, f_buffer Size = [0x%x]\n", f_name, f_size);
 
 	f_buffer = (char *)malloc(sizeof(char)*f_size);
 	if(f_buffer == NULL) {
@@ -236,7 +238,7 @@ int init_fpga_config_mem(void)
     struct		fpga_config_struct 	*pconfig;
 
 	/* mmap CPLD */
-	MemDev_fd = open("/dev/mem", O_RDWR | O_SYNC);
+	MemDev_fd = open("/dev/mem_conf", O_RDWR | O_SYNC);
 	if (MemDev_fd == -1) {
 		printf("Can't open /dev/mem.\n");
 		return -1;
@@ -295,7 +297,7 @@ int init_fpga_mem(void)
 	}
 
 	/* FPGA Config */
-	init_fpga();
+	//init_fpga();
 
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);

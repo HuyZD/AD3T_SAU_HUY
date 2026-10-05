@@ -111,6 +111,9 @@ char *IcsHelp[];
 //TODO: adding for MNO
 int Mno();
 char *MnoHelp[];
+
+extern  int PsaReg();
+extern  char *PsaRegHelp[];
  
 struct Command cmdlist[80] = {
 	{ "exit",		Exit,		ExitHelp,		0 },
@@ -141,6 +144,7 @@ struct Command cmdlist[80] = {
 	{ "tbl",		Tbl,		TblHelp,		0 },
 	{ "ics",		Ics,		IcsHelp,		0 },//TODO: adding for ICS
 	{ "mno",		Mno,		MnoHelp,		0 },//TODO: adding for MNO
+    { "psareg",     PsaReg,     PsaRegHelp,        0 },
 	{ 0,0,0,0 }
 };
 
