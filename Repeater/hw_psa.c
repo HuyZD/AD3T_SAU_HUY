@@ -171,7 +171,7 @@ int PsaReg(int argc, char *argv[])
 			printf("psareg get addr offset=0x%x [%s] => val = 0x%x [%s]\r\n",  addr_offset, conv_addr(addr_offset), val, conv_val(val));
 		}
 	}
-	if (strcmp(op, "conf") == 0)
+	else if (strcmp(op, "conf") == 0)
 	{
 		printf("Start to configure FPGA ...\r\n");
 		init_fpga();

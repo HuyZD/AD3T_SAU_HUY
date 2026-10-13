@@ -108,7 +108,7 @@ void SendTopoReq(void)
 {
 	uint32_t start_tick = get_time_ms();
 
-    for (int i = 1; i <= UART_NUM; i++)
+    for (int i = 1; i <= UART_DAU_3; i++)
     {
         int len;
 
@@ -123,9 +123,9 @@ void SendTopoReq(void)
 		topo_ports[i].state = TOPO_WAIT_ACK;
 		topo_ports[i].start_time = start_tick;	  
 
-        printf("TopoReq -> UART%d, ID=0x%08X\n",
-               topo_ports[i].uart_idx,
-               topo_ports[i].device_id);
+        // printf("TopoReq -> UART%d, ID=0x%08X\n",
+        //        topo_ports[i].uart_idx,
+        //        topo_ports[i].device_id);
     }
 }
 
@@ -193,4 +193,33 @@ void TestLoopback()
         }
     };
 
+}
+
+void *TopologyLoop(void *arg)
+{
+    while (true)
+    {
+        SendTopoReq();
+        sleep(20);
+    }
+}
+
+
+void TopoThread(void)
+{
+    pthread_t p_thread;
+    int thr_id;
+    char msg[] = "Topology thread";
+
+    thr_id = pthread_create(&p_thread, NULL, TopologyLoop, (void *)msg);
+    if (thr_id < 0)
+    {
+        printf("pthread topology create fail!\n");
+        exit(0);
+    }
+    else
+    {
+        pthread_detach(p_thread);
+        printf("Topology Task start... [%d]\n", thr_id);
+    }
 }

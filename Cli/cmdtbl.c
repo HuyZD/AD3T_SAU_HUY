@@ -58,11 +58,13 @@ extern 	char *PllHelp[];
 extern 	int Att();
 extern 	char *AttHelp[];
 
+/*
 extern 	int Hpa();
 extern 	char *HpaHelp[];
 
 extern 	int Lna();
 extern 	char *LnaHelp[];
+*/
 
 extern 	int Rpt();
 extern 	char *RptHelp[];
@@ -114,6 +116,12 @@ char *MnoHelp[];
 
 extern  int PsaReg();
 extern  char *PsaRegHelp[];
+
+extern  int Pam();
+extern  char *PamHelp[];
+
+extern  char *UartHelp[];
+extern  int Uart(int argc, char *argv[]);
  
 struct Command cmdlist[80] = {
 	{ "exit",		Exit,		ExitHelp,		0 },
@@ -124,8 +132,8 @@ struct Command cmdlist[80] = {
 	{ "fpga",		Fpga,      	FpgaHelp,      	0 }, 
 	{ "pll",		Pll,      	PllHelp,      	0 }, 	    
 	{ "att",		Att,	  	AttHelp,		0 },		
-	{ "hpa",		Hpa,	  	HpaHelp,		0 },		
-	{ "lna",		Lna,	  	LnaHelp,		0 },		
+//	{ "hpa",		Hpa,	  	HpaHelp,		0 },		
+//	{ "lna",		Lna,	  	LnaHelp,		0 },		
 //	{ "lpc",		Lpc,		LpcHelp,		0 },
 	{ "pe",			Pe,			PeHelp,			0 },
 	{ "pwm",		Pwm,		PwmHelp,		0 },
@@ -145,6 +153,8 @@ struct Command cmdlist[80] = {
 	{ "ics",		Ics,		IcsHelp,		0 },//TODO: adding for ICS
 	{ "mno",		Mno,		MnoHelp,		0 },//TODO: adding for MNO
     { "psareg",     PsaReg,     PsaRegHelp,        0 },
+    { "pam",        Pam,        PamHelp,           0 },
+    { "uart",       Uart,       UartHelp,          0 },
 	{ 0,0,0,0 }
 };
 

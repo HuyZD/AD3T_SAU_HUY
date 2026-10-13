@@ -11,12 +11,13 @@
 typedef char UART_DEV_NAME[16];
 
 static UART_DEV_NAME uart_dev_name[UART_DEV_MAX] = {
-    "/dev/ttyO0",  // CLI
     "/dev/ttyO1",  // UART_MU_SAU
     "/dev/ttyO2",  // UART_DAU
     "/dev/ttyO4",  // UART_MODEM
     "/dev/ttyO5",  // UART_MODEM
 };
+
+
 
 // This array is used for file descriptors each for one UART device.
 static int uart_dev_fd[UART_DEV_MAX];
@@ -30,7 +31,8 @@ static UART_DEV_NAME uart_names[UART_NUM] =
     "CLI", "MU", "SAU1", "SAU2", "SAU3", "SAU4", "DAU1", "DAU2", "DAU3", "MOD", "MODAT"
 };
 
-static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read); 
+static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read);
+static void logUart(UART_TYPE uart_index, u8 *buf, int len, bool read);
 
 int UART_GetFd(UART_TYPE idx)
 {
@@ -43,25 +45,27 @@ int UART_GetFd(UART_TYPE idx)
 
 int init_UartDev(void) 
 {
-    int index;
-    struct termios tty; 
+	int index;
+	struct termios tty; 
 
     // Initialize the file descriptors for each UART device.
     for (index = 0; index < UART_DEV_MAX; index++) {
-        // Open UART device
-        uart_dev_fd[index] = open(uart_dev_name[index], O_RDWR | O_NOCTTY | O_SYNC);
-        if (uart_dev_fd[index] < 0) {
-            perror("Failed to open UART device");
-            return -1;
-        }
-
+		//printf("Initializing UART device %s...\r\n", uart_dev_name[index]);
+	
+		// Open UART device
+		uart_dev_fd[index] = open(uart_dev_name[index], O_RDWR | O_NOCTTY | O_SYNC);
+		if (uart_dev_fd[index] < 0) {
+				perror("Failed to open UART device");
+				return -1;
+		}
+    
         if (tcgetattr(uart_dev_fd[index], &tty) != 0) {
           fprintf(stderr, "tcgetattr: %s\n", strerror(errno));
           close(uart_dev_fd[index]);
           uart_dev_fd[index] = -1;
           return -1;
-        }
-    
+        }    
+      
         /*
         * Input/output baud rate is 115200
         */
@@ -149,7 +153,7 @@ int init_Uart(void)
     {
         // Map the file descriptor for UART to its device as
         // several UART file descriptors share the same device
-        uart_fd[UART_CLI] = uart_dev_fd[UART_DEV_CLI];
+        uart_fd[UART_CLI] = STDOUT_FILENO; // stdout for CLI/LMT uart_dev_fd[UART_DEV_CLI];
         uart_fd[UART_MU] = uart_dev_fd[UART_DEV_MU_SAU];
         uart_fd[UART_SAU_SL1] = uart_dev_fd[UART_DEV_MU_SAU];
         uart_fd[UART_SAU_SL2] = uart_dev_fd[UART_DEV_MU_SAU];
@@ -160,15 +164,30 @@ int init_Uart(void)
         uart_fd[UART_DAU_3] = uart_dev_fd[UART_DEV_DAU];
         uart_fd[UART_MODEM] = uart_dev_fd[UART_DEV_MODEM];
         uart_fd[UART_MODEM_AT] = uart_dev_fd[UART_DEV_MODEM_AT];
-    }
+    }  
 
     return res;
 }
 
 int uartWrites(UART_TYPE uart_index, u8 *buf, int len)
-{
+{    
+    ssize_t n = write(uart_fd[uart_index], buf, len);
+    //logUartStr(uart_index, buf, len, false);
+    logUart(uart_index, buf, n, false);
+
+    if (n < 0)
+    {
+      return -1;
+    }
+
+    return 0;
+}
+
+int uartWriteStr(UART_TYPE uart_index, u8 *buf, int len)
+{    
     ssize_t n = write(uart_fd[uart_index], buf, len);
     logUartStr(uart_index, buf, len, false);
+    //logUart(uart_index, buf, n, false);
 
     if (n < 0)
     {
@@ -182,10 +201,11 @@ int uartReads(UART_TYPE uart_index, u8 *buf, int len)
 {
     ssize_t n = read(uart_fd[uart_index], buf, len);
 
-    logUartStr(uart_index, buf, n, true);
+    //logUartStr(uart_index, buf, n, true);
+    logUart(uart_index, buf, n, true);
 
     return n;
-}
+} 
 
 char uartRead(UART_TYPE uart_index)
 {
@@ -212,11 +232,11 @@ static void logUart(UART_TYPE uart_index, u8 *buf, int len, bool read)
 }
 
 static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read)
-{
-  printf("%s [%s]:", (read?"-->":"<--"), uart_names[uart_index]);
-  for (int i = 0; i < len; i++)
-  {
-    printf("%c", buf[i]);
-  }
-  printf("\r\n");
+{  
+	printf("%s [%s]:", (read?"-->":"<--"), uart_names[uart_index]);
+	for (int i = 0; i < len; i++)
+	{
+		printf("%c", buf[i]);
+	}
+	printf("\r\n");
 }

@@ -41,6 +41,8 @@
 #endif
 
 
+extern void TopoThread(void);
+
 //timer_t	led_timerID;	
 //timer_t	modem_timerID;
 //
@@ -143,6 +145,8 @@ int main()
 
 // //	/* Memory Map */ 	
 	// Config FPGA shared memory for access and control
+
+	status = init_fpga_config_mem();
 	status = init_fpga_mem();
 
 // 	init_clk();
@@ -182,23 +186,27 @@ int main()
 
 // 	init_udp();
 
-	// snmp_test();	/* Testing SNMP via ethernet*/
-	init_console();
-
- 	int res = init_Uart();
+	// Start Topology thread
+	int res = init_Uart();
 	if (res == 0)
 	{
 		printf("UART init done successfully\r\n");
+		//TopoThread();
 	}
 	else
 	{
 		printf("UART init failed\r\n");
-	}
+	}	
 
-	printf("------- Starting UART test --------------\r\n");
+	// snmp_test();	/* Testing SNMP via ethernet*/
+	init_console();
+
+
+
+	// printf("------- Starting UART test --------------\r\n");
 
 	// UART Loopback test
-	TestLoopback();
+	//TestLoopback();
 
 //  	/* Web UI */
 // 	init_webUdp();

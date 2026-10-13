@@ -24,7 +24,7 @@
 ////RBLN
 #define PROGRAM_B_PIN	64  /*T13, gpio2_0*/
 #define INIT_B_PIN		60  /*U18, gpio1_28, KDDI */
-#define DONE_PIN		48  /*R13, gpio1_16, KDDI */
+#define DONE_PIN		65  /*V12, gpio2_1, AD3T */ // KDDI 48
 #define FPGA_RESET_PIN	61  /*V6, gpio1_29, KDDI*/
 
 uint    *FPGA_ADDR_V;
@@ -145,7 +145,8 @@ static int configFpga(uint *buf, int size)
 
 	printf("Waiting FPGA Done..\n");
 	while (timeout--) {
-		usleep(10000);
+		// usleep(10000);
+		usleep(10);
 
 		if (api_getGpio(DONE_PIN) == 1) {
 			printf("### fpga Configuration success !! [FPGA_DONE = 1] ###\n");
@@ -156,13 +157,14 @@ static int configFpga(uint *buf, int size)
 
 	if (timeout < 0) {
 		printf("timeout.. Done did not go high\n");
-		return (-1);
+		//return (-1);
 	}
 	
 	for (i=0;i<64;i++) {
 		FPGA_outw(pconfig->config_reg_base,0);
 	}
 
+	printf("FPGA Reset... \n");
 	FPGA_RESET_LOW();	
 }
  
@@ -186,11 +188,9 @@ int	init_fpga(void)
 
 	pFile = fopen(f_name, "rb");
 #else // link
-	sprintf(f_name,"/firmware/fpga");
+	// sprintf(f_name,"/firmware/fpga");
 
-	sprintf(f_name, "top_AD3T_DFE_US.bin");
-
-//	sprintf(f_name,"./top_RBLN_DFE_15P_V0.11.bin");
+	sprintf(f_name,"./top_AD3T_DFE_US.bin");
 
 	//sprintf(f_name,"./fpga");
 	pFile = fopen(f_name, "rb");
@@ -204,7 +204,7 @@ int	init_fpga(void)
 	fseek(pFile, 0, SEEK_END);
 	f_size = ftell(pFile);
 	rewind(pFile);
-	printf("FPGA file name %s, f_buffer Size = [0x%x]\n", f_name, f_size);
+	printf("FPGA f_buffer Size = [0x%x]\n", f_size);
 
 	f_buffer = (char *)malloc(sizeof(char)*f_size);
 	if(f_buffer == NULL) {
@@ -238,7 +238,7 @@ int init_fpga_config_mem(void)
     struct		fpga_config_struct 	*pconfig;
 
 	/* mmap CPLD */
-	MemDev_fd = open("/dev/mem_conf", O_RDWR | O_SYNC);
+	MemDev_fd = open("/dev/mem", O_RDWR | O_SYNC);
 	if (MemDev_fd == -1) {
 		printf("Can't open /dev/mem.\n");
 		return -1;
@@ -374,6 +374,14 @@ static void showRegInfo(const char *desc[], unsigned int reg_base, unsigned int 
     }
 }
 
+
+
+
+/* MNO*/
+
+
+/* MNO*/
+
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -447,7 +455,7 @@ Fpga(int argc, char *argv[])
 		for(i=0; i<1000000000; i++) {
 			if(i%2==0) {
 				FPGA_outw(pconfig->config_reg_base,0xAAAA);
-				//printf("Test FPGA Cofnig addr[0x%08x]:0xAAAA\n",pconfig->config_reg_base);
+				// printf("Test FPGA Cofnig addr[0x%08x]:0xAAAA\n",pconfig->config_reg_base);
 			} else {
 				FPGA_outw(pconfig->config_reg_base,0x5555);
 				//printf("Test FPGA Cofnig addr[0x%08x]:0x5555\n",pconfig->config_reg_base);
@@ -466,13 +474,48 @@ Fpga(int argc, char *argv[])
 			}
 		}
 	}
-//	else if (!strcmp(arg1,"write")) {
-//	    struct dfe_struct 	*pdev;
-//		pdev = getDfeDev(0);
-//		FPGA_outw(pdev->dfe_reg_base,0x5555);
-//		printf("Test FPGA Write\n");		
-//	}
-	//com_freeMemory(); //munmap
+	else if (!strcmp(arg1, "write")) {
+		struct fpga_config_struct *pconfig;
+		unsigned int offset;
+		unsigned int value;
+
+		if (argc < 4) {
+			printf("Usage: fpga write <offset> <value>\n");
+			return -1;
+		}
+
+		pconfig = getConfigDev();
+
+		offset = strtoul(argv[2], NULL, 0);
+		value  = strtoul(argv[3], NULL, 0);
+
+		FPGA_outw(pconfig->config_reg_base + offset, value);
+
+		printf("FPGA WRITE: addr=0x%08x, value=0x%04x\n",
+			pconfig->config_reg_base + offset,
+			value & 0xFFFF);
+	}
+	else if (!strcmp(arg1, "read")) {
+		struct fpga_config_struct *pconfig;
+		unsigned int offset;
+		unsigned int value;
+
+		if (argc < 3) {
+			printf("Usage: fpga read <offset>\n");
+			return -1;
+		}
+
+		pconfig = getConfigDev();
+
+		offset = strtoul(argv[2], NULL, 0);
+
+		value = FPGA_inw(pconfig->config_reg_base + offset);
+
+		printf("FPGA READ: addr=0x%08x, value=0x%04x\n",
+			pconfig->config_reg_base + offset,
+			value & 0xFFFF);
+	}
+
 
     return(rval);
 }

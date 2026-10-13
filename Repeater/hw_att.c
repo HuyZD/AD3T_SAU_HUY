@@ -19,10 +19,11 @@
 #define	ATT_REGR_CTL			0x02       // PSA control register
 #define	ATT_REGR_SEL			0x04       // PSA ATT_SEL register
 
-#define ATT_SEL_VAL				0x0F
+#define ATT_REGR_ONOFF			0x28       // PSA ATT_ONOFF register
 
 typedef enum
 {
+	MNO_UNDEFINED = -1,
 	MNO_0 = 0,
 	MNO_1 = 1,
 	MNO_2 = 2,
@@ -31,6 +32,7 @@ typedef enum
 
 typedef enum
 {
+	BAND_UNDEFINED = -1,
 	BAND_700 = 0,
 	BAND_800 = 1,
 	BAND_1700 = 2,
@@ -48,7 +50,9 @@ static uint8_t ATT_REGR_DATA[MAX_MNO][2] = {
 
 static uint8_t ATT_CTRL_BIT[MAX_MNO] = {  0x01, 0x02, 0x04 };
 
-
+/*
+	Set ATT value for the MNO and band (ATT value is 5 bits, max value is 63)
+*/
 static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 {
     struct psa_struct 	*ppsa;
@@ -59,8 +63,6 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 	uint16_t			temp_sel_val;
 	uint16_t			temp_val;
 	
-	printf("att mno=%d band=%d[%s] att =%d\r\n", mno, band, bandType[band], att);
-
     ppsa = getPsaDev();
 	
 	// ATT value is 5 bit so the max value is 63
@@ -70,31 +72,36 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 	}
 
 	// 1) Read the current ATT data value for the MNO
-	regr_data = ATT_REGR_DATA[MAX_MNO][band/2];
+	regr_data = ATT_REGR_DATA[mno][band/2];
 	data_val = FPGA_inw(ppsa->psa_reg_base + regr_data);
-	printf("read current ATT regr=0x%x val=0x%x\r\n", regr_data, data_val);
+	printf("att mno=%d band=%d[%s] att=%d, MNO_ATT_DATA register 0x%x=0x%x \r\n", mno, band, bandType[band], att, regr_data, data_val);
 	
 	// 2) Create new ATT data value for the MNO
 	// Due to AD3T SAU register map, band 0 and 2 will use first byte (bit0 - bit7)
 	// and 1 and 3 will use second byte (bit8 - 15)
-	if (band/2 == 0)
+	if (band % 2 == 0)
 	{
-		// Band 0 and 1
-		data_val = (data_val & 0xFF00) | (att & 0xFF);
+		// Band 0 and 2
+		data_val &= (data_val & 0xFFC0);  // clear the first 6 bits
+		data_val |= (att & 0x3F);
 	}
 	else
 	{
-		// Band 2 and 3
-		data_val =  (data_val & 0x00FF) | ((att & 0xFF) << 8);
+		// Band 1 and 3
+		data_val &= (data_val & 0xC0FF);  // clear the last 6 bits
+		data_val |=  (att & 0x3F) <<  8;
 	}
 
 	// 3) Write new data value to ATT data register
 	printf("write new ATT regr=0x%x val=0x%x\r\n", regr_data, data_val);
 	FPGA_outw(ppsa->psa_reg_base + regr_data, data_val);
+
+	data_val = FPGA_inw(ppsa->psa_reg_base + regr_data);
+	printf("read new ATT value regr=0x%x val=0x%x\r\n", regr_data, data_val);
 	
 	// 4) Read the current value of ATT_SEL register and
-	// clear ATT_SEL register for MNO but keep ATT_SEL for other MNOs
-	orig_sel_val = FPGA_inw(ppsa->psa_reg_base + ATT_REGR_SEL);
+	// set current ATT_SEL register for MNO but keep ATT_SEL for other MNOs
+	orig_sel_val = FPGA_inw(ppsa->psa_reg_base + ATT_REGR_SEL);	
 	printf("read current SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, orig_sel_val);
 	if (mno == MNO_0)
 	{
@@ -107,7 +114,10 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 	else if (mno == MNO_2)
 	{
 		temp_sel_val = (orig_sel_val & 0xF0FF);
-	}
+	}	
+
+	// Set ATT_SEL register for the MNO
+	temp_sel_val |= (band << 4 * mno);
 
 	// 5) Write ATT_SEL register
 	printf("write new SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, temp_sel_val);
@@ -116,8 +126,8 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 	// 6) Read current CTRL register and set ATT_CTRL bit for MNO and clear DONE bit
 	temp_val = FPGA_inw(ppsa->psa_reg_base + ATT_REGR_CTL);
 	printf("read current CTRL regr=0x%x val=0x%x\r\n", ATT_REGR_CTL, temp_val);
-	temp_val |= (1 << mno);
-	temp_val &= (0 << (mno + 5));
+	temp_val |= (1 << mno);              // set ATT_CTRL bit for MNO
+	//temp_val &= ~(1 << (mno + 5));       // clear DONE bit for MNO
 
 	// 7) Write ATT_CTRL with INIT = 1 for the MNO
 	printf("write new CTRL regr=0x%x val=0x%x\r\n", ATT_REGR_CTL, temp_val);
@@ -134,43 +144,69 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 	}
 
 	// 9) Reset to original ATT SEL
-	FPGA_outw(ppsa->psa_reg_base + ATT_REGR_SEL, orig_sel_val);
+	//FPGA_outw(ppsa->psa_reg_base + ATT_REGR_SEL, orig_sel_val);
 
 	// 10) Reset to original CTRL by clear INIT bit
 	orig_ctrl_val &= (0 << mno);
 	FPGA_outw(ppsa->psa_reg_base + ATT_REGR_CTL, orig_ctrl_val);
+	printf("done !\r\n");
 }
 
+/*	
+	Get ATT value for the MNO and band 
+*/
+static void getAtt(MNO_ID mno, BAND_ID band)
+{
+    struct psa_struct 	*ppsa;
+	uint8_t 			regr_data;
+	uint16_t			data_val;
+		
+    ppsa = getPsaDev();
+
+	regr_data = ATT_REGR_DATA[mno][band/2];
+	data_val = FPGA_inw(ppsa->psa_reg_base + regr_data);
+	//printf("reg val (0x%x)\r\n",  data_val);
+
+	// Due to AD3T SAU register map, band 0 and 2 will use first byte (bit0 - bit7)
+	// and 1 and 3 will use second byte (bit8 - 15)
+	if (band % 2 == 0)
+	{
+		// Band 0 and 2
+		data_val &= (data_val & 0x003F);
+	}
+	else
+	{
+		// Band 1 and 3
+		data_val = (data_val & 0x3F00) >> 8;
+	}
+
+	printf("===> %d (0x%x)\r\n", data_val, data_val);
+
+	printf("(mno=%d band=%d[%s] MNO_ATT_DATA register 0x%x)\r\n", mno, band, bandType[band], regr_data);
+}
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 char *AttHelp[] = {
-    "Att",
-    "[get/set] -[mbv:]",
-    "",
-    "Operations:",
-    "att [get/set] -m <mno> -b <band> -v <value>",
+    "Att",	
+    "[get/set] -m <mno> -b <band> -v <value>",
 	"",
     "Example:",
 	"att get -m 0 -b 0         => get att of MNO 0 band 0",
     "att set -m 0 -b 0 -v 30   => set att of MNO 0 band 0 to 30 ",
     "",
-    "NOTE: none",
     0
 };
 
 int 
 Att(int argc, char *argv[])
 {
-    char 					*arg1,*arg2;
-    int 					opt;
-	int 					val;
-	int						downup=0,path=0;
-	int						sel=0;
-	struct repeater_struct 	*prpt;
-
-	MNO_ID		mno;
-	BAND_ID     band;
+    char 		*arg1;
+    int 		opt;
+	int 		val = -1;
+	MNO_ID		mno = MNO_UNDEFINED;
+	BAND_ID     band = BAND_UNDEFINED;
 	int         att;
+	bool        onoff;
 	
     if (argc < 6) {
         printf("Missing arguments, exiting... use help\n");
@@ -202,13 +238,48 @@ Att(int argc, char *argv[])
         }
     }
        
+	if (mno >= MAX_MNO)
+	{
+		printf("Invalid MNO value %d, must be 0, 1, or 2\n", mno);
+		return (0);
+	}
+
+	if (mno == MNO_UNDEFINED)
+	{
+		printf("Missing MNO value\r\n");
+		return (0);
+	}
+
+	if (band >= BAND_MAX)
+	{
+		printf("Invalid BAND value %d, must be 0, 1, 2, or 3\n", band);
+		return (0);
+	}
+
+	if (band == BAND_UNDEFINED)
+	{
+		printf("Missing BAND value\r\n");
+		return (0);
+	}
+
 	if (strcmp(arg1, "get") == 0) 
 	{
+		getAtt(mno, band);
 	}
     else if (strcmp(arg1, "set") == 0) 
-	{
-		printf("set att mno=%d band=%d[%s] att =%d\r\n", mno, band, bandType[band], val);
+	{			
+		if (val == -1)
+		{
+			printf("Missing ATT value\r\n");
+			return (0);
+		}
+
 		setAtt(mno, band, val);	
+	}
+	else
+	{
+		printf("Invalid operation %s\r\n", arg1);
+		return (0);
 	}
 
 	return (0);

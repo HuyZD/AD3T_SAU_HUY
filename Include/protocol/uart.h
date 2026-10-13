@@ -6,12 +6,12 @@
 
 typedef enum
 {
-    UART_DEV_CLI = 0,         // UART0
-    UART_DEV_MU_SAU  = 1,     // UART_MU - UART1
-    UART_DEV_DAU = 2,         // UART_DAU - UART2
-    UART_DEV_MODEM = 3,       // UART_MODEM - UART4
-    UART_DEV_MODEM_AT = 4,    // UART_MODEM_AT - UART5
-    UART_DEV_MAX = 5,     
+    //UART_DEV_CLI = 0,         // UART0
+    UART_DEV_MU_SAU  = 0,     // UART_MU - UART1
+    UART_DEV_DAU = 1,         // UART_DAU - UART2
+    UART_DEV_MODEM = 2,       // UART_MODEM - UART4
+    UART_DEV_MODEM_AT = 3,    // UART_MODEM_AT - UART5
+    UART_DEV_MAX = 4,     
 } UART_DEVICE_TYPE;
 
 typedef enum
