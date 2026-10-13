@@ -2,3 +2,6 @@
 .analytics
 IDE.log
 RemoteSystemsTempFiles/
+Build/AD3T.bin
+Build/CMakeFiles/*
+

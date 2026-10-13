@@ -71,6 +71,7 @@ unsigned int isPllLocked(unsigned char band)
 	
 	ppsa = getPsaDev(); 
     ctrl = FPGA_inw(ppsa->psa_reg_base + PLL_STAT);	
+	printf("--> register val = 0x%x\r\n", ctrl);
 	ret = (ctrl & (0x1000 << band)) ? 1 : 0;
 	return ret;
 }
@@ -165,7 +166,7 @@ void Pll4153_Output(unsigned band, unsigned int fvco, unsigned int ref, unsigned
 			RFRDivider.Bit.MODVAL = MOD;
 			RFRDivider.Bit.r_count = R;
 
-			// prescaler °æ¿ì 2G¸¦ ³Ñ¾î°¡¸é 8/9(1)·Î ¼³Á¤ÇÑ´Ù.
+			// prescaler ï¿½ï¿½ï¿½ 2Gï¿½ï¿½ ï¿½Ñ¾î°¡ï¿½ï¿½ 8/9(1)ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
 			if(fvco > 2000000L)
 				RFRDivider.Bit.RFPRESCALER  = __RF_PR8;
 			else RFRDivider.Bit.RFPRESCALER = __RF_PR4;

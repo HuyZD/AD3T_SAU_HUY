@@ -765,7 +765,7 @@ static void setSysAttn(struct repeater_struct *prpt)
 			/* ??�꺼번에 RF ATT??? ??�정??�다. */		
 			if (dnc_tot != pre_att[band][DL]) {		
 //				printf("sys_dl_dnc_tot[%d][%d][%d] \n\r ",band,prpt->sys_dl_dnc_tot[band],dnc_tot);
-				confdlDncRfAttn(band, DL, dnc_tot, 1);
+			//	confdlDncRfAttn(band, DL, dnc_tot, 1);
 			}
 
 
@@ -796,7 +796,7 @@ static void setSysAttn(struct repeater_struct *prpt)
 			
 			/* ??�꺼번에 RF ATT??? ??�정??�다. */
 			if (dnc_tot != pre_att[band][UL]) {		
-				confulDncRfAttn(band, UL, dnc_tot, 1);
+				//confulDncRfAttn(band, UL, dnc_tot, 1);
 			}
 			
 			pre_att[band][UL] = dnc_tot;
@@ -2882,7 +2882,9 @@ void init_repeater(void)
 	initGpio(rpt_ptr);
 	rpt_Ctrl(rpt_ptr);
 
-	init_att();
+	//init_att();
+
+	
 //	rpt_ptr->sys_dl_Alc_Att[B18] = 3000;
 //	rpt_ptr->sys_dl_Alc_Att[B3] = 3000;
 //	rpt_ptr->sys_dl_Alc_Att[B1] = 3000;

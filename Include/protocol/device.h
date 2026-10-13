@@ -10,7 +10,9 @@
 
 #define DAU1         0xFFFF0011 
 #define DAU2         0xFFFF0111 
-#define DAU3         0xFFFF0211 
+#define DAU3         0xFFFF0211
+#define MODEM        0xFFFFFFFF 
+#define MODEM_AT     0xFFFFFFFF 
 
 #define MU           0xFFFF0013 
 

@@ -19,7 +19,6 @@ extern mu_dev_info mu_info;
 
 extern int MainStatAck(char *buf, int source_id, int dest_id, short band,
                        unsigned cmd);
-extern void UART_Puts(int idx, u8 *buf, int len);
 
 typedef enum
 {
@@ -41,17 +40,19 @@ typedef struct
 
 } topo_port_t;
 
-static topo_port_t topo_ports[UART_NUM + 1] =
+static topo_port_t topo_ports[UART_NUM] =
 {
-    [0] = {0, 0,	  TOPO_IDLE, 0},
-    [1] = {1, DAU1,   TOPO_IDLE, 0},
-    [2] = {2, DAU2,   TOPO_IDLE, 0},
-    [3] = {3, DAU3,   TOPO_IDLE, 0},
-    [4] = {4, MU,     TOPO_IDLE, 0},
-    [5] = {5, SAU_S1, TOPO_IDLE, 0},
-    [6] = {6, SAU_S2, TOPO_IDLE, 0},
-    [7] = {7, SAU_S3, TOPO_IDLE, 0},
-    [8] = {8, SAU_S4, TOPO_IDLE, 0}
+    [0] = {UART_CLI, 0,	  TOPO_IDLE, 0},
+    [1] = {UART_MU, MU,	  TOPO_IDLE, 0},
+    [2] = {UART_SAU_SL1, SAU_S1,   TOPO_IDLE, 0},
+    [3] = {UART_SAU_SL2, SAU_S2,   TOPO_IDLE, 0},
+    [4] = {UART_SAU_SL3, SAU_S3,   TOPO_IDLE, 0},
+    [5] = {UART_SAU_SL4, SAU_S4,     TOPO_IDLE, 0},
+    [6] = {UART_DAU_1, DAU1, TOPO_IDLE, 0},
+    [7] = {UART_DAU_2, DAU2, TOPO_IDLE, 0},
+    [8] = {UART_DAU_3, DAU3, TOPO_IDLE, 0},
+    [9] = {UART_MODEM, MODEM, TOPO_IDLE, 0},
+    [10] = {UART_MODEM_AT, MODEM_AT, TOPO_IDLE, 0}
 };
 
 
@@ -116,7 +117,7 @@ void SendTopoReq(void)
                       topo_ports[i].device_id,
                       TOPO_REQ);
 
-        UART_Puts(topo_ports[i].uart_idx,
+        uartWrites(topo_ports[i].uart_idx,
                   (u8 *)ir_tx_buf,
                   len);
 		topo_ports[i].state = TOPO_WAIT_ACK;
@@ -169,4 +170,27 @@ void TopoAckReceived(uint32_t source_id)
 
     printf("[TOPO] Unknown ACK source=0x%08X\n",
            source_id);
+}
+
+void TestLoopback()
+{
+    int len;
+    char buf[16];
+    UART_TYPE uart_index = UART_DAU_1;
+    int index = 0;
+
+    while (true)
+    {
+        sprintf(buf, "[%d] - AA", index++);
+        uartWrites(uart_index, buf, strlen(buf));
+        len = uartReads(uart_index, buf, 16);  
+
+        sleep(3);
+
+        if (index > 10)
+        {
+            index = 0;
+        }
+    };
+
 }
