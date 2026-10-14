@@ -58,13 +58,11 @@ extern 	char *PllHelp[];
 extern 	int Att();
 extern 	char *AttHelp[];
 
-/*
 extern 	int Hpa();
 extern 	char *HpaHelp[];
 
 extern 	int Lna();
 extern 	char *LnaHelp[];
-*/
 
 extern 	int Rpt();
 extern 	char *RptHelp[];
@@ -99,8 +97,8 @@ extern  char *PwmHelp[];
 extern  int Pe();
 extern  char *PeHelp[];
 
-extern  int AtCmd();
-extern  char *AtCmdHelp[]; 
+// extern  int AtCmd();
+// extern  char *AtCmdHelp[]; 
 
 //TODO: adding for PLMN
 extern  int Plmn();
@@ -146,7 +144,7 @@ struct Command cmdlist[80] = {
 	{ "adc", 		Adc, 		AdcHelp, 		0 },	
 	{ "led",		Led,		LedHelp,		0 },	
 	{ "lte",		Lte,		LteHelp,		0 },	
-	{ "at",			AtCmd,		AtCmdHelp,		0 },	
+//	{ "at",			AtCmd,		AtCmdHelp,		0 },	
 	{ "rpt",		Rpt,		RptHelp,		0 },	
 	{ "plmn",       Plmn,       PlmnHelp,       0 }, //TODO: adding for PLMN
 	{ "tbl",		Tbl,		TblHelp,		0 },

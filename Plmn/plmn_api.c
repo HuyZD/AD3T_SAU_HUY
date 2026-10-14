@@ -290,7 +290,7 @@ int getPlmn4gPCICor(struct plmn_struct *pdev)
 //     return (iodata);
 // }
 
-void getPlmn4gPSSThresLimit(struct plmn_struct *pdev)
+int getPlmn4gPSSThresLimit(struct plmn_struct *pdev)
 {          
     double target;
     unsigned int ioaddr;

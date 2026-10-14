@@ -2859,115 +2859,116 @@ void *funcThreadUPD(void * arg)
 	struct repeater_struct	    	*prpt;
 	prpt = getRptDev();
 
-	while (1)
-	{
-		milliseconds_sleep(500); // 0.5s
+	// while (1)
+	// {
+	// 	milliseconds_sleep(500); // 0.5s
 
-		//=====Check Modem registered Status=====//
-		if(initBandFlag == 1)
-		{
-			static uint32_t last_cereg_time = 0;
-			uint32_t now = get_tick_count();
+	// 	//=====Check Modem registered Status=====//
+	// 	if(initBandFlag == 1)
+	// 	{
+	// 		static uint32_t last_cereg_time = 0;
+	// 		uint32_t now = get_tick_count();
 			
-			//==Check Modem Status===//
-			if (now - last_cereg_time >= 10000) { // 10(s)Check the status of the modem registered
-				AtCommand("cereg?"); 
-				last_cereg_time = now;
-			}
+	// 		//==Check Modem Status===//
+	// 		if (now - last_cereg_time >= 10000) { // 10(s)Check the status of the modem registered
+	// 			AtCommand("cereg?"); 
+	// 			last_cereg_time = now;
+	// 		}
 
-			//Monitor and Scanning Band
-			monitor_band_scanning();
-		}
-		//=========================================//
+	// 		//Monitor and Scanning Band
+	// 		monitor_band_scanning();
+	// 	}
+	// 	//=========================================//
 
-		/*Process for Setting MODEM*/
-		if (s_web.anp_add)
-		{
-			setCGDCONT();
-			s_web.anp_add = 0;
-			milliseconds_sleep(3000); // At least 3s
-		}
-		if (s_web.anp_id)
-		{
-			setQCPDPP();
-			s_web.anp_id = 0;
-			milliseconds_sleep(3000); // At least 3s
-		}
-		if (s_web.app_pw)
-		{
-			setQCPDPP();
-			s_web.app_pw = 0;
-			milliseconds_sleep(3000); // At least 3s
-		}
-		if (s_web.ems_ip)
-		{
-			reInitSNMP_Trap();
-			s_web.ems_ip = 0;
+	// 	/*Process for Setting MODEM*/
+	// 	if (s_web.anp_add)
+	// 	{
+	// 		setCGDCONT();
+	// 		s_web.anp_add = 0;
+	// 		milliseconds_sleep(3000); // At least 3s
+	// 	}
+	// 	if (s_web.anp_id)
+	// 	{
+	// 		setQCPDPP();
+	// 		s_web.anp_id = 0;
+	// 		milliseconds_sleep(3000); // At least 3s
+	// 	}
+	// 	if (s_web.app_pw)
+	// 	{
+	// 		setQCPDPP();
+	// 		s_web.app_pw = 0;
+	// 		milliseconds_sleep(3000); // At least 3s
+	// 	}
+	// 	if (s_web.ems_ip)
+	// 	{
+	// 		reInitSNMP_Trap();
+	// 		s_web.ems_ip = 0;
 
-		}
+	// 	}
 
-		//Process for Band Select
-		#if 0
-		if(gBandSelectInit != prpt->ModemBandSelect)
-		{
-			gBandSelectInit = prpt->ModemBandSelect;
-			printf("Webui Modem Band Select: %d\n", gBandSelectInit);
-			int res = 0;
-			switch (gBandSelectInit)
-			{
-				case 0:
-					res = AtCommand("band1318"); // Set Band Select to 0
-					break;
-				case 1:
-					res = AtCommand("band18"); // Set Band Select to 1
-					break;
-				case 2:
-					res = AtCommand("band3"); // Set Band Select to 2
-					break;
-				case 3:
-					res = AtCommand("band1"); // Set Band Select to 3
-					break;
-				case 4:
-					res = AtCommand("band118"); // Set Band Select to 4
-					break;
-				case 5:
-					res = AtCommand("band318"); // Set Band Select to 5
-					break;
-				case 6:
-					res = AtCommand("band13"); // Set Band Select to 6
-					break;    
-				default:
-					res = AtCommand("initband"); // Set All Band
-					break;
-			}
+	// 	//Process for Band Select
+	// 	#if 0
+	// 	if(gBandSelectInit != prpt->ModemBandSelect)
+	// 	{
+	// 		gBandSelectInit = prpt->ModemBandSelect;
+	// 		printf("Webui Modem Band Select: %d\n", gBandSelectInit);
+	// 		int res = 0;
+	// 		switch (gBandSelectInit)
+	// 		{
+	// 			case 0:
+	// 				res = AtCommand("band1318"); // Set Band Select to 0
+	// 				break;
+	// 			case 1:
+	// 				res = AtCommand("band18"); // Set Band Select to 1
+	// 				break;
+	// 			case 2:
+	// 				res = AtCommand("band3"); // Set Band Select to 2
+	// 				break;
+	// 			case 3:
+	// 				res = AtCommand("band1"); // Set Band Select to 3
+	// 				break;
+	// 			case 4:
+	// 				res = AtCommand("band118"); // Set Band Select to 4
+	// 				break;
+	// 			case 5:
+	// 				res = AtCommand("band318"); // Set Band Select to 5
+	// 				break;
+	// 			case 6:
+	// 				res = AtCommand("band13"); // Set Band Select to 6
+	// 				break;    
+	// 			default:
+	// 				res = AtCommand("initband"); // Set All Band
+	// 				break;
+	// 		}
 
-			milliseconds_sleep(3000); // At least 3s
+	// 		milliseconds_sleep(3000); // At least 3s
 
-		}
-		#else
-		if(initBandFlag == 1) //waiting completed modem init 
-		{
-			if(gBandSelectInit != prpt->ModemBandSelect) {
-				printf("gBandSelectInit %d,ModemBandSelect %d\n",gBandSelectInit,prpt->ModemBandSelect);
-				gBandSelectInit = prpt->ModemBandSelect;
-				setup_modem_band_config(gBandSelectInit);
-			}
-		}
-		#endif 
+	// 	}
+	// 	#else
+	// 	if(initBandFlag == 1) //waiting completed modem init 
+	// 	{
+	// 		if(gBandSelectInit != prpt->ModemBandSelect) {
+	// 			printf("gBandSelectInit %d,ModemBandSelect %d\n",gBandSelectInit,prpt->ModemBandSelect);
+	// 			gBandSelectInit = prpt->ModemBandSelect;
+	// 			setup_modem_band_config(gBandSelectInit);
+	// 		}
+	// 	}
+	// 	#endif 
 		
-		if (prpt->ModemReset)	/*Process for RESET MODEM*/
-		{
-			prpt->ModemReset = 0;
-			//Should update APN when there is a change before reseting
-			updateAPN();
-			//Reset Modem
-			// AtCommand("modemReset"); // Software Reset, Only Send Command Reset Modem
-			init_modem(); // Hardware Reset	
-			init_snmp_ems_again(); // Re-initialize SNMP EMS
-		}
+	// 	if (prpt->ModemReset)	/*Process for RESET MODEM*/
+	// 	{
+	// 		prpt->ModemReset = 0;
+	// 		//Should update APN when there is a change before reseting
+	// 		updateAPN();
+	// 		//Reset Modem
+	// 		// AtCommand("modemReset"); // Software Reset, Only Send Command Reset Modem
+	// 		init_modem(); // Hardware Reset	
+	// 		init_snmp_ems_again(); // Re-initialize SNMP EMS
+	// 	}
 
-	}
+	//}
 }
+
 void init_webUdp(void) {
 	pthread_t	p_thread, p_thread_upd;
 	int			thr_id, thr_udp;

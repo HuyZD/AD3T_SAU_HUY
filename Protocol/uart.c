@@ -69,8 +69,11 @@ int init_UartDev(void)
         /*
         * Input/output baud rate is 115200
         */
-        cfsetispeed(&tty, 115200);
-        cfsetospeed(&tty, 115200);
+        cfsetispeed(&tty, B115200);
+        cfsetospeed(&tty, B115200);
+
+        //cfsetispeed(&tty, B921600);
+        //cfsetospeed(&tty, B921600);
 
         /*
         * 8 data bits

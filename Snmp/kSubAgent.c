@@ -4652,10 +4652,10 @@ handle_modemReset(netsnmp_mib_handler *handler,
                 updateRepeaterInfo();
 				if (strMibData.modemReset) // Repeater Reset
 				{
-				    strMibData.modemReset = 0;
-				    rpt_ptr->ModemReset = 0;
-					init_modem(); // Hardware Reset	
-					init_snmp_ems_again(); // Re-initialize SNMP EMS
+				    // strMibData.modemReset = 0;
+				    // rpt_ptr->ModemReset = 0;
+					// init_modem(); // Hardware Reset	
+					// init_snmp_ems_again(); // Re-initialize SNMP EMS
 				}
              }
 

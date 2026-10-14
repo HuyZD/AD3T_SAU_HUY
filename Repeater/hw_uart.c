@@ -100,14 +100,18 @@ static void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
 ///////////////////////////////////////////////////////////////////////////////////////////
 char *UartHelp[] = {
     "Uart",	
-    "-p <uart_port> -d <direction>",
+    "-p <uart_port> -d <direction> [-t <test_option>]",
 	"",
 	"Options:",
 	"-p <uart_port>   => select UART port (0:MU, 1:MNO_0, 2:MNO_1, 3:MNO_2, 4:PVT)",
 	"-d <direction>   => select direction (0:RX, 1:TX)",
+	"-t <test_option> => specify test option ",
+	"                      1: send 0x55 once,",
+	"                      2: send 0x55 continously for 10000 times",
 	"",
     "Example:",	
-	"uart -p 0 -d 1   => enable TX of MU UART",    
+	"uart -p 0 -d 1        => enable TX of MU UART",  
+	"uart -p 0 -d 1 -t 1   => enable TX of MU UART and sends 0x55 once", 
     "",
     0
 };
@@ -118,10 +122,15 @@ extern int uartWrites(UART_TYPE uart_index, u8 *buf, int len);
 
 int Uart(int argc, char *argv[])
 {
-    char 		*arg1;
-    int 		opt;	
+    int 		    opt;	
 	UART_PORT		uart_port = UART_UNDEFINED;
-	UART_DIRECTION direction = UART_TX;
+	UART_DIRECTION  direction = UART_TX;
+	int 	        test_option = 0;
+	
+	if (argc < 5) {
+		printf("Missing arguments, exiting... use help\n");
+		return (0);
+	}
 	
 	if (argc < 5) 
 	{
@@ -129,7 +138,7 @@ int Uart(int argc, char *argv[])
 		return (0);
 	}
 
-	while ((opt=getopt(argc,argv,"p:d:")) != -1) 
+	while ((opt=getopt(argc,argv,"p:d:t:")) != -1) 
 	{
         switch (opt) {
             case 'p':					/* UART port */
@@ -139,7 +148,11 @@ int Uart(int argc, char *argv[])
             case 'd':					/* Direction */
 				direction = (UART_DIRECTION) atoi(optarg);
                 break;
-     
+
+            case 't':					/* Test option */
+				test_option = atoi(optarg);
+                break;
+
             default:
                 return(0);
         }
@@ -171,8 +184,8 @@ int Uart(int argc, char *argv[])
 	// Select UARt port and direction
 	uartSel(uart_port, direction);
 
-	// In case of TX, send some test string to the selected UART port
-	if (direction == UART_TX)
+	// In case of test, send some test string to the selected UART port
+	if (test_option > 0)
 	{
 		char test_str[64];
 		UART_TYPE uartType = UART_UNDEFINED;
@@ -208,14 +221,19 @@ int Uart(int argc, char *argv[])
 				return (0);
 		}
 
-		//test_str[0] = 0x55;
-		test_str[0] = 'a';
+		test_str[0] = 0x55;
+		// test_str[0] = 'a';
 		int i = 0;
 		while (true)
 		{
 			uartWrites(uartType, (u8 *)test_str, 1);
+			if (test_option == 1)
+			{
+				break;
+			}
+
 			usleep(10000);  // sleep for 100ms
-			if (i++ == 1000)
+			if (i++ == 10000)
 			{
 				break;
 			}

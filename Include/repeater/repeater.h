@@ -459,7 +459,7 @@ typedef struct _Alarm_sts {
 	/*130. Test Alarm State (R/W) */
 } AlarmSts;
 
-//////////////// RD, WR
+// //////////////// RD, WR
 struct repeater_struct{
 //  Total  2048Byte
 	/*1. Repeater Model Name (R)*/
@@ -793,8 +793,8 @@ struct repeater_struct{
 	/*155.Gain Alarm Setting (R/W)*/
 	u16 GainAlarmSetting[MAX_BAND];
 	/*156.Reserved_156 (R)*/   
-//	u8 Reserved_156[37];
-//	u8 Reserved_156[88];
+	// u8 Reserved_156[37];
+	// u8 Reserved_156[88];
 #if 0
 	////////////////////////////////////
 	/*157.Sub RB (R)*/
@@ -1058,6 +1058,308 @@ struct repeater_struct{
 	u32 CurrMainPlmn[MAX_BAND];
  	u32 CurrMainNeid[MAX_BAND];
 };
+
+
+
+
+struct repeater_struct_new
+{
+    /* No. 1 - Repeater Model Name (10 bytes total) */
+    char Repeater_Model_Name[10];
+
+    /* No. 2 - Repeater Type (10 bytes total) */
+    uint8_t Repeater_Type[10];
+
+    /* No. 3 - Repeater Maker (10 bytes total) */
+    char Repeater_Maker[10];
+
+    /* No. 4 - Repeater ID (2 bytes total) */
+    uint8_t Repeater_ID[2];
+
+    /* No. 5 - MU ID (1 byte total) */
+    uint8_t MU_ID;
+
+    /* No. 6 - Boot Initialization (1 byte total) */
+    uint8_t Boot_Initialization;
+
+    /* No. 7 - Is Booted (1 byte total) */
+    uint8_t Is_Booted;
+
+    /* No. 8 - Topology Set (1 byte total) */
+    uint8_t Topology_Set;
+
+    /* No. 9 - AGS OnOFF (1 byte total) */
+    uint8_t AGS_OnOFF;
+
+    /* No. 10 - ISO OnOFF (1 byte total) */
+    uint8_t ISO_OnOFF;
+
+    /* No. 11 - Topology 진행율 (1 byte total) */
+    uint8_t Topology_Progress;
+
+    /* No. 12 - AGS 진행율 (1 byte total) */
+    uint8_t AGS_Progress;
+
+    /* No. 13 - ISO 진행율 (1 byte total) */
+    uint8_t ISO_Progress;
+
+    /* No. 14 - RU Install (1 byte total) */
+    uint8_t RU_Install;
+
+    /* No. 15 - PVT_OnOff (1 byte total) */
+    uint8_t PVT_OnOff;
+
+    /* No. 16 - Serial Number(S/N) (20 bytes total) */
+    char Serial_NumberS_N[20];
+
+    /* No. 17 - Firmware Version (2 bytes total) */
+    uint16_t Firmware_Version;
+
+    /* No. 18 - FPGA Version (2 bytes total) */
+    uint16_t FPGA_Version;
+
+    /* No. 21 - MNO Insert[4] (4 bytes total) */
+    uint8_t MNO_Insert[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 22 - MNO Type[4] (4 bytes total) */
+    uint8_t MNO_Type[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 23 - MNO_EN[4] (table says 1 byte; conflicts with [4]) */
+    uint8_t MNO_EN[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 24 - Type[4] (4 bytes total) */
+    uint8_t Type[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 25 - BW[4] (4 bytes total) */
+    uint8_t BW[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 26 - DL Input power[4] (8 bytes total) */
+    uint16_t DL_Input_power[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 27 - DL Output power[4] (8 bytes total) */
+    uint16_t DL_Output_power[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 28 - DL Gain[4] (8 bytes total) */
+    uint16_t DL_Gain[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 29 - DL ATT1[4] (8 bytes total) */
+    uint16_t DL_ATT1[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 30 - DL ATT2[4] (8 bytes total) */
+    uint16_t DL_ATT2[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 31 - DL ALC Level[4] (8 bytes total) */
+    uint16_t DL_ALC_Level[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 32 - DL ALC Offset[4] (8 bytes total) */
+    uint16_t DL_ALC_Offset[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 33 - DL ALC On Off (1 byte total) */
+    uint8_t DL_ALC_On_Off[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 34 - DL Path On Off[4] (4 bytes total) */
+    uint8_t DL_Path_On_Off[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 35 - DL Amp On Off[4] (4 bytes total) */
+    uint8_t DL_Amp_On_Off[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 36 - DL Isolation[4] (8 bytes total) */
+    uint16_t DL_Isolation[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 37 - UL AGC On/Off (4 bytes total) */
+    uint8_t UL_AGC_On_Off[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 38 - UL AGC Offset (8 bytes total) */
+    uint16_t UL_AGC_Offset[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 39 - UL Input power[4] (8 bytes total) */
+    uint16_t UL_Input_power[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 40 - UL Output power[4] (8 bytes total) */
+    uint16_t UL_Output_power[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 41 - UL Gain[4] (8 bytes total) */
+    uint16_t UL_Gain[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 42 - UL ATT[4] (8 bytes total) */
+    uint16_t UL_ATT[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 43 - UL ALC Level[4] (8 bytes total) */
+    uint16_t UL_ALC_Level[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 44 - UL ALC Offset[4] (8 bytes total) */
+    uint16_t UL_ALC_Offset[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 45 - UL ALC On Off (1 byte total) */
+    uint8_t UL_ALC_On_Off[MAX_BAND];
+
+    /* No. 46 - UL Pam On/Off[4] (4 bytes total) */
+    uint8_t UL_Pam_On_Off[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 47 - UL Amp On Off[4] (4 bytes total) */
+    uint8_t UL_Amp_On_Off[MAX_BAND][MAX_MNO_TYPE];
+
+    /* No. 48 - UL Sleep Level (2 bytes total) */
+    uint16_t UL_Sleep_Level[MAX_BAND];
+
+    /* No. 49 - UL Sleep OnOff (1 byte total) */
+    uint8_t UL_Sleep_OnOff[MAX_BAND];
+
+    /* No. 50 - Sleep Mode Staus (1 byte total) */
+    uint8_t Sleep_Mode_Staus[MAX_BAND];
+
+    /* No. 51 - Shutdown On/Off (1 byte total) */
+    uint8_t Shutdown_On_Off[MAX_BAND];
+
+ 
+	
+	
+
+    /* No. 136 - Band SCAN On/Off (1 byte total) */
+    uint8_t Band_SCAN_On_Off;
+
+    /* No. 137 - CW_OnOff (1 byte total) */
+    uint8_t CW_OnOff;
+
+    /* No. 138 - Temp High (2 bytes total) */
+    uint16_t Temp_High;
+
+    /* No. 139 - DL Input Low Level[4] (8 bytes total) */
+    uint16_t DL_Input_Low_Level[4];
+
+    /* No. 140 - DL Input Over Level[4] (8 bytes total) */
+    uint16_t DL_Input_Over_Level[4];
+
+    /* No. 141 - DL Output Over SD[4] (8 bytes total) */
+    uint16_t DL_Output_Over_SD[4];
+
+    /* No. 142 - Low Isolation Level[4] (8 bytes total) */
+    uint16_t Low_Isolation_Level[4];
+
+    /* No. 143 - Isolation SD Level[4] (8 bytes total) */
+    uint16_t Isolation_SD_Level[4];
+
+    /* No. 144 - UL Input Over Level[4] (8 bytes total) */
+    uint16_t UL_Input_Over_Level[4];
+
+    /* No. 145 - UL Output Over SD Level[4] (8 bytes total) */
+    uint16_t UL_Output_Over_SD_Level[4];
+
+    /* No. 146 - RU Isolation Value[16] (32 bytes total) */
+    uint16_t RU_Isolation_Value[16];
+
+    /* No. 147 - SFP Insert[4] (4 bytes total) */
+    uint8_t SFP_Insert[4];
+
+    /* No. 148 - PD Power[4] (8 bytes total) */
+    uint16_t PD_Power[4];
+
+    /* No. 149 - LD Power[4] (8 bytes total) */
+    uint16_t LD_Power[4];
+
+    /* No. 150 - Total Alarm (1 byte total) */
+    uint8_t Total_Alarm;
+
+    /* No. 151 - BAND Use 700M (1 byte total) */
+    uint8_t BAND_Use_700M;
+
+    /* No. 152 - BAND Use 800M (1 byte total) */
+    uint8_t BAND_Use_800M;
+	
+	
+
+    /* No. 153 - BAND Use 1700M (1 byte total) */
+    uint8_t BAND_Use_1700M;
+
+    /* No. 154 - BAND Use 2100M (1 byte total) */
+    uint8_t BAND_Use_2100M;
+
+    /* No. 155 - External-1 Alarm Type (1 byte total) */
+    uint8_t External_1_Alarm_Type;
+
+    /* No. 156 - External-2 Alarm Type (1 byte total) */
+    uint8_t External_2_Alarm_Type;
+
+    /* No. 157 - External-3 Alarm Type (1 byte total) */
+    uint8_t External_3_Alarm_Type;
+
+    /* No. 158 - External-4 Alarm Type (1 byte total) */
+    uint8_t External_4_Alarm_Type;
+
+    /* No. 159 - External-5 Alarm Type (1 byte total) */
+    uint8_t External_5_Alarm_Type;
+
+    /* No. 160 - Site Name (30 bytes total) */
+    char Site_Name[30];
+
+    /* No. 161 - Address (30 bytes total) */
+    char Address[30];
+
+    /* No. 162 - Latitude (30 bytes total) */
+    char Latitude[30];
+
+    /* No. 163 - Longitude (30 bytes total) */
+    char Longitude[30];
+
+    /* No. 164 - Install Company (30 bytes total) */
+    char Install_Company[30];
+
+    /* No. 165 - Installer Name (30 bytes total) */
+    char Installer_Name[30];
+
+    /* No. 166 - Phone (30 bytes total) */
+    char Phone[30];
+
+    /* No. 167 - Email (30 bytes total) */
+    char Email[30];
+
+    /* No. 168 - Reserved (10 bytes total) */
+    //char Reserved[10];
+
+    /* No. 19 - Alarm Duration (2 bytes total) */
+    uint16_t Alarm_Duration;
+
+    /* No. 169 - Temp Offset (2 bytes total) */
+    uint16_t Temp_Offset;
+
+    /* No. 170 - VC_PWM (2 bytes total) */
+    uint16_t VC_PWM;
+
+    /* No. 171 - MNO0_PWM (2 bytes total) */
+    uint16_t MNO0_PWM;
+
+    /* No. 172 - MNO0_SEL (1 byte total) */
+    uint8_t MNO0_SEL;
+
+    /* No. 173 - MNO1_PWM (2 bytes total) */
+    uint16_t MNO1_PWM;
+
+    /* No. 174 - MNO1_SEL (1 byte total) */
+    uint8_t MNO1_SEL;
+
+    /* No. 175 - MNO2_PWM (2 bytes total) */
+    uint16_t MNO2_PWM;
+
+    /* No. 176 - MNO2_SEL (1 byte total) */
+    uint8_t MNO2_SEL;
+
+    /* No. 177 - IR_PWM (2 bytes total) */
+    uint16_t IR_PWM;
+
+    /* No. 178 - IR_SEL (1 byte total) */
+    uint8_t IR_SEL[1];
+
+    /* No. 179 - LED Status (7 bytes total) */
+    uint8_t LED_Status[7];
+
+    /* No. 180 - LED_Test (1 byte total) */
+    uint8_t LED_Test;
+
+   	s16 papr_sts[MAX_BAND];
+	s16 LmsPwr[2][MAX_BAND];
+
+};
+
 
 struct repeater_info {
 //	Total  2048Byte

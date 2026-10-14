@@ -731,77 +731,77 @@ int parse_cclk_to_unix_time(const char *cclk_response, time_t *unix_time_out) {
 extern char at_rx_buf[MODEM_CMDLINESIZE];
 
 int update_time_from_modem_and_set_rtc(const char *rtc_device_path) {
-    printf("Attempting to get time from modem via AT+CCLK?...\n");
+    // printf("Attempting to get time from modem via AT+CCLK?...\n");
 
-    // 1. Send the AT+CCLK? command
-    // Assumes "cclk" is the user command for "AT+CCLK?" in your dispatch table
-    int i; 
-    for(i = 0; i < 10 ; i++)
-    {
-        if (AtCommand("time?") < 0) {
-            fprintf(stderr, "Failed to send AT+CCLK? command to modem.\n");
-            sleep(1); // Wait a bit before retrying
-            //return -1;
-        }else
-        {
-            break;
-        }
-    }
-    printf("Modem time? response: %s\n", at_rx_buf);
-    // The response is now in the global buffer at_rx_buf
+    // // 1. Send the AT+CCLK? command
+    // // Assumes "cclk" is the user command for "AT+CCLK?" in your dispatch table
+    // int i; 
+    // for(i = 0; i < 10 ; i++)
+    // {
+    //     if (AtCommand("time?") < 0) {
+    //         fprintf(stderr, "Failed to send AT+CCLK? command to modem.\n");
+    //         sleep(1); // Wait a bit before retrying
+    //         //return -1;
+    //     }else
+    //     {
+    //         break;
+    //     }
+    // }
+    // printf("Modem time? response: %s\n", at_rx_buf);
+    // // The response is now in the global buffer at_rx_buf
 
-    // 2. Parse the response to get a Unix timestamp
-    time_t unix_time_sec;
-    if (parse_cclk_to_unix_time(at_rx_buf, &unix_time_sec) != 0) {
-        fprintf(stderr, "Failed to parse time from modem response.\n");
-        return -1;
-    }
+    // // 2. Parse the response to get a Unix timestamp
+    // time_t unix_time_sec;
+    // if (parse_cclk_to_unix_time(at_rx_buf, &unix_time_sec) != 0) {
+    //     fprintf(stderr, "Failed to parse time from modem response.\n");
+    //     return -1;
+    // }
 
-    char time_buf[100];
-    struct tm ptm_utc;
-    gmtime_r(&unix_time_sec, &ptm_utc);
-    strftime(time_buf, sizeof(time_buf), "%Y-%m-%d %H:%M:%S UTC", &ptm_utc);
-    printf("Modem time parsed successfully: %s\n", time_buf);
+    // char time_buf[100];
+    // struct tm ptm_utc;
+    // gmtime_r(&unix_time_sec, &ptm_utc);
+    // strftime(time_buf, sizeof(time_buf), "%Y-%m-%d %H:%M:%S UTC", &ptm_utc);
+    // printf("Modem time parsed successfully: %s\n", time_buf);
 
-    // 3. Set the system clock (software clock) of the AM3352
-    // Requires root privileges
-    struct timeval tv_system;
-    tv_system.tv_sec = unix_time_sec;
-    tv_system.tv_usec = 0;
-    if (settimeofday(&tv_system, NULL) < 0) {
-        perror("ERROR: settimeofday failed (Are you root?)");
-        // Continue anyway to try setting the RTC
-    } else {
-        printf("System time set successfully.\n");
-    }
+    // // 3. Set the system clock (software clock) of the AM3352
+    // // Requires root privileges
+    // struct timeval tv_system;
+    // tv_system.tv_sec = unix_time_sec;
+    // tv_system.tv_usec = 0;
+    // if (settimeofday(&tv_system, NULL) < 0) {
+    //     perror("ERROR: settimeofday failed (Are you root?)");
+    //     // Continue anyway to try setting the RTC
+    // } else {
+    //     printf("System time set successfully.\n");
+    // }
 
-    // 4. Set the hardware clock (RTC) of the AM3352
-    int rtc_fd = open(rtc_device_path, O_RDWR);
-    if (rtc_fd < 0) {
-        perror("ERROR: opening RTC device");
-        return -1;
-    }
+    // // 4. Set the hardware clock (RTC) of the AM3352
+    // int rtc_fd = open(rtc_device_path, O_RDWR);
+    // if (rtc_fd < 0) {
+    //     perror("ERROR: opening RTC device");
+    //     return -1;
+    // }
 
-    // The rtc_time struct uses fields from struct tm
-    struct rtc_time rt_kernel;
-    rt_kernel.tm_sec  = ptm_utc.tm_sec;
-    rt_kernel.tm_min  = ptm_utc.tm_min;
-    rt_kernel.tm_hour = ptm_utc.tm_hour;
-    rt_kernel.tm_mday = ptm_utc.tm_mday;
-    rt_kernel.tm_mon  = ptm_utc.tm_mon;
-    rt_kernel.tm_year = ptm_utc.tm_year;
-    rt_kernel.tm_wday = ptm_utc.tm_wday;
-    rt_kernel.tm_yday = ptm_utc.tm_yday;
-    rt_kernel.tm_isdst = ptm_utc.tm_isdst;
+    // // The rtc_time struct uses fields from struct tm
+    // struct rtc_time rt_kernel;
+    // rt_kernel.tm_sec  = ptm_utc.tm_sec;
+    // rt_kernel.tm_min  = ptm_utc.tm_min;
+    // rt_kernel.tm_hour = ptm_utc.tm_hour;
+    // rt_kernel.tm_mday = ptm_utc.tm_mday;
+    // rt_kernel.tm_mon  = ptm_utc.tm_mon;
+    // rt_kernel.tm_year = ptm_utc.tm_year;
+    // rt_kernel.tm_wday = ptm_utc.tm_wday;
+    // rt_kernel.tm_yday = ptm_utc.tm_yday;
+    // rt_kernel.tm_isdst = ptm_utc.tm_isdst;
 
-    if (ioctl(rtc_fd, RTC_SET_TIME, &rt_kernel) < 0) {
-        perror("ERROR: ioctl RTC_SET_TIME failed");
-        close(rtc_fd);
-        return -1;
-    }
+    // if (ioctl(rtc_fd, RTC_SET_TIME, &rt_kernel) < 0) {
+    //     perror("ERROR: ioctl RTC_SET_TIME failed");
+    //     close(rtc_fd);
+    //     return -1;
+    // }
 
-    close(rtc_fd);
-    printf("RTC time set successfully.\n");
+    // close(rtc_fd);
+    // printf("RTC time set successfully.\n");
 
     return 0; // Success
 }
@@ -865,228 +865,228 @@ static time_t g_reboot_timer_start = 0;
 int cntModem = 0;
 void run_modem_timer()
 {
-    int i = 0, res = 0;
-    time_t t1;
-    int fw_type;
-    char path_file[128] = {0};
+//     int i = 0, res = 0;
+//     time_t t1;
+//     int fw_type;
+//     char path_file[128] = {0};
 
-    //char *strIP = "000.000.000.000";
-    // struct in_addr ipv4num;
-    // unsigned char low, high;
-    getRepeaterInfo(); // 
+//     //char *strIP = "000.000.000.000";
+//     // struct in_addr ipv4num;
+//     // unsigned char low, high;
+//     getRepeaterInfo(); // 
 
-    #if 0
-    if(gBandSelectInit != strMibData.modemBandSelect)
-    {
-        gBandSelectInit = strMibData.modemBandSelect;
-        printf("Modem Band Select: %d\n", gBandSelectInit);
-        int res = 0;
-        switch (gBandSelectInit)
-        {
-            case 0:
-                res = AtCommand("band1318"); // Set Band Select to 0
-                break;
-            case 1:
-                res = AtCommand("band18"); // Set Band Select to 1
-                break;
-            case 2:
-                res = AtCommand("band3"); // Set Band Select to 2
-                break;
-            case 3:
-                res = AtCommand("band1"); // Set Band Select to 3
-                break;
-            case 4:
-                res = AtCommand("band118"); // Set Band Select to 4
-                break;
-            case 5:
-                res = AtCommand("band318"); // Set Band Select to 5
-                break;
-            case 6:
-                res = AtCommand("band13"); // Set Band Select to 6
-                break;    
-            default:
-                res = AtCommand("initband"); // Set All Band
-                break;
-        }
+//     #if 0
+//     if(gBandSelectInit != strMibData.modemBandSelect)
+//     {
+//         gBandSelectInit = strMibData.modemBandSelect;
+//         printf("Modem Band Select: %d\n", gBandSelectInit);
+//         int res = 0;
+//         switch (gBandSelectInit)
+//         {
+//             case 0:
+//                 res = AtCommand("band1318"); // Set Band Select to 0
+//                 break;
+//             case 1:
+//                 res = AtCommand("band18"); // Set Band Select to 1
+//                 break;
+//             case 2:
+//                 res = AtCommand("band3"); // Set Band Select to 2
+//                 break;
+//             case 3:
+//                 res = AtCommand("band1"); // Set Band Select to 3
+//                 break;
+//             case 4:
+//                 res = AtCommand("band118"); // Set Band Select to 4
+//                 break;
+//             case 5:
+//                 res = AtCommand("band318"); // Set Band Select to 5
+//                 break;
+//             case 6:
+//                 res = AtCommand("band13"); // Set Band Select to 6
+//                 break;    
+//             default:
+//                 res = AtCommand("initband"); // Set All Band
+//                 break;
+//         }
 
-    }
-    #else
-    if(initBandFlag == 1) //waiting completed modem init 
-    {
-        if(gBandSelectInit != strMibData.modemBandSelect)
-        {
-            gBandSelectInit = strMibData.modemBandSelect;
-            setup_modem_band_config(gBandSelectInit);
-        }
-    }
-    #endif 
+//     }
+//     #else
+//     if(initBandFlag == 1) //waiting completed modem init 
+//     {
+//         if(gBandSelectInit != strMibData.modemBandSelect)
+//         {
+//             gBandSelectInit = strMibData.modemBandSelect;
+//             setup_modem_band_config(gBandSelectInit);
+//         }
+//     }
+//     #endif 
 
-    // printf("Modem run_modem_timer\n");
-    /*Process for RESET MODEM*/
-	if(strMibData.ready_trap == 1)
-	{
-            time(&t);
-            strftime(strMibData.bootTime,20,"%y-%m-%d %T",localtime(&t));
-	    	printf("Keep Alive(boot)\n");
-			send_keepalive_trap();
-
-
-            send_bootNotification_trap();
-            printf("send boot trap %s \n",strMibData.bootTime);
-            memcpy(rpt_ptr->BootTime,strMibData.bootTime,sizeof(strMibData.bootTime));
-            send_heartbeatNotification_trap();
-            time(&start_t);
-            strMibData.ready_trap = 0; // Reset flag for boot notification trap
-	}
+//     // printf("Modem run_modem_timer\n");
+//     /*Process for RESET MODEM*/
+// 	if(strMibData.ready_trap == 1)
+// 	{
+//             time(&t);
+//             strftime(strMibData.bootTime,20,"%y-%m-%d %T",localtime(&t));
+// 	    	printf("Keep Alive(boot)\n");
+// 			send_keepalive_trap();
 
 
+//             send_bootNotification_trap();
+//             printf("send boot trap %s \n",strMibData.bootTime);
+//             memcpy(rpt_ptr->BootTime,strMibData.bootTime,sizeof(strMibData.bootTime));
+//             send_heartbeatNotification_trap();
+//             time(&start_t);
+//             strMibData.ready_trap = 0; // Reset flag for boot notification trap
+// 	}
 
-    if (Timer_Count < 200) 
-    {
-        Timer_Count++;
-        //switch (strMibData.fwDownload)
-        //{
-        //case 1:
-        //    if (!downloading)
-        //    {
-        //
-        //    }
-        //
-        //    break;
-        //
-        //default:
-        //    break;
-        //}
 
-        if ((strMibData.fwDownload) && !downloading)
-        {
-            printf("Download Start\n");
-            fw_type = strMibData.fwDownload;
-            downloading = 1;
-            strMibData.fwDownloadResult = DOWNLOAD_START;
-            send_downloadNotification_trap();
-            sleep(1); // download trap 
-            if (sftp_app() < 0)
-            {
-                downloading = 0;
-                strMibData.fwDownload = 0;
-                send_downloadNotification_trap();
-                printf("Not Access SFTP Server\n");
-            }
-            else
-            {
-                sleep(1); // download trap 
-                send_downloadNotification_trap();
-                if (strMibData.fwDownloadResult == 0)
-                {
-                    if (strMibData.fwDownload == 0x0000)
-                    {
-                        switch (fw_type)
-                        {
-                        case FW_DOWNLOAD:
-                                printf("Exit app update FIRMWARE\n");
-                                strcpy(path_file, "/data/app/fw_update.sh");
-                            break;
 
-                        case FPGA_DOWNLOAD:
-                                printf("Exit app update FPGA\n");
-                                strcpy(path_file, "/data/app/fpga_update.sh");
-                            break;
+//     if (Timer_Count < 200) 
+//     {
+//         Timer_Count++;
+//         //switch (strMibData.fwDownload)
+//         //{
+//         //case 1:
+//         //    if (!downloading)
+//         //    {
+//         //
+//         //    }
+//         //
+//         //    break;
+//         //
+//         //default:
+//         //    break;
+//         //}
 
-                        default:
-                            break;
-                        }
+//         if ((strMibData.fwDownload) && !downloading)
+//         {
+//             printf("Download Start\n");
+//             fw_type = strMibData.fwDownload;
+//             downloading = 1;
+//             strMibData.fwDownloadResult = DOWNLOAD_START;
+//             send_downloadNotification_trap();
+//             sleep(1); // download trap 
+//             if (sftp_app() < 0)
+//             {
+//                 downloading = 0;
+//                 strMibData.fwDownload = 0;
+//                 send_downloadNotification_trap();
+//                 printf("Not Access SFTP Server\n");
+//             }
+//             else
+//             {
+//                 sleep(1); // download trap 
+//                 send_downloadNotification_trap();
+//                 if (strMibData.fwDownloadResult == 0)
+//                 {
+//                     if (strMibData.fwDownload == 0x0000)
+//                     {
+//                         switch (fw_type)
+//                         {
+//                         case FW_DOWNLOAD:
+//                                 printf("Exit app update FIRMWARE\n");
+//                                 strcpy(path_file, "/data/app/fw_update.sh");
+//                             break;
 
-                        sleep(2); // download trap
-                        if (!access(path_file, F_OK))
-                        {
-                            netsnmp_close_fds(2); // snmp close
-                            // spi_fpga_close(); //TODO: Haupd
-                            // execl("/data/app/all_update.sh", "sh", NULL);
-                            execl("/bin/sh", "sh", path_file, strMibData.fwName1, (char *)NULL);
+//                         case FPGA_DOWNLOAD:
+//                                 printf("Exit app update FPGA\n");
+//                                 strcpy(path_file, "/data/app/fpga_update.sh");
+//                             break;
 
-                        }
-                        else
-                        {
-                            printf("Not Exist all_update.sh Script File!\n");
-                        }
-                    }
-                }
-            }
-        }
-    }
+//                         default:
+//                             break;
+//                         }
 
-    //Send Heartbeat and check Alarm
-    time(&t1);
-    strftime(strMibData.currentTime, 20, "%y:%m:%d:%T", localtime(&t1));
+//                         sleep(2); // download trap
+//                         if (!access(path_file, F_OK))
+//                         {
+//                             netsnmp_close_fds(2); // snmp close
+//                             // spi_fpga_close(); //TODO: Haupd
+//                             // execl("/data/app/all_update.sh", "sh", NULL);
+//                             execl("/bin/sh", "sh", path_file, strMibData.fwName1, (char *)NULL);
 
-	// To send a Keepalive trap once per minute, since the task is called every second, it sends one trap every 60 seconds.
-	keepalive_timer_Count++;		
+//                         }
+//                         else
+//                         {
+//                             printf("Not Exist all_update.sh Script File!\n");
+//                         }
+//                     }
+//                 }
+//             }
+//         }
+//     }
 
-	if((keepalive_timer_Count%120) == 0) {
-		send_keepalive_trap();
-		//printf("Keep Alive(every 60s)\n");
-	}
+//     //Send Heartbeat and check Alarm
+//     time(&t1);
+//     strftime(strMibData.currentTime, 20, "%y:%m:%d:%T", localtime(&t1));
 
-    time(&end_t);
-    diff_t = difftime(end_t, start_t); //start_t start time at init_modem
+// 	// To send a Keepalive trap once per minute, since the task is called every second, it sends one trap every 60 seconds.
+// 	keepalive_timer_Count++;		
+
+// 	if((keepalive_timer_Count%120) == 0) {
+// 		send_keepalive_trap();
+// 		//printf("Keep Alive(every 60s)\n");
+// 	}
+
+//     time(&end_t);
+//     diff_t = difftime(end_t, start_t); //start_t start time at init_modem
     
-    //2. From Repeater_structure to Repeater information update.
-    getRepeaterInfo(); // 
-    updateHeartbeatTime();// reCalculate heartbeatDuration
-    if ((diff_t >= heartbeatDuration) && start_t != 0)
-    {
-        if ((strMibData.heartbeatTime != 0x000))
-        {
-            // trap1 = 1;
-            time(&start_t);
-            send_heartbeatNotification_trap();
-            //printf("send_heartbeatNotification_trap1\n");
-            //send_heartbeatNotification_trap();
-            //printf("send_heartbeatNotification_trap2\n");
-            // strftime(strMibData.heartbeatTxTime, 20, "%y:%m:%d:%T", localtime(&t1));
-        }
-    }
-    AlarmCheck();
-    if (Timer_Count == 200) 
-    {
-        Timer_Count = 0;
-    }
+//     //2. From Repeater_structure to Repeater information update.
+//     getRepeaterInfo(); // 
+//     updateHeartbeatTime();// reCalculate heartbeatDuration
+//     if ((diff_t >= heartbeatDuration) && start_t != 0)
+//     {
+//         if ((strMibData.heartbeatTime != 0x000))
+//         {
+//             // trap1 = 1;
+//             time(&start_t);
+//             send_heartbeatNotification_trap();
+//             //printf("send_heartbeatNotification_trap1\n");
+//             //send_heartbeatNotification_trap();
+//             //printf("send_heartbeatNotification_trap2\n");
+//             // strftime(strMibData.heartbeatTxTime, 20, "%y:%m:%d:%T", localtime(&t1));
+//         }
+//     }
+//     AlarmCheck();
+//     if (Timer_Count == 200) 
+//     {
+//         Timer_Count = 0;
+//     }
 
-    //3. Update time information from RTC.
-    /*NTP and RTC updates*/
-    Timer_Count_Ntp++;
-    if(Timer_Count_Ntp == 86400) // 86400(s) = 24*60*60 : Get daily NTP and RTC updates
-    {
-        //***********get NTP and update RTC**********//
-        // for (i = 0; i < num_ntp_servers; ++i) {
-        //     if (update_time_from_ntp_and_set_rtc(ntp_servers_to_try[i], rtc_dev) == 0) {
-        //         printf("Time synchronization successful with %s.\n", ntp_servers_to_try[i]);
-        //         break; // Exit loop on first successful sync
-        //     } else {
-        //         printf("\nFailed to synchronize with %s.\n", ntp_servers_to_try[i]);
-        //     }
-        // }
-        if (update_time_from_modem_and_set_rtc(rtc_dev) != 0) {
-            printf("Warning: Failed to synchronize time from modem.\n");
-            // Decide how to handle this failure (e.g., retry later, use last known time)
-        }
-        /*******End NTP and RTC*********/
-        Timer_Count_Ntp = 0;
-    }
+//     //3. Update time information from RTC.
+//     /*NTP and RTC updates*/
+//     Timer_Count_Ntp++;
+//     if(Timer_Count_Ntp == 86400) // 86400(s) = 24*60*60 : Get daily NTP and RTC updates
+//     {
+//         //***********get NTP and update RTC**********//
+//         // for (i = 0; i < num_ntp_servers; ++i) {
+//         //     if (update_time_from_ntp_and_set_rtc(ntp_servers_to_try[i], rtc_dev) == 0) {
+//         //         printf("Time synchronization successful with %s.\n", ntp_servers_to_try[i]);
+//         //         break; // Exit loop on first successful sync
+//         //     } else {
+//         //         printf("\nFailed to synchronize with %s.\n", ntp_servers_to_try[i]);
+//         //     }
+//         // }
+//         if (update_time_from_modem_and_set_rtc(rtc_dev) != 0) {
+//             printf("Warning: Failed to synchronize time from modem.\n");
+//             // Decide how to handle this failure (e.g., retry later, use last known time)
+//         }
+//         /*******End NTP and RTC*********/
+//         Timer_Count_Ntp = 0;
+//     }
 
-/* Get PLMN, RSRP, RSRQ... every 10s time*/
-    if(Timer_Count_Modem == 10)
-    {
-		//printf("TP2\n" );
-        AtCommand("info");
-        // AtCommand("txpower"); //TODO: need to enable when release
-        Timer_Count_Modem = 0;
+// /* Get PLMN, RSRP, RSRQ... every 10s time*/
+//     if(Timer_Count_Modem == 10)
+//     {
+// 		//printf("TP2\n" );
+//         AtCommand("info");
+//         // AtCommand("txpower"); //TODO: need to enable when release
+//         Timer_Count_Modem = 0;
         
-    }else
-    {
-        Timer_Count_Modem++;
-    }
+//     }else
+//     {
+//         Timer_Count_Modem++;
+//     }
 }
 
 void* periodic_task_thread(void* arg) {
@@ -1850,204 +1850,204 @@ The reason is that the existing AT command for reading Tx power does not provide
 
 void init_AtCmd(void) 
 {
-    int res = 0, i;	
-/*	1. AT  (
-	 If the response is OK, the modem is operating normally. Proceed to the next command. 
-	 If not, issue the AT command again. Up to 10 times.
-	Response time 300ms
-*/
-    for(i = 0; i < 10; i++)
-    { 
-        res = AtCommand("at");
+//     int res = 0, i;	
+// /*	1. AT  (
+// 	 If the response is OK, the modem is operating normally. Proceed to the next command. 
+// 	 If not, issue the AT command again. Up to 10 times.
+// 	Response time 300ms
+// */
+//     for(i = 0; i < 10; i++)
+//     { 
+//         res = AtCommand("at");
         
-        if(res > 0) break;
-        else
-        {
-            sleep(1);
-        }
-    }
+//         if(res > 0) break;
+//         else
+//         {
+//             sleep(1);
+//         }
+//     }
 
-/*	2. ATE1 (Set to ECHO mode. Set to 1 to distinguish AT command responses in the API.)
-	Response time 300ms
-*/
+// /*	2. ATE1 (Set to ECHO mode. Set to 1 to distinguish AT command responses in the API.)
+// 	Response time 300ms
+// */
 
-    res = AtCommand("ate1");
+//     res = AtCommand("ate1");
 
-/*	2. AT+QCFG ="usbnet" (Read RNDIS Modem)
-		AT+QCFG ="usbnet",3 (write RNDIS Modem)
+// /*	2. AT+QCFG ="usbnet" (Read RNDIS Modem)
+// 		AT+QCFG ="usbnet",3 (write RNDIS Modem)
 
-	When this command is executed, it is saved in the modem.
-		First, check the value already set in the modem.
-		If it is the same as the value you want to set, do not set it.
+// 	When this command is executed, it is saved in the modem.
+// 		First, check the value already set in the modem.
+// 		If it is the same as the value you want to set, do not set it.
 					
-	Response time 300ms
-*/
-    printf("Check and Init USBNET\n");
-    for(i = 0; i < 10; i++)
-    { 
-        res = AtCommand("rwusbnet"); //Read, check and update RNDIS into USBNET() function
-        if(res > 0)
-        {
-            printf("=>Init USBNET Successful\n");
-            break;
-        }
-        else
-        {
-            sleep(2);
-        }
-    }
+// 	Response time 300ms
+// */
+//     printf("Check and Init USBNET\n");
+//     for(i = 0; i < 10; i++)
+//     { 
+//         res = AtCommand("rwusbnet"); //Read, check and update RNDIS into USBNET() function
+//         if(res > 0)
+//         {
+//             printf("=>Init USBNET Successful\n");
+//             break;
+//         }
+//         else
+//         {
+//             sleep(2);
+//         }
+//     }
 
-/*	11.  xxxxx (Modem usage band settings.)
-	This is related to the Amp settings for each band of the repeater.
-	When RF User Amp is On for a band, enable the modem to use that band.
-	Conversely, when it is Off, disable its use.
+// /*	11.  xxxxx (Modem usage band settings.)
+// 	This is related to the Amp settings for each band of the repeater.
+// 	When RF User Amp is On for a band, enable the modem to use that band.
+// 	Conversely, when it is Off, disable its use.
 
-	Please use this command with caution.
-	It plays a very important role in network connection. This is because it affects the network connection time.
+// 	Please use this command with caution.
+// 	It plays a very important role in network connection. This is because it affects the network connection time.
 
-	When this command is executed, it is saved in the modem.
-		First, check the value already set in the modem.
-		If it is the same as the value you want to set, do not set it.
-	Response time ?? ms
-    [Hau]=> default will check and active 3 bands(band1(2.1), band3(1.7) and Band18(800M))
-*/
-    res = AtCommand("rwband");  //Read, check and update band into BAND() function
-	sleep(8);
-    initBandFlag = 1;
+// 	When this command is executed, it is saved in the modem.
+// 		First, check the value already set in the modem.
+// 		If it is the same as the value you want to set, do not set it.
+// 	Response time ?? ms
+//     [Hau]=> default will check and active 3 bands(band1(2.1), band3(1.7) and Band18(800M))
+// */
+//     res = AtCommand("rwband");  //Read, check and update band into BAND() function
+// 	sleep(8);
+//     initBandFlag = 1;
 
-    printf("Waiting for network registration ...\n");
-    while(1)
-    {
-        if(is_modem_registered == 1)
-        {
-            printf("=> SUCCESS: Modem registered!\n");
-            break;
-        }else
-        {
-            sleep(1);
-        }
-    }
-/*	3. AT+GMI	(Read manufacturer information )
-	Response time 300ms
-*/
-    for(i = 0; i < 10; i++)
-    {
-        res = AtCommand("gmi");
-        if(res > 0)
-        {
-            printf("=>AT+GMI Successful\n");
-            break;
-        }
-        else
-        {
-            sleep(2);
-        }
-    }
+//     printf("Waiting for network registration ...\n");
+//     while(1)
+//     {
+//         if(is_modem_registered == 1)
+//         {
+//             printf("=> SUCCESS: Modem registered!\n");
+//             break;
+//         }else
+//         {
+//             sleep(1);
+//         }
+//     }
+// /*	3. AT+GMI	(Read manufacturer information )
+// 	Response time 300ms
+// */
+//     for(i = 0; i < 10; i++)
+//     {
+//         res = AtCommand("gmi");
+//         if(res > 0)
+//         {
+//             printf("=>AT+GMI Successful\n");
+//             break;
+//         }
+//         else
+//         {
+//             sleep(2);
+//         }
+//     }
 
-/*	4. AT+GMM	(Read Model  name )
-	Response time 300ms
-*/
-    res = AtCommand("gmm");
-	sleep(1);
+// /*	4. AT+GMM	(Read Model  name )
+// 	Response time 300ms
+// */
+//     res = AtCommand("gmm");
+// 	sleep(1);
 
-/*	5. AT+GMR	(Read Model  version )
-	Response time 300ms
-*/
-    res = AtCommand("gmr");
-	sleep(1);
+// /*	5. AT+GMR	(Read Model  version )
+// 	Response time 300ms
+// */
+//     res = AtCommand("gmr");
+// 	sleep(1);
 	
-    res = AtCommand("ver");
-	sleep(1);
-/*	6. AT+GSN	(Read IMEI )
-	Response time 300ms
-*/
-    res = AtCommand("imei");
-	sleep(1);
-/*	7. AT+CNUM	(Read USIM number )
-	Response time 300ms
-*/
-    res = AtCommand("cnum");
-	sleep(1);
+//     res = AtCommand("ver");
+// 	sleep(1);
+// /*	6. AT+GSN	(Read IMEI )
+// 	Response time 300ms
+// */
+//     res = AtCommand("imei");
+// 	sleep(1);
+// /*	7. AT+CNUM	(Read USIM number )
+// 	Response time 300ms
+// */
+//     res = AtCommand("cnum");
+// 	sleep(1);
 
-/*	8. AT+QCCID	(Read USIM ICCID )
-	Response time 300ms
-*/
-    res = AtCommand("iccid");
-	sleep(1);
-/*	9. AT+CGDCONT?	(Read APN Address)
-		AT+CGDCONT=1,\"IPV4V6\",\"m2m4biz.softbank\"   ( Write APN Address)
-	Please use this command with caution.
-	It plays a very important role in network connection. This is because it affects the network connection time.
+// /*	8. AT+QCCID	(Read USIM ICCID )
+// 	Response time 300ms
+// */
+//     res = AtCommand("iccid");
+// 	sleep(1);
+// /*	9. AT+CGDCONT?	(Read APN Address)
+// 		AT+CGDCONT=1,\"IPV4V6\",\"m2m4biz.softbank\"   ( Write APN Address)
+// 	Please use this command with caution.
+// 	It plays a very important role in network connection. This is because it affects the network connection time.
 
-	When this command is executed, it is saved in the modem.
-		First, check the value already set in the modem.
-		If it is the same as the value you want to set, do not set it.
+// 	When this command is executed, it is saved in the modem.
+// 		First, check the value already set in the modem.
+// 		If it is the same as the value you want to set, do not set it.
 	
-	Response time ?? ms
-*/
-	res = AtCommand("rwapnip"); //Read, check and update APN into CGDCONT() function
-	sleep(1);
+// 	Response time ?? ms
+// */
+// 	res = AtCommand("rwapnip"); //Read, check and update APN into CGDCONT() function
+// 	sleep(1);
 
-	if(init_apn_flag1 == 1) {
-		setCGDCONT();
-		sleep(3);
-	}
+// 	if(init_apn_flag1 == 1) {
+// 		setCGDCONT();
+// 		sleep(3);
+// 	}
 
-/*	10. xxxxx	(Read APN ID/PW) and 
-				(Write APN ID/PW)
-	Please use this command with caution.
-	It plays a very important role in network connection. This is because it affects the network connection time.
+// /*	10. xxxxx	(Read APN ID/PW) and 
+// 				(Write APN ID/PW)
+// 	Please use this command with caution.
+// 	It plays a very important role in network connection. This is because it affects the network connection time.
 
-	When this command is executed, it is saved in the modem.
-		First, check the value already set in the modem.
-		If it is the same as the value you want to set, do not set it.
-	Response time ?? ms
-*/
- 	res = AtCommand("rwapnid");  //Read, check and update APN into QCPDPP() function
-	sleep(1);
-	if(init_apn_flag2 == 1) {
-		setQCPDPP();
-		sleep(3);
-	}
+// 	When this command is executed, it is saved in the modem.
+// 		First, check the value already set in the modem.
+// 		If it is the same as the value you want to set, do not set it.
+// 	Response time ?? ms
+// */
+//  	res = AtCommand("rwapnid");  //Read, check and update APN into QCPDPP() function
+// 	sleep(1);
+// 	if(init_apn_flag2 == 1) {
+// 		setQCPDPP();
+// 		sleep(3);
+// 	}
 
-	getCREG();
-	sleep(2);
+// 	getCREG();
+// 	sleep(2);
 
-	getCGATT();
-	sleep(2);
-	setCGATT();
-	sleep(3);
+// 	getCGATT();
+// 	sleep(2);
+// 	setCGATT();
+// 	sleep(3);
 
-	setQIACT();	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
-	sleep(3);
+// 	setQIACT();	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
+// 	sleep(3);
 
-/* Read Modem IP address*/   
-	res = AtCommand("qiact?"); 	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
-	sleep(2);
+// /* Read Modem IP address*/   
+// 	res = AtCommand("qiact?"); 	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
+// 	sleep(2);
 	
-/* 12 LTE info */
-    res = AtCommand("info");
-	sleep(2);
+// /* 12 LTE info */
+//     res = AtCommand("info");
+// 	sleep(2);
 
 }
 
 void reConnect_modem(void) 
 {
-	getCGATT();
-	sleep(2);
-	setCGATT();
-	sleep(2);
-	getCGATT();
-	sleep(2);
-	setQIACT();	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
-	sleep(2);
+// 	getCGATT();
+// 	sleep(2);
+// 	setCGATT();
+// 	sleep(2);
+// 	getCGATT();
+// 	sleep(2);
+// 	setQIACT();	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
+// 	sleep(2);
 
-	AtCommand("qiact?"); 	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
-	sleep(2);
+// 	AtCommand("qiact?"); 	// RMNET+ Q-CM 방식에서 이걸 사용하지 말라,라고 Quectel에서 내용옴.
+// 	sleep(2);
 	
-/* 12 LTE info */
-    AtCommand("info");
-	sleep(2);
+// /* 12 LTE info */
+//     AtCommand("info");
+// 	sleep(2);
 }
 
 // QMI + quectel-CM 환경에서는 IP/넷마스크를 직접 설정하지 않습니다.
@@ -2244,301 +2244,302 @@ static int set_if_mtu(const char *ifname, int mtu) {
 extern getCurrentBandIndex(void);
 void init_snmp_ems(void)
 {
-    unsigned char low, high;
-    int  i;
-    int flagCheckPing = 0;
-    int	reinit_flag = 0;
+//     unsigned char low, high;
+//     int  i;
+//     int flagCheckPing = 0;
+//     int	reinit_flag = 0;
 
-	strMibData.ready_trap = 2; //init value
+// 	strMibData.ready_trap = 2; //init value
 
-    /* Init data emsIP, APN
-    */	
-	getRepeaterInfo();
+//     /* Init data emsIP, APN
+//     */	
+// 	getRepeaterInfo();
 
-    /* 3 Convert SNMP values that cannot be used directly as string values to int type.
-	*/
-	// convert HeartBeat duration 
-	high = (unsigned char)(strMibData.heartbeatTime & 0xff);
-	low = (unsigned char)(strMibData.heartbeatTime >> 8 & 0xff);
-	heartbeatDuration = high * 60 * 60 + low * 60;
-    memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
-	printf("heartbeatDuration %d\n",heartbeatDuration);
+//     /* 3 Convert SNMP values that cannot be used directly as string values to int type.
+// 	*/
+// 	// convert HeartBeat duration 
+// 	high = (unsigned char)(strMibData.heartbeatTime & 0xff);
+// 	low = (unsigned char)(strMibData.heartbeatTime >> 8 & 0xff);
+// 	heartbeatDuration = high * 60 * 60 + low * 60;
+//     memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
+// 	printf("heartbeatDuration %d\n",heartbeatDuration);
 
-#if (USBNET_TYPE == 0)        // RMNET
-	printf("Firmware RMnet Mode\n");
-#elif (USBNET_TYPE == 3)      // RNDIS
-	printf("Firmware RNDIS Mode\n");
-	/* 0. Set to USB2 Ethernet and assign an IP address.
-	*/
-	const char *interface_name = "usb2";         // modem interface
-	const char *ip_address     = "192.168.225.38"; // modem Ip address
-	const char *netmask_address= "255.255.255.0"; // modem netmask
-	const char *default_gateway= "192.168.225.1"; // modem netmask
-	const int metric_val = 200; // Metric value
-#else      // 
-	printf("Firmware RNDIS Mode\n");
-	/* 0. Set to USB2 Ethernet and assign an IP address.
-	*/
-	const char *interface_name = "usb2";         // modem interface
-	const char *ip_address     = "192.168.225.38"; // modem Ip address
-	const char *netmask_address= "255.255.255.0"; // modem netmask
-	const char *default_gateway= "192.168.225.1"; // modem netmask
-	const int metric_val = 200; // Metric value
-#endif
+// #if (USBNET_TYPE == 0)        // RMNET
+// 	printf("Firmware RMnet Mode\n");
+// #elif (USBNET_TYPE == 3)      // RNDIS
+// 	printf("Firmware RNDIS Mode\n");
+// 	/* 0. Set to USB2 Ethernet and assign an IP address.
+// 	*/
+// 	const char *interface_name = "usb2";         // modem interface
+// 	const char *ip_address     = "192.168.225.38"; // modem Ip address
+// 	const char *netmask_address= "255.255.255.0"; // modem netmask
+// 	const char *default_gateway= "192.168.225.1"; // modem netmask
+// 	const int metric_val = 200; // Metric value
+// #else      // 
+// 	printf("Firmware RNDIS Mode\n");
+// 	/* 0. Set to USB2 Ethernet and assign an IP address.
+// 	*/
+// 	const char *interface_name = "usb2";         // modem interface
+// 	const char *ip_address     = "192.168.225.38"; // modem Ip address
+// 	const char *netmask_address= "255.255.255.0"; // modem netmask
+// 	const char *default_gateway= "192.168.225.1"; // modem netmask
+// 	const int metric_val = 200; // Metric value
+// #endif
 
-    /* 
-    1. Setting Quectel Modem AT Commands	
-	*/
-    //Notes: Waiting time >= 15s to active Modem
-   /* - When starting RBLN.bin, the LTE modem has been reset by MODEM_POWERKEY_PIN
-      - Before the modem reset is complete, we have to wait for the modem to boot
-      - The set_ipAddress_interface() function will use a timer to check when the Usb2 interface is available, it will start configuring the IP address and exit the function 
-      - I tested the LTE modem, it took about 15 seconds to boot up. 
-    */
-    printf("Wait 20 seconds to start the LTE Modem ...\n");
-    sleep(20); // Waiting time >= 15s to active Modem
-    init_AtCmd();
+//     /* 
+//     1. Setting Quectel Modem AT Commands	
+// 	*/
+//     //Notes: Waiting time >= 15s to active Modem
+//    /* - When starting RBLN.bin, the LTE modem has been reset by MODEM_POWERKEY_PIN
+//       - Before the modem reset is complete, we have to wait for the modem to boot
+//       - The set_ipAddress_interface() function will use a timer to check when the Usb2 interface is available, it will start configuring the IP address and exit the function 
+//       - I tested the LTE modem, it took about 15 seconds to boot up. 
+//     */
+//     printf("Wait 20 seconds to start the LTE Modem ...\n");
+//     sleep(20); // Waiting time >= 15s to active Modem
+//     init_AtCmd();
 
-    gBandSelectInit = rpt_ptr->ModemBandSelect;
-    // int resIdx = getCurrentBandIndex();
-    // gBandSelectInit = resIdx;
-    // printf("Current Band Index getCurrentBandIndex %d\n",resIdx);
+//     gBandSelectInit = rpt_ptr->ModemBandSelect;
+//     // int resIdx = getCurrentBandIndex();
+//     // gBandSelectInit = resIdx;
+//     // printf("Current Band Index getCurrentBandIndex %d\n",resIdx);
 
-reconnect:
-	if (reinit_flag) {
-		reConnect_modem();
-		reinit_flag = 0;
-	}
+// reconnect:
+// 	if (reinit_flag) {
+// 		reConnect_modem();
+// 		reinit_flag = 0;
+// 	}
 
-#if (USBNET_TYPE == 0)        // RMNET
-    // 3) quectel-CM 실행 (QMI/RMNET; wwan0에 IP/Route/DNS를 quectel-CM이 적용)
-	if (qcm_start_ex(CM_PATH, APN_NAME, APN_USER, APN_PASS, APN_AUTH, WWAN_IFACE, /*wait_dev_secs*/WWAN_WAIT_SECS, 2) != 0) {
-		fprintf(stderr, "ERROR: qcm_start() failed\n");
-		reinit_flag = 1;
-		goto	reconnect;
-	}	
-	// 4) wwan0이 실제 IPv4를 가질 때까지 대기 (gateway는 NULL 권장: quectel-CM이 이미 설정)
-	if (ensure_wwan_ready_and_route(WWAN_IFACE, /*gateway_str*/NULL, /*metric*/10, /*timeout*/WWAN_WAIT_SECS) != 0) {
-		fprintf(stderr, "ERROR: WWAN not ready on %s\n", WWAN_IFACE);
-		qcm_stop();   // CM 실행을 되돌림
-		reinit_flag = 1;
-		goto	reconnect;
-	}
-	printf("Network interface %s is ready.\n", WWAN_IFACE);
-#elif (USBNET_TYPE == 3)      // RNDIS
-	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
-		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
-		reinit_flag = 1;
-		goto	reconnect;
-	}
-	printf("Network interface %s configured successfully.\n", interface_name);
-#else      // 
-	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
-		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
-		reinit_flag = 1;
-		goto	reconnect;
-	}
-	printf("Network interface %s configured successfully.\n", interface_name);
-#endif
+// #if (USBNET_TYPE == 0)        // RMNET
+//     // 3) quectel-CM 실행 (QMI/RMNET; wwan0에 IP/Route/DNS를 quectel-CM이 적용)
+// 	if (qcm_start_ex(CM_PATH, APN_NAME, APN_USER, APN_PASS, APN_AUTH, WWAN_IFACE, /*wait_dev_secs*/WWAN_WAIT_SECS, 2) != 0) {
+// 		fprintf(stderr, "ERROR: qcm_start() failed\n");
+// 		reinit_flag = 1;
+// 		goto	reconnect;
+// 	}	
+// 	// 4) wwan0이 실제 IPv4를 가질 때까지 대기 (gateway는 NULL 권장: quectel-CM이 이미 설정)
+// 	if (ensure_wwan_ready_and_route(WWAN_IFACE, /*gateway_str*/NULL, /*metric*/10, /*timeout*/WWAN_WAIT_SECS) != 0) {
+// 		fprintf(stderr, "ERROR: WWAN not ready on %s\n", WWAN_IFACE);
+// 		qcm_stop();   // CM 실행을 되돌림
+// 		reinit_flag = 1;
+// 		goto	reconnect;
+// 	}
+// 	printf("Network interface %s is ready.\n", WWAN_IFACE);
+// #elif (USBNET_TYPE == 3)      // RNDIS
+// 	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
+// 		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
+// 		reinit_flag = 1;
+// 		goto	reconnect;
+// 	}
+// 	printf("Network interface %s configured successfully.\n", interface_name);
+// #else      // 
+// 	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
+// 		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
+// 		reinit_flag = 1;
+// 		goto	reconnect;
+// 	}
+// 	printf("Network interface %s configured successfully.\n", interface_name);
+// #endif
 
-    sleep(2);
-    /*
-    1.1 Check internet connection until internet is available
-    */
-    // while (1)
-    // {
-    //    if(check_connection_with_ping() == 1)
-    //    {
-    //     printf("Internet Network is up.\n\n");
-    //     break;
-    //    }else
-    //    {
-    //     sleep(1);
-    //     if(flagCheckPing == 0)
-    //     {
-    //         printf("Waiting Internet Network...\n\n");
-    //         flagCheckPing = 1;
-    //     }
-    //    }
-    // }
+//     sleep(2);
+//     /*
+//     1.1 Check internet connection until internet is available
+//     */
+//     // while (1)
+//     // {
+//     //    if(check_connection_with_ping() == 1)
+//     //    {
+//     //     printf("Internet Network is up.\n\n");
+//     //     break;
+//     //    }else
+//     //    {
+//     //     sleep(1);
+//     //     if(flagCheckPing == 0)
+//     //     {
+//     //         printf("Waiting Internet Network...\n\n");
+//     //         flagCheckPing = 1;
+//     //     }
+//     //    }
+//     // }
 
-    //***********get NTP and update RTC**********//
-    // for (i = 0; i < num_ntp_servers; ++i) {
-    //     if (update_time_from_ntp_and_set_rtc(ntp_servers_to_try[i], rtc_dev) == 0) {
-    //         printf("Time synchronization successful with %s.\n\n", ntp_servers_to_try[i]);
-    //         break; // Exit loop on first successful sync
-    //     } else {
-    //         printf("\nFailed to synchronize with %s.\n\n", ntp_servers_to_try[i]);
-    //     }
-    // }
-    if (update_time_from_modem_and_set_rtc(rtc_dev) != 0) {
-        printf("Warning: Failed to synchronize time from modem.\n");
-        // Decide how to handle this failure (e.g., retry later, use last known time)
-    }
+//     //***********get NTP and update RTC**********//
+//     // for (i = 0; i < num_ntp_servers; ++i) {
+//     //     if (update_time_from_ntp_and_set_rtc(ntp_servers_to_try[i], rtc_dev) == 0) {
+//     //         printf("Time synchronization successful with %s.\n\n", ntp_servers_to_try[i]);
+//     //         break; // Exit loop on first successful sync
+//     //     } else {
+//     //         printf("\nFailed to synchronize with %s.\n\n", ntp_servers_to_try[i]);
+//     //     }
+//     // }
+//     if (update_time_from_modem_and_set_rtc(rtc_dev) != 0) {
+//         printf("Warning: Failed to synchronize time from modem.\n");
+//         // Decide how to handle this failure (e.g., retry later, use last known time)
+//     }
 
-    /*******End NTP and RTC*********/
-	/* 4. Create snmp_main thread.
-	*/	 
-	pthread_create(&thread_t, NULL, (void *)&snmp_main, NULL); // snmp
+//     /*******End NTP and RTC*********/
+// 	/* 4. Create snmp_main thread.
+// 	*/	 
+// 	pthread_create(&thread_t, NULL, (void *)&snmp_main, NULL); // snmp
 
-	/* 5. SNMP Function Timer
-		- 5s Reason for setting 5 seconds: 
-	  		=> AT commands must be processed periodically.
+// 	/* 5. SNMP Function Timer
+// 		- 5s Reason for setting 5 seconds: 
+// 	  		=> AT commands must be processed periodically.
 
-	 	- Unlike IP3, the reason for executing Timer without checking Network Attach is as follows:
-	  		=> The timing of RBLN alarm generation and cancellation is the same for alarms generated by LMT and traps sent by SNMP.
-	  		=> To handle alarm checks in one place without separating them into Repeater Task and SNMP task. Modified because alarms must operate separately from Modem.	  		
-	*/     
-    // printf("createTimer \n");
-    // createTimer(&snmpEms_timerID, 5, 0);   
-    pthread_t timer_thread_id;
-    printf("Creating dedicated periodic task thread...\n");
-    if (pthread_create(&timer_thread_id, NULL, periodic_task_thread, NULL) != 0) {
-        perror("Failed to create periodic task thread");
-        // quectel-CM도 같이 정리
-#if (USBNET_TYPE == 0)        // RMNET
-		qcm_stop();
-		exit(EXIT_FAILURE);        
-#elif (USBNET_TYPE == 3)      // RNDIS
+// 	 	- Unlike IP3, the reason for executing Timer without checking Network Attach is as follows:
+// 	  		=> The timing of RBLN alarm generation and cancellation is the same for alarms generated by LMT and traps sent by SNMP.
+// 	  		=> To handle alarm checks in one place without separating them into Repeater Task and SNMP task. Modified because alarms must operate separately from Modem.	  		
+// 	*/     
+//     // printf("createTimer \n");
+//     // createTimer(&snmpEms_timerID, 5, 0);   
+//     pthread_t timer_thread_id;
+//     printf("Creating dedicated periodic task thread...\n");
+//     if (pthread_create(&timer_thread_id, NULL, periodic_task_thread, NULL) != 0) {
+//         perror("Failed to create periodic task thread");
+//         // quectel-CM도 같이 정리
+// #if (USBNET_TYPE == 0)        // RMNET
+// 		qcm_stop();
+// 		exit(EXIT_FAILURE);        
+// #elif (USBNET_TYPE == 3)      // RNDIS
 
-#else      // 
+// #else      // 
 
-#endif
+// #endif
 
-    }
+//    }
 }
 
 
 void init_snmp_ems_again(void)
 {
-    unsigned char low, high;
-    int  i;
-    int flagCheckPing = 0;
-    /* Init data emsIP, APN
-    */	
-	getRepeaterInfo();
+//     unsigned char low, high;
+//     int  i;
+//     int flagCheckPing = 0;
+//     /* Init data emsIP, APN
+//     */	
+// 	getRepeaterInfo();
 
-    /* 3 Convert SNMP values that cannot be used directly as string values to int type.
-	*/
-	// convert HeartBeat duration 
-	high = (unsigned char)(strMibData.heartbeatTime & 0xff);
-	low = (unsigned char)(strMibData.heartbeatTime >> 8 & 0xff);
-	heartbeatDuration = high * 60 * 60 + low * 60;
-    memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
-	printf("heartbeatDuration %d\n",heartbeatDuration);
+//     /* 3 Convert SNMP values that cannot be used directly as string values to int type.
+// 	*/
+// 	// convert HeartBeat duration 
+// 	high = (unsigned char)(strMibData.heartbeatTime & 0xff);
+// 	low = (unsigned char)(strMibData.heartbeatTime >> 8 & 0xff);
+// 	heartbeatDuration = high * 60 * 60 + low * 60;
+//     memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
+// 	printf("heartbeatDuration %d\n",heartbeatDuration);
 
-#if (USBNET_TYPE == 0)        // RMNET
-	printf("Firmware RMnet Mode\n");
-#elif (USBNET_TYPE == 3)      // RNDIS
-	printf("Firmware RNDIS Mode\n");
-	/* 0. Set to USB2 Ethernet and assign an IP address.
-	*/
-	const char *interface_name = "usb2";         // modem interface
-	const char *ip_address     = "192.168.225.38"; // modem Ip address
-	const char *netmask_address= "255.255.255.0"; // modem netmask
-	const char *default_gateway= "192.168.225.1"; // modem netmask
-	const int metric_val = 200; // Metric value
-#else      // 
-	printf("Firmware RNDIS Mode\n");
-	/* 0. Set to USB2 Ethernet and assign an IP address.
-	*/
-	const char *interface_name = "usb2";         // modem interface
-	const char *ip_address     = "192.168.225.38"; // modem Ip address
-	const char *netmask_address= "255.255.255.0"; // modem netmask
-	const char *default_gateway= "192.168.225.1"; // modem netmask
-	const int metric_val = 200; // Metric value
-#endif
+// #if (USBNET_TYPE == 0)        // RMNET
+// 	printf("Firmware RMnet Mode\n");
+// #elif (USBNET_TYPE == 3)      // RNDIS
+// 	printf("Firmware RNDIS Mode\n");
+// 	/* 0. Set to USB2 Ethernet and assign an IP address.
+// 	*/
+// 	const char *interface_name = "usb2";         // modem interface
+// 	const char *ip_address     = "192.168.225.38"; // modem Ip address
+// 	const char *netmask_address= "255.255.255.0"; // modem netmask
+// 	const char *default_gateway= "192.168.225.1"; // modem netmask
+// 	const int metric_val = 200; // Metric value
+// #else      // 
+// 	printf("Firmware RNDIS Mode\n");
+// 	/* 0. Set to USB2 Ethernet and assign an IP address.
+// 	*/
+// 	const char *interface_name = "usb2";         // modem interface
+// 	const char *ip_address     = "192.168.225.38"; // modem Ip address
+// 	const char *netmask_address= "255.255.255.0"; // modem netmask
+// 	const char *default_gateway= "192.168.225.1"; // modem netmask
+// 	const int metric_val = 200; // Metric value
+// #endif
 
-    /* 
-    1. Setting Quectel Modem AT Commands	
-	*/
-    //Notes: Waiting time >= 15s to active Modem
-   /* - When starting RBLN.bin, the LTE modem has been reset by MODEM_POWERKEY_PIN
-      - Before the modem reset is complete, we have to wait for the modem to boot
-      - The set_ipAddress_interface() function will use a timer to check when the Usb2 interface is available, it will start configuring the IP address and exit the function 
-      - I tested the LTE modem, it took about 15 seconds to boot up. 
-    */
-    printf("Wait 20 seconds to start the LTE Modem ...\n");
-    sleep(20); // Waiting time >= 15s to active Modem
-    init_AtCmd();
+//     /* 
+//     1. Setting Quectel Modem AT Commands	
+// 	*/
+//     //Notes: Waiting time >= 15s to active Modem
+//    /* - When starting RBLN.bin, the LTE modem has been reset by MODEM_POWERKEY_PIN
+//       - Before the modem reset is complete, we have to wait for the modem to boot
+//       - The set_ipAddress_interface() function will use a timer to check when the Usb2 interface is available, it will start configuring the IP address and exit the function 
+//       - I tested the LTE modem, it took about 15 seconds to boot up. 
+//     */
+//     printf("Wait 20 seconds to start the LTE Modem ...\n");
+//     sleep(20); // Waiting time >= 15s to active Modem
+//     init_AtCmd();
 
-    #if 0
-    gBandSelectInit = 0;
-    int resIdx = getCurrentBandIndex();
-    gBandSelectInit = resIdx;
-    printf("Current Band Index getCurrentBandIndex %d\n",resIdx);
-    #else
-    gBandSelectInit = rpt_ptr->ModemBandSelect;
-    #endif
+//     #if 0
+//     gBandSelectInit = 0;
+//     int resIdx = getCurrentBandIndex();
+//     gBandSelectInit = resIdx;
+//     printf("Current Band Index getCurrentBandIndex %d\n",resIdx);
+//     #else
+//     gBandSelectInit = rpt_ptr->ModemBandSelect;
+//     #endif
 
-#if (USBNET_TYPE == 0)        // RMNET
-    // 3) quectel-CM 실행 (QMI/RMNET; wwan0에 IP/Route/DNS를 quectel-CM이 적용)
-    //kill existing quectel-cm first
-    qcm_stop();
-    //start quectel-cm
-	if (qcm_start_ex(CM_PATH, APN_NAME, APN_USER, APN_PASS, APN_AUTH, WWAN_IFACE, /*wait_dev_secs*/WWAN_WAIT_SECS, 2) != 0) {
-		fprintf(stderr, "ERROR: qcm_start() failed\n");
-		return;
-	}	
-	// 4) wwan0이 실제 IPv4를 가질 때까지 대기 (gateway는 NULL 권장: quectel-CM이 이미 설정)
-	if (ensure_wwan_ready_and_route(WWAN_IFACE, /*gateway_str*/NULL, /*metric*/10, /*timeout*/WWAN_WAIT_SECS) != 0) {
-		fprintf(stderr, "ERROR: WWAN not ready on %s\n", WWAN_IFACE);
-		qcm_stop();   // CM 실행을 되돌림
-		return;
-	}
-	printf("Network interface %s is ready.\n", WWAN_IFACE);
-#elif (USBNET_TYPE == 3)      // RNDIS
-	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
-		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
-		return ; 
-	}
-	printf("Network interface %s configured successfully.\n", interface_name);
-#else      // 
-	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
-		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
-		return ; 
-	}
-	printf("Network interface %s configured successfully.\n", interface_name);
-#endif
+// #if (USBNET_TYPE == 0)        // RMNET
+//     // 3) quectel-CM 실행 (QMI/RMNET; wwan0에 IP/Route/DNS를 quectel-CM이 적용)
+//     //kill existing quectel-cm first
+//     qcm_stop();
+//     //start quectel-cm
+// 	if (qcm_start_ex(CM_PATH, APN_NAME, APN_USER, APN_PASS, APN_AUTH, WWAN_IFACE, /*wait_dev_secs*/WWAN_WAIT_SECS, 2) != 0) {
+// 		fprintf(stderr, "ERROR: qcm_start() failed\n");
+// 		return;
+// 	}	
+// 	// 4) wwan0이 실제 IPv4를 가질 때까지 대기 (gateway는 NULL 권장: quectel-CM이 이미 설정)
+// 	if (ensure_wwan_ready_and_route(WWAN_IFACE, /*gateway_str*/NULL, /*metric*/10, /*timeout*/WWAN_WAIT_SECS) != 0) {
+// 		fprintf(stderr, "ERROR: WWAN not ready on %s\n", WWAN_IFACE);
+// 		qcm_stop();   // CM 실행을 되돌림
+// 		return;
+// 	}
+// 	printf("Network interface %s is ready.\n", WWAN_IFACE);
+// #elif (USBNET_TYPE == 3)      // RNDIS
+// 	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
+// 		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
+// 		return ; 
+// 	}
+// 	printf("Network interface %s configured successfully.\n", interface_name);
+// #else      // 
+// 	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
+// 		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
+// 		return ; 
+// 	}
+// 	printf("Network interface %s configured successfully.\n", interface_name);
+// #endif
 
-    sleep(2);
-    //***********get NTP and update RTC**********//
-    if (update_time_from_modem_and_set_rtc(rtc_dev) != 0) {
-        printf("Warning: Failed to synchronize time from modem.\n");
-        // Decide how to handle this failure (e.g., retry later, use last known time)
-    }
+//     sleep(2);
+//     //***********get NTP and update RTC**********//
+//     if (update_time_from_modem_and_set_rtc(rtc_dev) != 0) {
+//         printf("Warning: Failed to synchronize time from modem.\n");
+//         // Decide how to handle this failure (e.g., retry later, use last known time)
+//     }
 
 }
 
 void restartQcmModem()
 {
-#if (USBNET_TYPE == 0)        // RMNET
-    // 3) quectel-CM 실행 (QMI/RMNET; wwan0에 IP/Route/DNS를 quectel-CM이 적용)
-    //kill existing quectel-cm first
-    qcm_stop();
-    //start quectel-cm
-	if (qcm_start_ex(CM_PATH, APN_NAME, APN_USER, APN_PASS, APN_AUTH, WWAN_IFACE, /*wait_dev_secs*/WWAN_WAIT_SECS, 2) != 0) {
-		fprintf(stderr, "ERROR: qcm_start() failed\n");
-		return;
-	}	
-	// 4) wwan0이 실제 IPv4를 가질 때까지 대기 (gateway는 NULL 권장: quectel-CM이 이미 설정)
-	if (ensure_wwan_ready_and_route(WWAN_IFACE, /*gateway_str*/NULL, /*metric*/10, /*timeout*/WWAN_WAIT_SECS) != 0) {
-		fprintf(stderr, "ERROR: WWAN not ready on %s\n", WWAN_IFACE);
-		qcm_stop();   // CM 실행을 되돌림
-		return;
-	}
-	printf("Network interface %s is ready.\n", WWAN_IFACE);
-#elif (USBNET_TYPE == 3)      // RNDIS
-	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
-		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
-		return ; 
-	}
-	printf("Network interface %s configured successfully.\n", interface_name);
-#else      // 
-	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
-		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
-		return ; 
-	}
-	printf("Network interface %s configured successfully.\n", interface_name);
-#endif
+// {
+// #if (USBNET_TYPE == 0)        // RMNET
+//     // 3) quectel-CM 실행 (QMI/RMNET; wwan0에 IP/Route/DNS를 quectel-CM이 적용)
+//     //kill existing quectel-cm first
+//     qcm_stop();
+//     //start quectel-cm
+// 	if (qcm_start_ex(CM_PATH, APN_NAME, APN_USER, APN_PASS, APN_AUTH, WWAN_IFACE, /*wait_dev_secs*/WWAN_WAIT_SECS, 2) != 0) {
+// 		fprintf(stderr, "ERROR: qcm_start() failed\n");
+// 		return;
+// 	}	
+// 	// 4) wwan0이 실제 IPv4를 가질 때까지 대기 (gateway는 NULL 권장: quectel-CM이 이미 설정)
+// 	if (ensure_wwan_ready_and_route(WWAN_IFACE, /*gateway_str*/NULL, /*metric*/10, /*timeout*/WWAN_WAIT_SECS) != 0) {
+// 		fprintf(stderr, "ERROR: WWAN not ready on %s\n", WWAN_IFACE);
+// 		qcm_stop();   // CM 실행을 되돌림
+// 		return;
+// 	}
+// 	printf("Network interface %s is ready.\n", WWAN_IFACE);
+// #elif (USBNET_TYPE == 3)      // RNDIS
+// 	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
+// 		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
+// 		return ; 
+// 	}
+// 	printf("Network interface %s configured successfully.\n", interface_name);
+// #else      // 
+// 	if (set_ipAddress_interface(interface_name, ip_address, netmask_address,default_gateway,metric_val,50) != 0) {
+// 		fprintf(stderr, "Failed to configure network interface %s.\n", interface_name);
+// 		return ; 
+// 	}
+// 	printf("Network interface %s configured successfully.\n", interface_name);
+// #endif
 }

@@ -98,6 +98,8 @@
 #define BAND2					2
 #define BAND3					3
 
+
+
 #define DL						0
 #define UL						1
 
@@ -143,6 +145,15 @@
 
 
 #define _FPGA_Type 			0
+
+typedef enum
+{
+    MNO0 = 0,       // VZW Verizon
+    MNO1 = 1,       // TMO T-Mobile
+    MNO2 = 2,       // ATT AT&T
+    PVT  = 3,       // PVT Private
+    MAX_MNO_TYPE = 4
+} MNO_TYPE;
 
 
 #endif
