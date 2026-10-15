@@ -139,360 +139,366 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 
 	for(i = 0; i < MAX_BAND; i++)
 	{
-		if(pdev->bandAlive[i]) 
+		if (pdev->bandAlive[i]) 
 		{
-			/*110. DL Input Low Alarm State   (R/A)*/
-			if(pdev->dlInputLowerAlarmDummy[i]== _On) 			//	If Dummy 1, then Alarm 
-				pdev->dlInputLowerAlarm[i] = 1;
-			else if(pdev->dlInputLowerAlarmMask[i] == _Off)			// Alarm Mask		
-				pdev->dlInputLowerAlarm[i] = 0;
-			else {													// v°ǿ¡ µ�larm °⁤ 
-				if((pdev->dlInputPwr[i] < pdev->dlInputLowLevel[i])&&((pdev->AmpOnoff[i] == _On)))
-				{
-					CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] += 1;
-				}
-				else
-				{
-					CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] -= 1;
-				}
-		
-				if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] > alarm_max_cnt)	CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] < 0)				CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] = 0;
-		
-		
-				if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] >= alarm_max_cnt) 		// When the alarm continues to occur for the alarm duration
-					pdev->dlInputLowerAlarm[i] = 1;
-				else if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] == 0) 
-					pdev->dlInputLowerAlarm[i] = 0;	
-		//		printf("dlInputLowerAlarmCnt_B18[%d][%d]>[%d][%d][%d]\n\r",pdev->dlInputPwr[B700M],pdev->dlInputLowLevel[B700M],CurrAlarmCnt[dlInputLowerAlarmCnt_B18],alarm_max_cnt,pdev->dlInputLowerAlarm[B700M]);
-			}	
-
-			/*111. DL Input Over(Spec) Alarm State   (R/A)*/
-			if(pdev->dlInputOverSpecAlarmDummy[i]== _On)
+			for (uint8_t sb = 0; sb < MAX_SB; sb++)	
 			{
-				pdev->dlInputOverSpecAlarm[i] = 1;
-		 	}
-			else if(pdev->dlInputOverSpecAlarmMask[i]== _Off) 
-				pdev->dlInputOverSpecAlarm[i] = 0;
-			else {	
-//				if(pdev->AmpOnoff[i] == _On)
-				if(pdev->AmpoffReason[i] == _On)
+				for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) 
 				{
-					if((pdev->dlInputPwr[i] > pdev->dlInputOverLevelSpec[i]))
-					{
-						CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] -= 1;
-					}
-				}
-				if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt)
-					pdev->dlInputOverSpecAlarm[i] = 1;
-				else if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] == 0) 
-					pdev->dlInputOverSpecAlarm[i] = 0;	
-
-				if(i == 2)
-				{
-				//	printf("AmpOnoff[%d][%d]>[%d][%d][%d]\n\r",pdev->AmpOnoff[i],pdev->AmpoffReason[i]);
-				//	printf("dlInputOverSpecAlarmCnt [%d][%d]>[%d][%d][%d]\n\r",pdev->dlInputPwr[i],pdev->dlInputOverLevelSpec[i],CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i],alarm_max_cnt,pdev->dlInputOverSpecAlarm[i]);
-				}
-			}	
-
-			/*112. DL Output Over(Target) Alarm  State   (R/A)*/
-			if(pdev->dlOutputOverTargetAlarmDummy[i]== _On)	
-				pdev->dlOutputOverTargetAlarm[i] = 1;
-			else if(pdev->dlOutputOverTargetAlarmMask[i]== _Off) 			
-				pdev->dlOutputOverTargetAlarm[i] = 0;
-			else {	
-				if(pdev->AmpOnoff[i] == _On)
-				{
-					if((pdev->dlOutputPwr[i] > pdev->dlOutputOverLevelTarget[i])&&(pdev->sys_dl_Alc_Att[i] >= 3000))
-					{
-						CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] -= 1;
-					}
-				}
-				if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->dlOutputOverTargetAlarm[i] = 1;
-				else if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] == 0) 
-					pdev->dlOutputOverTargetAlarm[i] = 0;	
-			}	
-
-			if(pdev->dlOutputOverSpecAlarmDummy[i]== _On)	
-				pdev->dlOutputOverSpecAlarm[i] = 1;
-			else if(pdev->dlOutputOverSpecAlarmMask[B700M]== _Off) 			
-				pdev->dlOutputOverSpecAlarm[i] = 0;
-			else {											
-				if(pdev->AmpOnoff[i] == _On)
-				{
-					if(pdev->dlOutputPwr[i] > pdev->dlOutputOverLevelSpec[i])
-					{
-						CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] -= 1;
-					}
-				}
-				
-				if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->dlOutputOverSpecAlarm[i] = 1;
-				else if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] == 0) 
-					pdev->dlOutputOverSpecAlarm[i] = 0;	
-			}
-
-//			printf("[%d]papr[%d][%d][%d]>[%d] \n", band,ldev->lms_pwr[DL],ldev->lms_pk[DL],ldev->papr[DL],paprsts[band]);
-
-			if(pdev->dlGainAlarmDummy[i]== _On)	
-				pdev->dlGainAlarm[i] = 1;
-			else if(pdev->dlGainAlarmMask[i]== _Off) 			
-				pdev->dlGainAlarm[i] = 0;
-			else {		
-					int curr = 0;
-					int currMax;
-					currMax = 500 + paprsts[i]*100;
-
-//					printf("[%d]papr[%d][%d]\n", i,paprsts[i],currMax);
-
-					if(pdev->AmpOnoff[i] == _On)
-					{
-						curr = pdev->dlOutputPwr[i] - pdev->dlRfOutputPower[i];
-						if((abs(curr) > currMax)&&(pdev->dlOutputPwr[i] >= 0)) //5dB deviation
+					/*110. DL Input Low Alarm State   (R/A)*/
+					if(pdev->dlInputLowerAlarmDummy[i]== _On) 			//	If Dummy 1, then Alarm 
+						pdev->dlInputLowerAlarm[i] = 1;
+					else if(pdev->dlInputLowerAlarmMask[i] == _Off)			// Alarm Mask		
+						pdev->dlInputLowerAlarm[i] = 0;
+					else {													// v°ǿ¡ µ�larm °⁤ 
+						if((pdev->dlInputPwr[i][sb][mnoId] < pdev->dlInputLowLevel[i][sb][mnoId])&&((pdev->AmpOnoff[i] == _On)))
 						{
-							CurrAlarmCnt[dlGainAlarmCnt_B18+i] += 1;
+							CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] += 1;
 						}
 						else
 						{
-							CurrAlarmCnt[dlGainAlarmCnt_B18+i] -= 1;
+							CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] -= 1;
 						}
-					}
-				if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlGainAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlGainAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->dlGainAlarm[i] = 1;
-				else if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] == 0) 
-					pdev->dlGainAlarm[i] = 0;	
-			}
-
-			if(pdev->ulInputOverSpecAlarmDummy[i]== _On)	
-			{
-				pdev->ulInputOverSpecAlarm[i] = 1;
-			}
-			else if(pdev->ulInputOverSpecAlarmMask[i]== _Off) 			
-				pdev->ulInputOverSpecAlarm[i] = 0;
-			else {
-//				if(pdev->AmpOnoff[i] == _On)
-				if(pdev->AmpoffReason[i] == _On)
-				{
-					if((pdev->ulInputPwr[i] > pdev->ulInputOverLevelSpec[i]))
-					{
-						CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] -= 1;
-					}
-				}
-				if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->ulInputOverSpecAlarm[i] = 1;
-				else if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] == 0) 
-					pdev->ulInputOverSpecAlarm[i] = 0;	
-			}
-
-			if(pdev->ulOutputOverTargetAlarmDummy[i]== _On)	
-				pdev->ulOutputOverTargetAlarm[i] = 1;
-			else if(pdev->ulOutputOverTargetAlarmMask[i]== _Off)			
-				pdev->ulOutputOverTargetAlarm[i] = 0;
-			else {	
 				
-				if(pdev->AmpOnoff[i] == _On)
-				{
-					if((pdev->ulInputPwr[i] > pdev->ulOutputOverLevelTarget[i])&&(pdev->sys_ul_Alc_Att[i] >= 3000))
-					{
-						CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] -= 1;
-					}
-				}
-			
-				if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] > alarm_max_cnt)	CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] < 0)				CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] = 0;
-			
-				if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] >= alarm_max_cnt)	
-					pdev->ulOutputOverTargetAlarm[i] = 1;
-				else if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] == 0) 
-					pdev->ulOutputOverTargetAlarm[i] = 0; 
-			}
-
-			if(pdev->ulOutputOverSpecAlarmDummy[i]== _On)	
-				pdev->ulOutputOverSpecAlarm[i] = 1;
-			else if(pdev->ulOutputOverSpecAlarmMask[i]== _Off) 			
-				pdev->ulOutputOverSpecAlarm[i] = 0;
-			else {		
-				if(pdev->AmpOnoff[i] == _On)
-				{
-					if(pdev->ulOutputPwr[i] > pdev->ulOutputOverLevelSpec[i])
-					{
-						CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] -= 1;
-					}
-				}
-				if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->ulOutputOverSpecAlarm[i] = 1;
-				else if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] == 0) 
-					pdev->ulOutputOverSpecAlarm[i] = 0;	
-			}
-
-			if(pdev->ulGainAlarmDummy[i]== _On)	
-				pdev->ulGainAlarm[i] = 1;
-			else if(pdev->ulGainAlarmMask[i]== _Off) 			
-				pdev->ulGainAlarm[i] = 0;
-			else {				
-				int curr = 0;
-				int currMax;
-				currMax = 500;
+						if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] > alarm_max_cnt)	CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] < 0)				CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] = 0;
 				
-				if(pdev->AmpOnoff[i] == _On)
-				{
-					curr = pdev->ulOutputPwr[i] - pdev->ulRfOutputPower[i];
-					if((abs(curr) > currMax)&&(pdev->ulOutputPwr[i] >= 0)) //5dB deviation
-					{
-						CurrAlarmCnt[ulGainAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[ulGainAlarmCnt_B18+i] -= 1;
-					}
-				}
-
-				if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[ulGainAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[ulGainAlarmCnt_B18+i] = 0;
-
-
-				if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->ulGainAlarm[i] = 1;
-				else if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] == 0) 
-					pdev->ulGainAlarm[i] = 0;	
-			}
-
-			if(pdev->lowIsolationAlarmDummy[i]== _On)	
-				pdev->lowIsolationAlarm[i] = 1;
-			else if(pdev->lowIsolationAlarmMask[i]== _Off) 			
-				pdev->lowIsolationAlarm[i] = 0;
-			else {	
 				
-//				if(pdev->AmpOnoff[i] == _On)
-				if(pdev->AmpoffReason[i] == _On)
-				{
-					if(pdev->Isolation[i] <= pdev->LowIsolationLevel[i])
+						if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] >= alarm_max_cnt) 		// When the alarm continues to occur for the alarm duration
+							pdev->dlInputLowerAlarm[i] = 1;
+						else if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] == 0) 
+							pdev->dlInputLowerAlarm[i] = 0;	
+						//		printf("dlInputLowerAlarmCnt_B18[%d][%d]>[%d][%d][%d]\n\r",pdev->dlInputPwr[B700M],pdev->dlInputLowLevel[B700M],CurrAlarmCnt[dlInputLowerAlarmCnt_B18],alarm_max_cnt,pdev->dlInputLowerAlarm[B700M]);
+					}	
+
+					/*111. DL Input Over(Spec) Alarm State   (R/A)*/
+					if(pdev->dlInputOverSpecAlarmDummy[i]== _On)
 					{
-						CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] += 1;
+						pdev->dlInputOverSpecAlarm[i] = 1;
 					}
-					else
+					else if(pdev->dlInputOverSpecAlarmMask[i]== _Off) 
+						pdev->dlInputOverSpecAlarm[i] = 0;
+					else {	
+						//				if(pdev->AmpOnoff[i] == _On)
+						if(pdev->AmpoffReason[i] == _On)
+						{
+							if((pdev->dlInputPwr[i][sb][mnoId] > pdev->dlInputOverLevelSpec[i][sb][mnoId]))
+							{
+								CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] -= 1;
+							}
+						}
+						if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt)
+							pdev->dlInputOverSpecAlarm[i] = 1;
+						else if(CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] == 0) 
+							pdev->dlInputOverSpecAlarm[i] = 0;	
+
+						if(i == 2)
+						{
+						//	printf("AmpOnoff[%d][%d]>[%d][%d][%d]\n\r",pdev->AmpOnoff[i],pdev->AmpoffReason[i]);
+						//	printf("dlInputOverSpecAlarmCnt [%d][%d]>[%d][%d][%d]\n\r",pdev->dlInputPwr[i],pdev->dlInputOverLevelSpec[i],CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i],alarm_max_cnt,pdev->dlInputOverSpecAlarm[i]);
+						}
+					}	
+
+					/*112. DL Output Over(Target) Alarm  State   (R/A)*/
+					if(pdev->dlOutputOverTargetAlarmDummy[i]== _On)	
+						pdev->dlOutputOverTargetAlarm[i] = 1;
+					else if(pdev->dlOutputOverTargetAlarmMask[i]== _Off) 			
+						pdev->dlOutputOverTargetAlarm[i] = 0;
+					else {	
+						if(pdev->AmpOnoff[i] == _On)
+						{
+							if((pdev->dlOutputPwr[i][sb][mnoId] > pdev->dlOutputOverLevelTarget[i][sb][mnoId])&&(pdev->sys_dl_Alc_Att[i] >= 3000))
+							{
+								CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] -= 1;
+							}
+						}
+						if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->dlOutputOverTargetAlarm[i] = 1;
+						else if(CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] == 0) 
+							pdev->dlOutputOverTargetAlarm[i] = 0;	
+					}	
+
+					if(pdev->dlOutputOverSpecAlarmDummy[i]== _On)	
+						pdev->dlOutputOverSpecAlarm[i] = 1;
+					else if(pdev->dlOutputOverSpecAlarmMask[B700M]== _Off) 			
+						pdev->dlOutputOverSpecAlarm[i] = 0;
+					else {											
+						if(pdev->AmpOnoff[i] == _On)
+						{
+							if(pdev->dlOutputPwr[i][sb][mnoId] > pdev->dlOutputOverLevelSpec[i][sb][mnoId])
+							{
+								CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] -= 1;
+							}
+						}
+						
+						if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->dlOutputOverSpecAlarm[i] = 1;
+						else if(CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] == 0) 
+							pdev->dlOutputOverSpecAlarm[i] = 0;	
+					}
+
+						//			printf("[%d]papr[%d][%d][%d]>[%d] \n", band,ldev->lms_pwr[DL],ldev->lms_pk[DL],ldev->papr[DL],paprsts[band]);
+
+					if(pdev->dlGainAlarmDummy[i]== _On)	
+						pdev->dlGainAlarm[i] = 1;
+					else if(pdev->dlGainAlarmMask[i]== _Off) 			
+						pdev->dlGainAlarm[i] = 0;
+					else {		
+							int curr = 0;
+							int currMax;
+							currMax = 500 + paprsts[i]*100;
+
+							//					printf("[%d]papr[%d][%d]\n", i,paprsts[i],currMax);
+
+							if(pdev->AmpOnoff[i] == _On)
+							{
+								curr = pdev->dlOutputPwr[i][sb][mnoId] - pdev->dlRfOutputPower[i][sb][mnoId];
+								if((abs(curr) > currMax)&&(pdev->dlOutputPwr[i][sb][mnoId] >= 0)) //5dB deviation
+								{
+									CurrAlarmCnt[dlGainAlarmCnt_B18+i] += 1;
+								}
+								else
+								{
+									CurrAlarmCnt[dlGainAlarmCnt_B18+i] -= 1;
+								}
+							}
+						if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[dlGainAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[dlGainAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->dlGainAlarm[i] = 1;
+						else if(CurrAlarmCnt[dlGainAlarmCnt_B18+i] == 0) 
+							pdev->dlGainAlarm[i] = 0;	
+					}
+
+					if(pdev->ulInputOverSpecAlarmDummy[i]== _On)	
 					{
-						CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] -= 1;
+						pdev->ulInputOverSpecAlarm[i] = 1;
+					}
+					else if(pdev->ulInputOverSpecAlarmMask[i]== _Off) 			
+						pdev->ulInputOverSpecAlarm[i] = 0;
+					else {
+		//				if(pdev->AmpOnoff[i] == _On)
+						if(pdev->AmpoffReason[i] == _On)
+						{
+							if((pdev->ulInputPwr[i] > pdev->ulInputOverLevelSpec[i]))
+							{
+								CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] -= 1;
+							}
+						}
+						if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->ulInputOverSpecAlarm[i] = 1;
+						else if(CurrAlarmCnt[ulInputOverSpecAlarmCnt_B18+i] == 0) 
+							pdev->ulInputOverSpecAlarm[i] = 0;	
+					}
+
+					if(pdev->ulOutputOverTargetAlarmDummy[i]== _On)	
+						pdev->ulOutputOverTargetAlarm[i] = 1;
+					else if(pdev->ulOutputOverTargetAlarmMask[i]== _Off)			
+						pdev->ulOutputOverTargetAlarm[i] = 0;
+					else {	
+						
+						if(pdev->AmpOnoff[i] == _On)
+						{
+							if((pdev->ulInputPwr[i] > pdev->ulOutputOverLevelTarget[i][sb][mnoId])&&(pdev->sys_ul_Alc_Att[i] >= 3000))
+							{
+								CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] -= 1;
+							}
+						}
+					
+						if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] > alarm_max_cnt)	CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] < 0)				CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] = 0;
+					
+						if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] >= alarm_max_cnt)	
+							pdev->ulOutputOverTargetAlarm[i] = 1;
+						else if(CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] == 0) 
+							pdev->ulOutputOverTargetAlarm[i] = 0; 
+					}
+
+					if(pdev->ulOutputOverSpecAlarmDummy[i]== _On)	
+						pdev->ulOutputOverSpecAlarm[i] = 1;
+					else if(pdev->ulOutputOverSpecAlarmMask[i]== _Off) 			
+						pdev->ulOutputOverSpecAlarm[i] = 0;
+					else {		
+						if(pdev->AmpOnoff[i] == _On)
+						{
+							if(pdev->ulOutputPwr[i][sb][mnoId] > pdev->ulOutputOverLevelSpec[i])
+							{
+								CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] -= 1;
+							}
+						}
+						if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->ulOutputOverSpecAlarm[i] = 1;
+						else if(CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] == 0) 
+							pdev->ulOutputOverSpecAlarm[i] = 0;	
+					}
+
+					if(pdev->ulGainAlarmDummy[i]== _On)	
+						pdev->ulGainAlarm[i] = 1;
+					else if(pdev->ulGainAlarmMask[i]== _Off) 			
+						pdev->ulGainAlarm[i] = 0;
+					else {				
+						int curr = 0;
+						int currMax;
+						currMax = 500;
+						
+						if(pdev->AmpOnoff[i] == _On)
+						{
+							curr = pdev->ulOutputPwr[i][sb][mnoId] - pdev->ulRfOutputPower[i][sb][mnoId];
+							if((abs(curr) > currMax)&&(pdev->ulOutputPwr[i][sb][mnoId] >= 0)) //5dB deviation
+							{
+								CurrAlarmCnt[ulGainAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[ulGainAlarmCnt_B18+i] -= 1;
+							}
+						}
+
+						if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[ulGainAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[ulGainAlarmCnt_B18+i] = 0;
+
+
+						if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->ulGainAlarm[i] = 1;
+						else if(CurrAlarmCnt[ulGainAlarmCnt_B18+i] == 0) 
+							pdev->ulGainAlarm[i] = 0;	
+					}
+
+					if(pdev->lowIsolationAlarmDummy[i]== _On)	
+						pdev->lowIsolationAlarm[i] = 1;
+					else if(pdev->lowIsolationAlarmMask[i]== _Off) 			
+						pdev->lowIsolationAlarm[i] = 0;
+					else {	
+						
+		//				if(pdev->AmpOnoff[i] == _On)
+						if(pdev->AmpoffReason[i] == _On)
+						{
+							if(pdev->Isolation[i] <= pdev->LowIsolationLevel[i])
+							{
+								CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] -= 1;
+							}
+						}
+						
+						if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->lowIsolationAlarm[i] = 1;
+						else if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] == 0) 
+							pdev->lowIsolationAlarm[i] = 0;	
+					}
+
+					if(pdev->isolationSDAlarmDummy[i]== _On)	
+					{
+						pdev->isolationSDAlarm[i] = 1;
+					}
+					else if(pdev->isolationSDAlarmMask[i]== _Off) 			
+						pdev->isolationSDAlarm[i] = 0;
+					else {	
+						
+						if(pdev->AmpOnoff[i] == _On)
+						{
+							if(pdev->Isolation[i] <= pdev->IsolationSDLevel[i])
+							{
+								CurrAlarmCnt[isolationSDAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[isolationSDAlarmCnt_B18+i] -= 1;
+							}
+						}
+						if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[isolationSDAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[isolationSDAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] >= alarm_max_cnt) 	
+							pdev->isolationSDAlarm[i] = 1;
+						else if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] == 0) 
+							pdev->isolationSDAlarm[i] = 0;	
+						
+		//				if(i== 0)
+		//					printf("isolationSDAlarm[%d][%d]\n\r",CurrAlarmCnt[isolationSDAlarmCnt_B18],pdev->isolationSDAlarm[0]);
+					}
+
+					if(pdev->pllAlarmDummy[i]== _On)		
+					{
+						pdev->pllAlarm[i] = 1;
+					}	
+					else if(pdev->pllAlarmMask[i] == _Off)
+						pdev->pllAlarm[i] = 0;
+					else {	
+		/*
+						if ((isPllLocked(i) == 0)&&((pdev->AmpOnoff[i] == _On))) {
+							CurrAlarmCnt[pllAlarmCnt_B18+i] += 1;
+						}
+						else
+						{
+							CurrAlarmCnt[pllAlarmCnt_B18+i] -= 1;
+						}
+		*/				
+						if(pdev->AmpoffReason[i] == _On)
+						{
+							if ((isPllLocked(i) == 0)) {
+								CurrAlarmCnt[pllAlarmCnt_B18+i] += 1;
+							}
+							else
+							{
+								CurrAlarmCnt[pllAlarmCnt_B18+i] -= 1;
+							}
+						}
+
+						if(CurrAlarmCnt[pllAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[pllAlarmCnt_B18+i] = alarm_max_cnt;
+						if(CurrAlarmCnt[pllAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[pllAlarmCnt_B18+i] = 0;
+
+						if(CurrAlarmCnt[pllAlarmCnt_B18+i] >= alarm_max_cnt) 		
+							pdev->pllAlarm[i] = 1;
+						else if(CurrAlarmCnt[pllAlarmCnt_B18+i] == 0) 
+							pdev->pllAlarm[i] = 0;	
 					}
 				}
-				
-				if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->lowIsolationAlarm[i] = 1;
-				else if(CurrAlarmCnt[lowIsolationAlarmCnt_B18+i] == 0) 
-					pdev->lowIsolationAlarm[i] = 0;	
-			}
-
-			if(pdev->isolationSDAlarmDummy[i]== _On)	
-			{
-				pdev->isolationSDAlarm[i] = 1;
-			}
-			else if(pdev->isolationSDAlarmMask[i]== _Off) 			
-				pdev->isolationSDAlarm[i] = 0;
-			else {	
-				
-				if(pdev->AmpOnoff[i] == _On)
-				{
-					if(pdev->Isolation[i] <= pdev->IsolationSDLevel[i])
-					{
-						CurrAlarmCnt[isolationSDAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[isolationSDAlarmCnt_B18+i] -= 1;
-					}
-				}
-				if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[isolationSDAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[isolationSDAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] >= alarm_max_cnt) 	
-					pdev->isolationSDAlarm[i] = 1;
-				else if(CurrAlarmCnt[isolationSDAlarmCnt_B18+i] == 0) 
-					pdev->isolationSDAlarm[i] = 0;	
-				
-//				if(i== 0)
-//					printf("isolationSDAlarm[%d][%d]\n\r",CurrAlarmCnt[isolationSDAlarmCnt_B18],pdev->isolationSDAlarm[0]);
-			}
-
-			if(pdev->pllAlarmDummy[i]== _On)		
-			{
-				pdev->pllAlarm[i] = 1;
-			}	
-			else if(pdev->pllAlarmMask[i] == _Off)
-				pdev->pllAlarm[i] = 0;
-			else {	
-/*
-				if ((isPllLocked(i) == 0)&&((pdev->AmpOnoff[i] == _On))) {
-					CurrAlarmCnt[pllAlarmCnt_B18+i] += 1;
-				}
-				else
-				{
-					CurrAlarmCnt[pllAlarmCnt_B18+i] -= 1;
-				}
-*/				
-				if(pdev->AmpoffReason[i] == _On)
-				{
-					if ((isPllLocked(i) == 0)) {
-						CurrAlarmCnt[pllAlarmCnt_B18+i] += 1;
-					}
-					else
-					{
-						CurrAlarmCnt[pllAlarmCnt_B18+i] -= 1;
-					}
-				}
-
-				if(CurrAlarmCnt[pllAlarmCnt_B18+i] > alarm_max_cnt) 	CurrAlarmCnt[pllAlarmCnt_B18+i] = alarm_max_cnt;
-				if(CurrAlarmCnt[pllAlarmCnt_B18+i] < 0) 				CurrAlarmCnt[pllAlarmCnt_B18+i] = 0;
-
-				if(CurrAlarmCnt[pllAlarmCnt_B18+i] >= alarm_max_cnt) 		
-					pdev->pllAlarm[i] = 1;
-				else if(CurrAlarmCnt[pllAlarmCnt_B18+i] == 0) 
-					pdev->pllAlarm[i] = 0;	
 			}
 		}
 		else

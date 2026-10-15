@@ -286,25 +286,29 @@ void runRSRPAlc(struct repeater_struct *prpt)
 	RSRPTargetpwr = 2300;
 	
 	for (band=0;band<MAX_BAND;band++) {
-		if(band == B700M) {
-			tmp_gain = MAX_GAIN_60dB;
-		
-		} else {
-			tmp_gain = MAX_GAIN_70dB;
-		}
-		if( prpt->MainRSRP[band] != 0)
-		{
-			alc_level_pk = prpt->dlOutputOverLevelTarget[band] - tmp_gain;
-			err = alc_level_pk - (prpt->MainRSRP[band]*100 + RSRPTargetpwr);
-			if (err < 0) {
-				attn[band] -= err;
-			}
-			prpt->rsrpAlc_Att[band] = attn[band];
-		}
-		else prpt->rsrpAlc_Att[band] = 0;
+		for (int sb = 0; sb < MAX_SB; sb++) {
+			for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
+				if(band == B700M) {
+					tmp_gain = MAX_GAIN_60dB;
+				
+				} else {
+					tmp_gain = MAX_GAIN_70dB;
+				}
+				if( prpt->MainRSRP[band] != 0)
+				{
+					alc_level_pk = prpt->dlOutputOverLevelTarget[band][sb][mnoId] - tmp_gain;
+					err = alc_level_pk - (prpt->MainRSRP[band]*100 + RSRPTargetpwr);
+					if (err < 0) {
+						attn[band] -= err;
+					}
+					prpt->rsrpAlc_Att[band] = attn[band];
+				}
+				else prpt->rsrpAlc_Att[band] = 0;
 
-		printf("sys_dl_dnc_tot[%d]:[%d][%d][%d]\n\r",band,prpt->dlOutputOverLevelTarget[band],tmp_gain,alc_level_pk);
-		printf("err[%d]:[%d][%d][%d][%d][%d]\n\r",band,alc_level_pk,prpt->MainRSRP[band]*100,RSRPTargetpwr,err,prpt->rsrpAlc_Att[band]);
+				printf("sys_dl_dnc_tot[%d]:[%d][%d][%d]\n\r",band,prpt->dlOutputOverLevelTarget[band][sb][mnoId],tmp_gain,alc_level_pk);
+				printf("err[%d]:[%d][%d][%d][%d][%d]\n\r",band,alc_level_pk,prpt->MainRSRP[band]*100,RSRPTargetpwr,err,prpt->rsrpAlc_Att[band]);
+			}
+		}
 	}
 }
 
@@ -328,120 +332,125 @@ static void runSysDLAlc(struct repeater_struct *prpt)
 	for (band=0;band<MAX_BAND;band++) {
 		if(prpt->bandAlive[band]) 
 		{
-			/*	ALC Level is the dlOutputOverLevelTarget variable.
-				We convert this ALC Level variable to an input reference.
-				For the Downlink Path,  the ALC function is implemented using the Peak power method obtained from Digital.		
-			*/		
-			prpt->sys_dl_alc_level_pk[band] = prpt->dlOutputOverLevelTarget[band] + prpt->sys_dl_alc_papr[band];
-	//		if(band == 0)
-	//			printf("sys_dl_dnc_tot[%d]:[%d][%d]: [%d] \n\r ",band,prpt->dlOutputOverLevelTarget[band],prpt->sys_dl_alc_papr[band],prpt->sys_dl_alc_level_pk[band]);
-			if(band == B700M) {
-				tmp_gain = MAX_GAIN_60dB;
-			//	tmp_gain = prpt->dlSetGain[band];
+			for (int sb = 0; sb < MAX_SB; sb++) {
+				for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
 
-			} else {
-				tmp_gain = MAX_GAIN_70dB;
-			}
-	//		tmp_gain = prpt->dlSetGain[band];
+					/*	ALC Level is the dlOutputOverLevelTarget variable.
+						We convert this ALC Level variable to an input reference.
+						For the Downlink Path,  the ALC function is implemented using the Peak power method obtained from Digital.		
+					*/		
+					prpt->sys_dl_alc_level_pk[band] = prpt->dlOutputOverLevelTarget[band][sb][mnoId] + prpt->sys_dl_alc_papr[band];
+			//		if(band == 0)
+			//			printf("sys_dl_dnc_tot[%d]:[%d][%d]: [%d] \n\r ",band,prpt->dlOutputOverLevelTarget[band],prpt->sys_dl_alc_papr[band],prpt->sys_dl_alc_level_pk[band]);
+					if(band == B700M) {
+						tmp_gain = MAX_GAIN_60dB;
+					//	tmp_gain = prpt->dlSetGain[band];
 
-	//		if(band == 0)
-	//			printf("dlAlcOnoff[%d]:[%d][%d]: [%d] \n\r ",band,prpt->dlAlcOnoff[band],prpt->bandAlive[band],prpt->dlAmpOnoff[band]);
+					} else {
+						tmp_gain = MAX_GAIN_70dB;
+					}
+			//		tmp_gain = prpt->dlSetGain[band];
 
-			/*	If alc off or not supported by FPGA, the variable is initialized to '0'.
-			 */		
-			//	0: OFF, 1: ON 
-			if (!prpt->dlAlcOnoff[band] || !prpt->bandAlive[band]) {
-				prpt->sys_dl_dsp_alc_attn[band] = 0;
-				sys_dl_alc_over_attn[band] = 0;
-				prpt->sys_dl_dnc_alc_attn[band] = 0;
-				attn[band] = 0;
-				
-				prpt->sys_dl_Alc_Att[band] = 0;
-				continue;
-			}
+			//		if(band == 0)
+			//			printf("dlAlcOnoff[%d]:[%d][%d]: [%d] \n\r ",band,prpt->dlAlcOnoff[band],prpt->bandAlive[band],prpt->dlAmpOnoff[band]);
 
-			/*	Even if HPA is Off, ALC should operate according to the input conditions.
-			 *	This is because when HPA is turned on and ALC operation starts, overoutput continues until ALC operation converges.
-			 */
-			//if(!prpt->dlAmpOnoff[band]) {
-			//	continue;	
-			//}
+					/*	If alc off or not supported by FPGA, the variable is initialized to '0'.
+					*/		
+					//	0: OFF, 1: ON 
+					if (!prpt->dlAlcOnoff[band] || !prpt->bandAlive[band]) {
+						prpt->sys_dl_dsp_alc_attn[band] = 0;
+						sys_dl_alc_over_attn[band] = 0;
+						prpt->sys_dl_dnc_alc_attn[band] = 0;
+						attn[band] = 0;
+						
+						prpt->sys_dl_Alc_Att[band] = 0;
+						continue;
+					}
 
-			/*	Input reference operation: alc level - MAX_GAIN = Threshold of input intensity
-				alc_pwr is located at the rear of dsp att.
-			 */
-			ldev = getLteDev(band,SB0);
-			prpt->sys_dl_dsp_alc_gain[band] = getLteAlcGain(ldev, DL);
+					/*	Even if HPA is Off, ALC should operate according to the input conditions.
+					*	This is because when HPA is turned on and ALC operation starts, overoutput continues until ALC operation converges.
+					*/
+					//if(!prpt->dlAmpOnoff[band]) {
+					//	continue;	
+					//}
 
-			err = (prpt->sys_dl_alc_level_pk[band] - tmp_gain + prpt->sys_dl_dsp_alc_gain[band]) - prpt->sys_dl_alc_pk_pwr[band];
+					/*	Input reference operation: alc level - MAX_GAIN = Threshold of input intensity
+						alc_pwr is located at the rear of dsp att.
+					*/
+					ldev = getLteDev(band,SB0);
+					prpt->sys_dl_dsp_alc_gain[band] = getLteAlcGain(ldev, DL);
 
-//			if(band == 1)
-//				printf("err[%d]:[%d]:[%d][%d][%d][%d] \n\r ",band,err,prpt->sys_dl_alc_level_pk[band],tmp_gain,prpt->sys_dl_dsp_alc_gain[band],prpt->sys_dl_alc_pk_pwr[band]);
+					err = (prpt->sys_dl_alc_level_pk[band] - tmp_gain + prpt->sys_dl_dsp_alc_gain[band]) - prpt->sys_dl_alc_pk_pwr[band];
 
-			/* Negative Err : The input power is stronger than the threshold. */
-			if (err < 0) {
-				//attn[band] -= err;
-				attn[band] -= -100;
-			}
+		//			if(band == 1)
+		//				printf("err[%d]:[%d]:[%d][%d][%d][%d] \n\r ",band,err,prpt->sys_dl_alc_level_pk[band],tmp_gain,prpt->sys_dl_dsp_alc_gain[band],prpt->sys_dl_alc_pk_pwr[band]);
 
-//			attn[band] = prpt->sys_dl_Alc_Att[band];
+					/* Negative Err : The input power is stronger than the threshold. */
+					if (err < 0) {
+						//attn[band] -= err;
+						attn[band] -= -100;
+					}
 
-			err = (prpt->sys_dl_alc_level_pk[band] - tmp_gain + prpt->sys_dl_dsp_alc_gain[band] - prpt->sys_dl_alc_offset[band]) - prpt->sys_dl_alc_pk_pwr[band];
+		//			attn[band] = prpt->sys_dl_Alc_Att[band];
 
-			/* Positive Err : Less input power than threshold. */
-			if (err > 0) {
-				attn[band] -= 50;
-			}
+					err = (prpt->sys_dl_alc_level_pk[band] - tmp_gain + prpt->sys_dl_dsp_alc_gain[band] - prpt->sys_dl_alc_offset[band]) - prpt->sys_dl_alc_pk_pwr[band];
 
-			attnMax = SYS_ALC_RANGE;
+					/* Positive Err : Less input power than threshold. */
+					if (err > 0) {
+						attn[band] -= 50;
+					}
 
-			if (attn[band] > attnMax) {
-			    attn[band] = attnMax;
-			}
+					attnMax = SYS_ALC_RANGE;
 
-#if 0
-			attnMax = 3000 - prpt->sys_dl_dsp_ilc_attn[band];
-			if (attn[band] > attnMax)
-				attn[band] = attnMax;
-#endif			
+					if (attn[band] > attnMax) {
+						attn[band] = attnMax;
+					}
 
-			if (attn[band] < 0) {
-			    attn[band] = 0;
-			}
+		#if 0
+					attnMax = 3000 - prpt->sys_dl_dsp_ilc_attn[band];
+					if (attn[band] > attnMax)
+						attn[band] = attnMax;
+		#endif			
 
-//			if (attn[band] < prpt->rsrpAlc_Att) {
-//			    attn[band] = prpt->rsrpAlc_Att;
-//			}
+					if (attn[band] < 0) {
+						attn[band] = 0;
+					}
 
-
-//			prpt->sys_dl_Alc_Att[band] = +attn[band];
-			prpt->sys_dl_Alc_Att[band] = attn[band];
-
+		//			if (attn[band] < prpt->rsrpAlc_Att) {
+		//			    attn[band] = prpt->rsrpAlc_Att;
+		//			}
 
 
-			if (prpt->sys_dl_Alc_Att[band] < prpt->rsrpAlc_Att[band]) {
-			    prpt->sys_dl_Alc_Att[band] = prpt->rsrpAlc_Att[band];
-			}
+		//			prpt->sys_dl_Alc_Att[band] = +attn[band];
+					prpt->sys_dl_Alc_Att[band] = attn[band];
 
-#if 0
-			if (attn[band] >= DSP_ALC_RANGE) {
-				prpt->sys_dl_dsp_alc_attn[band] = DSP_ALC_RANGE + attn[band]%50;
-				prpt->sys_dl_dnc_alc_attn[band] = attn[band] - prpt->sys_dl_dsp_alc_attn[band];
-			} else {
-				prpt->sys_dl_dsp_alc_attn[band] = attn[band];
-				prpt->sys_dl_dnc_alc_attn[band] = 0;				
-			}
-#endif		
 
-			if(attn[band]>= (attnMax - prpt->sys_dl_dnc_attn_offset[band] + prpt->sys_dl_sys_att1[band]))
-			{
-				prpt->sys_dl_dnc_alc_attn[band] = (attnMax - prpt->sys_dl_dnc_attn_offset[band]+ prpt->sys_dl_sys_att1[band]);
-				prpt->sys_dl_dsp_alc_attn[band] = prpt->sys_dl_dnc_attn_offset[band];
-			}
-			else
-			{
-				prpt->sys_dl_dnc_alc_attn[band] = attn[band];
-				prpt->sys_dl_dsp_alc_attn[band] = 0;
+
+					if (prpt->sys_dl_Alc_Att[band] < prpt->rsrpAlc_Att[band]) {
+						prpt->sys_dl_Alc_Att[band] = prpt->rsrpAlc_Att[band];
+					}
+
+		#if 0
+					if (attn[band] >= DSP_ALC_RANGE) {
+						prpt->sys_dl_dsp_alc_attn[band] = DSP_ALC_RANGE + attn[band]%50;
+						prpt->sys_dl_dnc_alc_attn[band] = attn[band] - prpt->sys_dl_dsp_alc_attn[band];
+					} else {
+						prpt->sys_dl_dsp_alc_attn[band] = attn[band];
+						prpt->sys_dl_dnc_alc_attn[band] = 0;				
+					}
+		#endif		
+
+					if(attn[band]>= (attnMax - prpt->sys_dl_dnc_attn_offset[band] + prpt->sys_dl_sys_att1[band]))
+					{
+						prpt->sys_dl_dnc_alc_attn[band] = (attnMax - prpt->sys_dl_dnc_attn_offset[band]+ prpt->sys_dl_sys_att1[band]);
+						prpt->sys_dl_dsp_alc_attn[band] = prpt->sys_dl_dnc_attn_offset[band];
+					}
+					else
+					{
+						prpt->sys_dl_dnc_alc_attn[band] = attn[band];
+						prpt->sys_dl_dsp_alc_attn[band] = 0;
+					}
+				}
 			}
 		}
 	}
@@ -469,111 +478,116 @@ static void runSysULAlc(struct repeater_struct *prpt)
 
 		if(prpt->bandAlive[band]) 
 		{
-			/*	ALC Level is the ulOutputOverLevelTarget variable.
-				We convert this ALC Level variable to an input reference.
-				For the Uplink Path,  the ALC function is implemented using the Peak power method obtained from Digital.		
-			*/		
+			for (uint8_t sb = 0; sb < MAX_SB; sb++) {
+				for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
 
-			prpt->sys_ul_alc_level[band] = prpt->ulOutputOverLevelTarget[band]+ prpt->sys_ul_alc_papr[band];;  ///800M 8.5dB  7.5
+					/*	ALC Level is the ulOutputOverLevelTarget variable.
+						We convert this ALC Level variable to an input reference.
+						For the Uplink Path,  the ALC function is implemented using the Peak power method obtained from Digital.		
+					*/		
 
-			if(band == B700M) {
-				tmp_gain = MAX_GAIN_60dB;
-			} else {
-				tmp_gain = MAX_GAIN_70dB;
-			}
+					prpt->sys_ul_alc_level[band] = prpt->ulOutputOverLevelTarget[band][sb][mnoId]+ prpt->sys_ul_alc_papr[band];;  ///800M 8.5dB  7.5
 
-			/*	If alc off or not supported by FPGA, the variable is initialized to '0'.
-			 */					 
-			//	0: OFF, 1: ON 
-			if (!prpt->ulAlcOnoff[band] || !prpt->bandAlive[band]) {
-				prpt->sys_ul_dsp_alc_attn[band] = 0;
-				sys_ul_alc_over_attn[band] = 0;
-				attn[band] = 0;
-				prpt->sys_ul_dnc_alc_attn[band] = 0;
-				prpt->sys_ul_Alc_Att[band] = 0;
-				continue;
-			}
+					if(band == B700M) {
+						tmp_gain = MAX_GAIN_60dB;
+					} else {
+						tmp_gain = MAX_GAIN_70dB;
+					}
 
-			/*	Even if HPA is Off, ALC should operate according to the input conditions.
-			 *	This is because when HPA is turned on and ALC operation starts, overoutput continues until ALC operation converges.
-			 */
-			//if(!prpt->ulAmpOnoff[band]) {
-			//	continue;	
-			//}
+					/*	If alc off or not supported by FPGA, the variable is initialized to '0'.
+					*/					 
+					//	0: OFF, 1: ON 
+					if (!prpt->ulAlcOnoff[band] || !prpt->bandAlive[band]) {
+						prpt->sys_ul_dsp_alc_attn[band] = 0;
+						sys_ul_alc_over_attn[band] = 0;
+						attn[band] = 0;
+						prpt->sys_ul_dnc_alc_attn[band] = 0;
+						prpt->sys_ul_Alc_Att[band] = 0;
+						continue;
+					}
 
-	///		printf("runSysULAlc[%d]\n\r ",band);
+					/*	Even if HPA is Off, ALC should operate according to the input conditions.
+					*	This is because when HPA is turned on and ALC operation starts, overoutput continues until ALC operation converges.
+					*/
+					//if(!prpt->ulAmpOnoff[band]) {
+					//	continue;	
+					//}
 
-			/*	Input reference operation: alc level - MAX_GAIN = Threshold of input intensity
-				alc_pwr is located at the rear of dsp att.
-			 */
-			ldev = getLteDev(band,SB0);			
-			prpt->sys_ul_dsp_alc_gain[band] = getLteAlcGain(ldev, UL);
+			///		printf("runSysULAlc[%d]\n\r ",band);
 
-			err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band]) - prpt->sys_ul_alc_pwr[band];
-	//		err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band]) - prpt->LmsPwr[UL][band] + 200;
+					/*	Input reference operation: alc level - MAX_GAIN = Threshold of input intensity
+						alc_pwr is located at the rear of dsp att.
+					*/
+					ldev = getLteDev(band,SB0);			
+					prpt->sys_ul_dsp_alc_gain[band] = getLteAlcGain(ldev, UL);
 
-
-
-	//		if(band == 1)
-	//		printf("err[%d]:[%d]:[%d][%d][%d]:[%d][%d] \n\r ",band,err,prpt->sys_ul_alc_level[band],tmp_gain,prpt->sys_ul_dsp_alc_gain[band],prpt->sys_ul_alc_pwr[band],prpt->LmsPwr[UL][band]);
-
-			/* Negative Err : The input power is stronger than the threshold. */
-			if (err < 0) {
-				//attn[band] -= err;
-				attn[band] -= -100;
-			}
-//			if(band == 1)
-//				printf("err[%d]:[%d]:[%d][%d][%d]:[%d][%d]>[%d][%d][%d][%d][%d] \n\r ",band,err,prpt->sys_ul_alc_level[band],tmp_gain,prpt->sys_ul_dsp_alc_gain[band],prpt->sys_ul_alc_pwr[band],ldev->alc_pk[UL],err_test,attn[band],in_attn[band],prpt->ulpapr_sts[band],Curr_pwr1);
-
-			err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band] - prpt->sys_ul_alc_offset[band]) - prpt->sys_ul_alc_pwr[band];
-	//		err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band] - prpt->sys_ul_alc_offset[band]) - prpt->LmsPwr[UL][band];
-
-			/* Positive Err : Less input power than threshold. */
-			if (err > 0) {
-				attn[band] -= 50;
-			}
-
-
-			if (attn[band] > 3000) {
-			    attn[band] = 3000;
-			}
-
-			if (attn[band] < 0) {
-			    attn[band] = 0;
-			}
-
-	//		printf("err[%d]:[%d]:[%d][%d][%d]:[%d][%d]->[%d] \n\r ",band,err,prpt->sys_ul_alc_level[band],tmp_gain,prpt->sys_ul_dsp_alc_gain[band],prpt->sys_ul_alc_pwr[band],prpt->LmsPwr[UL][band],attn[band]);
-//			prpt->sys_ul_Alc_Att[band] = attn[band];
+					err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band]) - prpt->sys_ul_alc_pwr[band];
+			//		err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band]) - prpt->LmsPwr[UL][band] + 200;
 
 
 
+			//		if(band == 1)
+			//		printf("err[%d]:[%d]:[%d][%d][%d]:[%d][%d] \n\r ",band,err,prpt->sys_ul_alc_level[band],tmp_gain,prpt->sys_ul_dsp_alc_gain[band],prpt->sys_ul_alc_pwr[band],prpt->LmsPwr[UL][band]);
 
-			if (attn[band] >= prpt->sys_ul_sys_att1[band]) {
-				prpt->sys_ul_Alc_Att[band] = attn[band];
-			}
-			else
-			{
-				prpt->sys_ul_Alc_Att[band] = 0;
+					/* Negative Err : The input power is stronger than the threshold. */
+					if (err < 0) {
+						//attn[band] -= err;
+						attn[band] -= -100;
+					}
+		//			if(band == 1)
+		//				printf("err[%d]:[%d]:[%d][%d][%d]:[%d][%d]>[%d][%d][%d][%d][%d] \n\r ",band,err,prpt->sys_ul_alc_level[band],tmp_gain,prpt->sys_ul_dsp_alc_gain[band],prpt->sys_ul_alc_pwr[band],ldev->alc_pk[UL],err_test,attn[band],in_attn[band],prpt->ulpapr_sts[band],Curr_pwr1);
 
-			}
-//			if(band == 0)
-//					printf("sys_ul_sys_att1[%d]:[%d]:[%d][%d]\n\r ",band,prpt->sys_ul_sys_att1[band],prpt->sys_ul_Alc_Att[band]);
+					err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band] - prpt->sys_ul_alc_offset[band]) - prpt->sys_ul_alc_pwr[band];
+			//		err = (prpt->sys_ul_alc_level[band] - tmp_gain + prpt->sys_ul_dsp_alc_gain[band] - prpt->sys_ul_alc_offset[band]) - prpt->LmsPwr[UL][band];
 
-//			if (prpt->sys_dl_Alc_Att[band] < prpt->rsrpAlc_Att[band]) {
-//			    prpt->sys_dl_Alc_Att[band] = prpt->rsrpAlc_Att[band];
-//			}
-		
-//			attn[band] = attn[band] + in_attn[band];
+					/* Positive Err : Less input power than threshold. */
+					if (err > 0) {
+						attn[band] -= 50;
+					}
 
-			if(attn[band]>= (SYS_ALC_RANGE - prpt->sys_ul_dnc_attn_offset[band]))
-			{
-				prpt->sys_ul_dnc_alc_attn[band] = (SYS_ALC_RANGE - prpt->sys_ul_dnc_attn_offset[band]);
-				prpt->sys_ul_dsp_alc_attn[band] = prpt->sys_ul_dnc_attn_offset[band];
-			}
-			else
-			{
-				prpt->sys_ul_dnc_alc_attn[band] = attn[band];
-				prpt->sys_ul_dsp_alc_attn[band] = 0;
+
+					if (attn[band] > 3000) {
+						attn[band] = 3000;
+					}
+
+					if (attn[band] < 0) {
+						attn[band] = 0;
+					}
+
+			//		printf("err[%d]:[%d]:[%d][%d][%d]:[%d][%d]->[%d] \n\r ",band,err,prpt->sys_ul_alc_level[band],tmp_gain,prpt->sys_ul_dsp_alc_gain[band],prpt->sys_ul_alc_pwr[band],prpt->LmsPwr[UL][band],attn[band]);
+		//			prpt->sys_ul_Alc_Att[band] = attn[band];
+
+
+
+
+					if (attn[band] >= prpt->sys_ul_sys_att1[band]) {
+						prpt->sys_ul_Alc_Att[band] = attn[band];
+					}
+					else
+					{
+						prpt->sys_ul_Alc_Att[band] = 0;
+
+					}
+		//			if(band == 0)
+		//					printf("sys_ul_sys_att1[%d]:[%d]:[%d][%d]\n\r ",band,prpt->sys_ul_sys_att1[band],prpt->sys_ul_Alc_Att[band]);
+
+		//			if (prpt->sys_dl_Alc_Att[band] < prpt->rsrpAlc_Att[band]) {
+		//			    prpt->sys_dl_Alc_Att[band] = prpt->rsrpAlc_Att[band];
+		//			}
+				
+		//			attn[band] = attn[band] + in_attn[band];
+
+					if(attn[band]>= (SYS_ALC_RANGE - prpt->sys_ul_dnc_attn_offset[band]))
+					{
+						prpt->sys_ul_dnc_alc_attn[band] = (SYS_ALC_RANGE - prpt->sys_ul_dnc_attn_offset[band]);
+						prpt->sys_ul_dsp_alc_attn[band] = prpt->sys_ul_dnc_attn_offset[band];
+					}
+					else
+					{
+						prpt->sys_ul_dnc_alc_attn[band] = attn[band];
+						prpt->sys_ul_dsp_alc_attn[band] = 0;
+					}
+				}
 			}
 		}
 	}

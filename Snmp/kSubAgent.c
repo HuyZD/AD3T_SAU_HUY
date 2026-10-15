@@ -6446,6 +6446,9 @@ handle_dlInputLowLevel800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -6476,7 +6479,8 @@ handle_dlInputLowLevel800M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= -2500)) {
 					strMibData.rFAnalysis[B700M].dlInputLowLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputLowLevel[B700M] = strMibData.rFAnalysis[B700M].dlInputLowLevel;
+                    // tbd: correct sb and mnoId
+                    rpt_ptr->dlInputLowLevel[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].dlInputLowLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6538,6 +6542,9 @@ handle_dlInputOverLevel800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -6568,7 +6575,8 @@ handle_dlInputOverLevel800M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -4300 ) && (value <= -1300)) {
 					strMibData.rFAnalysis[B700M].dlInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].dlInputOverLevel;
+                    // tbd check sb + mno
+                    rpt_ptr->dlInputOverLevelSpec[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].dlInputOverLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6658,6 +6666,9 @@ handle_dlOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -6688,7 +6699,7 @@ handle_dlOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -1900 ) && (value <= 1280)) {
 					strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelTarget[B700M] = strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget;
+                    rpt_ptr->dlOutputOverLevelTarget[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6750,6 +6761,9 @@ handle_dlOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -6780,7 +6794,7 @@ handle_dlOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 2700)) {
 					strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec;
+                    rpt_ptr->dlOutputOverLevelSpec[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -7294,6 +7308,9 @@ handle_ulOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -7324,7 +7341,7 @@ handle_ulOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= -4000 ) && (value <= 2640))	{
                  strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
-                 rpt_ptr->ulOutputOverLevelTarget[B700M] = strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget;
+                 rpt_ptr->ulOutputOverLevelTarget[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget;
                  // prpt->ulOutputOverLevelTarget = (uint8_t)(value);
                  // saveRepeaterInfo(rpt_ptr);
                  updateRepeaterInfo(); 				
@@ -7387,6 +7404,9 @@ handle_ulOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -7417,7 +7437,7 @@ handle_ulOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 3000))	{
                     strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->ulOutputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec;
+                    rpt_ptr->ulOutputOverLevelSpec[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -8460,6 +8480,9 @@ handle_bandwidth800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -8490,7 +8513,8 @@ handle_bandwidth800M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 4))	{
                     strMibData.rFAnalysis[B700M].bandwidth = *requests->requestvb->val.integer;
-                    rpt_ptr->Bandwdith[B700M] = strMibData.rFAnalysis[B700M].bandwidth;
+                    // TBD: set mnoId and sb
+                    rpt_ptr->Bandwidth[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].bandwidth;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
@@ -9411,6 +9435,9 @@ handle_dlInputLowLevel2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -9441,7 +9468,8 @@ handle_dlInputLowLevel2100M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= -2500)) {
 					strMibData.rFAnalysis[B1900M].dlInputLowLevel = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputLowLevel[B1900M] = strMibData.rFAnalysis[B1900M].dlInputLowLevel;
+                     // tbd: correct sb and mnoId
+					rpt_ptr->dlInputLowLevel[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].dlInputLowLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9503,6 +9531,9 @@ handle_dlInputOverLevel2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -9533,7 +9564,8 @@ handle_dlInputOverLevel2100M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -4300 ) && (value <= -1300)) {
 					strMibData.rFAnalysis[B1900M].dlInputOverLevel = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].dlInputOverLevel;
+					// tbd check sb + mno
+                    rpt_ptr->dlInputOverLevelSpec[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].dlInputOverLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9623,6 +9655,9 @@ handle_dlOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -9653,7 +9688,7 @@ handle_dlOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= 2400)) {
 					strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelTarget[B1900M] = strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget;
+                    rpt_ptr->dlOutputOverLevelTarget[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9715,6 +9750,9 @@ handle_dlOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -9745,7 +9783,7 @@ handle_dlOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 2700)) {
 					strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec;
+                    rpt_ptr->dlOutputOverLevelSpec[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -10258,6 +10296,9 @@ handle_ulOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -10288,7 +10329,7 @@ handle_ulOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= -3000 ) && (value <= 2750))	{
                  strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
-                 rpt_ptr->ulOutputOverLevelTarget[B1900M] =  strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget;
+                 rpt_ptr->ulOutputOverLevelTarget[B1900M][sb][mnoId] =  strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -10350,6 +10391,9 @@ handle_ulOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+    
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -10380,7 +10424,7 @@ handle_ulOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 3000))	{
                     strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->ulOutputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec;
+                    rpt_ptr->ulOutputOverLevelSpec[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -11422,6 +11466,9 @@ handle_bandwidth2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -11452,7 +11499,8 @@ handle_bandwidth2100M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 4))	{
                     strMibData.rFAnalysis[B1900M].bandwidth = *requests->requestvb->val.integer;
-                    rpt_ptr->Bandwdith[B1900M] = strMibData.rFAnalysis[B1900M].bandwidth;
+                    // TBD: set sb and mnoId
+                    rpt_ptr->Bandwidth[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].bandwidth;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
@@ -12373,6 +12421,9 @@ handle_dlInputLowLevel1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -12403,7 +12454,8 @@ handle_dlInputLowLevel1700M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= -2500)) {
 					strMibData.rFAnalysis[B800M].dlInputLowLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputLowLevel[B800M] = strMibData.rFAnalysis[B800M].dlInputLowLevel;
+                     // tbd: correct sb and mnoId
+                    rpt_ptr->dlInputLowLevel[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].dlInputLowLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12465,6 +12517,9 @@ handle_dlInputOverLevel1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -12495,7 +12550,8 @@ handle_dlInputOverLevel1700M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -4300 ) && (value <= -1300)) {
 					strMibData.rFAnalysis[B800M].dlInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].dlInputOverLevel;
+                    // tbd check sb + mno
+                    rpt_ptr->dlInputOverLevelSpec[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].dlInputOverLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12585,6 +12641,9 @@ handle_dlOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -12615,7 +12674,7 @@ handle_dlOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= -6000 ) && (value <= 2400)) {
 					strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelTarget[B800M] = strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget;
+                    rpt_ptr->dlOutputOverLevelTarget[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12677,6 +12736,9 @@ handle_dlOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -12707,7 +12769,7 @@ handle_dlOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 2700)) {
 					strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec;
+                    rpt_ptr->dlOutputOverLevelSpec[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -13221,6 +13283,9 @@ handle_ulOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -13251,7 +13316,7 @@ handle_ulOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= -3000 ) && (value <= 2750))	{
                  strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
-                 rpt_ptr->ulOutputOverLevelTarget[B800M] = strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget;
+                 rpt_ptr->ulOutputOverLevelTarget[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -13313,6 +13378,9 @@ handle_ulOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -13343,7 +13411,7 @@ handle_ulOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 3000))	{
                     strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->ulOutputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec;
+                    rpt_ptr->ulOutputOverLevelSpec[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -14385,6 +14453,9 @@ handle_bandwidth1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = SB0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -14415,7 +14486,8 @@ handle_bandwidth1700M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 4))	{
                     strMibData.rFAnalysis[B800M].bandwidth = *requests->requestvb->val.integer;
-                    rpt_ptr->Bandwdith[B800M] = strMibData.rFAnalysis[B800M].bandwidth;
+                    // TBD: set sb and mnoId
+                    rpt_ptr->Bandwidth[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].bandwidth;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);

@@ -118,26 +118,31 @@ int cntClear = 0;
 
 void AdcRead_Buffer(struct repeater_struct *pdev)
 {
-	pdev->dlOutputVolt[B700M] = (getAdcValue(0)*1800)/4095;
-	pdev->dlOutputVolt[B800M]	= (getAdcValue(1)*1800)/4095;
-	pdev->dlOutputVolt[B1900M]	= (getAdcValue(2)*1800)/4095;
+	for (uint8_t sb = 0; sb < MAX_SB; sb++) {
+		for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
+			// tbd: check sb and mnoId
+			pdev->dlOutputVolt[B700M][sb][mnoId] = (getAdcValue(0)*1800)/4095;
+			pdev->dlOutputVolt[B800M][sb][mnoId]	= (getAdcValue(1)*1800)/4095;
+			pdev->dlOutputVolt[B1900M][sb][mnoId]	= (getAdcValue(2)*1800)/4095;
 
-	pdev->ulOutputVolt[B700M] = (getAdcValue(3)*1800)/4095;	///2440  1.3V
-	pdev->ulOutputVolt[B800M]	= (getAdcValue(4)*1800)/4095;	 
-	pdev->ulOutputVolt[B1900M]	= (getAdcValue(5)*1800)/4095;	///749	 0.88V
-//	pdev->SuperCapVolt		= ((getAdcValue(6)*1800)/4095);	///*1.8
-	pdev->SuperCapVolt		= ((getAdcValue(6)*5000)/4095);	///*1.8
+			pdev->ulOutputVolt[B700M][sb][mnoId] = (getAdcValue(3)*1800)/4095;	///2440  1.3V
+			pdev->ulOutputVolt[B800M][sb][mnoId]	= (getAdcValue(4)*1800)/4095;	 
+			pdev->ulOutputVolt[B1900M][sb][mnoId]	= (getAdcValue(5)*1800)/4095;	///749	 0.88V
+		//	pdev->SuperCapVolt		= ((getAdcValue(6)*1800)/4095);	///*1.8
+			pdev->SuperCapVolt		= ((getAdcValue(6)*5000)/4095);	///*1.8
 
-	pdev->dlRfOutputPower[B700M] = getDLOutPwr_B700M() + pdev->dlOutputOffset[B700M];
-	pdev->ulRfOutputPower[B700M] = getULOutPwr_B700M() + pdev->ulOutputOffset[B700M];
-	
-	pdev->dlRfOutputPower[B800M] = getDLOutPwr_B3() + pdev->dlOutputOffset[B800M];
-	pdev->ulRfOutputPower[B800M] = getULOutPwr_B3() + pdev->ulOutputOffset[B800M];
-	
-	pdev->dlRfOutputPower[B1900M] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1900M];
-	pdev->ulRfOutputPower[B1900M] = getULOutPwr_B1() + pdev->ulOutputOffset[B1900M];
+			pdev->dlRfOutputPower[B700M][sb][mnoId] = getDLOutPwr_B700M() + pdev->dlOutputOffset[B700M];
+			pdev->ulRfOutputPower[B700M][sb][mnoId] = getULOutPwr_B700M() + pdev->ulOutputOffset[B700M];
+			
+			pdev->dlRfOutputPower[B800M][sb][mnoId] = getDLOutPwr_B3() + pdev->dlOutputOffset[B800M];
+			pdev->ulRfOutputPower[B800M][sb][mnoId] = getULOutPwr_B3() + pdev->ulOutputOffset[B800M];
+			
+			pdev->dlRfOutputPower[B1900M][sb][mnoId] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1900M];
+			pdev->ulRfOutputPower[B1900M][sb][mnoId] = getULOutPwr_B1() + pdev->ulOutputOffset[B1900M];
+		}
+
+	}
 }
-
 
 u16 Peak_Det(u16 *aptr,u16 nlen)
 {
@@ -306,226 +311,232 @@ void run_rpt(struct repeater_struct *pdev)
 	pdev->temperature  = getTempSensor() + pdev->TempOffset;
 
 	for(band=0;band<MAX_BAND;band++) {
-		/*	Check whether FPGA supports 800/1.7G/2.1G respectively.
-			MAX_BAND[3]
-			B80(0), B17(1), B21(2)
-		*/
-		ldev = getLteDev(band,SB0);
-		pdev->bandAlive[band] = isLteBandAlive(ldev);
-		if( pdev->Bandwdith[band]== BAND_Off)
-			pdev->bandAlive[band] = 0;
-
-		/* 800M MaxGain 60dB, 1.7Ghz/2.1Ghz Max Gain 70dB
-		*/
-		if(pdev->bandAlive[band]) {
-			if(band == B700M) {
-				pdev->dlGain[band] 	= MAX_GAIN_60dB;			
-				pdev->ulGain[band] 	= MAX_GAIN_60dB;			
-			} else {
-				pdev->dlGain[band]	= MAX_GAIN_70dB;		
-				pdev->ulGain[band]	= MAX_GAIN_70dB;			
-			}			
-
-			/*	Get the system DL input signal level
-				pdev->sys_dl_input_pwr[band] (average Power)  => Used SNMP, GUI Display
-			*/
-
-
-			
-			pdev->dlInputPwr[band]	= ldev->lms_pwr[DL];
-			pdev->dlInputPwr[band]	-= pdev->dlDncGain[band];
-			pdev->dlInputPwr[band]	-= pdev->sys_dl_dnc_gain_offset[band];
-			pdev->dlInputPwr[band]	+= pdev->sys_dl_dsp_alc_attn[band];
-			pdev->dlInputPwr[band]	+= pdev->sys_dl_Alc_Att[band];
-			pdev->dlInputPwr[band]	+= pdev->sys_dl_sys_att1[band];
-			pdev->dlInputPwr[band]	+= pdev->AdjAtt[DL][band];		// other signal Atten
-			if( pdev->dlInputPwr[band] <= -8500)pdev->dlInputPwr[band] = -8500;
-
-			/*	Get the DL system Output signal level
-				pdev->sys_dl_output_pwr[band] (average Power) : Monitoring purposes
-			*/
-			if(pdev->AmpOnoff[band] == _Off)
+		for (uint8_t sb = 0; sb < MAX_SB; sb++) {
+			for (MNO_TYPE mnoId = MNO0; mnoId < MAX_MNO; mnoId++)
 			{
-				pdev->dlOutputPwr[band] = N0_Signal;	// N0_Signal
-			} else {
-				pdev->dlOutputPwr[band]  = ldev->alc_pwr[DL];
-				pdev->dlOutputPwr[band]  += pdev->dlUpcGain[band];
-				pdev->dlOutputPwr[band]  += pdev->sys_dl_upc_gain_offset[band];
-				pdev->dlOutputPwr[band]  -= pdev->sys_dl_dsp_ilc_attn[band];	
-				
-				pdev->dlOutputPwr[band]	+= pdev->AdjAtt[DL][band];		// other signal Atten
-			}
-								
-			/*	Get the system UL input signal level
-				pdev->sys_ul_input_pk_pwr[band] (peak Power) : Monitoring purposes
-			*/		
-//				ldev->alc_setp[i]
-///				ldev->alc_gain[i]
-			dsp_alc_attn = 1204 - ldev->alc_gain[UL];
-//			if(band == B700M)printf("0 dsp_alc_attn[%d][%d][%d] \n\r ",band,ldev->alc_gain[UL],dsp_alc_attn);
-
-			
-			pdev->ulInputPwr[band]	= ldev->lms_pwr[UL];
-			pdev->ulInputPwr[band]	-= pdev->ulDncGain[band];
-			pdev->ulInputPwr[band]	-= pdev->sys_ul_dnc_gain_offset[band];
-			pdev->ulInputPwr[band]	+= pdev->sys_ul_dsp_alc_attn[band];
-			pdev->ulInputPwr[band]	+= pdev->sys_ul_Alc_Att[band];
-			
-//			pdev->ulInputPwr[band]	+= pdev->sys_ul_sys_att1[band];
-			pdev->ulInputPwr[band]	+= pdev->AdjAtt[UL][band]; 		// other signal Atten
-			pdev->ulInputPwr[band]	+= dsp_alc_attn; 				// other signal Atten
-			if(pdev->sys_ul_Alc_Att[band] != 3000)
-				pdev->ulInputPwr[band]	+= pdev->sys_ul_sys_att1[band];
-
-			if( pdev->ulInputPwr[band] <= -8500)pdev->ulInputPwr[band] = -8500;
-
-
-			/*	Get the UL FPGA ALC Block signal level
-				pdev->sys_dl_alc_pwr[band] (average Power) : Monitoring purposes
+			/*	Check whether FPGA supports 800/1.7G/2.1G respectively.
+				MAX_BAND[3]
+				B80(0), B17(1), B21(2)
 			*/
-			if(pdev->AmpOnoff[band] == _Off)
-			{
-				pdev->ulOutputPwr[band] = N0_Signal;
-			} else {
-				pdev->ulOutputPwr[band]	= ldev->alc_pwr[UL];
-				pdev->ulOutputPwr[band]	+= pdev->ulUpcGain[band];
-				pdev->ulOutputPwr[band]	+= pdev->sys_ul_upc_gain_offset[band];
-				pdev->ulOutputPwr[band] -= pdev->sys_dl_dsp_ilc_attn[band];
-				pdev->ulOutputPwr[band]	+= pdev->AdjAtt[UL][band];		// other signal Atten
-			}
+			ldev = getLteDev(band,SB0);
+			pdev->bandAlive[band] = isLteBandAlive(ldev);
+			if( pdev->Bandwidth[band][sb][mnoId]== BAND_Off)
+				pdev->bandAlive[band] = 0;
 
-			paprsts[band] = ldev->papr[DL]/100 - 13;	///100RB 13ÀÌ ±âÁØ 
-			if(paprsts[band] <= 0 )
-				paprsts[band] = 0;
-			
-			if(paprsts[band] >= 7 )
-				paprsts[band] = 7;
+			/* 800M MaxGain 60dB, 1.7Ghz/2.1Ghz Max Gain 70dB
+			*/
+			if(pdev->bandAlive[band]) {
+				if(band == B700M) {
+					pdev->dlGain[band][sb][mnoId] 	= MAX_GAIN_60dB;			
+					pdev->ulGain[band][sb][mnoId] 	= MAX_GAIN_60dB;			
+				} else {
+					pdev->dlGain[band][sb][mnoId]	= MAX_GAIN_70dB;		
+					pdev->ulGain[band][sb][mnoId]	= MAX_GAIN_70dB;			
+				}			
 
-			pdev->papriso[band] = paprsts[band];		///Isolation Offset
-//			pdev->papriso[band] = (dlpaprMax[band]-13);		///Isolation Offset
-
-	
-			pdev->papr_sts[band] = ldev->papr[DL];		///Isolation value		
-			pdev->ulpapr_sts[band] = ldev->papr[UL];	///Isolation value
-//			if(band == B1900M)printf("0 dlpaprMax[%d][%d][%d] \n\r ",band,(dlpaprMax[2]-13),paprsts[band]);
-
-			if(pdev->AmpoffReason[band] == _Off)ldev->iso[DL] = -4000;
-//			if(band == 2)
-//				printf("iso[%d][%d]>[%d]\n",band,ldev->iso[DL],pdev->ISO[DL][band]);
-
-
-			/* Down Link Gain */
-			if(pdev->AmpOnoff[band] == _On) {
-				/*	Get the system DL/UL Gain
+				/*	Get the system DL input signal level
+					pdev->sys_dl_input_pwr[band] (average Power)  => Used SNMP, GUI Display
 				*/
-				pdev->dlGain[band]  -= MAX(pdev->sys_dl_sys_att1[band], pdev->sys_dl_Alc_Att[band]);
-				pdev->dlGain[band]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
-				
-				pdev->ulGain[band]  -= MAX(pdev->sys_ul_sys_att1[band], pdev->sys_ul_Alc_Att[band]);
-				pdev->ulGain[band]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
 
-				if(band == B700M) {
-					if( pdev->dlGain[band] <= 3000)
-						pdev->dlGain[band]  = 3000;	// Min Gain
-					
-					if( pdev->ulGain[band] <= 3000)
-						pdev->ulGain[band]  = 3000;	// Min Gain
+
+				
+				pdev->dlInputPwr[band][sb][mnoId]	= ldev->lms_pwr[DL];
+				pdev->dlInputPwr[band][sb][mnoId]	-= pdev->dlDncGain[band];
+				pdev->dlInputPwr[band][sb][mnoId]	-= pdev->sys_dl_dnc_gain_offset[band];
+				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->sys_dl_dsp_alc_attn[band];
+				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->sys_dl_Alc_Att[band];
+				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->sys_dl_sys_att1[band];
+				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->AdjAtt[DL][band];		// other signal Atten
+				if( pdev->dlInputPwr[band][sb][mnoId] <= -8500)
+				      pdev->dlInputPwr[band][sb][mnoId] = -8500;
+
+				/*	Get the DL system Output signal level
+					pdev->sys_dl_output_pwr[band] (average Power) : Monitoring purposes
+				*/
+				if(pdev->AmpOnoff[band] == _Off)
+				{
+					pdev->dlOutputPwr[band][sb][mnoId] = N0_Signal;	// N0_Signal
 				} else {
-
-					if( pdev->dlGain[band] <= 4000)
-						pdev->dlGain[band]  = 4000;	// Min Gain
+					pdev->dlOutputPwr[band][sb][mnoId]  = ldev->alc_pwr[DL];
+					pdev->dlOutputPwr[band][sb][mnoId]  += pdev->dlUpcGain[band];
+					pdev->dlOutputPwr[band][sb][mnoId]  += pdev->sys_dl_upc_gain_offset[band];
+					pdev->dlOutputPwr[band][sb][mnoId]  -= pdev->sys_dl_dsp_ilc_attn[band];	
 					
-					if( pdev->ulGain[band] <= 4000)
-						pdev->ulGain[band]  = 4000;	// Min Gain
+					pdev->dlOutputPwr[band][sb][mnoId]	+= pdev->AdjAtt[DL][band];		// other signal Atten
 				}
-
-				/* display Only */
-				pdev->ISO[DL][band] = ldev->iso[DL];
-#if 0
-				if((ldev->papr[DL] < 1700)&&(ldev->lms_pwr[DL] > -6500))
-				{
-					pdev->ISO[UL][band] = ldev->iso[DL];
-				}
-//				else 
-//					pdev->ISO[UL][band] = -4000;
-
-#endif
-//				if( pdev->IsoLimit[band] > pdev->ISO[DL][band]) CurrIso = 0;
-//				else CurrIso = pdev->ISO[DL][band] - pdev->IsoLimit[band];
+									
+				/*	Get the system UL input signal level
+					pdev->sys_ul_input_pk_pwr[band] (peak Power) : Monitoring purposes
+				*/		
+	//				ldev->alc_setp[i]
+	///				ldev->alc_gain[i]
+				dsp_alc_attn = 1204 - ldev->alc_gain[UL];
+	//			if(band == B700M)printf("0 dsp_alc_attn[%d][%d][%d] \n\r ",band,ldev->alc_gain[UL],dsp_alc_attn);
 
 				
-#if 1
-				pdev->Isolation[band] = pdev->dlGain[band];
-				pdev->Isolation[band] -= ldev->iso[DL];
-//				pdev->Isolation[band] -= pdev->ISO[UL][band];
-#endif
-
-#if 0
-				if(band == B700M) {
-					pdev->Isolation[band] = pdev->dlGain[band];
-					pdev->Isolation[band] += 4000 - CurrIso;
-				}
-				else
-				{
-					pdev->Isolation[band] = pdev->dlGain[band];
-					pdev->Isolation[band] += 4000 - CurrIso;
-				}
-
-#endif
-				if(pdev->papriso[band] > 2)	// PARR�� 15dB���� ũ��, 
-					pdev->Isolation[band] += pdev->papriso[band]*100; ///PAPR 1�� 3dB ����
-			//	if(pdev->papriso[band] > 2)	// PARR�� 15dB���� ũ��, 
-			//		pdev->Isolation[band] -= pdev->papriso[band]*100; ///PAPR 1�� 3dB ����
+				pdev->ulInputPwr[band]	= ldev->lms_pwr[UL];
+				pdev->ulInputPwr[band]	-= pdev->ulDncGain[band];
+				pdev->ulInputPwr[band]	-= pdev->sys_ul_dnc_gain_offset[band];
+				pdev->ulInputPwr[band]	+= pdev->sys_ul_dsp_alc_attn[band];
+				pdev->ulInputPwr[band]	+= pdev->sys_ul_Alc_Att[band];
 				
-				if(band == B700M) {
-					if(pdev->Isolation[band]>= 10000)
-						pdev->Isolation[band]= 10000;
-					
-					if(pdev->Isolation[band]<= 4000)
-						pdev->Isolation[band]= 4000;
-				}
-				else
-				{
-					if(pdev->Isolation[band]>= 11000)
-						pdev->Isolation[band]= 11000;
+	//			pdev->ulInputPwr[band]	+= pdev->sys_ul_sys_att1[band];
+				pdev->ulInputPwr[band]	+= pdev->AdjAtt[UL][band]; 		// other signal Atten
+				pdev->ulInputPwr[band]	+= dsp_alc_attn; 				// other signal Atten
+				if(pdev->sys_ul_Alc_Att[band] != 3000)
+					pdev->ulInputPwr[band]	+= pdev->sys_ul_sys_att1[band];
 
-					if(pdev->Isolation[band]<= 5000)
-						pdev->Isolation[band]= 5000;
+				if( pdev->ulInputPwr[band] <= -8500)pdev->ulInputPwr[band] = -8500;
+
+
+				/*	Get the UL FPGA ALC Block signal level
+					pdev->sys_dl_alc_pwr[band] (average Power) : Monitoring purposes
+				*/
+				if(pdev->AmpOnoff[band] == _Off)
+				{
+					pdev->ulOutputPwr[band][sb][mnoId] = N0_Signal;
+				} else {
+					pdev->ulOutputPwr[band][sb][mnoId]	= ldev->alc_pwr[UL];
+					pdev->ulOutputPwr[band][sb][mnoId]	+= pdev->ulUpcGain[band];
+					pdev->ulOutputPwr[band][sb][mnoId]	+= pdev->sys_ul_upc_gain_offset[band];
+					pdev->ulOutputPwr[band][sb][mnoId] -= pdev->sys_dl_dsp_ilc_attn[band];
+					pdev->ulOutputPwr[band][sb][mnoId]	+= pdev->AdjAtt[UL][band];		// other signal Atten
 				}
+
+				paprsts[band] = ldev->papr[DL]/100 - 13;	///100RB 13ÀÌ ±âÁØ 
+				if(paprsts[band] <= 0 )
+					paprsts[band] = 0;
+				
+				if(paprsts[band] >= 7 )
+					paprsts[band] = 7;
+
+				pdev->papriso[band] = paprsts[band];		///Isolation Offset
+	//			pdev->papriso[band] = (dlpaprMax[band]-13);		///Isolation Offset
+
+		
+				pdev->papr_sts[band] = ldev->papr[DL];		///Isolation value		
+				pdev->ulpapr_sts[band] = ldev->papr[UL];	///Isolation value
+	//			if(band == B1900M)printf("0 dlpaprMax[%d][%d][%d] \n\r ",band,(dlpaprMax[2]-13),paprsts[band]);
+
+				if(pdev->AmpoffReason[band] == _Off)ldev->iso[DL] = -4000;
+	//			if(band == 2)
+	//				printf("iso[%d][%d]>[%d]\n",band,ldev->iso[DL],pdev->ISO[DL][band]);
+
+
+				/* Down Link Gain */
+				if(pdev->AmpOnoff[band] == _On) {
+					/*	Get the system DL/UL Gain
+					*/
+					pdev->dlGain[band][sb][mnoId]  -= MAX(pdev->sys_dl_sys_att1[band], pdev->sys_dl_Alc_Att[band]);
+					pdev->dlGain[band][sb][mnoId]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
+					
+					pdev->ulGain[band][sb][mnoId]  -= MAX(pdev->sys_ul_sys_att1[band], pdev->sys_ul_Alc_Att[band]);
+					pdev->ulGain[band][sb][mnoId]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
+
+					if(band == B700M) {
+						if( pdev->dlGain[band][sb][mnoId] <= 3000)
+							pdev->dlGain[band][sb][mnoId]  = 3000;	// Min Gain
+						
+						if( pdev->ulGain[band][sb][mnoId] <= 3000)
+							pdev->ulGain[band][sb][mnoId]  = 3000;	// Min Gain
+					} else {
+
+						if( pdev->dlGain[band][sb][mnoId] <= 4000)
+							pdev->dlGain[band][sb][mnoId] = 4000;	// Min Gain
+						
+						if( pdev->ulGain[band][sb][mnoId] <= 4000)
+							pdev->ulGain[band][sb][mnoId]  = 4000;	// Min Gain
+					}
+
+					/* display Only */
+					pdev->ISO[DL][band] = ldev->iso[DL];
+	#if 0
+					if((ldev->papr[DL] < 1700)&&(ldev->lms_pwr[DL] > -6500))
+					{
+						pdev->ISO[UL][band] = ldev->iso[DL];
+					}
+	//				else 
+	//					pdev->ISO[UL][band] = -4000;
+
+	#endif
+	//				if( pdev->IsoLimit[band] > pdev->ISO[DL][band]) CurrIso = 0;
+	//				else CurrIso = pdev->ISO[DL][band] - pdev->IsoLimit[band];
+
+					
+	#if 1
+					pdev->Isolation[band] = pdev->dlGain[band][sb][mnoId];
+					pdev->Isolation[band] -= ldev->iso[DL];
+	//				pdev->Isolation[band] -= pdev->ISO[UL][band];
+	#endif
+
+	#if 0
+					if(band == B700M) {
+						pdev->Isolation[band] = pdev->dlGain[band];
+						pdev->Isolation[band] += 4000 - CurrIso;
+					}
+					else
+					{
+						pdev->Isolation[band] = pdev->dlGain[band];
+						pdev->Isolation[band] += 4000 - CurrIso;
+					}
+
+	#endif
+					if(pdev->papriso[band] > 2)	// PARR�� 15dB���� ũ��, 
+						pdev->Isolation[band] += pdev->papriso[band]*100; ///PAPR 1�� 3dB ����
+				//	if(pdev->papriso[band] > 2)	// PARR�� 15dB���� ũ��, 
+				//		pdev->Isolation[band] -= pdev->papriso[band]*100; ///PAPR 1�� 3dB ����
+					
+					if(band == B700M) {
+						if(pdev->Isolation[band]>= 10000)
+							pdev->Isolation[band]= 10000;
+						
+						if(pdev->Isolation[band]<= 4000)
+							pdev->Isolation[band]= 4000;
+					}
+					else
+					{
+						if(pdev->Isolation[band]>= 11000)
+							pdev->Isolation[band]= 11000;
+
+						if(pdev->Isolation[band]<= 5000)
+							pdev->Isolation[band]= 5000;
+					}
+
+				}
+				else {
+					if(band == B700M) {
+						pdev->dlGain[band][sb][mnoId]  = 3000;	// Min Gain
+						pdev->ulGain[band][sb][mnoId]  = 3000;	// Min Gain
+					} else {
+						pdev->dlGain[band][sb][mnoId]  = 4000;	// Min Gain
+						pdev->ulGain[band][sb][mnoId]  = 4000;	// Min Gain
+					}
+				}
+
+				pdev->DdcPwr[DL][band]			= ldev->ddc_pwr[DL]; //Web UI  Display purpose, transferred to shared memory.
+				pdev->DdcPwr[UL][band]			= ldev->ddc_pwr[UL]; //Web UI  Display purpose, transferred to shared memory.
+
+				pdev->LmsPwr[DL][band]			= ldev->lms_pwr[DL]; //Web UI  Display purpose, transferred to shared memory.
+				pdev->LmsPwr[UL][band]			= ldev->lms_pwr[UL]; //Web UI  Display purpose, transferred to shared memory.
+
+				pdev->sys_dl_alc_pwr[band]		= ldev->alc_pwr[DL]; //Web UI  Display purpose, transferred to shared memory.
+				pdev->sys_ul_alc_pwr[band]		= ldev->alc_pwr[UL]; //Web UI  Display purpose, transferred to shared memory.
+
+				pdev->sys_dl_alc_pk_pwr[band]	= ldev->att_pk[DL];  //Web UI  Display purpose, transferred to shared memory.
+
+				pdev->sys_dl_dsp_alc_gain[band]	= ldev->alc_gain[DL]; //Web UI  Display purpose, transferred to shared memory.
+				pdev->sys_ul_dsp_alc_gain[band]	= ldev->alc_gain[UL]; //Web UI  Display purpose, transferred to shared memory.
+
+				//if(band == 0)
+				//	printf("sys_ul_dsp_alc_gain[%d]\n",pdev->sys_ul_dsp_alc_gain[band]);
+				pdev->AlcSetp[DL][band] 		= ldev->alc_setp[DL]; //Web UI	Display purpose, transferred to shared memory.
+				pdev->AlcSetp[UL][band] 		= ldev->alc_setp[UL]; //Web UI	Display purpose, transferred to shared memory.
+
+				pdev->AdjPwr[DL][band] 		= ldev->AdjPwr[DL]; 
+				pdev->AdjPwr[UL][band] 		= ldev->AdjPwr[UL]; 
 
 			}
-			else {
-				if(band == B700M) {
-					pdev->dlGain[band]  = 3000;	// Min Gain
-					pdev->ulGain[band]  = 3000;	// Min Gain
-				} else {
-					pdev->dlGain[band]  = 4000;	// Min Gain
-					pdev->ulGain[band]  = 4000;	// Min Gain
-				}
-			}
-
-			pdev->DdcPwr[DL][band]			= ldev->ddc_pwr[DL]; //Web UI  Display purpose, transferred to shared memory.
-			pdev->DdcPwr[UL][band]			= ldev->ddc_pwr[UL]; //Web UI  Display purpose, transferred to shared memory.
-
-			pdev->LmsPwr[DL][band]			= ldev->lms_pwr[DL]; //Web UI  Display purpose, transferred to shared memory.
-			pdev->LmsPwr[UL][band]			= ldev->lms_pwr[UL]; //Web UI  Display purpose, transferred to shared memory.
-
-			pdev->sys_dl_alc_pwr[band]		= ldev->alc_pwr[DL]; //Web UI  Display purpose, transferred to shared memory.
-			pdev->sys_ul_alc_pwr[band]		= ldev->alc_pwr[UL]; //Web UI  Display purpose, transferred to shared memory.
-
-			pdev->sys_dl_alc_pk_pwr[band]	= ldev->att_pk[DL];  //Web UI  Display purpose, transferred to shared memory.
-
-			pdev->sys_dl_dsp_alc_gain[band]	= ldev->alc_gain[DL]; //Web UI  Display purpose, transferred to shared memory.
-			pdev->sys_ul_dsp_alc_gain[band]	= ldev->alc_gain[UL]; //Web UI  Display purpose, transferred to shared memory.
-
-			//if(band == 0)
-			//	printf("sys_ul_dsp_alc_gain[%d]\n",pdev->sys_ul_dsp_alc_gain[band]);
-			pdev->AlcSetp[DL][band] 		= ldev->alc_setp[DL]; //Web UI	Display purpose, transferred to shared memory.
-			pdev->AlcSetp[UL][band] 		= ldev->alc_setp[UL]; //Web UI	Display purpose, transferred to shared memory.
-
-			pdev->AdjPwr[DL][band] 		= ldev->AdjPwr[DL]; 
-			pdev->AdjPwr[UL][band] 		= ldev->AdjPwr[UL]; 
-
+		}
 		}
 	}
 
@@ -1476,77 +1487,84 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 	}
 
 
-	// prpt->Bandwdith[] , �� ������ �߰�⿡ ���� ����Ǿ� �ִ� ���� filter Bandwidth ��
+	// prpt->Bandwidth[] , �� ������ �߰�⿡ ���� ����Ǿ� �ִ� ���� filter Bandwidth ��
 	//
-	if(prpt->AutoFilterOnOff[B700M] == 1)
+	for (uint8_t sb = 0; sb < MAX_SB; sb++)
 	{
-//		printf("1 AutoFilterOnOff B700M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B700M],prpt->Bandwdith[B700M],prpt->MainRB[B700M],CurrMainRB[B700M],OneDayMax,BwCnt[B700M]);
-
-		// Decoding Bandwidth�� ���� ����� Bandwidth ���� Ŭ ���, �ٷ� ���� ����
-		if( prpt->Bandwdith[B700M] < CurrMainRB[B700M] )
+		for (MNO_TYPE mnoId = MNO0; mnoId < MAX_MNO; mnoId++)
 		{
-#if 1
-			if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
-			if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
-
-#endif
-			prpt->Bandwdith[B700M]  = CurrMainRB[B700M] ;
-			rpt_Ctrl(prpt);
-			saveRepeaterInfo(prpt);
-			BwCnt[B700M] = 0;
-		}
-		// Decoding �� �Ǿ���, ���� �����Ǿ� �ִ� Filter ����, ���� Bandwidth�� �ν��� �ȴٸ�,
-		// Decoding �� Bandwidth�� �Ϸ� ���� ������ �ȴٸ�, �׶� ����.
-		else if((prpt->Bandwdith[B700M] > CurrMainRB[B700M])&&(CurrMainRB[B700M] != 0))
-		{
-
-			BwCnt[B700M] +=1;
-			if(BwCnt[B700M]  >= OneDayMax) 
+			if(prpt->AutoFilterOnOff[B700M] == 1)
 			{
-#if 0
-				if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
-				if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
-#endif
-
-				prpt->Bandwdith[B700M]  = CurrMainRB[B700M] ;
-
-				rpt_Ctrl(prpt);
-				saveRepeaterInfo(prpt);
-			}
-		}
-		else
-		{
-			BwCnt[B700M] = 0;
-		}
-	}
-
-	if(prpt->AutoFilterOnOff[B1900M] == 1)
-	{
-//		printf("1 AutoFilterOnOff B1900M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B1900M],prpt->Bandwdith[B1900M],prpt->MainRB[B1900M],CurrMainRB[B1900M],OneDayMax,BwCnt[B1900M]);
-
-		if( prpt->Bandwdith[B1900M] < CurrMainRB[B1900M] )
-		{
-			prpt->Bandwdith[B1900M]  = CurrMainRB[B1900M] ;
-			rpt_Ctrl(prpt);
-			saveRepeaterInfo(prpt);
 			
-			BwCnt[B1900M] = 0;
-		}
-		else if((prpt->Bandwdith[B1900M] > CurrMainRB[B1900M])&&(CurrMainRB[B1900M] != 0))
-		{
+		//		printf("1 AutoFilterOnOff B700M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B700M],prpt->Bandwidth[B700M],prpt->MainRB[B700M],CurrMainRB[B700M],OneDayMax,BwCnt[B700M]);
 
-			BwCnt[B1900M] +=1;
-			if(BwCnt[B1900M]  >= OneDayMax) 
-			{
-				prpt->Bandwdith[B1900M]  = CurrMainRB[B1900M] ;
+				// Decoding Bandwidth�� ���� ����� Bandwidth ���� Ŭ ���, �ٷ� ���� ����
+				if( prpt->Bandwidth[B700M][sb][mnoId] < CurrMainRB[B700M] )
+				{
+		#if 1
+					if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
+					if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
 
-				rpt_Ctrl(prpt);
-				saveRepeaterInfo(prpt);
+		#endif
+					prpt->Bandwidth[B700M][sb][mnoId]  = CurrMainRB[B700M] ;
+					rpt_Ctrl(prpt);
+					saveRepeaterInfo(prpt);
+					BwCnt[B700M] = 0;
+				}
+				// Decoding �� �Ǿ���, ���� �����Ǿ� �ִ� Filter ����, ���� Bandwidth�� �ν��� �ȴٸ�,
+				// Decoding �� Bandwidth�� �Ϸ� ���� ������ �ȴٸ�, �׶� ����.
+				else if((prpt->Bandwidth[B700M][sb][mnoId] > CurrMainRB[B700M])&&(CurrMainRB[B700M] != 0))
+				{
+
+					BwCnt[B700M] +=1;
+					if(BwCnt[B700M]  >= OneDayMax) 
+					{
+		#if 0
+						if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
+						if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
+		#endif
+
+						prpt->Bandwidth[B700M][sb][mnoId]  = CurrMainRB[B700M] ;
+
+						rpt_Ctrl(prpt);
+						saveRepeaterInfo(prpt);
+					}
+				}
+				else
+				{
+					BwCnt[B700M] = 0;
+				}
 			}
-		}
-		else
-		{
-			BwCnt[B1900M] = 0;
+
+			if(prpt->AutoFilterOnOff[B1900M] == 1)
+			{
+		//		printf("1 AutoFilterOnOff B1900M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B1900M],prpt->Bandwidth[B1900M],prpt->MainRB[B1900M],CurrMainRB[B1900M],OneDayMax,BwCnt[B1900M]);
+
+				if( prpt->Bandwidth[B1900M][sb][mnoId] < CurrMainRB[B1900M] )
+				{
+					prpt->Bandwidth[B1900M][sb][mnoId]  = CurrMainRB[B1900M] ;
+					rpt_Ctrl(prpt);
+					saveRepeaterInfo(prpt);
+					
+					BwCnt[B1900M] = 0;
+				}
+				else if((prpt->Bandwidth[B1900M][sb][mnoId] > CurrMainRB[B1900M])&&(CurrMainRB[B1900M] != 0))
+				{
+
+					BwCnt[B1900M] +=1;
+					if(BwCnt[B1900M]  >= OneDayMax) 
+					{
+						prpt->Bandwidth[B1900M][sb][mnoId]  = CurrMainRB[B1900M] ;
+
+						rpt_Ctrl(prpt);
+						saveRepeaterInfo(prpt);
+					}
+				}
+				else
+				{
+					BwCnt[B1900M] = 0;
+				}
+			}
 		}
 	}
 }

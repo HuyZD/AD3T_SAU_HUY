@@ -17,16 +17,7 @@
 
 #define UART_REGR_SEL			0x28       // PSA ATT_ONOFF register
 
-typedef enum
-{
-	MNO_UNDEFINED = -1,
-	MNO_0 = 0,
-	MNO_1 = 1,
-	MNO_2 = 2,
-	MAX_MNO = 3
-} MNO_ID;
-
-typedef enum
+	typedef enum
 {
 	BAND_UNDEFINED = -1,
 	BAND_700_12 = 0,    // UL Center frequency 707,5 Mhz
@@ -45,7 +36,7 @@ static char *bandType[BAND_MAX] = {"700-12M", "700-13M", "800M", "1.7G", "2.1G"}
 	onoff : true = enable ATT
 	        false = disable ATT
 */
-static void pamOnOff(MNO_ID mno, BAND_ID band, bool onoff)
+static void pamOnOff(MNO_TYPE mno, BAND_ID band, bool onoff)
 {
 	struct psa_struct 	*ppsa;
 	uint16_t 			data_val;
@@ -91,7 +82,7 @@ Pam(int argc, char *argv[])
 {
     char 		*arg1;
     int 		opt;	
-	MNO_ID		mno = MNO_UNDEFINED;
+	MNO_TYPE	mno = MNO_UNDEFINED;
 	BAND_ID     band = BAND_UNDEFINED;
 	int         att;
 	bool        onoff;
@@ -111,7 +102,7 @@ Pam(int argc, char *argv[])
     while ((opt=getopt(argc,argv,"m:b:")) != -1) {
         switch (opt) {
             case 'm':					/* MNO */
-				mno =  (MNO_ID) atoi(optarg); //(MNO_ID)strtoul(optarg,0,0);
+				mno =  (MNO_TYPE) atoi(optarg); //(MNO_TYPE)strtoul(optarg,0,0);
                 break;
 
             case 'b':					/* Band  	*/

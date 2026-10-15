@@ -323,6 +323,7 @@ void PLL_Control(struct repeater_struct *pdev)
 {
 	u32 				pll_val1;			//
 
+
 //	pll_val1 = 784100+ pdev->pllOffset[B80]*50;
 //	Pll4153_Output(pll_val1,RefFreq_153M, FreqStep_50K, __ICP5_1K_2_50_1mA,__RFRVAL_12,0);
 //	pdev->pll_val1 = 1545300+ pdev->band_Offset_1700M*50;
@@ -340,13 +341,21 @@ void PLL_Control(struct repeater_struct *pdev)
 	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
 #endif	
 #if 1
-	pll_val1 = pdev->CenterFrequency[B700M];	///800M
-	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
 
-	pll_val1 = pdev->CenterFrequency[B800M]; ///800M
-	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	pll_val1 = pdev->CenterFrequency[B1900M]; ///800M
-	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+	// TBD: check correct PLL index of sb + mnoID
+	for (uint8_t sb = 0; sb < MAX_SB; sb++) 
+	{
+		for (MNO_TYPE mnoId = MNO0; mnoId < MAX_MNO; mnoId++)
+        {
+			pll_val1 = pdev->CenterFrequency[B700M][sb][mnoId];	///800M
+			Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+
+			pll_val1 = pdev->CenterFrequency[B800M][sb][mnoId]; ///800M
+			Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+			pll_val1 = pdev->CenterFrequency[B1900M][sb][mnoId]; ///800M
+			Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+		}
+	}
 #endif	
 
 }

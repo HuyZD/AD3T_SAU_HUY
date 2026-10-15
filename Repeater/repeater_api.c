@@ -191,7 +191,7 @@ int loadRepeaterInfo(struct repeater_struct *pdev)
 // 		pdev->LowIsolationLevel[i]			= pinfo.LowIsolationLevel[i];
 // 		pdev->IsolationSDLevel[i]			= pinfo.IsolationSDLevel[i];
 // 		pdev->AutoFilterOnOff[i]			= pinfo.AutoFilterOnOff[i];
-// 		pdev->Bandwdith[i]					= pinfo.Bandwdith[i];
+// 		pdev->Bandwidth[i]					= pinfo.Bandwidth[i];
 // //		pdev->EARFCN[i]						= pinfo.EARFCN[i];
 // 		pdev->ShutdownOnOff[i]				= pinfo.ShutdownOnOff[i];
 // 		pdev->CenterFrequency[i]			= pinfo.CenterFrequency[i];
@@ -434,7 +434,7 @@ void saveRepeaterInfo(struct repeater_struct *pdev)
 // 		pinfo.LowIsolationLevel[i]		= pdev->LowIsolationLevel[i];
 // 		pinfo.IsolationSDLevel[i]		= pdev->IsolationSDLevel[i];
 // 		pinfo.AutoFilterOnOff[i]		= pdev->AutoFilterOnOff[i];
-// 		pinfo.Bandwdith[i]				= pdev->Bandwdith[i];
+// 		pinfo.Bandwidth[i]				= pdev->Bandwidth[i];
 // //		pinfo.EARFCN[i]					= pdev->EARFCN[i];
 // 		pinfo.ShutdownOnOff[i]			= pdev->ShutdownOnOff[i];
 // 		pinfo.CenterFrequency[i]		= pdev->CenterFrequency[i];
@@ -633,9 +633,9 @@ void saveRepeaterInfoDef(void)
 // 	pdev->LinkBalancedOnOff[0] = _On;
 // 	pdev->LinkBalancedOnOff[1] = _On;
 // 	pdev->LinkBalancedOnOff[2] = _On;
-// 	pdev->Bandwdith[0] = 2;
-// 	pdev->Bandwdith[1] = 3;
-// 	pdev->Bandwdith[2] = 3;	
+// 	pdev->Bandwidth[0] = 2;
+// 	pdev->Bandwidth[1] = 3;
+// 	pdev->Bandwidth[2] = 3;	
 
 // 	pdev->ext1_alarm_type = 0;
 // 	pdev->ext2_alarm_type = 0;
@@ -672,9 +672,9 @@ void saveRepeaterInfoDef(void)
 // 	pdev->powerOffAlarmMask 	= _On;
 // 	pdev->psuAlarmMask			= _On;
 
-// 	pdev->Bandwdith[0] = BAND_15M;
-// 	pdev->Bandwdith[1] = BAND_20M;
-// 	pdev->Bandwdith[2] = BAND_20M; 
+// 	pdev->Bandwidth[0] = BAND_15M;
+// 	pdev->Bandwidth[1] = BAND_20M;
+// 	pdev->Bandwidth[2] = BAND_20M; 
 
 
 // 	pdev->CenterFrequency[B700M] = 867500;
@@ -789,9 +789,9 @@ void DefaultBackup(struct repeater_struct *pdev)
 // 	pdev->LinkBalancedOnOff[0] = _Off;
 // 	pdev->LinkBalancedOnOff[1] = _Off;
 // 	pdev->LinkBalancedOnOff[2] = _Off;
-// 	pdev->Bandwdith[0] = BAND_15M;
-// 	pdev->Bandwdith[1] = BAND_20M;
-// 	pdev->Bandwdith[2] = BAND_20M; 
+// 	pdev->Bandwidth[0] = BAND_15M;
+// 	pdev->Bandwidth[1] = BAND_20M;
+// 	pdev->Bandwidth[2] = BAND_20M; 
 
 
 // 	pdev->CenterFrequency[B700M] = 867500;
@@ -1081,13 +1081,13 @@ extern void PLL_Control_Test(struct repeater_struct *pdev,int CurrBand,u32 CurrF
 
 void rpt_Ctrl(struct repeater_struct *pdev)
 {
-	static s8 CurrAmpOnoff[MAX_BAND] = {0xff,0xff,0xff};
-	static s8 CurrBandwdith[MAX_BAND] = {0xff,0xff,0xff};
+	static s8 CurrAmpOnoff[MAX_BAND] = {0xff,0xff,0xff, 0xff};
+	static s8 CurrBandwdith[MAX_BAND][MAX_MNO] = {0xff,0xff,0xff, 0xff};
 	static s32 CurrCenterFrequency[MAX_BAND]= {0,};
-	static s8 CurrdlLnaOnoff[MAX_BAND] = {1,1,1};
-	static s8 CurrulLnaOnoff[MAX_BAND] = {1,1,1};
-	static s8 CurrAmpReset[MAX_BAND] = {0,0,0};
-	static s8 BW_Flag[MAX_BAND] = {0xff,0xff,0xff};
+	static s8 CurrAmpReset[MAX_BAND] = {0,0,0, 0};
+	static s8 BW_Flag[MAX_BAND][MAX_SB][MAX_MNO]= {0xff,};
+	static uint8_t mnoId;
+	static uint8_t sb;
 
 //	printf("0 rpt_Ctrl[%d]\n\r",reset_flag);
 	if(reset_flag) {
@@ -1241,167 +1241,197 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 		}		
 	}
 #if 1	
-	if(pdev->Bandwdith[B700M] != CurrBandwdith[B700M])
-	{
-		CurrBandwdith[B700M] = pdev->Bandwdith[B700M];
 
-		if(pdev->Bandwdith[B700M] == BAND_20M)
-			pdev->Bandwdith[B700M] = BAND_15M;
+	for (sb = 0; sb < MAX_SB; sb++)	{
+		for (mnoId = 0; mnoId < MAX_MNO; mnoId++) {
+			if(pdev->Bandwidth[B700M][sb][mnoId] != CurrBandwdith[B700M][mnoId])
+			{
+				CurrBandwdith[B700M][mnoId] = pdev->Bandwidth[B700M][sb][mnoId];
+
+				if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_20M)
+					pdev->Bandwidth[B700M][sb][mnoId] = BAND_15M;
+				
+				BW_Flag[B700M][sb][mnoId] = 1;
+				
+				if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_5M)
+				{
+					pdev->EARFCN[B700M] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+				}
+				else if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_10M) 
+					pdev->EARFCN[B700M] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+				}
+				else if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_15M) 
+				{
+					pdev->EARFCN[B700M] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+				}
+				else if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_20M) 
+				{
+					pdev->EARFCN[B700M] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+				}	
+			}
+			
+			if(pdev->Bandwidth[B800M][sb][mnoId] != CurrBandwdith[B800M][mnoId])
+			{
+				CurrBandwdith[B800M][mnoId] = pdev->Bandwidth[B800M][sb][mnoId];
+				BW_Flag[B800M][sb][mnoId] = 1;
+				
+				if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_5M)
+				{
+					pdev->EARFCN[B800M] = 0; // tbd
+					pdev->CenterFrequency[B800M][sb][mnoId] = 0;	 // tbd		
+				}
+				else if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_10M) 
+				{
+					pdev->EARFCN[B800M] = 0;
+					pdev->CenterFrequency[B800M][sb][mnoId] = 0;			
+				}
+				else if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_15M) 
+				{
+					pdev->EARFCN[B800M] = 0;
+					pdev->CenterFrequency[B800M][sb][mnoId] = 0;			
+				}
+				else if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_20M) 
+				{
+					pdev->EARFCN[B800M] = 0;
+					pdev->CenterFrequency[B800M][sb][mnoId] = 0;
+				}	
+			}	
+
+			if(pdev->Bandwidth[B1900M][sb][mnoId] != CurrBandwdith[B1900M][mnoId])
+			{
+				CurrBandwdith[B1900M][mnoId] = pdev->Bandwidth[B1900M][sb][mnoId];
+				BW_Flag[B1900M][sb][mnoId] = 1;
+				if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_5M)
+				{
+					pdev->EARFCN[B1900M] = 0;
+					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+				}
+				else if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_10M) 
+				{
+					pdev->EARFCN[B1900M] = 0;
+					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+				}
+				else if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_15M) 
+				{
+					pdev->EARFCN[B1900M] = 0;
+					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+				}
+				else if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_20M) 
+				{
+					pdev->EARFCN[B1900M] = 0;
+					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+				}
+			}
+
+			if(pdev->Bandwidth[B2100M][sb][mnoId] != CurrBandwdith[B2100M][mnoId])
+			{
+				CurrBandwdith[B2100M][mnoId] = pdev->Bandwidth[B2100M][sb][mnoId];
+				BW_Flag[B2100M][sb][mnoId] = 1;
+				if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_5M)
+				{
+					pdev->EARFCN[B2100M] = 25;
+					pdev->CenterFrequency[B2100M][sb][mnoId] = 2112500;
+				}
+				else if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_10M) 
+				{
+					pdev->EARFCN[B2100M] = 150;
+					pdev->CenterFrequency[B2100M][sb][mnoId] = 2125000;
+				}
+				else if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_15M) 
+				{
+					pdev->EARFCN[B2100M] = 125;
+					pdev->CenterFrequency[B2100M][sb][mnoId] = 2122500;
+				}
+				else if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_20M) 
+				{
+					pdev->EARFCN[B2100M] = 100;
+					pdev->CenterFrequency[B2100M][sb][mnoId] = 2120000;
+				}
+			}
 		
-		BW_Flag[B700M] = 1;
+
+			if(pdev->CenterFrequency[B700M][sb][mnoId] != CurrCenterFrequency[B700M])
+			{
+				CurrCenterFrequency[B700M] = pdev->CenterFrequency[B700M][sb][mnoId];
+				BW_Flag[B700M][sb][mnoId] = 1;
+			}
+
+			if(pdev->CenterFrequency[B800M][sb][mnoId] != CurrCenterFrequency[B800M])
+			{
+				CurrCenterFrequency[B800M] = pdev->CenterFrequency[B800M][sb][mnoId];
+				BW_Flag[B800M][sb][mnoId] = 1;
+			}
+			
+			if(pdev->CenterFrequency[B1900M][sb][mnoId] != CurrCenterFrequency[B1900M])
+			{
+				CurrCenterFrequency[B1900M] = pdev->CenterFrequency[B1900M][sb][mnoId];
+				BW_Flag[B1900M][sb][mnoId] = 1;
+			}
 		
-		if(pdev->Bandwdith[B700M] == BAND_5M)
-		{
-			pdev->EARFCN[B700M] = 5925;
-			pdev->CenterFrequency[B700M] = 867500;
-		}
-		else if(pdev->Bandwdith[B700M] == BAND_10M) 
-		{
-			pdev->EARFCN[B700M] = 5900;
-			pdev->CenterFrequency[B700M] = 865000;
-		}
-		else if(pdev->Bandwdith[B700M] == BAND_15M) 
-		{
-			pdev->EARFCN[B700M] = 5925;
-			pdev->CenterFrequency[B700M] = 867500;
-		}
-		else if(pdev->Bandwdith[B700M] == BAND_20M) 
-		{
-			pdev->EARFCN[B700M] = 5925;
-			pdev->CenterFrequency[B700M] = 867500;
-		}	
-	}
+			///860 ~ 875
+			///2100 ~ 2130
+			///1805 ~ 1825
+			if(BW_Flag[B700M][sb][mnoId] == 1)
+			{
+				BW_Flag[B700M][sb][mnoId] = 0;
 
+		//		if(pdev->Bandwidth[B700M] != BAND_Off)
+		//		if( pdev->CenterFrequency[B700M] >= 860000) 
+				{
+					struct lte_struct 	*ldev;
+					ldev = getLteDev(B700M,0);
+					// ldev->fco = Freg_to_Fco(B700M)/10;
+		//			setLteFirType(ldev, pdev->Bandwidth[B700M]-1);
+					setLteFaAlloc(ldev, pdev->Bandwidth[B700M][sb][mnoId]);
+					setLteFcoType(ldev, ldev->fco);
 
-	if(pdev->Bandwdith[B800M] != CurrBandwdith[B800M])
-	{
-		CurrBandwdith[B800M] = pdev->Bandwdith[B800M];
-		BW_Flag[B800M] = 1;
-		
-		if(pdev->Bandwdith[B800M] == BAND_5M)
-		{
-			pdev->EARFCN[B800M] = 1300;
-			pdev->CenterFrequency[B800M] = 1815000;			
-		}
-		else if(pdev->Bandwdith[B800M] == BAND_10M) 
-		{
-			pdev->EARFCN[B800M] = 1300;
-			pdev->CenterFrequency[B800M] = 1815000;			
-		}
-		else if(pdev->Bandwdith[B800M] == BAND_15M) 
-		{
-			pdev->EARFCN[B800M] = 1300;
-			pdev->CenterFrequency[B800M] = 1815000;			
-		}
-		else if(pdev->Bandwdith[B800M] == BAND_20M) 
-		{
-			pdev->EARFCN[B800M] = 1300;
-			pdev->CenterFrequency[B800M] = 1815000;
-		}	
-	}
+					printf("Bandwidth B700M[%d][%d][%d]\n",pdev->Bandwidth[B700M][sb][mnoId],pdev->CenterFrequency[B700M],ldev->fco);
+		//			PLL_Control_Test(pdev,B700M,pdev->CenterFrequency[B700M]-(ldev->fco*10) );
+		//			init_pll();
+				}
+			}
+			
+			if(BW_Flag[B800M][sb][mnoId] == 1)
+			{
+				BW_Flag[B800M][sb][mnoId] = 0;
 
-	if(pdev->Bandwdith[B1900M] != CurrBandwdith[B1900M])
-	{
-		CurrBandwdith[B1900M] = pdev->Bandwdith[B1900M];
-		BW_Flag[B1900M] = 1;
-		if(pdev->Bandwdith[B1900M] == BAND_5M)
-		{
-			pdev->EARFCN[B1900M] = 25;
-			pdev->CenterFrequency[B1900M] = 2112500;
-		}
-		else if(pdev->Bandwdith[B1900M] == BAND_10M) 
-		{
-			pdev->EARFCN[B1900M] = 150;
-			pdev->CenterFrequency[B1900M] = 2125000;
-		}
-		else if(pdev->Bandwdith[B1900M] == BAND_15M) 
-		{
-			pdev->EARFCN[B1900M] = 125;
-			pdev->CenterFrequency[B1900M] = 2122500;
-		}
-		else if(pdev->Bandwdith[B1900M] == BAND_20M) 
-		{
-			pdev->EARFCN[B1900M] = 100;
-			pdev->CenterFrequency[B1900M] = 2120000;
-		}
-	}
+		//		if( pdev->CenterFrequency[B800M] >= 1805000) 
+				{
+					struct lte_struct	*ldev;
+					ldev = getLteDev(B800M,0);
+					// ldev->fco = Freg_to_Fco(B800M)/10;
+		//			setLteFirType(ldev, pdev->Bandwidth[B800M]-1);
+					setLteFaAlloc(ldev, pdev->Bandwidth[B800M][sb][mnoId]);
+					setLteFcoType(ldev, ldev->fco);
+					printf("Bandwidth B800M[%d][%d][%d]\n",pdev->Bandwidth[B800M][sb][mnoId],pdev->CenterFrequency[B800M],ldev->fco);
+		//			PLL_Control_Test(pdev,B800M,pdev->CenterFrequency[B800M]-(ldev->fco*10) );
+		//			init_pll();
+				}
+			}
 
-	if(pdev->CenterFrequency[B700M] != CurrCenterFrequency[B700M])
-	{
-		CurrCenterFrequency[B700M] = pdev->CenterFrequency[B700M];
-		BW_Flag[B700M] = 1;
-	}
+			if(BW_Flag[B1900M][sb][mnoId] == 1)
+			{
+				BW_Flag[B1900M][sb][mnoId] = 0;
 
-	if(pdev->CenterFrequency[B800M] != CurrCenterFrequency[B800M])
-	{
-		CurrCenterFrequency[B800M] = pdev->CenterFrequency[B800M];
-		BW_Flag[B800M] = 1;
-	}
+		//		if( pdev->CenterFrequency[B1900M] >= 2110000) 
+				{
+					struct lte_struct	*ldev;
+					ldev = getLteDev(B1900M,0);
+					// ldev->fco = Freg_to_Fco(B1900M)/10;
+		//			setLteFirType(ldev, pdev->Bandwidth[B1900M]-1);
+					setLteFaAlloc(ldev, pdev->Bandwidth[B1900M][sb][mnoId]);
+					setLteFcoType(ldev, ldev->fco);
+					printf("Bandwidth B1900M[%d][%d][%d]\n",pdev->Bandwidth[B1900M][sb][mnoId],pdev->CenterFrequency[B1900M],ldev->fco*10);
+		//			PLL_Control_Test(pdev,B1900M,pdev->CenterFrequency[B1900M]-(ldev->fco*10) );
+		//			init_pll();
+				}
+			}
+		}
 	
-	if(pdev->CenterFrequency[B1900M] != CurrCenterFrequency[B1900M])
-	{
-		CurrCenterFrequency[B1900M] = pdev->CenterFrequency[B1900M];
-		BW_Flag[B1900M] = 1;
-	}
-	
-///860 ~ 875
-///2100 ~ 2130
-///1805 ~ 1825
-	if(BW_Flag[B700M] == 1)
-	{
-		BW_Flag[B700M] = 0;
-
-//		if(pdev->Bandwdith[B700M] != BAND_Off)
-//		if( pdev->CenterFrequency[B700M] >= 860000) 
-		{
-			struct lte_struct 	*ldev;
-			ldev = getLteDev(B700M,0);
-			// ldev->fco = Freg_to_Fco(B700M)/10;
-//			setLteFirType(ldev, pdev->Bandwdith[B700M]-1);
-			setLteFaAlloc(ldev, pdev->Bandwdith[B700M]);
-			setLteFcoType(ldev, ldev->fco);
-
-			printf("Bandwdith B700M[%d][%d][%d]\n",pdev->Bandwdith[B700M],pdev->CenterFrequency[B700M],ldev->fco);
-//			PLL_Control_Test(pdev,B700M,pdev->CenterFrequency[B700M]-(ldev->fco*10) );
-//			init_pll();
-		}
-	}
-	
-	if(BW_Flag[B800M] == 1)
-	{
-		BW_Flag[B800M] = 0;
-
-//		if( pdev->CenterFrequency[B800M] >= 1805000) 
-		{
-			struct lte_struct	*ldev;
-			ldev = getLteDev(B800M,0);
-			// ldev->fco = Freg_to_Fco(B800M)/10;
-//			setLteFirType(ldev, pdev->Bandwdith[B800M]-1);
-			setLteFaAlloc(ldev, pdev->Bandwdith[B800M]);
-			setLteFcoType(ldev, ldev->fco);
-			printf("Bandwdith B800M[%d][%d][%d]\n",pdev->Bandwdith[B800M],pdev->CenterFrequency[B800M],ldev->fco);
-//			PLL_Control_Test(pdev,B800M,pdev->CenterFrequency[B800M]-(ldev->fco*10) );
-//			init_pll();
-		}
-	}
-
-	if(BW_Flag[B1900M] == 1)
-	{
-		BW_Flag[B1900M] = 0;
-
-//		if( pdev->CenterFrequency[B1900M] >= 2110000) 
-		{
-			struct lte_struct	*ldev;
-			ldev = getLteDev(B1900M,0);
-			// ldev->fco = Freg_to_Fco(B1900M)/10;
-//			setLteFirType(ldev, pdev->Bandwdith[B1900M]-1);
-			setLteFaAlloc(ldev, pdev->Bandwdith[B1900M]);
-			setLteFcoType(ldev, ldev->fco);
-			printf("Bandwdith B1900M[%d][%d][%d]\n",pdev->Bandwdith[B1900M],pdev->CenterFrequency[B1900M],ldev->fco*10);
-//			PLL_Control_Test(pdev,B1900M,pdev->CenterFrequency[B1900M]-(ldev->fco*10) );
-//			init_pll();
-		}
-	}
 #endif	
 
 	// if(pdev->dlLnaOnoff[B700M] != CurrdlLnaOnoff[B700M])
@@ -1446,8 +1476,8 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 
 //	printf("1 rpt_Ctrl\n\r");
 //sleep(1);
-
 }
+
 
 int getDetPwr(struct tbl_list *ptbl, unsigned short det)
 {
@@ -1496,48 +1526,56 @@ int getDLOutPwr_B700M(void)
 {
 	struct repeater_struct 	*prpt;
 	struct tbl_list *ptbl;
+	MNO_TYPE mnoId = MNO0;
+	uint8_t sb = SB0;	
 	prpt = getRptDev();
 
 //	prpt->dlOutputVolt[B700M] = 1300;
 
 	ptbl = &dlPwrTbl_B18;
-	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B700M] )));
+	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B700M][sb][mnoId] )));
 }
 
 int getULOutPwr_B700M(void)
 {
 	struct repeater_struct 	*prpt;
 	struct tbl_list *ptbl;
+	MNO_TYPE mnoId = MNO0;
+	uint8_t sb = SB0;
 	prpt = getRptDev();
 
 //	prpt->ulOutputVolt[B700M] = 1300;
 
 	ptbl = &ulPwrTbl_B18;
-	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B700M])));
+	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B700M][sb][mnoId] )));
 }
 
 int getDLOutPwr_B3(void)
 {
 	struct repeater_struct 	*prpt;
 	struct tbl_list *ptbl;
+	MNO_TYPE mnoId = MNO0;
+	uint8_t sb = SB0;
 	prpt = getRptDev();
 
 //	prpt->dlOutputVolt[B800M] = 1300;
 
 	ptbl = &dlPwrTbl_B3;
-	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B800M] )));
+	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B800M][sb][mnoId] )));
 }
 
 int getULOutPwr_B3(void)
 {
 	struct repeater_struct 	*prpt;
 	struct tbl_list *ptbl;
+	MNO_TYPE mnoId = MNO0;
+	uint8_t sb = SB0;	
 	prpt = getRptDev();
 
 //	prpt->ulOutputVolt[B800M] = 1300;
 
 	ptbl = &ulPwrTbl_B3;
-	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B800M])));
+	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B800M][sb][mnoId] )));
 }
 
 	
@@ -1545,23 +1583,27 @@ int getDLOutPwr_B1(void)
 {
 	struct repeater_struct 	*prpt;
 	struct tbl_list *ptbl;
+	MNO_TYPE mnoId = MNO0;
+	uint8_t sb = SB0;
 	prpt = getRptDev();
 
 //	prpt->dlOutputVolt[B1900M] = 1300;
 	ptbl = &dlPwrTbl_B1;
-	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B1900M] )));
+	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B1900M][sb][mnoId] )));
 }
 
 int getULOutPwr_B1(void)
 {
 	struct repeater_struct 	*prpt;
 	struct tbl_list *ptbl;
+	MNO_TYPE mnoId = MNO0;
+	uint8_t sb = SB0;	
 	prpt = getRptDev();
 
 //	prpt->ulOutputVolt[B1900M] = 1300;
 
 	ptbl = &ulPwrTbl_B1;
-	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B1900M])));
+	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B1900M][sb][mnoId] )));
 }
 
 

@@ -21,14 +21,6 @@
 
 #define ATT_REGR_ONOFF			0x28       // PSA ATT_ONOFF register
 
-typedef enum
-{
-	MNO_UNDEFINED = -1,
-	MNO_0 = 0,
-	MNO_1 = 1,
-	MNO_2 = 2,
-	MAX_MNO = 3
-} MNO_ID;
 
 typedef enum
 {
@@ -53,7 +45,7 @@ static uint8_t ATT_CTRL_BIT[MAX_MNO] = {  0x01, 0x02, 0x04 };
 /*
 	Set ATT value for the MNO and band (ATT value is 5 bits, max value is 63)
 */
-static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
+static void setAtt(MNO_TYPE mno, BAND_ID band, uchar att)
 {
     struct psa_struct 	*ppsa;
 	uint8_t 			regr_data;
@@ -103,15 +95,15 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 	// set current ATT_SEL register for MNO but keep ATT_SEL for other MNOs
 	orig_sel_val = FPGA_inw(ppsa->psa_reg_base + ATT_REGR_SEL);	
 	printf("read current SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, orig_sel_val);
-	if (mno == MNO_0)
+	if (mno == MNO0)
 	{
 		temp_sel_val = (orig_sel_val & 0xFFF0);
 	}
-	else if (mno == MNO_1)
+	else if (mno == MNO1)
 	{
 		temp_sel_val = (orig_sel_val & 0xFF0F);
 	}
-	else if (mno == MNO_2)
+	else if (mno == MNO2)
 	{
 		temp_sel_val = (orig_sel_val & 0xF0FF);
 	}	
@@ -155,7 +147,7 @@ static void setAtt(MNO_ID mno, BAND_ID band, uchar att)
 /*	
 	Get ATT value for the MNO and band 
 */
-static void getAtt(MNO_ID mno, BAND_ID band)
+static void getAtt(MNO_TYPE mno, BAND_ID band)
 {
     struct psa_struct 	*ppsa;
 	uint8_t 			regr_data;
@@ -203,7 +195,7 @@ Att(int argc, char *argv[])
     char 		*arg1;
     int 		opt;
 	int 		val = -1;
-	MNO_ID		mno = MNO_UNDEFINED;
+	MNO_TYPE	mno = MNO_UNDEFINED;
 	BAND_ID     band = BAND_UNDEFINED;
 	int         att;
 	bool        onoff;
@@ -223,7 +215,7 @@ Att(int argc, char *argv[])
     while ((opt=getopt(argc,argv,"m:b:v:")) != -1) {
         switch (opt) {
             case 'm':					/* MNO */
-				mno =  (MNO_ID) atoi(optarg); //(MNO_ID)strtoul(optarg,0,0);
+				mno =  (MNO_TYPE) atoi(optarg); //(MNO_TYPE)strtoul(optarg,0,0);
                 break;
 
             case 'b':					/* Band  	*/

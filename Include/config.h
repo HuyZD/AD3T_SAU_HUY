@@ -103,7 +103,7 @@
 #define DL						0
 #define UL						1
 
-#define MAX_SB					1
+#define MAX_SB					2
 #define SB0						0
 #define SB1						1
 #define SB2						2
@@ -148,11 +148,12 @@
 
 typedef enum
 {
+    MNO_UNDEFINED = -1,
     MNO0 = 0,       // VZW Verizon
     MNO1 = 1,       // TMO T-Mobile
     MNO2 = 2,       // ATT AT&T
     PVT  = 3,       // PVT Private
-    MAX_MNO_TYPE = 4
+    MAX_MNO = 4
 } MNO_TYPE;
 
 
