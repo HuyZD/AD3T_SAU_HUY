@@ -164,7 +164,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 					pdev->dlInputLowerAlarm[i] = 1;
 				else if(CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] == 0) 
 					pdev->dlInputLowerAlarm[i] = 0;	
-		//		printf("dlInputLowerAlarmCnt_B18[%d][%d]>[%d][%d][%d]\n\r",pdev->dlInputPwr[B18],pdev->dlInputLowLevel[B18],CurrAlarmCnt[dlInputLowerAlarmCnt_B18],alarm_max_cnt,pdev->dlInputLowerAlarm[B18]);
+		//		printf("dlInputLowerAlarmCnt_B18[%d][%d]>[%d][%d][%d]\n\r",pdev->dlInputPwr[B700M],pdev->dlInputLowLevel[B700M],CurrAlarmCnt[dlInputLowerAlarmCnt_B18],alarm_max_cnt,pdev->dlInputLowerAlarm[B700M]);
 			}	
 
 			/*111. DL Input Over(Spec) Alarm State   (R/A)*/
@@ -230,7 +230,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 
 			if(pdev->dlOutputOverSpecAlarmDummy[i]== _On)	
 				pdev->dlOutputOverSpecAlarm[i] = 1;
-			else if(pdev->dlOutputOverSpecAlarmMask[B18]== _Off) 			
+			else if(pdev->dlOutputOverSpecAlarmMask[B700M]== _Off) 			
 				pdev->dlOutputOverSpecAlarm[i] = 0;
 			else {											
 				if(pdev->AmpOnoff[i] == _On)
@@ -548,280 +548,280 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 			pdev->temperatureAlarm = 0;	
 	}
 	
-	if(pdev->ext1AlarmDummy== _On)		
-		pdev->ext1Alarm = 1;
-	else if(pdev->ext1AlarmMask == _Off)
-		pdev->ext1Alarm = 0;
-	else {		
-		if(pdev->ext1_alarm_type == 0)		// 0:open, 1 :closed
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_0) == 0) {
-				CurrAlarmCnt[ext1AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext1AlarmCnt] -= 1;
-			}
-		}
-		else
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_0) == 1) {
-				CurrAlarmCnt[ext1AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext1AlarmCnt] -= 1;
-			}
-		}
-		if(CurrAlarmCnt[ext1AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext1AlarmCnt] = alarm_max_cnt;
-		if(CurrAlarmCnt[ext1AlarmCnt] < 0) 				CurrAlarmCnt[ext1AlarmCnt] = 0;
+// 	if(pdev->ext1AlarmDummy== _On)		
+// 		pdev->ext1Alarm = 1;
+// 	else if(pdev->ext1AlarmMask == _Off)
+// 		pdev->ext1Alarm = 0;
+// 	else {		
+// 		if(pdev->ext1_alarm_type == 0)		// 0:open, 1 :closed
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_0) == 0) {
+// 				CurrAlarmCnt[ext1AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext1AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		else
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_0) == 1) {
+// 				CurrAlarmCnt[ext1AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext1AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		if(CurrAlarmCnt[ext1AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext1AlarmCnt] = alarm_max_cnt;
+// 		if(CurrAlarmCnt[ext1AlarmCnt] < 0) 				CurrAlarmCnt[ext1AlarmCnt] = 0;
 
 
-		if(CurrAlarmCnt[ext1AlarmCnt] >= alarm_max_cnt) 		
-			pdev->ext1Alarm = 1;
-		else if(CurrAlarmCnt[ext1AlarmCnt] == 0) 
-			pdev->ext1Alarm = 0;	
-	}			
+// 		if(CurrAlarmCnt[ext1AlarmCnt] >= alarm_max_cnt) 		
+// 			pdev->ext1Alarm = 1;
+// 		else if(CurrAlarmCnt[ext1AlarmCnt] == 0) 
+// 			pdev->ext1Alarm = 0;	
+// 	}			
 
-	if(pdev->ext2AlarmDummy == _On)		
-		pdev->ext2Alarm = 1;
-//	else if(pdev->ext1AlarmMask == _Off)
-	else if(pdev->ext2AlarmMask == _Off) ////20260107 correction
-		pdev->ext2Alarm = 0;
-	else {														
-		if(pdev->ext2_alarm_type == 0)		// 0:open, 1 :closed
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_1) == 0) {
-				CurrAlarmCnt[ext2AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext2AlarmCnt] -= 1;
-			}
-		}
-		else
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_1) == 1) {
-				CurrAlarmCnt[ext2AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext2AlarmCnt] -= 1;
-			}
-		}
-		if(CurrAlarmCnt[ext2AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext2AlarmCnt] = alarm_max_cnt;
-		if(CurrAlarmCnt[ext2AlarmCnt] < 0) 				CurrAlarmCnt[ext2AlarmCnt] = 0;
+// 	if(pdev->ext2AlarmDummy == _On)		
+// 		pdev->ext2Alarm = 1;
+// //	else if(pdev->ext1AlarmMask == _Off)
+// 	else if(pdev->ext2AlarmMask == _Off) ////20260107 correction
+// 		pdev->ext2Alarm = 0;
+// 	else {														
+// 		if(pdev->ext2_alarm_type == 0)		// 0:open, 1 :closed
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_1) == 0) {
+// 				CurrAlarmCnt[ext2AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext2AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		else
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_1) == 1) {
+// 				CurrAlarmCnt[ext2AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext2AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		if(CurrAlarmCnt[ext2AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext2AlarmCnt] = alarm_max_cnt;
+// 		if(CurrAlarmCnt[ext2AlarmCnt] < 0) 				CurrAlarmCnt[ext2AlarmCnt] = 0;
 
 
-		if(CurrAlarmCnt[ext2AlarmCnt] >= alarm_max_cnt) 		
-			pdev->ext2Alarm = 1;
-		else if(CurrAlarmCnt[ext2AlarmCnt] == 0) 
-			pdev->ext2Alarm = 0;	
-	}			
+// 		if(CurrAlarmCnt[ext2AlarmCnt] >= alarm_max_cnt) 		
+// 			pdev->ext2Alarm = 1;
+// 		else if(CurrAlarmCnt[ext2AlarmCnt] == 0) 
+// 			pdev->ext2Alarm = 0;	
+// 	}			
 
-	if(pdev->ext3AlarmDummy== _On)		
-		pdev->ext3Alarm = 1;
-	else if(pdev->ext3AlarmMask == _Off)
-		pdev->ext3Alarm = 0;
-	else {														
-		if(pdev->ext3_alarm_type == 0)		// 0:open, 1 :closed
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_2) == 0) {
-				CurrAlarmCnt[ext3AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext3AlarmCnt] -= 1;
-			}
-		}
-		else
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_2) == 1) {
-				CurrAlarmCnt[ext3AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext3AlarmCnt] -= 1;
-			}
-		}
-		if(CurrAlarmCnt[ext3AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext3AlarmCnt] = alarm_max_cnt;
-		if(CurrAlarmCnt[ext3AlarmCnt] < 0) 				CurrAlarmCnt[ext3AlarmCnt] = 0;
+// 	if(pdev->ext3AlarmDummy== _On)		
+// 		pdev->ext3Alarm = 1;
+// 	else if(pdev->ext3AlarmMask == _Off)
+// 		pdev->ext3Alarm = 0;
+// 	else {														
+// 		if(pdev->ext3_alarm_type == 0)		// 0:open, 1 :closed
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_2) == 0) {
+// 				CurrAlarmCnt[ext3AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext3AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		else
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_2) == 1) {
+// 				CurrAlarmCnt[ext3AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext3AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		if(CurrAlarmCnt[ext3AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext3AlarmCnt] = alarm_max_cnt;
+// 		if(CurrAlarmCnt[ext3AlarmCnt] < 0) 				CurrAlarmCnt[ext3AlarmCnt] = 0;
 
-		if(CurrAlarmCnt[ext3AlarmCnt] >= alarm_max_cnt) 		
-			pdev->ext3Alarm = 1;
-		else if(CurrAlarmCnt[ext3AlarmCnt] == 0) 
-			pdev->ext3Alarm = 0;	
-	}			
+// 		if(CurrAlarmCnt[ext3AlarmCnt] >= alarm_max_cnt) 		
+// 			pdev->ext3Alarm = 1;
+// 		else if(CurrAlarmCnt[ext3AlarmCnt] == 0) 
+// 			pdev->ext3Alarm = 0;	
+// 	}			
 
-	if(pdev->ext4AlarmDummy== _On)		
-		pdev->ext4Alarm = 1;
-	else if(pdev->ext4AlarmMask == _Off)
-		pdev->ext4Alarm = 0;
-	else {			
+// 	if(pdev->ext4AlarmDummy== _On)		
+// 		pdev->ext4Alarm = 1;
+// 	else if(pdev->ext4AlarmMask == _Off)
+// 		pdev->ext4Alarm = 0;
+// 	else {			
 
-		if(pdev->ext4_alarm_type == 0)		// 0:open, 1 :closed
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_3) == 0) {
-				CurrAlarmCnt[ext4AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext4AlarmCnt] -= 1;
-			}
-		}
-		else
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_3) == 1) {
-				CurrAlarmCnt[ext4AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext4AlarmCnt] -= 1;
-			}
-		}
-		if(CurrAlarmCnt[ext4AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext4AlarmCnt] = alarm_max_cnt;
-		if(CurrAlarmCnt[ext4AlarmCnt] < 0) 				CurrAlarmCnt[ext4AlarmCnt] = 0;
+// 		if(pdev->ext4_alarm_type == 0)		// 0:open, 1 :closed
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_3) == 0) {
+// 				CurrAlarmCnt[ext4AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext4AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		else
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_3) == 1) {
+// 				CurrAlarmCnt[ext4AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext4AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		if(CurrAlarmCnt[ext4AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext4AlarmCnt] = alarm_max_cnt;
+// 		if(CurrAlarmCnt[ext4AlarmCnt] < 0) 				CurrAlarmCnt[ext4AlarmCnt] = 0;
 
 		
-		if(CurrAlarmCnt[ext4AlarmCnt] >= alarm_max_cnt) 		
-			pdev->ext4Alarm = 1;
-		else if(CurrAlarmCnt[ext4AlarmCnt] == 0) 
-			pdev->ext4Alarm = 0;	
-//			printf("ext4Alarm [%d]:[%d]\n",CurrAlarmCnt[ext4AlarmCnt],pdev->ext4Alarm);
-	}		
+// 		if(CurrAlarmCnt[ext4AlarmCnt] >= alarm_max_cnt) 		
+// 			pdev->ext4Alarm = 1;
+// 		else if(CurrAlarmCnt[ext4AlarmCnt] == 0) 
+// 			pdev->ext4Alarm = 0;	
+// //			printf("ext4Alarm [%d]:[%d]\n",CurrAlarmCnt[ext4AlarmCnt],pdev->ext4Alarm);
+// 	}		
 	
-	if(pdev->ext5AlarmDummy== _On)		
-		pdev->ext5Alarm = 1;
-	else if(pdev->ext5AlarmMask == _Off)
-		pdev->ext5Alarm = 0;
-	else {														
+// 	if(pdev->ext5AlarmDummy== _On)		
+// 		pdev->ext5Alarm = 1;
+// 	else if(pdev->ext5AlarmMask == _Off)
+// 		pdev->ext5Alarm = 0;
+// 	else {														
 
-		if(pdev->ext5_alarm_type == 0)		// 0:open, 1 :closed
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_4) == 0) {
-				CurrAlarmCnt[ext5AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext5AlarmCnt] -= 1;
-			}
-		}
-		else
-		{
-			if (api_getGpio(EXT_ALMOUT_PIN_4) == 1) {
-				CurrAlarmCnt[ext5AlarmCnt] += 1;
-			}
-			else
-			{
-				CurrAlarmCnt[ext5AlarmCnt] -= 1;
-			}
-		}
-		if(CurrAlarmCnt[ext5AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext5AlarmCnt] = alarm_max_cnt;
-		if(CurrAlarmCnt[ext5AlarmCnt] < 0) 				CurrAlarmCnt[ext5AlarmCnt] = 0;
+// 		if(pdev->ext5_alarm_type == 0)		// 0:open, 1 :closed
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_4) == 0) {
+// 				CurrAlarmCnt[ext5AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext5AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		else
+// 		{
+// 			if (api_getGpio(EXT_ALMOUT_PIN_4) == 1) {
+// 				CurrAlarmCnt[ext5AlarmCnt] += 1;
+// 			}
+// 			else
+// 			{
+// 				CurrAlarmCnt[ext5AlarmCnt] -= 1;
+// 			}
+// 		}
+// 		if(CurrAlarmCnt[ext5AlarmCnt] > alarm_max_cnt) 	CurrAlarmCnt[ext5AlarmCnt] = alarm_max_cnt;
+// 		if(CurrAlarmCnt[ext5AlarmCnt] < 0) 				CurrAlarmCnt[ext5AlarmCnt] = 0;
 
-		if(CurrAlarmCnt[ext5AlarmCnt] >= alarm_max_cnt) 		
-			pdev->ext5Alarm = 1;
-		else if(CurrAlarmCnt[ext5AlarmCnt] == 0) 
-			pdev->ext5Alarm = 0;	
+// 		if(CurrAlarmCnt[ext5AlarmCnt] >= alarm_max_cnt) 		
+// 			pdev->ext5Alarm = 1;
+// 		else if(CurrAlarmCnt[ext5AlarmCnt] == 0) 
+// 			pdev->ext5Alarm = 0;	
 
 //		printf("ext5Alarm[%d][%d]\n",CurrAlarmCnt[ext5AlarmCnt] ,pdev->ext5Alarm);
-	}			
+//	}			
 
 //	printf("ext1Alarm[%d][%d][%d][%d][%d]\n",pdev->ext1Alarm,pdev->ext2Alarm,pdev->ext3Alarm,pdev->ext4Alarm,pdev->ext5Alarm);
-#if 1
+// #if 1
 
-#if 0
-	if(pdev->psuAlarmDummy== _On)		
-		pdev->psuAlarm = 1;
-	else if(pdev->psuAlarmMask == _Off)
-	{
-		pdev->psuAlarm = 0;
-	}
-	else {		
-		if(getPsuAlarm() == 0)
-		{
-			pdev->psuAlarm = 1;
-		}
-		else
-		{
-			pdev->psuAlarm = 0; 
-		}
-//		if(debug_init) printf("psuAlarm[%d]\n",pdev->psuAlarm);
-	}	
-#endif
+// #if 0
+// 	if(pdev->psuAlarmDummy== _On)		
+// 		pdev->psuAlarm = 1;
+// 	else if(pdev->psuAlarmMask == _Off)
+// 	{
+// 		pdev->psuAlarm = 0;
+// 	}
+// 	else {		
+// 		if(getPsuAlarm() == 0)
+// 		{
+// 			pdev->psuAlarm = 1;
+// 		}
+// 		else
+// 		{
+// 			pdev->psuAlarm = 0; 
+// 		}
+// //		if(debug_init) printf("psuAlarm[%d]\n",pdev->psuAlarm);
+// 	}	
+// #endif
 
-#if 1
-	if(pdev->psuAlarmDummy== _On)		
-		pdev->psuAlarm = 1;
-	else if(pdev->psuAlarmMask == _Off)
-	{
-		pdev->psuAlarm = 0;
-	}
-	else {	
-#if 0		
-		if(getPsuAlarm() == 0)
-		{
-			pdev->psuAlarm = 1;
-		}
-		else
-		{
-			pdev->psuAlarm = 0; 
-		}
-#endif
-		if(getPsuAlarm() == 0)
-		{
-			CurrAlarmCnt[psuAlarmCnt] += 1;
-		}
-		else
-		{
-			CurrAlarmCnt[psuAlarmCnt] -= 1;
-		}
-		if(CurrAlarmCnt[psuAlarmCnt] > psu_alarm_max_cnt)		CurrAlarmCnt[psuAlarmCnt] = psu_alarm_max_cnt;
-		if(CurrAlarmCnt[psuAlarmCnt] < 0)						CurrAlarmCnt[psuAlarmCnt] = 0;
+// #if 1
+// 	if(pdev->psuAlarmDummy== _On)		
+// 		pdev->psuAlarm = 1;
+// 	else if(pdev->psuAlarmMask == _Off)
+// 	{
+// 		pdev->psuAlarm = 0;
+// 	}
+// 	else {	
+// #if 0		
+// 		if(getPsuAlarm() == 0)
+// 		{
+// 			pdev->psuAlarm = 1;
+// 		}
+// 		else
+// 		{
+// 			pdev->psuAlarm = 0; 
+// 		}
+// #endif
+// 		if(getPsuAlarm() == 0)
+// 		{
+// 			CurrAlarmCnt[psuAlarmCnt] += 1;
+// 		}
+// 		else
+// 		{
+// 			CurrAlarmCnt[psuAlarmCnt] -= 1;
+// 		}
+// 		if(CurrAlarmCnt[psuAlarmCnt] > psu_alarm_max_cnt)		CurrAlarmCnt[psuAlarmCnt] = psu_alarm_max_cnt;
+// 		if(CurrAlarmCnt[psuAlarmCnt] < 0)						CurrAlarmCnt[psuAlarmCnt] = 0;
 
-		if(CurrAlarmCnt[psuAlarmCnt] >= psu_alarm_max_cnt)
-		{
-			pdev->psuAlarm = 1;
-		}
-		else if(CurrAlarmCnt[psuAlarmCnt] ==  0) 
-		{
-			pdev->psuAlarm = 0; 
-		}
-	}	
-#endif
+// 		if(CurrAlarmCnt[psuAlarmCnt] >= psu_alarm_max_cnt)
+// 		{
+// 			pdev->psuAlarm = 1;
+// 		}
+// 		else if(CurrAlarmCnt[psuAlarmCnt] ==  0) 
+// 		{
+// 			pdev->psuAlarm = 0; 
+// 		}
+// 	}	
+// #endif
 
 
-	if(pdev->powerOffAlarmDummy == _On)		
-		pdev->powerOffAlarm = 1;
-	else if(pdev->powerOffAlarmMask == _Off)
-		pdev->powerOffAlarm = 0;
-	else {								
-		if (getACAlarm() == 0) {
-			CurrAlarmCnt[powerOffAlarm_Cnt] += 1;
-		}
-		else
-		{
-			CurrAlarmCnt[powerOffAlarm_Cnt] -= 1;
-		}
+	// if(pdev->powerOffAlarmDummy == _On)		
+	// 	pdev->powerOffAlarm = 1;
+	// else if(pdev->powerOffAlarmMask == _Off)
+	// 	pdev->powerOffAlarm = 0;
+	// else {								
+	// 	if (getACAlarm() == 0) {
+	// 		CurrAlarmCnt[powerOffAlarm_Cnt] += 1;
+	// 	}
+	// 	else
+	// 	{
+	// 		CurrAlarmCnt[powerOffAlarm_Cnt] -= 1;
+	// 	}
 		
-		if(CurrAlarmCnt[powerOffAlarm_Cnt] > ac_alarm_max_cnt) 	CurrAlarmCnt[powerOffAlarm_Cnt] = ac_alarm_max_cnt;
-		if(CurrAlarmCnt[powerOffAlarm_Cnt] < 0) 					CurrAlarmCnt[powerOffAlarm_Cnt] = 0;
+	// 	if(CurrAlarmCnt[powerOffAlarm_Cnt] > ac_alarm_max_cnt) 	CurrAlarmCnt[powerOffAlarm_Cnt] = ac_alarm_max_cnt;
+	// 	if(CurrAlarmCnt[powerOffAlarm_Cnt] < 0) 					CurrAlarmCnt[powerOffAlarm_Cnt] = 0;
 
 
-		if(CurrAlarmCnt[powerOffAlarm_Cnt] >= ac_alarm_max_cnt)
-		{
-			pdev->powerOffAlarm = 1;
-			pdev->psuAlarm = 0; 
+	// 	if(CurrAlarmCnt[powerOffAlarm_Cnt] >= ac_alarm_max_cnt)
+	// 	{
+	// 		pdev->powerOffAlarm = 1;
+	// 		pdev->psuAlarm = 0; 
 			
-			if(debug_init) printf("0 powerOffAlarm[%d]\n\r",pdev->powerOffAlarm);
-		}
-		else if(CurrAlarmCnt[powerOffAlarm_Cnt] == 0) 
-		{
-			pdev->powerOffAlarm = 0;	
-		}
+	// 		if(debug_init) printf("0 powerOffAlarm[%d]\n\r",pdev->powerOffAlarm);
+	// 	}
+	// 	else if(CurrAlarmCnt[powerOffAlarm_Cnt] == 0) 
+	// 	{
+	// 		pdev->powerOffAlarm = 0;	
+	// 	}
 		
-	}
-#endif	
+	// }
+//#endif	
 
 
 if((pdev->powerOffAlarm == 1)||(pdev->psuAlarm == 1))
@@ -932,12 +932,12 @@ if((pdev->powerOffAlarm == 1)||(pdev->psuAlarm == 1))
 	}
 #endif	
 
-	if(pdev->ShipDefaultSetting == _On)		
-		pdev->testAlarm = 1;
-	else 
-	{	
-		pdev->testAlarm = 0;
-	}
+	// if(pdev->ShipDefaultSetting == _On)		
+	// 	pdev->testAlarm = 1;
+	// else 
+	// {	
+	// 	pdev->testAlarm = 0;
+	// }
 
 	for(i=0;i<MAX_BAND;i++)
 	{
@@ -978,16 +978,16 @@ if((pdev->powerOffAlarm == 1)||(pdev->psuAlarm == 1))
 //if(((pdev->modemLocalIp[0]== 0)&&(pdev->modemLocalIp[1]== 0)&&(pdev->modemLocalIp[2]== 0)&&(pdev->modemLocalIp[3]== 0)))
 //// rpt_ptr->Reserved_62[0] +QENG: "servingcell","NOCONN" check 3 CONNECT
 ////  0 : NOCONN  1: LIMSRV  2: SEARCH 3 : CONNECT
-	if((pdev->Reserved_62[0] == 0)||(pdev->Reserved_62[0] == 3))
-	{
-		pdev->ModemAlarmLed  = 0;
-		pdev->HeartbeatAlarm  = 0;
-	}
-	else
-	{
-		pdev->ModemAlarmLed  = 1;
-		pdev->HeartbeatAlarm = 1;
-	}
+	// if((pdev->Reserved_62[0] == 0)||(pdev->Reserved_62[0] == 3))
+	// {
+	// 	pdev->ModemAlarmLed  = 0;
+	// 	pdev->HeartbeatAlarm  = 0;
+	// }
+	// else
+	// {
+	// 	pdev->ModemAlarmLed  = 1;
+	// 	pdev->HeartbeatAlarm = 1;
+	// }
 
 #if 0
 	if(((pdev->modemLocalIp[0]== 0)&&(pdev->modemLocalIp[1]== 0)&&(pdev->modemLocalIp[2]== 0)&&(pdev->modemLocalIp[3]== 0))
@@ -1007,7 +1007,7 @@ if((pdev->powerOffAlarm == 1)||(pdev->psuAlarm == 1))
 
 	boot_mode = api_getGpio(RESERVED_1);
 
-//	printf("runLedAlarm[%d][%d][%d]>[%d] : [%d][%d]\n\r ",pdev->AlarmLed[B18],pdev->AlarmLed[B3],pdev->AlarmLed[B1],pdev->totalAlarm,pdev->psuAlarm,pdev->temperatureAlarm);
+//	printf("runLedAlarm[%d][%d][%d]>[%d] : [%d][%d]\n\r ",pdev->AlarmLed[B700M],pdev->AlarmLed[B800M],pdev->AlarmLed[B1900M],pdev->totalAlarm,pdev->psuAlarm,pdev->temperatureAlarm);
 
 }
 
@@ -1045,7 +1045,7 @@ extern void ModemLed(unsigned char val);
 
 void runLedAlarm(struct repeater_struct *prpt) {
 
-//	printf("runLedAlarm[%d][%d][%d]>[%d] \n\r ",prpt->AlarmLed[B18],prpt->AlarmLed[B3],prpt->AlarmLed[B1],prpt->totalAlarm);
+//	printf("runLedAlarm[%d][%d][%d]>[%d] \n\r ",prpt->AlarmLed[B700M],prpt->AlarmLed[B800M],prpt->AlarmLed[B1900M],prpt->totalAlarm);
 
 	if((prpt->psuAlarm == 1)||(prpt->powerOffAlarm == 1))
 	{
@@ -1065,9 +1065,9 @@ void runLedAlarm(struct repeater_struct *prpt) {
 		ALMLed(LED_Alarm);
 */
 
-		if(((prpt->AmpOnoff[B18] == _Off)&&(prpt->AmpoffReason[B18] == _Off))&&
-			((prpt->AmpOnoff[B3] == _Off)&&(prpt->AmpoffReason[B3] == _Off))&&
-			((prpt->AmpOnoff[B1] == _Off)&&(prpt->AmpoffReason[B1] == _Off)))			
+		if(((prpt->AmpOnoff[B700M] == _Off)&&(prpt->AmpoffReason[B700M] == _Off))&&
+			((prpt->AmpOnoff[B800M] == _Off)&&(prpt->AmpoffReason[B800M] == _Off))&&
+			((prpt->AmpOnoff[B1900M] == _Off)&&(prpt->AmpoffReason[B1900M] == _Off)))			
 			{
 				ALMLed(LED_Off);
 				prpt->LED_Status[2] = LED_Off;
@@ -1078,7 +1078,7 @@ void runLedAlarm(struct repeater_struct *prpt) {
 			prpt->LED_Status[2] = LED_Alarm;
 		}
 
-		if((prpt->AmpOnoff[B18] == _Off)&&(prpt->AmpoffReason[B18] == _Off))
+		if((prpt->AmpOnoff[B700M] == _Off)&&(prpt->AmpoffReason[B700M] == _Off))
 		{
 			B18_Led(LED_Off);
 			prpt->LED_Status[3] = LED_Off;
@@ -1089,7 +1089,7 @@ void runLedAlarm(struct repeater_struct *prpt) {
 			prpt->LED_Status[3] = LED_Alarm;
 		}		
 
-		if((prpt->AmpOnoff[B3] == _Off)&&(prpt->AmpoffReason[B3] == _Off))
+		if((prpt->AmpOnoff[B800M] == _Off)&&(prpt->AmpoffReason[B800M] == _Off))
 		{
 			B3_Led(LED_Off);
 			prpt->LED_Status[4] = LED_Off;
@@ -1100,7 +1100,7 @@ void runLedAlarm(struct repeater_struct *prpt) {
 			prpt->LED_Status[4] = LED_Alarm;
 		}
 
-		if((prpt->AmpOnoff[B1] == _Off)&&(prpt->AmpoffReason[B1] == _Off))
+		if((prpt->AmpOnoff[B1900M] == _Off)&&(prpt->AmpoffReason[B1900M] == _Off))
 		{
 			B1_Led(LED_Off);
 			prpt->LED_Status[5] = LED_Off;
@@ -1117,12 +1117,12 @@ void runLedAlarm(struct repeater_struct *prpt) {
 		prpt->LED_Status[0] = LED_Normal;
 
 
-		if((prpt->AmpOnoff[B18] == _Off)&&(prpt->AmpoffReason[B18] == _Off))
+		if((prpt->AmpOnoff[B700M] == _Off)&&(prpt->AmpoffReason[B700M] == _Off))
 		{
 			B18_Led(LED_Off);
 			prpt->LED_Status[3] = LED_Off;
 		}
-		else if(prpt->AlarmLed[B18] > 0)
+		else if(prpt->AlarmLed[B700M] > 0)
 		{
 			B18_Led(LED_Alarm);
 			prpt->LED_Status[3] = LED_Alarm;
@@ -1133,12 +1133,12 @@ void runLedAlarm(struct repeater_struct *prpt) {
 			prpt->LED_Status[3] = LED_Normal;
 		}
 
-		if((prpt->AmpOnoff[B3] == _Off)&&(prpt->AmpoffReason[B3] == _Off))
+		if((prpt->AmpOnoff[B800M] == _Off)&&(prpt->AmpoffReason[B800M] == _Off))
 		{
 			B3_Led(LED_Off);
 			prpt->LED_Status[4] = LED_Off;
 		}
-		else if(prpt->AlarmLed[B3] > 0)
+		else if(prpt->AlarmLed[B800M] > 0)
 		{
 			B3_Led(LED_Alarm);
 			prpt->LED_Status[4] = LED_Alarm;
@@ -1149,12 +1149,12 @@ void runLedAlarm(struct repeater_struct *prpt) {
 			prpt->LED_Status[4] = LED_Normal;
 		}
 
-		if((prpt->AmpOnoff[B1] == _Off)&&(prpt->AmpoffReason[B1] == _Off))
+		if((prpt->AmpOnoff[B1900M] == _Off)&&(prpt->AmpoffReason[B1900M] == _Off))
 		{
 			B1_Led(LED_Off);
 			prpt->LED_Status[5] = LED_Off;
 		}
-		else if(prpt->AlarmLed[B1] > 0)
+		else if(prpt->AlarmLed[B1900M] > 0)
 		{
 			B1_Led(LED_Alarm);
 			prpt->LED_Status[5] = LED_Alarm;
@@ -1183,16 +1183,16 @@ void runLedAlarm(struct repeater_struct *prpt) {
 
 
 
-	if(prpt->ModemAlarmLed == 1)
-	{
-		ModemLed(LED_Alarm);
-		prpt->LED_Status[1] = LED_Alarm;
-	}
-	else
-	{
-		ModemLed(LED_Normal);
-		prpt->LED_Status[1] = LED_Normal;
-	}
+	// if(prpt->ModemAlarmLed == 1)
+	// {
+	// 	ModemLed(LED_Alarm);
+	// 	prpt->LED_Status[1] = LED_Alarm;
+	// }
+	// else
+	// {
+	// 	ModemLed(LED_Normal);
+	// 	prpt->LED_Status[1] = LED_Normal;
+	// }
 //	if(debug_init) printf("1 psuAlarm[%d]\n",prpt->psuAlarm);
 
 //	if(prpt->psuAlarm == 1)

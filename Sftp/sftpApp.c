@@ -224,12 +224,12 @@ int get_download_info()
 
 void releasedownload()
 {
-    struct repeater_struct	    	*prpt;
-	prpt = getRptDev();
+    // struct repeater_struct	    	*prpt;
+	// prpt = getRptDev();
 
-    prpt->FwDownload = 0; 
-    strMibData.fwDownload = 0;
-    downloading = 0;
+    // prpt->FwDownload = 0; 
+    // strMibData.fwDownload = 0;
+    // downloading = 0;
 }
 
 #if 0

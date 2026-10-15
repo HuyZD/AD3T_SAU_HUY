@@ -340,12 +340,12 @@ void PLL_Control(struct repeater_struct *pdev)
 	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
 #endif	
 #if 1
-	pll_val1 = pdev->CenterFrequency[B18];	///800M
+	pll_val1 = pdev->CenterFrequency[B700M];	///800M
 	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
 
-	pll_val1 = pdev->CenterFrequency[B3]; ///800M
+	pll_val1 = pdev->CenterFrequency[B800M]; ///800M
 	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	pll_val1 = pdev->CenterFrequency[B1]; ///800M
+	pll_val1 = pdev->CenterFrequency[B1900M]; ///800M
 	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
 #endif	
 

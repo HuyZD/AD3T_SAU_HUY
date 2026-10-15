@@ -52,14 +52,14 @@ FILE *fp_uptime;
 int shmid;
 int	LICENSE_TYPE;
 
-u16 PLMN_TxCount_B18[4]= {0,};
-u16 PLMN_RxCount_B18[4]= {0,};
+u16 PLMN_TxCount_B700M[4]= {0,};
+u16 PLMN_RxCount_B700M[4]= {0,};
 
-u16 PLMN_TxCount_B1[4]= {0,};
-u16 PLMN_RxCount_B1[4]= {0,};
+u16 PLMN_TxCount_B800M[4]= {0,};
+u16 PLMN_RxCount_B800M[4]= {0,};
 
-u16 PLMN_TxCount_B3[4]= {0,};
-u16 PLMN_RxCount_B3[4]= {0,};
+u16 PLMN_TxCount_B1900M[4]= {0,};
+u16 PLMN_RxCount_B1900M[4]= {0,};
 
 //static s16 Init_sys_dl_dnc_alc_attn[3] = {3000,3000,3000};;
 //static s16 Init_sys_ul_dnc_alc_attn[3] = {3000,3000,3000};;
@@ -105,8 +105,8 @@ void openSharedDeviceMem(void)
 	rpt_ptr = (struct repeater_struct *)shmaddr;
 }
 
-extern int getDLOutPwr_B18(void);
-extern int getULOutPwr_B18(void);
+extern int getDLOutPwr_B700M(void);
+extern int getULOutPwr_B700M(void);
 extern int getDLOutPwr_B3(void);
 extern int getULOutPwr_B3(void);
 extern int getDLOutPwr_B1(void);
@@ -118,24 +118,24 @@ int cntClear = 0;
 
 void AdcRead_Buffer(struct repeater_struct *pdev)
 {
-	pdev->dlOutputVolt[B18] = (getAdcValue(0)*1800)/4095;
-	pdev->dlOutputVolt[B3]	= (getAdcValue(1)*1800)/4095;
-	pdev->dlOutputVolt[B1]	= (getAdcValue(2)*1800)/4095;
+	pdev->dlOutputVolt[B700M] = (getAdcValue(0)*1800)/4095;
+	pdev->dlOutputVolt[B800M]	= (getAdcValue(1)*1800)/4095;
+	pdev->dlOutputVolt[B1900M]	= (getAdcValue(2)*1800)/4095;
 
-	pdev->ulOutputVolt[B18] = (getAdcValue(3)*1800)/4095;	///2440  1.3V
-	pdev->ulOutputVolt[B3]	= (getAdcValue(4)*1800)/4095;	 
-	pdev->ulOutputVolt[B1]	= (getAdcValue(5)*1800)/4095;	///749	 0.88V
+	pdev->ulOutputVolt[B700M] = (getAdcValue(3)*1800)/4095;	///2440  1.3V
+	pdev->ulOutputVolt[B800M]	= (getAdcValue(4)*1800)/4095;	 
+	pdev->ulOutputVolt[B1900M]	= (getAdcValue(5)*1800)/4095;	///749	 0.88V
 //	pdev->SuperCapVolt		= ((getAdcValue(6)*1800)/4095);	///*1.8
 	pdev->SuperCapVolt		= ((getAdcValue(6)*5000)/4095);	///*1.8
 
-	pdev->dlRfOutputPower[B18] = getDLOutPwr_B18() + pdev->dlOutputOffset[B18];
-	pdev->ulRfOutputPower[B18] = getULOutPwr_B18() + pdev->ulOutputOffset[B18];
+	pdev->dlRfOutputPower[B700M] = getDLOutPwr_B700M() + pdev->dlOutputOffset[B700M];
+	pdev->ulRfOutputPower[B700M] = getULOutPwr_B700M() + pdev->ulOutputOffset[B700M];
 	
-	pdev->dlRfOutputPower[B3] = getDLOutPwr_B3() + pdev->dlOutputOffset[B3];
-	pdev->ulRfOutputPower[B3] = getULOutPwr_B3() + pdev->ulOutputOffset[B3];
+	pdev->dlRfOutputPower[B800M] = getDLOutPwr_B3() + pdev->dlOutputOffset[B800M];
+	pdev->ulRfOutputPower[B800M] = getULOutPwr_B3() + pdev->ulOutputOffset[B800M];
 	
-	pdev->dlRfOutputPower[B1] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1];
-	pdev->ulRfOutputPower[B1] = getULOutPwr_B1() + pdev->ulOutputOffset[B1];
+	pdev->dlRfOutputPower[B1900M] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1900M];
+	pdev->ulRfOutputPower[B1900M] = getULOutPwr_B1() + pdev->ulOutputOffset[B1900M];
 }
 
 
@@ -201,21 +201,21 @@ void papr_rpt(struct repeater_struct *pdev)
 //			printf("PAPR 0 : ");
 //	
 //			for(j = 0 ; j < 5;j++)
-//				printf("[%d]",ulpaprsts[B3][j]);
+//				printf("[%d]",ulpaprsts[B800M][j]);
 //		}
 //		
 //		printf("\n");
 		papr_cnt = 0;
-		pwr[0] = Peak_Det(dlpaprsts[B18],5);
-		pwr[1] = Peak_Det(dlpaprsts[B3],5);
-		pwr[2] = Peak_Det(dlpaprsts[B1],5);
+		pwr[0] = Peak_Det(dlpaprsts[B700M],5);
+		pwr[1] = Peak_Det(dlpaprsts[B800M],5);
+		pwr[2] = Peak_Det(dlpaprsts[B1900M],5);
 		dlpaprMax[0] = pwr[0];
 		dlpaprMax[1] = pwr[1];
 		dlpaprMax[2] = pwr[2];
 
-		ulpaprMax[0] = Peak_Det(ulpaprsts[B18],5);
-		ulpaprMax[1] = Peak_Det(ulpaprsts[B3],5);
-		ulpaprMax[2] = Peak_Det(ulpaprsts[B1],5);
+		ulpaprMax[0] = Peak_Det(ulpaprsts[B700M],5);
+		ulpaprMax[1] = Peak_Det(ulpaprsts[B800M],5);
+		ulpaprMax[2] = Peak_Det(ulpaprsts[B1900M],5);
 	
 //		printf("ulpaprMax 0 :[%d][%d][%d] \n",ulpaprMax[0],ulpaprMax[1],ulpaprMax[2]);
 	}
@@ -318,7 +318,7 @@ void run_rpt(struct repeater_struct *pdev)
 		/* 800M MaxGain 60dB, 1.7Ghz/2.1Ghz Max Gain 70dB
 		*/
 		if(pdev->bandAlive[band]) {
-			if(band == B18) {
+			if(band == B700M) {
 				pdev->dlGain[band] 	= MAX_GAIN_60dB;			
 				pdev->ulGain[band] 	= MAX_GAIN_60dB;			
 			} else {
@@ -362,7 +362,7 @@ void run_rpt(struct repeater_struct *pdev)
 //				ldev->alc_setp[i]
 ///				ldev->alc_gain[i]
 			dsp_alc_attn = 1204 - ldev->alc_gain[UL];
-//			if(band == B18)printf("0 dsp_alc_attn[%d][%d][%d] \n\r ",band,ldev->alc_gain[UL],dsp_alc_attn);
+//			if(band == B700M)printf("0 dsp_alc_attn[%d][%d][%d] \n\r ",band,ldev->alc_gain[UL],dsp_alc_attn);
 
 			
 			pdev->ulInputPwr[band]	= ldev->lms_pwr[UL];
@@ -407,7 +407,7 @@ void run_rpt(struct repeater_struct *pdev)
 	
 			pdev->papr_sts[band] = ldev->papr[DL];		///Isolation value		
 			pdev->ulpapr_sts[band] = ldev->papr[UL];	///Isolation value
-//			if(band == B1)printf("0 dlpaprMax[%d][%d][%d] \n\r ",band,(dlpaprMax[2]-13),paprsts[band]);
+//			if(band == B1900M)printf("0 dlpaprMax[%d][%d][%d] \n\r ",band,(dlpaprMax[2]-13),paprsts[band]);
 
 			if(pdev->AmpoffReason[band] == _Off)ldev->iso[DL] = -4000;
 //			if(band == 2)
@@ -424,7 +424,7 @@ void run_rpt(struct repeater_struct *pdev)
 				pdev->ulGain[band]  -= MAX(pdev->sys_ul_sys_att1[band], pdev->sys_ul_Alc_Att[band]);
 				pdev->ulGain[band]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
 
-				if(band == B18) {
+				if(band == B700M) {
 					if( pdev->dlGain[band] <= 3000)
 						pdev->dlGain[band]  = 3000;	// Min Gain
 					
@@ -461,7 +461,7 @@ void run_rpt(struct repeater_struct *pdev)
 #endif
 
 #if 0
-				if(band == B18) {
+				if(band == B700M) {
 					pdev->Isolation[band] = pdev->dlGain[band];
 					pdev->Isolation[band] += 4000 - CurrIso;
 				}
@@ -477,7 +477,7 @@ void run_rpt(struct repeater_struct *pdev)
 			//	if(pdev->papriso[band] > 2)	// PARR�� 15dB���� ũ��, 
 			//		pdev->Isolation[band] -= pdev->papriso[band]*100; ///PAPR 1�� 3dB ����
 				
-				if(band == B18) {
+				if(band == B700M) {
 					if(pdev->Isolation[band]>= 10000)
 						pdev->Isolation[band]= 10000;
 					
@@ -495,7 +495,7 @@ void run_rpt(struct repeater_struct *pdev)
 
 			}
 			else {
-				if(band == B18) {
+				if(band == B700M) {
 					pdev->dlGain[band]  = 3000;	// Min Gain
 					pdev->ulGain[band]  = 3000;	// Min Gain
 				} else {
@@ -530,22 +530,22 @@ void run_rpt(struct repeater_struct *pdev)
 	}
 
 #if 0
-	pdev->dlOutputVolt[B18] = (getAdcValue(0)*1800)/4095;
-	pdev->dlOutputVolt[B3]  = (getAdcValue(1)*1800)/4095;;
-	pdev->dlOutputVolt[B1] 	= (getAdcValue(2)*1800)/4095;;
+	pdev->dlOutputVolt[B700M] = (getAdcValue(0)*1800)/4095;
+	pdev->dlOutputVolt[B800M]  = (getAdcValue(1)*1800)/4095;;
+	pdev->dlOutputVolt[B1900M] 	= (getAdcValue(2)*1800)/4095;;
 
-	pdev->ulOutputVolt[B18] = (getAdcValue(3)*1800)/4095;;  ///2440  1.3V
-	pdev->ulOutputVolt[B3] 	= (getAdcValue(4)*1800)/4095;;   
-	pdev->ulOutputVolt[B1] 	= (getAdcValue(5)*1800)/4095;;  ///749   0.88V
+	pdev->ulOutputVolt[B700M] = (getAdcValue(3)*1800)/4095;;  ///2440  1.3V
+	pdev->ulOutputVolt[B800M] 	= (getAdcValue(4)*1800)/4095;;   
+	pdev->ulOutputVolt[B1900M] 	= (getAdcValue(5)*1800)/4095;;  ///749   0.88V
 
-	pdev->dlRfOutputPower[B18] = getDLOutPwr_B18() + pdev->dlOutputOffset[B18];
-	pdev->ulRfOutputPower[B18] = getULOutPwr_B18() + pdev->ulOutputOffset[B18];
+	pdev->dlRfOutputPower[B700M] = getDLOutPwr_B700M() + pdev->dlOutputOffset[B700M];
+	pdev->ulRfOutputPower[B700M] = getULOutPwr_B700M() + pdev->ulOutputOffset[B700M];
 	
-	pdev->dlRfOutputPower[B3] = getDLOutPwr_B3() + pdev->dlOutputOffset[B3];
-	pdev->ulRfOutputPower[B3] = getULOutPwr_B3() + pdev->ulOutputOffset[B3];
+	pdev->dlRfOutputPower[B800M] = getDLOutPwr_B3() + pdev->dlOutputOffset[B800M];
+	pdev->ulRfOutputPower[B800M] = getULOutPwr_B3() + pdev->ulOutputOffset[B800M];
 	
-	pdev->dlRfOutputPower[B1] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1];
-	pdev->ulRfOutputPower[B1] = getULOutPwr_B1() + pdev->ulOutputOffset[B1];
+	pdev->dlRfOutputPower[B1900M] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1900M];
+	pdev->ulRfOutputPower[B1900M] = getULOutPwr_B1() + pdev->ulOutputOffset[B1900M];
 #endif
 // PLMN ����� �뵵, �ý��ۿ� ������ ����.
 #if 1
@@ -553,24 +553,24 @@ void run_rpt(struct repeater_struct *pdev)
 	{
 		for(i=0;i<4;i++)
 		{
-			PLMN_TxCount_B18[i] = 0;
-			PLMN_RxCount_B18[i] = 0;
-			PLMN_TxCount_B3[i] = 0;
-			PLMN_RxCount_B3[i] = 0;
-			PLMN_TxCount_B1[i] = 0;
-			PLMN_RxCount_B1[i] = 0;
+			PLMN_TxCount_B700M[i] = 0;
+			PLMN_RxCount_B700M[i] = 0;
+			PLMN_TxCount_B1900M[i] = 0;
+			PLMN_RxCount_B1900M[i] = 0;
+			PLMN_TxCount_B800M[i] = 0;
+			PLMN_RxCount_B800M[i] = 0;
 		}
 		cntClear= 0;
 	}
 
 	for(i=0;i<4;i++)
 	{
-		pdev->PLMN_TxCount_B18[i] = PLMN_TxCount_B18[i];
-		pdev->PLMN_RxCount_B18[i] = PLMN_RxCount_B18[i];
-		pdev->PLMN_TxCount_B3[i] = PLMN_TxCount_B3[i];
-		pdev->PLMN_RxCount_B3[i] = PLMN_RxCount_B3[i];
-		pdev->PLMN_TxCount_B1[i] = PLMN_TxCount_B1[i];
-		pdev->PLMN_RxCount_B1[i] = PLMN_RxCount_B1[i];
+		pdev->PLMN_TxCount_B700M[i] = PLMN_TxCount_B700M[i];
+		pdev->PLMN_RxCount_B700M[i] = PLMN_RxCount_B700M[i];
+		pdev->PLMN_TxCount_B1900M[i] = PLMN_TxCount_B1900M[i];
+		pdev->PLMN_RxCount_B1900M[i] = PLMN_RxCount_B1900M[i];
+		pdev->PLMN_TxCount_B800M[i] = PLMN_TxCount_B800M[i];
+		pdev->PLMN_RxCount_B800M[i] = PLMN_RxCount_B800M[i];
 	}
 #endif
 }
@@ -625,11 +625,11 @@ static void setIcsDspAttn(struct repeater_struct *prpt)
 				cal_temp = pre_temp;		
 			pre_temp = cal_temp;	
 
-			if(band == B18)
+			if(band == B700M)
 				ptbl = dlTempAtt_B18;	
-			else if(band == B3)
+			else if(band == B800M)
 					ptbl = dlTempAtt_B3;	
-			else if(band == B1)
+			else if(band == B1900M)
 					ptbl = dlTempAtt_B1;	
 
 			{
@@ -647,7 +647,7 @@ static void setIcsDspAttn(struct repeater_struct *prpt)
 				else {
 					prpt->dlTempAttn[band] = ptbl->val[i] * 1;
 				}
-	//			if(band == B18)
+	//			if(band == B700M)
 	//				printf("1 cal_temp[%d][%d][%d]>[%d] \n\r",i,cal_temp,ptbl->idx[i],prpt->dlTempAttn[band]);
 			}
 
@@ -677,15 +677,15 @@ static void setIcsDspAttn(struct repeater_struct *prpt)
 
 			dsp_usr += prpt->ul_dsp_att_user_init[band];				/* ??�득 ??�어??? */
 			dsp_usr -= prpt->sys_dl_dsp_ilc_attn[band];					/* dB  */  //// ILC ATT
-//			if(band == B1)printf("0 setLteUsrGain[%d][%d][%d] \n\r ",band,dsp_usr,prpt->AdjAtt[UL][band]);
+//			if(band == B1900M)printf("0 setLteUsrGain[%d][%d][%d] \n\r ",band,dsp_usr,prpt->AdjAtt[UL][band]);
 			dsp_usr += prpt->AdjAtt[UL][band];
 
 
-			if(band == B18)
+			if(band == B700M)
 				ptbl = ulTempAtt_B18;	
-			else if(band == B3)
+			else if(band == B800M)
 					ptbl = ulTempAtt_B3;	
-			else if(band == B1)
+			else if(band == B1900M)
 					ptbl = ulTempAtt_B1;	
 			
 			for(i=0;i<ptbl->header.size;i++) {
@@ -706,7 +706,7 @@ static void setIcsDspAttn(struct repeater_struct *prpt)
 	//		printf("1 cal_temp[%d][%d][%d]>[%d] \n\r",i,cal_temp,ptbl->idx[i],prpt->dlTempAttn[band]);
 			dsp_usr -= prpt->ulTempAttn[band];				/* temperature */
 
-//			if(band == B1)printf("1 setLteUsrGain[%d][%d] \n\r ",band,dsp_usr);
+//			if(band == B1900M)printf("1 setLteUsrGain[%d][%d] \n\r ",band,dsp_usr);
 			if(dsp_usr >2400)
 				dsp_usr =2400;
 
@@ -829,9 +829,9 @@ If after 10 consecutive times it fails to decode, it will reset that value to 0.
 */
 #define MAX_PLMN_NOT_DECODE_CONTINUE 20
 
-int cntMainCellB18 = 0;
-int cntSub1CellB18 = 0;
-int cntSub2CellB18 = 0;
+int cntMainCellB700M = 0;
+int cntSub1CellB700M = 0;
+int cntSub2CellB700M = 0;
 
 int cntMainCellB3 = 0;
 int cntSub1CellB3 = 0;
@@ -856,7 +856,7 @@ int sub2SINRArray[MAX_BAND][MAX_SINR_AVARAGE] = {0};
 int cntSub2SINRArray[MAX_BAND] = {0};
 int enSub2SINRAvg[MAX_BAND] = {0};
 
-#define OFFSET_SINR_B18 3 //800M
+#define OFFSET_SINR_B700M 3 //800M
 #define OFFSET_SINR_B3 4 //1.7G
 #define OFFSET_SINR_B1 4 //2.1G
 void plmnRepeaterInfo_1(int bandIdx, int numCelId)
@@ -1001,25 +1001,25 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 		finalCellInfo.sss_main_idx = finalCellInfo.sss_idx[idxMainCell];
 		finalCellInfo.cell_main = finalCellInfo.pci[idxMainCell];
 		
-		if(bandIdx == B18)
+		if(bandIdx == B700M)
 		{
-			cntMainCellB18 = 0;
+			cntMainCellB700M = 0;
 		}
-		else if(bandIdx == B3)
+		else if(bandIdx == B800M)
 		{
 			cntMainCellB3 = 0;
 		}
-		else if(bandIdx == B1)
+		else if(bandIdx == B1900M)
 		{
 			cntMainCellB1 = 0;
 		}
 	}else
 	{
 		
-		if(bandIdx == B18)
+		if(bandIdx == B700M)
 		{
-			//printf("cntMainCellB18 %d\n", cntMainCellB18);
-			if((cntMainCellB18 > MAX_PLMN_NOT_DECODE_CONTINUE) )
+			//printf("cntMainCellB700M %d\n", cntMainCellB700M);
+			if((cntMainCellB700M > MAX_PLMN_NOT_DECODE_CONTINUE) )
 			{
 				rpt_ptr->MainPCI[bandIdx] = 0;
 				rpt_ptr->MainRB[bandIdx] = 0;
@@ -1030,15 +1030,15 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 				rpt_ptr->MainPlmn[bandIdx] = 0;
 				rpt_ptr->MainNeid[bandIdx] = 0;
 				rpt_ptr->PLMNFrequency[bandIdx] =0;
-				cntMainCellB18 = 0;
+				cntMainCellB700M = 0;
 			}
 			else
 			{
-				cntMainCellB18++;
+				cntMainCellB700M++;
 			}
 		}
 
-		if(bandIdx == B3)
+		if(bandIdx == B800M)
 		{
 			if(cntMainCellB3 > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
@@ -1058,7 +1058,7 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 				cntMainCellB3++;
 			}
 		}
-		if(bandIdx == B1)
+		if(bandIdx == B1900M)
 		{
 			if(cntMainCellB1 > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
@@ -1079,7 +1079,7 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 			}
 		}
 		
-//		printf("2 band [%d]: [%d]>[%d] :[%d][%d][%d]\n",bandIdx,finalCellInfo.rsrp[idxMainCell],rpt_ptr->MainRSRP[bandIdx],cntMainCellB18,cntMainCellB3,cntMainCellB1);
+//		printf("2 band [%d]: [%d]>[%d] :[%d][%d][%d]\n",bandIdx,finalCellInfo.rsrp[idxMainCell],rpt_ptr->MainRSRP[bandIdx],cntMainCellB700M,cntMainCellB3,cntMainCellB1);
 		
 //		printf("2 band [%d][%d][%d][%d]>[%d]\n",bandIdx,finalCellInfo.rsrp[idxMainCell],rpt_ptr->dlDncGain[bandIdx],rpt_ptr->sys_dl_dnc_gain_offset[bandIdx],rpt_ptr->MainRSRP[bandIdx]);
 	}
@@ -1140,23 +1140,23 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 		#endif
 		// rpt_ptr->PLMNFrequency[bandIdx] = finalCellInfo.plmnCenterFrequency[idxSub1Cell];
 
-		if(bandIdx == B18)
+		if(bandIdx == B700M)
 		{
-			cntSub1CellB18 = 0;
+			cntSub1CellB700M = 0;
 		}
-		else if(bandIdx == B3)
+		else if(bandIdx == B800M)
 		{
 			cntSub1CellB3 = 0;
 		}
-		else if(bandIdx == B1)
+		else if(bandIdx == B1900M)
 		{
 			cntSub1CellB1 = 0;
 		}
 	}else
 	{
-		if(bandIdx == B18)
+		if(bandIdx == B700M)
 		{
-			if(cntSub1CellB18 > MAX_PLMN_NOT_DECODE_CONTINUE)
+			if(cntSub1CellB700M > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
 				rpt_ptr->Sub1PCI[bandIdx] = 0;
 				rpt_ptr->Sub1RB[bandIdx] = 0;
@@ -1165,14 +1165,14 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 				// rpt_ptr->Sub1RSSI[bandIdx] = 0;
 				rpt_ptr->Sub1SINR[bandIdx] = 0;
 				// rpt_ptr->PLMNFrequency[bandIdx] = 0;
-				cntSub1CellB18 = 0;
+				cntSub1CellB700M = 0;
 			}
 			else
 			{
-				cntSub1CellB18++;
+				cntSub1CellB700M++;
 			}
 		}
-		if(bandIdx == B3)
+		if(bandIdx == B800M)
 		{
 			if(cntSub1CellB3 > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
@@ -1190,9 +1190,9 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 				cntSub1CellB3++;
 			}
 		}
-		if(bandIdx == B1)
+		if(bandIdx == B1900M)
 		{
-			if((cntSub1CellB1 > MAX_PLMN_NOT_DECODE_CONTINUE) && (bandIdx == B1))
+			if((cntSub1CellB1 > MAX_PLMN_NOT_DECODE_CONTINUE) && (bandIdx == B1900M))
 			{
 				rpt_ptr->Sub1PCI[bandIdx] = 0;
 				rpt_ptr->Sub1RB[bandIdx] = 0;
@@ -1261,23 +1261,23 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 		#endif
 		// rpt_ptr->PLMNFrequency[bandIdx] = finalCellInfo.plmnCenterFrequency[idxSub2Cell];
 
-		if(bandIdx == B18)
+		if(bandIdx == B700M)
 		{
-			cntSub2CellB18 = 0;
+			cntSub2CellB700M = 0;
 		}
-		else if(bandIdx == B3)
+		else if(bandIdx == B800M)
 		{
 			cntSub2CellB3 = 0;
 		}
-		else if(bandIdx == B1)
+		else if(bandIdx == B1900M)
 		{
 			cntSub2CellB1 = 0;
 		}
 	}else
 	{
-		if(bandIdx == B18)
+		if(bandIdx == B700M)
 		{
-			if(cntSub2CellB18 > MAX_PLMN_NOT_DECODE_CONTINUE)
+			if(cntSub2CellB700M > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
 				rpt_ptr->Sub2PCI[bandIdx] = 0;
 				rpt_ptr->Sub2RB[bandIdx] = 0;
@@ -1285,15 +1285,15 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 				rpt_ptr->Sub2RSRQ[bandIdx] = 0;
 				// rpt_ptr->Sub2RSSI[bandIdx] = 0;
 				rpt_ptr->Sub2SINR[bandIdx] = 0;
-				cntSub2CellB18 = 0;
+				cntSub2CellB700M = 0;
 				// rpt_ptr->PLMNFrequency[bandIdx] = 0;
 			}
 			else
 			{
-				cntSub2CellB18++;
+				cntSub2CellB700M++;
 			}
 		}
-		if(bandIdx == B3)
+		if(bandIdx == B800M)
 		{
 			if(cntSub2CellB3 > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
@@ -1311,7 +1311,7 @@ void plmnRepeaterInfo_1(int bandIdx, int numCelId)
 				cntSub2CellB3++;
 			}
 		}
-		if(bandIdx == B1)
+		if(bandIdx == B1900M)
 		{
 			if(cntSub2CellB1 > MAX_PLMN_NOT_DECODE_CONTINUE)
 			{
@@ -1478,37 +1478,37 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 
 	// prpt->Bandwdith[] , �� ������ �߰�⿡ ���� ����Ǿ� �ִ� ���� filter Bandwidth ��
 	//
-	if(prpt->AutoFilterOnOff[B18] == 1)
+	if(prpt->AutoFilterOnOff[B700M] == 1)
 	{
-//		printf("1 AutoFilterOnOff B18[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B18],prpt->Bandwdith[B18],prpt->MainRB[B18],CurrMainRB[B18],OneDayMax,BwCnt[B18]);
+//		printf("1 AutoFilterOnOff B700M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B700M],prpt->Bandwdith[B700M],prpt->MainRB[B700M],CurrMainRB[B700M],OneDayMax,BwCnt[B700M]);
 
 		// Decoding Bandwidth�� ���� ����� Bandwidth ���� Ŭ ���, �ٷ� ���� ����
-		if( prpt->Bandwdith[B18] < CurrMainRB[B18] )
+		if( prpt->Bandwdith[B700M] < CurrMainRB[B700M] )
 		{
 #if 1
-			if( CurrMainRB[B18] <= 2) CurrMainRB[B18] = 2;
-			if( CurrMainRB[B18] >= 3) CurrMainRB[B18] = 3;
+			if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
+			if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
 
 #endif
-			prpt->Bandwdith[B18]  = CurrMainRB[B18] ;
+			prpt->Bandwdith[B700M]  = CurrMainRB[B700M] ;
 			rpt_Ctrl(prpt);
 			saveRepeaterInfo(prpt);
-			BwCnt[B18] = 0;
+			BwCnt[B700M] = 0;
 		}
 		// Decoding �� �Ǿ���, ���� �����Ǿ� �ִ� Filter ����, ���� Bandwidth�� �ν��� �ȴٸ�,
 		// Decoding �� Bandwidth�� �Ϸ� ���� ������ �ȴٸ�, �׶� ����.
-		else if((prpt->Bandwdith[B18] > CurrMainRB[B18])&&(CurrMainRB[B18] != 0))
+		else if((prpt->Bandwdith[B700M] > CurrMainRB[B700M])&&(CurrMainRB[B700M] != 0))
 		{
 
-			BwCnt[B18] +=1;
-			if(BwCnt[B18]  >= OneDayMax) 
+			BwCnt[B700M] +=1;
+			if(BwCnt[B700M]  >= OneDayMax) 
 			{
 #if 0
-				if( CurrMainRB[B18] <= 2) CurrMainRB[B18] = 2;
-				if( CurrMainRB[B18] >= 3) CurrMainRB[B18] = 3;
+				if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
+				if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
 #endif
 
-				prpt->Bandwdith[B18]  = CurrMainRB[B18] ;
+				prpt->Bandwdith[B700M]  = CurrMainRB[B700M] ;
 
 				rpt_Ctrl(prpt);
 				saveRepeaterInfo(prpt);
@@ -1516,29 +1516,29 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 		}
 		else
 		{
-			BwCnt[B18] = 0;
+			BwCnt[B700M] = 0;
 		}
 	}
 
-	if(prpt->AutoFilterOnOff[B1] == 1)
+	if(prpt->AutoFilterOnOff[B1900M] == 1)
 	{
-//		printf("1 AutoFilterOnOff B1[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B1],prpt->Bandwdith[B1],prpt->MainRB[B1],CurrMainRB[B1],OneDayMax,BwCnt[B1]);
+//		printf("1 AutoFilterOnOff B1900M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B1900M],prpt->Bandwdith[B1900M],prpt->MainRB[B1900M],CurrMainRB[B1900M],OneDayMax,BwCnt[B1900M]);
 
-		if( prpt->Bandwdith[B1] < CurrMainRB[B1] )
+		if( prpt->Bandwdith[B1900M] < CurrMainRB[B1900M] )
 		{
-			prpt->Bandwdith[B1]  = CurrMainRB[B1] ;
+			prpt->Bandwdith[B1900M]  = CurrMainRB[B1900M] ;
 			rpt_Ctrl(prpt);
 			saveRepeaterInfo(prpt);
 			
-			BwCnt[B1] = 0;
+			BwCnt[B1900M] = 0;
 		}
-		else if((prpt->Bandwdith[B1] > CurrMainRB[B1])&&(CurrMainRB[B1] != 0))
+		else if((prpt->Bandwdith[B1900M] > CurrMainRB[B1900M])&&(CurrMainRB[B1900M] != 0))
 		{
 
-			BwCnt[B1] +=1;
-			if(BwCnt[B1]  >= OneDayMax) 
+			BwCnt[B1900M] +=1;
+			if(BwCnt[B1900M]  >= OneDayMax) 
 			{
-				prpt->Bandwdith[B1]  = CurrMainRB[B1] ;
+				prpt->Bandwdith[B1900M]  = CurrMainRB[B1900M] ;
 
 				rpt_Ctrl(prpt);
 				saveRepeaterInfo(prpt);
@@ -1546,7 +1546,7 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 		}
 		else
 		{
-			BwCnt[B1] = 0;
+			BwCnt[B1900M] = 0;
 		}
 	}
 }
@@ -1624,10 +1624,10 @@ static void *repeater(void *p_arg)
 		rpt_ptr->RptAlive = getFPGA_Done();
 		CurrPsuAlarm = getPsuAlarm();
 		CurrAcAlarm = getACAlarm();
-		if(rpt_ptr->psuAlarmDummy == _On)
-		{
-			CurrPsuAlarm = 0;
-		}
+		// if(rpt_ptr->psuAlarmDummy == _On)
+		// {
+		// 	CurrPsuAlarm = 0;
+		// }
 
 		// ���� ���� momentary power outage 
 		// Return after getPsuAlarm occurs 
@@ -1641,14 +1641,14 @@ static void *repeater(void *p_arg)
 			if(psu_flag == 0) //// PSU Alarm�� �߻� �ϸ� psu_flag�� 1�� ����, ������ �Ǹ� repeter reset
 			{
 				psu_flag = 1;
-				rpt_ptr->AmpOnoff[B18] = _Off;
-				rpt_ptr->AmpOnoff[B3] = _Off;
-				rpt_ptr->AmpOnoff[B1] = _Off;
+				rpt_ptr->AmpOnoff[B700M] = _Off;
+				rpt_ptr->AmpOnoff[B800M] = _Off;
+				rpt_ptr->AmpOnoff[B1900M] = _Off;
 
 				
-				rpt_ptr->AmpoffReason[B18] = 1;
-				rpt_ptr->AmpoffReason[B3] = 1;
-				rpt_ptr->AmpoffReason[B1] = 1;
+				rpt_ptr->AmpoffReason[B700M] = 1;
+				rpt_ptr->AmpoffReason[B800M] = 1;
+				rpt_ptr->AmpoffReason[B1900M] = 1;
 
 			}	
 
@@ -1795,46 +1795,46 @@ int PwmDacFlag = 1;
 
 void AFC_Func(int _Band_Index)
 {
-	static int Band = B1;
+	static int Band = B1900M;
 	static int initAfcFunc= 1;
 	static int initAfcCnt = 0;
 
-//	if(Band== B1)
-//		printf("0 AFC_Func B1[%d][%d]:[%d]\n", rpt_ptr->FreqOffset[B1],initAfcFunc,initAfcCnt);
-	if((rpt_ptr->FreqOffset[B1] >= 2000) ||( rpt_ptr->FreqOffset[B1] <= -2000))
+//	if(Band== B1900M)
+//		printf("0 AFC_Func B1900M[%d][%d]:[%d]\n", rpt_ptr->FreqOffset[B1900M],initAfcFunc,initAfcCnt);
+	if((rpt_ptr->FreqOffset[B1900M] >= 2000) ||( rpt_ptr->FreqOffset[B1900M] <= -2000))
 	{
 		if(initAfcFunc == 1)
 		{
 		//	initAfcFunc = 0;
-			rpt_ptr->AFCOnOff[B1] = _On;
-			Band = B1;
+			rpt_ptr->AFCOnOff[B1900M] = _On;
+			Band = B1900M;
 		}
-		printf("1[%d] AFC_Func B1[%d][%d]:[%d]>[%d]\n",Band,rpt_ptr->FreqOffset[B1],initAfcFunc,initAfcCnt,rpt_ptr->AFCOnOff[B1]);
+		printf("1[%d] AFC_Func B1900M[%d][%d]:[%d]>[%d]\n",Band,rpt_ptr->FreqOffset[B1900M],initAfcFunc,initAfcCnt,rpt_ptr->AFCOnOff[B1900M]);
 	}
 
-	if((Band == B18)&&(rpt_ptr->AFCOnOff[B18] == _On))
+	if((Band == B700M)&&(rpt_ptr->AFCOnOff[B700M] == _On))
 	{
-		printf("AFCOnOff B18 [%d][%d]>[%x][%d]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac,initAfcCnt);
+		printf("AFCOnOff B700M [%d][%d]>[%x][%d]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac,initAfcCnt);
 
-		if((( rpt_ptr->FreqOffset[B18] > -200)&&( rpt_ptr->FreqOffset[B18] < 200))||(initAfcCnt > AfcCntMax))
+		if((( rpt_ptr->FreqOffset[B700M] > -200)&&( rpt_ptr->FreqOffset[B700M] < 200))||(initAfcCnt > AfcCntMax))
 		{
-			printf("0 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
-			rpt_ptr->AFCOnOff[B18] = _Off;
+			printf("0 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
+			rpt_ptr->AFCOnOff[B700M] = _Off;
 			bandflag = 0;
 			initAfcFunc = 1;
 			initAfcCnt = 0;
 		}
-		else if( rpt_ptr->FreqOffset[B18] > 1000)
+		else if( rpt_ptr->FreqOffset[B700M] > 1000)
 		{
 			if( PwmDacFlag == 1)
 			{
 				rpt_ptr->PwmDac +=0x100;
 				PwmDacFlag = 0;
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("1 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
+				printf("1 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
 			}
 		}
-		else if( rpt_ptr->FreqOffset[B18] > 500)
+		else if( rpt_ptr->FreqOffset[B700M] > 500)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1842,10 +1842,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("2 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
+				printf("2 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
 			}
 		}	
-		else if( rpt_ptr->FreqOffset[B18] > 100)
+		else if( rpt_ptr->FreqOffset[B700M] > 100)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1853,10 +1853,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("3 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
+				printf("3 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
 			}
 		}		
-		else if( rpt_ptr->FreqOffset[B18] < -1000)
+		else if( rpt_ptr->FreqOffset[B700M] < -1000)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1864,10 +1864,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("4 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
+				printf("4 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
 			}
 		}
-		else if( rpt_ptr->FreqOffset[B18] < -500)
+		else if( rpt_ptr->FreqOffset[B700M] < -500)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1875,10 +1875,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("5 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
+				printf("5 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
 			}
 		}	
-		else if( rpt_ptr->FreqOffset[B18] < -100)
+		else if( rpt_ptr->FreqOffset[B700M] < -100)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1886,26 +1886,26 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("6 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B18],rpt_ptr->PwmDac);
+				printf("6 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B700M],rpt_ptr->PwmDac);
 			}
 		}
 	}
 
-	if((Band == B1)&&(rpt_ptr->AFCOnOff[B1] == _On))
+	if((Band == B1900M)&&(rpt_ptr->AFCOnOff[B1900M] == _On))
 	{
 		initAfcCnt++;
 
-		printf("AFCOnOff B1 [%d][%d]>[%x][%d]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac,initAfcCnt);
+		printf("AFCOnOff B1900M [%d][%d]>[%x][%d]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac,initAfcCnt);
 
-		if((( rpt_ptr->FreqOffset[B1] > -200)&&( rpt_ptr->FreqOffset[B1] < 200))||(initAfcCnt > AfcCntMax))
+		if((( rpt_ptr->FreqOffset[B1900M] > -200)&&( rpt_ptr->FreqOffset[B1900M] < 200))||(initAfcCnt > AfcCntMax))
 		{
-			printf("0 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
-			rpt_ptr->AFCOnOff[B1] = _Off;
+			printf("0 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
+			rpt_ptr->AFCOnOff[B1900M] = _Off;
 			bandflag = 0;
 			initAfcFunc = 1;
 			initAfcCnt = 0;
 		}
-		else if( rpt_ptr->FreqOffset[B1] > 1000)
+		else if( rpt_ptr->FreqOffset[B1900M] > 1000)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1913,10 +1913,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("1 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
+				printf("1 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
 			}
 		}
-		else if( rpt_ptr->FreqOffset[B1] > 500)
+		else if( rpt_ptr->FreqOffset[B1900M] > 500)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1924,11 +1924,11 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("2 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
+				printf("2 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
 			}
 		}	
 
-		else if( rpt_ptr->FreqOffset[B1] > 100)
+		else if( rpt_ptr->FreqOffset[B1900M] > 100)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1936,10 +1936,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("3 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
+				printf("3 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
 			}
 		}		
-		else if( rpt_ptr->FreqOffset[B1] < -1000)
+		else if( rpt_ptr->FreqOffset[B1900M] < -1000)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1947,10 +1947,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("4 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
+				printf("4 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
 			}
 		}
-		else if( rpt_ptr->FreqOffset[B1] < -500)
+		else if( rpt_ptr->FreqOffset[B1900M] < -500)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1958,10 +1958,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("5 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
+				printf("5 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
 			}
 		}	
-		else if( rpt_ptr->FreqOffset[B1] < -100)
+		else if( rpt_ptr->FreqOffset[B1900M] < -100)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1969,24 +1969,24 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("6 AFCOnOff B1 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1],rpt_ptr->PwmDac);
+				printf("6 AFCOnOff B1900M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B1900M],rpt_ptr->PwmDac);
 			}
 		}
 	}
 	
-	if((Band == B3)&&(rpt_ptr->AFCOnOff[B3] == _On))
+	if((Band == B800M)&&(rpt_ptr->AFCOnOff[B800M] == _On))
 	{
-		printf("AFCOnOff B3 [%d][%d]>[%x][%d]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac,initAfcCnt);
+		printf("AFCOnOff B800M [%d][%d]>[%x][%d]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac,initAfcCnt);
 
-		if((( rpt_ptr->FreqOffset[B3] > -200)&&( rpt_ptr->FreqOffset[B3] < 200))||(initAfcCnt > AfcCntMax))
+		if((( rpt_ptr->FreqOffset[B800M] > -200)&&( rpt_ptr->FreqOffset[B800M] < 200))||(initAfcCnt > AfcCntMax))
 		{
-			printf("7 AFCOnOff B3 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
-			rpt_ptr->AFCOnOff[B3] = _Off;
+			printf("7 AFCOnOff B800M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
+			rpt_ptr->AFCOnOff[B800M] = _Off;
 			bandflag = 0;
 			initAfcFunc = 1;
 			initAfcCnt = 0;
 		}
-		else if( rpt_ptr->FreqOffset[B3] > 1000)
+		else if( rpt_ptr->FreqOffset[B800M] > 1000)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -1994,10 +1994,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("1 AFCOnOff B3 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
+				printf("1 AFCOnOff B800M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
 			}
 		}
-		else if( rpt_ptr->FreqOffset[B3] > 500)
+		else if( rpt_ptr->FreqOffset[B800M] > 500)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -2005,11 +2005,11 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("2 AFCOnOff B3 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
+				printf("2 AFCOnOff B800M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
 			}
 		}	
 
-		else if( rpt_ptr->FreqOffset[B3] > 100)
+		else if( rpt_ptr->FreqOffset[B800M] > 100)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -2017,10 +2017,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("3 AFCOnOff B3 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
+				printf("3 AFCOnOff B800M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
 			}
 		}		
-		else if( rpt_ptr->FreqOffset[B3] < -1000)
+		else if( rpt_ptr->FreqOffset[B800M] < -1000)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -2028,10 +2028,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("4 AFCOnOff B3 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
+				printf("4 AFCOnOff B800M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
 			}
 		}
-		else if( rpt_ptr->FreqOffset[B1] < -500)
+		else if( rpt_ptr->FreqOffset[B1900M] < -500)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -2039,10 +2039,10 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("5 AFCOnOff B18 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
+				printf("5 AFCOnOff B700M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
 			}
 		}	
-		else if( rpt_ptr->FreqOffset[B3] < -100)
+		else if( rpt_ptr->FreqOffset[B800M] < -100)
 		{
 			if( PwmDacFlag == 1)
 			{
@@ -2050,7 +2050,7 @@ void AFC_Func(int _Band_Index)
 				PwmDacFlag = 0;
 				
 				setPwmDac(rpt_ptr->PwmDac);
-				printf("6 AFCOnOff B3 [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B3],rpt_ptr->PwmDac);
+				printf("6 AFCOnOff B800M [%d][%d]>[%x]\n", Band,rpt_ptr->FreqOffset[B800M],rpt_ptr->PwmDac);
 			}
 		}
 	}
@@ -2525,11 +2525,11 @@ static void *decodePlmn(void *p_arg)
 			for(i = 0; i < 2; i++)
 			{
 				if(PLMN_LOG_DEBGUG > 0){
-					printf("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B18[i],PLMN_RxCount_B18[i]);
+					printf("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B700M[i],PLMN_RxCount_B700M[i]);
 
-					log_print_to_file("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B18[i],PLMN_RxCount_B18[i]);
+					log_print_to_file("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B700M[i],PLMN_RxCount_B700M[i]);
 				}
-				PLMN_TxCount_B18[i] += 1;
+				PLMN_TxCount_B700M[i] += 1;
 
 				if(i == 0)
 				{
@@ -2573,7 +2573,7 @@ static void *decodePlmn(void *p_arg)
 
 				if(numCell > 0)
 				{
-					PLMN_RxCount_B18[i] += 1;
+					PLMN_RxCount_B700M[i] += 1;
 					PwmDacFlag = 1;
 				}
 				#else
@@ -2581,7 +2581,7 @@ static void *decodePlmn(void *p_arg)
 //					PwmDacFlag = 1;
 					if(numCell > 0)
 					{
-						PLMN_RxCount_B18[i] += 1;
+						PLMN_RxCount_B700M[i] += 1;
 						PwmDacFlag = 1;
 					}
 
@@ -2599,12 +2599,12 @@ static void *decodePlmn(void *p_arg)
 			if(PLMN_LOG_DEBGUG > 0){
 				printf("========================================PLMN Decode bandIdx: %d ======================================\n", bandIdx);
 				log_print_to_file("===========PLMN Decode bandIdx: %d ==========\n", bandIdx);
-				log_print_to_file("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,0,PLMN_TxCount_B3[i],PLMN_RxCount_B3[i]);
+				log_print_to_file("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,0,PLMN_TxCount_B1900M[i],PLMN_RxCount_B1900M[i]);
 			}
 			{
 				memset(&finalCellInfo, 0, sizeof(finalCellInfo));
 				memset(&resultsSib1, 0, sizeof(resultsSib1));
-				PLMN_TxCount_B3[0] += 1;
+				PLMN_TxCount_B1900M[0] += 1;
 
 				fc_shift = 0; // 1700Mhz (20Mhz)
 				bandwidth = 20;
@@ -2637,7 +2637,7 @@ static void *decodePlmn(void *p_arg)
 
 				if(numCell > 0)
 				{
-					PLMN_RxCount_B3[0] += 1;
+					PLMN_RxCount_B1900M[0] += 1;
 					PwmDacFlag = 1;
 				}
 				#else
@@ -2645,7 +2645,7 @@ static void *decodePlmn(void *p_arg)
 //					PwmDacFlag = 1;
 					if(numCell > 0)
 					{
-						PLMN_RxCount_B3[i] += 1;
+						PLMN_RxCount_B1900M[i] += 1;
 						PwmDacFlag = 1;
 					}
 					if(PLMN_LOG_DEBGUG > 0){
@@ -2670,10 +2670,10 @@ static void *decodePlmn(void *p_arg)
 			for(i = 0; i < 3; i++)
 			{
 				if(PLMN_LOG_DEBGUG > 0){
-					printf("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B1[i],PLMN_RxCount_B1[i]);
-					log_print_to_file("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B1[i],PLMN_RxCount_B1[i]);
+					printf("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B800M[i],PLMN_RxCount_B800M[i]);
+					log_print_to_file("===========PLMN Count[%d][%d]: [%d][%d] ==========\n", bandIdx,i,PLMN_TxCount_B800M[i],PLMN_RxCount_B800M[i]);
 				}
-				PLMN_TxCount_B1[i] += 1;
+				PLMN_TxCount_B800M[i] += 1;
 
 				if(i == 0)
 				{
@@ -2732,7 +2732,7 @@ static void *decodePlmn(void *p_arg)
 
 				if(numCell > 0)
 				{
-					PLMN_RxCount_B1[i] += 1;
+					PLMN_RxCount_B800M[i] += 1;
 					PwmDacFlag = 1;
 				}
 
@@ -2741,7 +2741,7 @@ static void *decodePlmn(void *p_arg)
 //					PwmDacFlag = 1;
 					if(numCell > 0)
 					{
-						PLMN_RxCount_B1[i] += 1;
+						PLMN_RxCount_B800M[i] += 1;
 						PwmDacFlag = 1;
 					}
 									
@@ -2817,7 +2817,7 @@ int WebVerInfo(void)
     char version[32];
     strncpy(version, start, end - start);
     version[end - start] = '\0';
-	for(i = 0; i< sizeof(rpt_ptr->web_ver);i++)
+	for(i = 0; i< sizeof(rpt_ptr->WebVer);i++)
 		rpt_ptr->WebVer[i] = version[i];
 
 	return 1;
@@ -2825,7 +2825,7 @@ int WebVerInfo(void)
 
 extern void run_rpt_init(void);
 extern void rpt_Ctrl(struct repeater_struct *pdev);
-extern void B18_Led(unsigned char val);
+extern void B700M_Led(unsigned char val);
 extern void B3_Led(unsigned char val);
 extern void B1_Led(unsigned char val);
 extern void PwrLed(unsigned char val);
@@ -2863,21 +2863,21 @@ void init_repeater(void)
 	}
 #endif
 
-	rpt_ptr->cpuVer[0]	= CPU_FIRMWARE_VERSION;
-	rpt_ptr->cpuVer[1]	= CPU_ETC_VERSION;
+	// rpt_ptr->cpuVer[0]	= CPU_FIRMWARE_VERSION;
+	// rpt_ptr->cpuVer[1]	= CPU_ETC_VERSION;
 
-	rpt_ptr->dlLnaOnoff[B18] 	= _On;
-	rpt_ptr->dlLnaOnoff[B3] 	= _On;
-	rpt_ptr->dlLnaOnoff[B1] 	= _On;
+	// rpt_ptr->dlLnaOnoff[B700M] 	= _On;
+	// rpt_ptr->dlLnaOnoff[B800M] 	= _On;
+	// rpt_ptr->dlLnaOnoff[B1900M] 	= _On;
 
-	rpt_ptr->ulLnaOnoff[B18] 	= _On;
-	rpt_ptr->ulLnaOnoff[B3] 	= _On;
-	rpt_ptr->ulLnaOnoff[B1] 	= _On;
+	// rpt_ptr->ulLnaOnoff[B700M] 	= _On;
+	// rpt_ptr->ulLnaOnoff[B800M] 	= _On;
+	// rpt_ptr->ulLnaOnoff[B1900M] 	= _On;
 	
-	rpt_ptr->Is_Booted = 0;
-	rpt_ptr->AmpOnoff[B18]	= _Off;
-	rpt_ptr->AmpOnoff[B3]	= _Off;
-	rpt_ptr->AmpOnoff[B1]	= _Off;
+	// rpt_ptr->Is_Booted = 0;
+	// rpt_ptr->AmpOnoff[B700M]	= _Off;
+	// rpt_ptr->AmpOnoff[B800M]	= _Off;
+	// rpt_ptr->AmpOnoff[B1900M]	= _Off;
 	
 	initGpio(rpt_ptr);
 	rpt_Ctrl(rpt_ptr);
@@ -2885,14 +2885,14 @@ void init_repeater(void)
 	//init_att();
 
 	
-//	rpt_ptr->sys_dl_Alc_Att[B18] = 3000;
-//	rpt_ptr->sys_dl_Alc_Att[B3] = 3000;
-//	rpt_ptr->sys_dl_Alc_Att[B1] = 3000;
+//	rpt_ptr->sys_dl_Alc_Att[B700M] = 3000;
+//	rpt_ptr->sys_dl_Alc_Att[B800M] = 3000;
+//	rpt_ptr->sys_dl_Alc_Att[B1900M] = 3000;
 	WebVerInfo();
 
 	{
 		struct lte_struct	*ldev;
-		ldev = getLteDev(B1,0);
+		ldev = getLteDev(B1900M,0);
 
 		rpt_ptr->fpgaVer[0] = (getLteVersion(ldev) >> 8) & 0x0f;
 		rpt_ptr->fpgaVer[1] = (getLteVersion(ldev) >> 0) & 0xff;
@@ -2906,28 +2906,28 @@ void init_repeater(void)
 
 	fp_uptime = fopen("/proc/uptime", "r");
 
-	rpt_ptr->Isolation[B18] = 10000;
-	rpt_ptr->Isolation[B3]  = 11000;
-	rpt_ptr->Isolation[B1]  = 11000;
+	rpt_ptr->Isolation[B700M] = 10000;
+	rpt_ptr->Isolation[B800M]  = 11000;
+	rpt_ptr->Isolation[B1900M]  = 11000;
 
 
-	rpt_ptr->GainAlarmSetting[B18] = _Off;
-	rpt_ptr->GainAlarmSetting[B3] = _Off;		/// RSRP OnOff
-	rpt_ptr->GainAlarmSetting[B1] = _Off;
-	rpt_ptr->isoOnOff = _On;
+	rpt_ptr->GainAlarmSetting[B700M] = _Off;
+	rpt_ptr->GainAlarmSetting[B800M] = _Off;		/// RSRP OnOff
+	rpt_ptr->GainAlarmSetting[B1900M] = _Off;
+//	rpt_ptr->isoOnOff = _On;
 
 
 	////  0 : NOCONN  1: LIMSRV  2: SEARCH 3 : CONNECT
-	rpt_ptr->Reserved_62[0] = 1;  ///LIMSRV : 1�� ���� 
+//	rpt_ptr->Reserved_62[0] = 1;  ///LIMSRV : 1�� ���� 
 
 //	rpt_ptr->PwmDac = 0x6000;
 
-	printf("PwmDac  [%x]\n",rpt_ptr->PwmDac);
+//	printf("PwmDac  [%x]\n",rpt_ptr->PwmDac);
 
 //	setPwmDac(0x7000);
-	setPwmDac(rpt_ptr->PwmDac);
+//	setPwmDac(rpt_ptr->PwmDac);
 
-	rpt_ptr->ShutdownOnOff[0] = _On;
+	//rpt_ptr->ShutdownOnOff[0] = _On;
 
 //	rpt_ptr->InAlcOnoff = _Off;
 

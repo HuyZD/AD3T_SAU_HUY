@@ -2613,7 +2613,7 @@ handle_gwAPNNumber(netsnmp_mib_handler *handler,
 					strMibData.gwAPNNumber[i] = 0;						
 				strcpy((char*)strMibData.gwAPNNumber, (char*)requests->requestvb->val.string);
 				
-                strcpy((char*)rpt_ptr->ApnAddress, (char*)strMibData.gwAPNNumber);
+                //strcpy((char*)rpt_ptr->ApnAddress, (char*)strMibData.gwAPNNumber);
 				// saveSnmpInfo();
                 // saveRepeaterInfo(rpt_ptr);
                 updateRepeaterInfo();
@@ -2721,7 +2721,7 @@ handle_gwUserID(netsnmp_mib_handler *handler,
 					strMibData.gwUserID[i] = 0;					 
 				 strcpy((char*)strMibData.gwUserID, (char*)requests->requestvb->val.string);
 
-				 strcpy((char*)rpt_ptr->ApnId_New, (char*)strMibData.gwUserID);
+				 //strcpy((char*)rpt_ptr->ApnId_New, (char*)strMibData.gwUserID);
 	 			//  saveSnmpInfo();
                 //  saveRepeaterInfo(rpt_ptr);
                 updateRepeaterInfo();				 
@@ -2823,7 +2823,7 @@ handle_gwPassword(netsnmp_mib_handler *handler,
                 for(i=0;i<20;i++)
                 strMibData.gwPassword[i] = 0;					 
                 strcpy((char*)strMibData.gwPassword, (char*)requests->requestvb->val.string);
-                strcpy((char*)rpt_ptr->ApnPassword, (char*)strMibData.gwPassword);	
+                //strcpy((char*)rpt_ptr->ApnPassword, (char*)strMibData.gwPassword);	
                 // saveSnmpInfo();	
                 // saveRepeaterInfo(rpt_ptr);
                 updateRepeaterInfo();
@@ -3640,7 +3640,7 @@ handle_external1AlarmType(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1)) {
                  strMibData.external1AlarmType = value;
-                 rpt_ptr->ext1_alarm_type = strMibData.external1AlarmType; 
+                 //rpt_ptr->ext1_alarm_type = strMibData.external1AlarmType; 
                  //printf("value set %d\n",rpt_ptr->ext1_alarm_type);
                 updateRepeaterInfo();
              }
@@ -3731,7 +3731,7 @@ handle_external2AlarmType(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1)) {
                  strMibData.external2AlarmType = value;
-                 rpt_ptr->ext2_alarm_type = strMibData.external2AlarmType; 
+                 //rpt_ptr->ext2_alarm_type = strMibData.external2AlarmType; 
                 updateRepeaterInfo();
              }
              else {								
@@ -3821,7 +3821,7 @@ handle_external3AlarmType(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1)) {
                  strMibData.external3AlarmType = value;
-                 rpt_ptr->ext3_alarm_type = strMibData.external3AlarmType; 
+                 //rpt_ptr->ext3_alarm_type = strMibData.external3AlarmType; 
                 updateRepeaterInfo();
              }
              else {								
@@ -3911,7 +3911,7 @@ handle_external4AlarmType(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1)) {
                  strMibData.external4AlarmType = value;
-                 rpt_ptr->ext4_alarm_type = strMibData.external4AlarmType; 
+                 //rpt_ptr->ext4_alarm_type = strMibData.external4AlarmType; 
                 updateRepeaterInfo();
              }
              else {								
@@ -4001,7 +4001,7 @@ handle_external5AlarmType(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1)) {
                  strMibData.external5AlarmType = value;
-                 rpt_ptr->ext5_alarm_type = strMibData.external5AlarmType; 
+                 //rpt_ptr->ext5_alarm_type = strMibData.external5AlarmType; 
                 updateRepeaterInfo();
              }
              else {								
@@ -4096,7 +4096,7 @@ handle_external1AlarmName(netsnmp_mib_handler *handler,
                 log_to_file("set external1AlarmName: %s\n", requests->requestvb->val.string);
                 memset(strMibData.external1AlarmName, 0, sizeof(strMibData.external1AlarmName));
 				strcpy((char*)strMibData.external1AlarmName, (char*)requests->requestvb->val.string);
-                strcpy((char*)rpt_ptr->ext1_alarm_name,(char*)strMibData.external1AlarmName);
+                //strcpy((char*)rpt_ptr->ext1_alarm_name,(char*)strMibData.external1AlarmName);
                 updateRepeaterInfo();
 			}
             break;
@@ -4187,7 +4187,7 @@ handle_external2AlarmName(netsnmp_mib_handler *handler,
                 log_to_file("set external2AlarmName: %s\n", requests->requestvb->val.string);
                 memset(strMibData.external2AlarmName, 0, sizeof(strMibData.external2AlarmName));					
 				strcpy((char*)strMibData.external2AlarmName, (char*)requests->requestvb->val.string);
-                strcpy((char*)rpt_ptr->ext2_alarm_name,(char*)strMibData.external2AlarmName);
+                //strcpy((char*)rpt_ptr->ext2_alarm_name,(char*)strMibData.external2AlarmName);
                 updateRepeaterInfo();
 			}
             break;
@@ -4277,7 +4277,7 @@ handle_external3AlarmName(netsnmp_mib_handler *handler,
                 log_to_file("set external3AlarmName: %s\n", requests->requestvb->val.string);
                 memset(strMibData.external3AlarmName, 0, sizeof(strMibData.external3AlarmName));					
 				strcpy((char*)strMibData.external3AlarmName, (char*)requests->requestvb->val.string);
-                strcpy((char*)rpt_ptr->ext3_alarm_name,(char*)strMibData.external3AlarmName);
+                //strcpy((char*)rpt_ptr->ext3_alarm_name,(char*)strMibData.external3AlarmName);
                 updateRepeaterInfo();
 			}
             break;
@@ -4368,7 +4368,7 @@ handle_external4AlarmName(netsnmp_mib_handler *handler,
                 log_to_file("set external4AlarmName: %s\n", requests->requestvb->val.string);
                 memset(strMibData.external4AlarmName, 0, sizeof(strMibData.external4AlarmName));					
 				strcpy((char*)strMibData.external4AlarmName, (char*)requests->requestvb->val.string);
-                strcpy((char*)rpt_ptr->ext4_alarm_name,(char*)strMibData.external4AlarmName);
+                //strcpy((char*)rpt_ptr->ext4_alarm_name,(char*)strMibData.external4AlarmName);
                 updateRepeaterInfo();
 			}
             break;
@@ -4459,7 +4459,7 @@ handle_external5AlarmName(netsnmp_mib_handler *handler,
                 log_to_file("set external5AlarmName: %s\n", requests->requestvb->val.string);
                 memset(strMibData.external5AlarmName, 0, sizeof(strMibData.external5AlarmName));
 				strcpy((char*)strMibData.external5AlarmName, (char*)requests->requestvb->val.string);
-                strcpy((char*)rpt_ptr->ext5_alarm_name,(char*)strMibData.external5AlarmName);
+                //strcpy((char*)rpt_ptr->ext5_alarm_name,(char*)strMibData.external5AlarmName);
                 updateRepeaterInfo();
 			}
             break;
@@ -4545,7 +4545,7 @@ handle_repeaterReset(netsnmp_mib_handler *handler,
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
 					strMibData.repeaterReset = value;      
-                    rpt_ptr->RepeaterReset = strMibData.repeaterReset;
+                    //rpt_ptr->RepeaterReset = strMibData.repeaterReset;
 					// saveSnmpInfo();
                     // saveRepeaterInfo(rpt_ptr);
                     updateRepeaterInfo();
@@ -4554,7 +4554,7 @@ handle_repeaterReset(netsnmp_mib_handler *handler,
                     if (strMibData.repeaterReset) // Repeater Reset
                     {
                         strMibData.repeaterReset = 0;
-                        rpt_ptr->RepeaterReset = 0;
+                        //rpt_ptr->RepeaterReset = 0;
                         RepeaterReset();
                     }
 				}
@@ -4646,7 +4646,7 @@ handle_modemReset(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1)) {
                  strMibData.modemReset = value;
-                 rpt_ptr->ModemReset = strMibData.modemReset; 
+                // rpt_ptr->ModemReset = strMibData.modemReset; 
                 //  saveSnmpInfo();
                 //  saveRepeaterInfo(rpt_ptr);
                 updateRepeaterInfo();
@@ -6234,7 +6234,7 @@ handle_modemBandSelect(netsnmp_mib_handler *handler,
             value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 6)) {
                  strMibData.modemBandSelect = value;
-                 rpt_ptr->ModemBandSelect = strMibData.modemBandSelect;
+                 //rpt_ptr->ModemBandSelect = strMibData.modemBandSelect;
                 //  saveSnmpInfo();
                 //  saveRepeaterInfo(rpt_ptr);
                 updateRepeaterInfo();
@@ -6307,7 +6307,7 @@ handle_dlGain800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlGain, sizeof(strMibData.rFAnalysis[B18].dlGain));
+                                    &strMibData.rFAnalysis[B700M].dlGain, sizeof(strMibData.rFAnalysis[B700M].dlGain));
             break;
 
 
@@ -6336,7 +6336,7 @@ handle_dlGainSet800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlGainSet, sizeof(strMibData.rFAnalysis[B18].dlGainSet));
+                                    &strMibData.rFAnalysis[B700M].dlGainSet, sizeof(strMibData.rFAnalysis[B700M].dlGainSet));
             break;
 
         /*
@@ -6355,8 +6355,8 @@ handle_dlGainSet800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlGainSet800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer ;
 				if ((value >= 3000 ) && (value <= 6000)) {
-					strMibData.rFAnalysis[B18].dlGainSet = *requests->requestvb->val.integer ;
-                    rpt_ptr->dlSetGain[B18] = strMibData.rFAnalysis[B18].dlGainSet;
+					strMibData.rFAnalysis[B700M].dlGainSet = *requests->requestvb->val.integer ;
+                    rpt_ptr->dlSetGain[B700M] = strMibData.rFAnalysis[B700M].dlGainSet;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6427,7 +6427,7 @@ handle_dlInputPower800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+                                    &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
             break;
 
 
@@ -6456,7 +6456,7 @@ handle_dlInputLowLevel800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B18].dlInputLowLevel));
+                                    &strMibData.rFAnalysis[B700M].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B700M].dlInputLowLevel));
             break;
 
         /*
@@ -6475,8 +6475,8 @@ handle_dlInputLowLevel800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowLevel800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= -2500)) {
-					strMibData.rFAnalysis[B18].dlInputLowLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputLowLevel[B18] = strMibData.rFAnalysis[B18].dlInputLowLevel;
+					strMibData.rFAnalysis[B700M].dlInputLowLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputLowLevel[B700M] = strMibData.rFAnalysis[B700M].dlInputLowLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6548,7 +6548,7 @@ handle_dlInputOverLevel800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B18].dlInputOverLevel));
+                                    &strMibData.rFAnalysis[B700M].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B700M].dlInputOverLevel));
             break;
 
         /*
@@ -6567,8 +6567,8 @@ handle_dlInputOverLevel800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputOverLevel800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -4300 ) && (value <= -1300)) {
-					strMibData.rFAnalysis[B18].dlInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputOverLevelSpec[B18] = strMibData.rFAnalysis[B18].dlInputOverLevel;
+					strMibData.rFAnalysis[B700M].dlInputOverLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].dlInputOverLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6639,7 +6639,7 @@ handle_dlOutputPower800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+                                    &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
             break;
 
 
@@ -6668,7 +6668,7 @@ handle_dlOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B18].dlOutputOverLevelTarget));
+                                    &strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget));
             break;
 
         /*
@@ -6687,8 +6687,8 @@ handle_dlOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverLevelTarget800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -1900 ) && (value <= 1280)) {
-					strMibData.rFAnalysis[B18].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelTarget[B18] = strMibData.rFAnalysis[B18].dlOutputOverLevelTarget;
+					strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
+                    rpt_ptr->dlOutputOverLevelTarget[B700M] = strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6760,7 +6760,7 @@ handle_dlOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                &strMibData.rFAnalysis[B18].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B18].dlOutputOverLevelSpec));
+                &strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec));
             break;
 
         /*
@@ -6779,8 +6779,8 @@ handle_dlOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverLevelSpec800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 2700)) {
-					strMibData.rFAnalysis[B18].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelSpec[B18] = strMibData.rFAnalysis[B18].dlOutputOverLevelSpec;
+					strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
+                    rpt_ptr->dlOutputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -6852,7 +6852,7 @@ handle_dlALCOnOff800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlALCOnOff, sizeof(strMibData.rFAnalysis[B18].dlALCOnOff));
+                                    &strMibData.rFAnalysis[B700M].dlALCOnOff, sizeof(strMibData.rFAnalysis[B700M].dlALCOnOff));
             break;
 
         /*
@@ -6871,8 +6871,8 @@ handle_dlALCOnOff800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlALCOnOff800M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
-                 strMibData.rFAnalysis[B18].dlALCOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->dlAlcOnoff[B18] = strMibData.rFAnalysis[B18].dlALCOnOff;
+                 strMibData.rFAnalysis[B700M].dlALCOnOff = *requests->requestvb->val.integer;
+                 rpt_ptr->dlAlcOnoff[B700M] = strMibData.rFAnalysis[B700M].dlALCOnOff;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -6944,7 +6944,7 @@ handle_ampOnOff800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ampOnOff, sizeof(strMibData.rFAnalysis[B18].ampOnOff));
+                                    &strMibData.rFAnalysis[B700M].ampOnOff, sizeof(strMibData.rFAnalysis[B700M].ampOnOff));
             break;
 
         /*
@@ -6963,10 +6963,10 @@ handle_ampOnOff800M(netsnmp_mib_handler *handler,
                 log_to_file("set ampOnOff800M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
-                 strMibData.rFAnalysis[B18].ampOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->AmpOnoff[B18] = strMibData.rFAnalysis[B18].ampOnOff;
-				 rpt_ptr->AmpoffReason[B18] =	rpt_ptr->AmpOnoff[B18];
-				//  AmpoffFlag[B18] = 1;
+                 strMibData.rFAnalysis[B700M].ampOnOff = *requests->requestvb->val.integer;
+                 rpt_ptr->AmpOnoff[B700M] = strMibData.rFAnalysis[B700M].ampOnOff;
+				 rpt_ptr->AmpoffReason[B700M] =	rpt_ptr->AmpOnoff[B700M];
+				//  AmpoffFlag[B700M] = 1;
 
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
@@ -7039,7 +7039,7 @@ handle_ulGain800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulGain, sizeof(strMibData.rFAnalysis[B18].ulGain));
+                                    &strMibData.rFAnalysis[B700M].ulGain, sizeof(strMibData.rFAnalysis[B700M].ulGain));
             break;
 
 
@@ -7068,7 +7068,7 @@ handle_ulGainSet800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulGainSet, sizeof(strMibData.rFAnalysis[B18].ulGainSet));
+                                    &strMibData.rFAnalysis[B700M].ulGainSet, sizeof(strMibData.rFAnalysis[B700M].ulGainSet));
             break;
 
         /*
@@ -7087,8 +7087,8 @@ handle_ulGainSet800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainSet800M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer ;
              if ((value >= 3000 ) && (value <= 6000))	{
-                 strMibData.rFAnalysis[B18].ulGainSet = *requests->requestvb->val.integer ;
-                 rpt_ptr->ulSetGain[B18] = strMibData.rFAnalysis[B18].ulGainSet;
+                 strMibData.rFAnalysis[B700M].ulGainSet = *requests->requestvb->val.integer ;
+                 rpt_ptr->ulSetGain[B700M] = strMibData.rFAnalysis[B700M].ulGainSet;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -7159,7 +7159,7 @@ handle_ulInputPower800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulInputPower, sizeof(strMibData.rFAnalysis[B18].ulInputPower));
+                                    &strMibData.rFAnalysis[B700M].ulInputPower, sizeof(strMibData.rFAnalysis[B700M].ulInputPower));
             break;
 
 
@@ -7188,7 +7188,7 @@ handle_ulInputOverLevel800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B18].ulInputOverLevel));
+                                    &strMibData.rFAnalysis[B700M].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B700M].ulInputOverLevel));
             break;
 
 
@@ -7203,8 +7203,8 @@ handle_ulInputOverLevel800M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
 //                if ((value >= -4500 ) && (value <= -1500))	{
 				  if ((value >= -4500 ) && (value <= 0))	{
-                    strMibData.rFAnalysis[B18].ulInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->ulInputOverLevelSpec[B18] = strMibData.rFAnalysis[B18].ulInputOverLevel;
+                    strMibData.rFAnalysis[B700M].ulInputOverLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->ulInputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].ulInputOverLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -7275,7 +7275,7 @@ handle_ulOutputPower800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulOutputPower, sizeof(strMibData.rFAnalysis[B18].ulOutputPower));
+                                    &strMibData.rFAnalysis[B700M].ulOutputPower, sizeof(strMibData.rFAnalysis[B700M].ulOutputPower));
             break;
 
 
@@ -7304,7 +7304,7 @@ handle_ulOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B18].ulOutputOverLevelTarget));
+                                    &strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget));
             break;
 
         /*
@@ -7323,8 +7323,8 @@ handle_ulOutputOverLevelTarget800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverLevelTarget800M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= -4000 ) && (value <= 2640))	{
-                 strMibData.rFAnalysis[B18].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
-                 rpt_ptr->ulOutputOverLevelTarget[B18] = strMibData.rFAnalysis[B18].ulOutputOverLevelTarget;
+                 strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
+                 rpt_ptr->ulOutputOverLevelTarget[B700M] = strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget;
                  // prpt->ulOutputOverLevelTarget = (uint8_t)(value);
                  // saveRepeaterInfo(rpt_ptr);
                  updateRepeaterInfo(); 				
@@ -7397,7 +7397,7 @@ handle_ulOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B18].ulOutputOverLevelSpec));
+                                    &strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec));
             break;
 
         /*
@@ -7416,8 +7416,8 @@ handle_ulOutputOverLevelSpec800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverLevelSpec800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 3000))	{
-                    strMibData.rFAnalysis[B18].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->ulOutputOverLevelSpec[B18] = strMibData.rFAnalysis[B18].ulOutputOverLevelSpec;
+                    strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
+                    rpt_ptr->ulOutputOverLevelSpec[B700M] = strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -7489,7 +7489,7 @@ handle_ulALCOnOff800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulALCOnOff, sizeof(strMibData.rFAnalysis[B18].ulALCOnOff));
+                                    &strMibData.rFAnalysis[B700M].ulALCOnOff, sizeof(strMibData.rFAnalysis[B700M].ulALCOnOff));
             break;
 
         /*
@@ -7508,8 +7508,8 @@ handle_ulALCOnOff800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulALCOnOff800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B18].ulALCOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->ulAlcOnoff[B18] = strMibData.rFAnalysis[B18].ulALCOnOff;
+                    strMibData.rFAnalysis[B700M].ulALCOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->ulAlcOnoff[B700M] = strMibData.rFAnalysis[B700M].ulALCOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -7581,7 +7581,7 @@ handle_linkBalancedOnOff800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B18].linkBalancedOnOff));
+                                    &strMibData.rFAnalysis[B700M].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B700M].linkBalancedOnOff));
             break;
 
         /*
@@ -7600,8 +7600,8 @@ handle_linkBalancedOnOff800M(netsnmp_mib_handler *handler,
                 log_to_file("set linkBalancedOnOff800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B18].linkBalancedOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->LinkBalancedOnOff[B18] = strMibData.rFAnalysis[B18].linkBalancedOnOff;
+                    strMibData.rFAnalysis[B700M].linkBalancedOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->LinkBalancedOnOff[B700M] = strMibData.rFAnalysis[B700M].linkBalancedOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -7673,7 +7673,7 @@ handle_ulGainOffset800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulGainOffset, sizeof(strMibData.rFAnalysis[B18].ulGainOffset));
+                                    &strMibData.rFAnalysis[B700M].ulGainOffset, sizeof(strMibData.rFAnalysis[B700M].ulGainOffset));
             break;
 
         /*
@@ -7692,8 +7692,8 @@ handle_ulGainOffset800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainOffset800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= -5000 ) && (value <= 5000))	{
-                    strMibData.rFAnalysis[B18].ulGainOffset = *requests->requestvb->val.integer ;
-                    rpt_ptr->ulGainoffset[B18] = strMibData.rFAnalysis[B18].ulGainOffset;
+                    strMibData.rFAnalysis[B700M].ulGainOffset = *requests->requestvb->val.integer ;
+                    rpt_ptr->ulGainoffset[B700M] = strMibData.rFAnalysis[B700M].ulGainOffset;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -7764,7 +7764,7 @@ handle_isolation800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].isolation, sizeof(strMibData.rFAnalysis[B18].isolation));
+                                    &strMibData.rFAnalysis[B700M].isolation, sizeof(strMibData.rFAnalysis[B700M].isolation));
             break;
 
 
@@ -7793,7 +7793,7 @@ handle_lowIsolationLevel800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B18].lowIsolationLevel));
+                                    &strMibData.rFAnalysis[B700M].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B700M].lowIsolationLevel));
             break;
 
         /*
@@ -7812,8 +7812,8 @@ handle_lowIsolationLevel800M(netsnmp_mib_handler *handler,
                 log_to_file("set lowIsolationLevel800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= 5500 ) && (value <= 8500))	{
-                    strMibData.rFAnalysis[B18].lowIsolationLevel = *requests->requestvb->val.integer ;
-                    rpt_ptr->LowIsolationLevel[B18] = strMibData.rFAnalysis[B18].lowIsolationLevel;
+                    strMibData.rFAnalysis[B700M].lowIsolationLevel = *requests->requestvb->val.integer ;
+                    rpt_ptr->LowIsolationLevel[B700M] = strMibData.rFAnalysis[B700M].lowIsolationLevel;
                     // prpt->lowIsolationLevel = (uint8_t)(value);
                     // saveRepeaterInfo(rpt_ptr); 	
                     updateRepeaterInfo();			
@@ -7886,7 +7886,7 @@ handle_isolationSDLevel800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].isolationSDLevel, sizeof(strMibData.rFAnalysis[B18].isolationSDLevel));
+                                    &strMibData.rFAnalysis[B700M].isolationSDLevel, sizeof(strMibData.rFAnalysis[B700M].isolationSDLevel));
             break;
 
         /*
@@ -7905,8 +7905,8 @@ handle_isolationSDLevel800M(netsnmp_mib_handler *handler,
                 log_to_file("set isolationSDLevel800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= 4000 ) && (value <= 7000))	{
-                    strMibData.rFAnalysis[B18].isolationSDLevel = *requests->requestvb->val.integer ;
-                    rpt_ptr->IsolationSDLevel[B18] = strMibData.rFAnalysis[B18].isolationSDLevel;
+                    strMibData.rFAnalysis[B700M].isolationSDLevel = *requests->requestvb->val.integer ;
+                    rpt_ptr->IsolationSDLevel[B700M] = strMibData.rFAnalysis[B700M].isolationSDLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -7977,7 +7977,7 @@ handle_dlInputLowerAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B18].dlInputLowerAlarmState));
+                                    &strMibData.rFAnalysis[B700M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlInputLowerAlarmState));
             break;
 
 
@@ -8005,7 +8005,7 @@ handle_dlInputOverSpecAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].dlInputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B700M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlInputOverSpecAlarmState));
             break;
 
 
@@ -8033,7 +8033,7 @@ handle_dlOutputOverTargetAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B18].dlOutputOverTargetAlarmState));
+                                    &strMibData.rFAnalysis[B700M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverTargetAlarmState));
             break;
 
 
@@ -8061,7 +8061,7 @@ handle_dlOutputOverSpecAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].dlOutputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B700M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverSpecAlarmState));
             break;
 
 
@@ -8089,7 +8089,7 @@ handle_dlGainAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B18].dlGainAlarmState));
+                                    &strMibData.rFAnalysis[B700M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlGainAlarmState));
             break;
 
 
@@ -8117,7 +8117,7 @@ handle_ulInputOverSpecAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].ulInputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B700M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulInputOverSpecAlarmState));
             break;
 
 
@@ -8145,7 +8145,7 @@ handle_ulOutputOverTargetAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                     &strMibData.rFAnalysis[B18].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B18].ulOutputOverTargetAlarmState));
+                                     &strMibData.rFAnalysis[B700M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverTargetAlarmState));
             break;
 
 
@@ -8173,7 +8173,7 @@ handle_ulOutputOverSpecAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].ulOutputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B700M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverSpecAlarmState));
             break;
 
 
@@ -8202,7 +8202,7 @@ handle_ulGainAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B18].ulGainAlarmState));
+                                    &strMibData.rFAnalysis[B700M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulGainAlarmState));
             break;
 
         /*
@@ -8221,8 +8221,8 @@ handle_ulGainAlarmState800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainAlarmState800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B18].ulGainAlarmState = *requests->requestvb->val.integer;
-                    rpt_ptr->ulGainAlarm[B18] = strMibData.rFAnalysis[B18].ulGainAlarmState;
+                    strMibData.rFAnalysis[B700M].ulGainAlarmState = *requests->requestvb->val.integer;
+                    rpt_ptr->ulGainAlarm[B700M] = strMibData.rFAnalysis[B700M].ulGainAlarmState;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -8293,7 +8293,7 @@ handle_lowIsolationAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B18].lowIsolationAlarmState));
+                                    &strMibData.rFAnalysis[B700M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B700M].lowIsolationAlarmState));
             break;
 
 
@@ -8321,7 +8321,7 @@ handle_isolationSDAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B18].isolationSDAlarmState));
+                                    &strMibData.rFAnalysis[B700M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B700M].isolationSDAlarmState));
             break;
 
 
@@ -8349,7 +8349,7 @@ handle_pLLAlarmState800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].pLLAlarmState, sizeof(strMibData.rFAnalysis[B18].pLLAlarmState));
+                                    &strMibData.rFAnalysis[B700M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B700M].pLLAlarmState));
             break;
 
 
@@ -8378,7 +8378,7 @@ handle_autoFilterOnOff800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                &strMibData.rFAnalysis[B18].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B18].autoFilterOnOff));
+                &strMibData.rFAnalysis[B700M].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B700M].autoFilterOnOff));
             break;
 
         /*
@@ -8397,8 +8397,8 @@ handle_autoFilterOnOff800M(netsnmp_mib_handler *handler,
                 log_to_file("set autoFilterOnOff800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B18].autoFilterOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->AutoFilterOnOff[B18] = strMibData.rFAnalysis[B18].autoFilterOnOff;
+                    strMibData.rFAnalysis[B700M].autoFilterOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->AutoFilterOnOff[B700M] = strMibData.rFAnalysis[B700M].autoFilterOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -8470,7 +8470,7 @@ handle_bandwidth800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].bandwidth, sizeof(strMibData.rFAnalysis[B18].bandwidth));
+                                    &strMibData.rFAnalysis[B700M].bandwidth, sizeof(strMibData.rFAnalysis[B700M].bandwidth));
             break;
 
         /*
@@ -8489,8 +8489,8 @@ handle_bandwidth800M(netsnmp_mib_handler *handler,
                 log_to_file("set bandwidth800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 4))	{
-                    strMibData.rFAnalysis[B18].bandwidth = *requests->requestvb->val.integer;
-                    rpt_ptr->Bandwdith[B18] = strMibData.rFAnalysis[B18].bandwidth;
+                    strMibData.rFAnalysis[B700M].bandwidth = *requests->requestvb->val.integer;
+                    rpt_ptr->Bandwdith[B700M] = strMibData.rFAnalysis[B700M].bandwidth;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
@@ -8562,7 +8562,7 @@ handle_earfcn800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].earfcn, strlen(strMibData.rFAnalysis[B18].earfcn));
+                                    &strMibData.rFAnalysis[B700M].earfcn, strlen(strMibData.rFAnalysis[B700M].earfcn));
             break;
 
 
@@ -8591,7 +8591,7 @@ handle_ampReset800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B18].ampReset, sizeof(strMibData.rFAnalysis[B18].ampReset));
+                                    &strMibData.rFAnalysis[B700M].ampReset, sizeof(strMibData.rFAnalysis[B700M].ampReset));
             break;
 
         /*
@@ -8610,12 +8610,12 @@ handle_ampReset800M(netsnmp_mib_handler *handler,
                 log_to_file("set ampReset800M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B18].ampReset = *requests->requestvb->val.integer;
-                    rpt_ptr->AmpReset[B18] = strMibData.rFAnalysis[B18].ampReset;
+                    strMibData.rFAnalysis[B700M].ampReset = *requests->requestvb->val.integer;
+                    rpt_ptr->AmpReset[B700M] = strMibData.rFAnalysis[B700M].ampReset;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
-                    rpt_ptr->AmpReset[B18] = 0;
+                    rpt_ptr->AmpReset[B700M] = 0;
                 }
                 else {								
                  printf("out of range data: %ld(len:%d)\n", *requests->requestvb->val.integer, sizeof(requests->requestvb->val.integer));
@@ -8684,7 +8684,7 @@ handle_mainPlmn800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainPlmn, strlen(strMibData.rFAnalysis[B18].mainPlmn));
+                                    &strMibData.rFAnalysis[B700M].mainPlmn, strlen(strMibData.rFAnalysis[B700M].mainPlmn));
             break;
 
 
@@ -8712,7 +8712,7 @@ handle_mainEnbId800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainEnbId, strlen(strMibData.rFAnalysis[B18].mainEnbId));
+                                    &strMibData.rFAnalysis[B700M].mainEnbId, strlen(strMibData.rFAnalysis[B700M].mainEnbId));
             break;
 
 
@@ -8740,7 +8740,7 @@ handle_mainRB800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainRB, strlen(strMibData.rFAnalysis[B18].mainRB));
+                                    &strMibData.rFAnalysis[B700M].mainRB, strlen(strMibData.rFAnalysis[B700M].mainRB));
             break;
 
 
@@ -8768,7 +8768,7 @@ handle_mainPci800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainPci, strlen(strMibData.rFAnalysis[B18].mainPci));
+                                    &strMibData.rFAnalysis[B700M].mainPci, strlen(strMibData.rFAnalysis[B700M].mainPci));
             break;
 
 
@@ -8796,7 +8796,7 @@ handle_mainRsrp800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainRsrp, strlen(strMibData.rFAnalysis[B18].mainRsrp));
+                                    &strMibData.rFAnalysis[B700M].mainRsrp, strlen(strMibData.rFAnalysis[B700M].mainRsrp));
             break;
 
 
@@ -8824,7 +8824,7 @@ handle_mainRsrq800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainRsrq, strlen(strMibData.rFAnalysis[B18].mainRsrq));
+                                    &strMibData.rFAnalysis[B700M].mainRsrq, strlen(strMibData.rFAnalysis[B700M].mainRsrq));
             break;
 
 
@@ -8852,7 +8852,7 @@ handle_mainSinr800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].mainSinr, strlen(strMibData.rFAnalysis[B18].mainSinr));
+                                    &strMibData.rFAnalysis[B700M].mainSinr, strlen(strMibData.rFAnalysis[B700M].mainSinr));
             break;
 
 
@@ -8880,7 +8880,7 @@ handle_sub1Plmn800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1Plmn, strlen(strMibData.rFAnalysis[B18].sub1Plmn));
+                                    &strMibData.rFAnalysis[B700M].sub1Plmn, strlen(strMibData.rFAnalysis[B700M].sub1Plmn));
             break;
 
 
@@ -8908,7 +8908,7 @@ handle_sub1EnbId800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1EnbId, strlen(strMibData.rFAnalysis[B18].sub1EnbId));
+                                    &strMibData.rFAnalysis[B700M].sub1EnbId, strlen(strMibData.rFAnalysis[B700M].sub1EnbId));
             break;
 
 
@@ -8936,7 +8936,7 @@ handle_sub1RB800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1RB, strlen(strMibData.rFAnalysis[B18].sub1RB));
+                                    &strMibData.rFAnalysis[B700M].sub1RB, strlen(strMibData.rFAnalysis[B700M].sub1RB));
             break;
 
 
@@ -8964,7 +8964,7 @@ handle_sub1Pci800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1Pci, strlen(strMibData.rFAnalysis[B18].sub1Pci));
+                                    &strMibData.rFAnalysis[B700M].sub1Pci, strlen(strMibData.rFAnalysis[B700M].sub1Pci));
             break;
 
 
@@ -8992,7 +8992,7 @@ handle_sub1Rsrp800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1Rsrp, strlen(strMibData.rFAnalysis[B18].sub1Rsrp));
+                                    &strMibData.rFAnalysis[B700M].sub1Rsrp, strlen(strMibData.rFAnalysis[B700M].sub1Rsrp));
             break;
 
 
@@ -9020,7 +9020,7 @@ handle_sub1Rsrq800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1Rsrq, strlen(strMibData.rFAnalysis[B18].sub1Rsrq));
+                                    &strMibData.rFAnalysis[B700M].sub1Rsrq, strlen(strMibData.rFAnalysis[B700M].sub1Rsrq));
             break;
 
 
@@ -9048,7 +9048,7 @@ handle_sub1Sinr800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub1Sinr, strlen(strMibData.rFAnalysis[B18].sub1Sinr));
+                                    &strMibData.rFAnalysis[B700M].sub1Sinr, strlen(strMibData.rFAnalysis[B700M].sub1Sinr));
             break;
 
 
@@ -9076,7 +9076,7 @@ handle_sub2Plmn800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2Plmn, strlen(strMibData.rFAnalysis[B18].sub2Plmn));
+                                    &strMibData.rFAnalysis[B700M].sub2Plmn, strlen(strMibData.rFAnalysis[B700M].sub2Plmn));
             break;
 
 
@@ -9104,7 +9104,7 @@ handle_sub2EnbId800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2EnbId, strlen(strMibData.rFAnalysis[B18].sub2EnbId));
+                                    &strMibData.rFAnalysis[B700M].sub2EnbId, strlen(strMibData.rFAnalysis[B700M].sub2EnbId));
             break;
 
 
@@ -9132,7 +9132,7 @@ handle_sub2RB800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2RB, strlen(strMibData.rFAnalysis[B18].sub2RB));
+                                    &strMibData.rFAnalysis[B700M].sub2RB, strlen(strMibData.rFAnalysis[B700M].sub2RB));
             break;
 
 
@@ -9160,7 +9160,7 @@ handle_sub2Pci800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2Pci, strlen(strMibData.rFAnalysis[B18].sub2Pci));
+                                    &strMibData.rFAnalysis[B700M].sub2Pci, strlen(strMibData.rFAnalysis[B700M].sub2Pci));
             break;
 
 
@@ -9188,7 +9188,7 @@ handle_sub2Rsrp800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2Rsrp, strlen(strMibData.rFAnalysis[B18].sub2Rsrp));
+                                    &strMibData.rFAnalysis[B700M].sub2Rsrp, strlen(strMibData.rFAnalysis[B700M].sub2Rsrp));
             break;
 
 
@@ -9216,7 +9216,7 @@ handle_sub2Rsrq800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2Rsrq, strlen(strMibData.rFAnalysis[B18].sub2Rsrq));
+                                    &strMibData.rFAnalysis[B700M].sub2Rsrq, strlen(strMibData.rFAnalysis[B700M].sub2Rsrq));
             break;
 
 
@@ -9244,7 +9244,7 @@ handle_sub2Sinr800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B18].sub2Sinr, strlen(strMibData.rFAnalysis[B18].sub2Sinr));
+                                    &strMibData.rFAnalysis[B700M].sub2Sinr, strlen(strMibData.rFAnalysis[B700M].sub2Sinr));
             break;
 
 
@@ -9272,7 +9272,7 @@ handle_dlGain2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlGain, sizeof(strMibData.rFAnalysis[B1].dlGain));
+                                    &strMibData.rFAnalysis[B1900M].dlGain, sizeof(strMibData.rFAnalysis[B1900M].dlGain));
             break;
 
 
@@ -9301,7 +9301,7 @@ handle_dlGainSet2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlGainSet, sizeof(strMibData.rFAnalysis[B1].dlGainSet));
+                                    &strMibData.rFAnalysis[B1900M].dlGainSet, sizeof(strMibData.rFAnalysis[B1900M].dlGainSet));
             break;
 
         /*
@@ -9320,8 +9320,8 @@ handle_dlGainSet2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlGainSet2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer ;
 				if ((value >= 4000 ) && (value <= 7000)) {
-					strMibData.rFAnalysis[B1].dlGainSet = *requests->requestvb->val.integer ;
-					rpt_ptr->dlSetGain[B1] = strMibData.rFAnalysis[B1].dlGainSet;
+					strMibData.rFAnalysis[B1900M].dlGainSet = *requests->requestvb->val.integer ;
+					rpt_ptr->dlSetGain[B1900M] = strMibData.rFAnalysis[B1900M].dlGainSet;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9392,7 +9392,7 @@ handle_dlInputPower2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+                                    &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
             break;
 
 
@@ -9421,7 +9421,7 @@ handle_dlInputLowLevel2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B1].dlInputLowLevel));
+                                    &strMibData.rFAnalysis[B1900M].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B1900M].dlInputLowLevel));
             break;
 
         /*
@@ -9440,8 +9440,8 @@ handle_dlInputLowLevel2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowLevel2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= -2500)) {
-					strMibData.rFAnalysis[B1].dlInputLowLevel = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputLowLevel[B1] = strMibData.rFAnalysis[B1].dlInputLowLevel;
+					strMibData.rFAnalysis[B1900M].dlInputLowLevel = *requests->requestvb->val.integer;
+					rpt_ptr->dlInputLowLevel[B1900M] = strMibData.rFAnalysis[B1900M].dlInputLowLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9513,7 +9513,7 @@ handle_dlInputOverLevel2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B1].dlInputOverLevel));
+                                    &strMibData.rFAnalysis[B1900M].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B1900M].dlInputOverLevel));
             break;
 
         /*
@@ -9532,8 +9532,8 @@ handle_dlInputOverLevel2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputOverLevel2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -4300 ) && (value <= -1300)) {
-					strMibData.rFAnalysis[B1].dlInputOverLevel = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputOverLevelSpec[B1] = strMibData.rFAnalysis[B1].dlInputOverLevel;
+					strMibData.rFAnalysis[B1900M].dlInputOverLevel = *requests->requestvb->val.integer;
+					rpt_ptr->dlInputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].dlInputOverLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9604,7 +9604,7 @@ handle_dlOutputPower2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+                                    &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
             break;
 
 
@@ -9633,7 +9633,7 @@ handle_dlOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1].dlOutputOverLevelTarget));
+                                    &strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget));
             break;
 
         /*
@@ -9652,8 +9652,8 @@ handle_dlOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverLevelTarget2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= 2400)) {
-					strMibData.rFAnalysis[B1].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelTarget[B1] = strMibData.rFAnalysis[B1].dlOutputOverLevelTarget;
+					strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
+                    rpt_ptr->dlOutputOverLevelTarget[B1900M] = strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9725,7 +9725,7 @@ handle_dlOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                &strMibData.rFAnalysis[B1].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1].dlOutputOverLevelSpec));
+                &strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec));
             break;
 
         /*
@@ -9744,8 +9744,8 @@ handle_dlOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverLevelSpec2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 2700)) {
-					strMibData.rFAnalysis[B1].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelSpec[B1] = strMibData.rFAnalysis[B1].dlOutputOverLevelSpec;
+					strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
+                    rpt_ptr->dlOutputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -9817,7 +9817,7 @@ handle_dlALCOnOff2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlALCOnOff, sizeof(strMibData.rFAnalysis[B1].dlALCOnOff));
+                                    &strMibData.rFAnalysis[B1900M].dlALCOnOff, sizeof(strMibData.rFAnalysis[B1900M].dlALCOnOff));
             break;
 
         /*
@@ -9836,8 +9836,8 @@ handle_dlALCOnOff2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlALCOnOff2100M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
-                 strMibData.rFAnalysis[B1].dlALCOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->dlAlcOnoff[B1] = strMibData.rFAnalysis[B1].dlALCOnOff;
+                 strMibData.rFAnalysis[B1900M].dlALCOnOff = *requests->requestvb->val.integer;
+                 rpt_ptr->dlAlcOnoff[B1900M] = strMibData.rFAnalysis[B1900M].dlALCOnOff;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -9909,7 +9909,7 @@ handle_ampOnOff2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ampOnOff, sizeof(strMibData.rFAnalysis[B1].ampOnOff));
+                                    &strMibData.rFAnalysis[B1900M].ampOnOff, sizeof(strMibData.rFAnalysis[B1900M].ampOnOff));
             break;
 
         /*
@@ -9928,10 +9928,10 @@ handle_ampOnOff2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ampOnOff2100M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
-                 strMibData.rFAnalysis[B1].ampOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->AmpOnoff[B1] = strMibData.rFAnalysis[B1].ampOnOff;
-				 rpt_ptr->AmpoffReason[B1] =	rpt_ptr->AmpOnoff[B1];
-				//  AmpoffFlag[B1] = 1;
+                 strMibData.rFAnalysis[B1900M].ampOnOff = *requests->requestvb->val.integer;
+                 rpt_ptr->AmpOnoff[B1900M] = strMibData.rFAnalysis[B1900M].ampOnOff;
+				 rpt_ptr->AmpoffReason[B1900M] =	rpt_ptr->AmpOnoff[B1900M];
+				//  AmpoffFlag[B1900M] = 1;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
                 rpt_Ctrl(rpt_ptr);
@@ -10003,7 +10003,7 @@ handle_ulGain2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulGain, sizeof(strMibData.rFAnalysis[B1].ulGain));
+                                    &strMibData.rFAnalysis[B1900M].ulGain, sizeof(strMibData.rFAnalysis[B1900M].ulGain));
             break;
 
 
@@ -10032,7 +10032,7 @@ handle_ulGainSet2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulGainSet, sizeof(strMibData.rFAnalysis[B1].ulGainSet));
+                                    &strMibData.rFAnalysis[B1900M].ulGainSet, sizeof(strMibData.rFAnalysis[B1900M].ulGainSet));
             break;
 
         /*
@@ -10051,8 +10051,8 @@ handle_ulGainSet2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainSet2100M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer ;
              if ((value >= 4000 ) && (value <= 7000))	{
-                 strMibData.rFAnalysis[B1].ulGainSet = *requests->requestvb->val.integer ;
-                 rpt_ptr->ulSetGain[B1] = strMibData.rFAnalysis[B1].ulGainSet;
+                 strMibData.rFAnalysis[B1900M].ulGainSet = *requests->requestvb->val.integer ;
+                 rpt_ptr->ulSetGain[B1900M] = strMibData.rFAnalysis[B1900M].ulGainSet;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -10123,7 +10123,7 @@ handle_ulInputPower2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulInputPower, sizeof(strMibData.rFAnalysis[B1].ulInputPower));
+                                    &strMibData.rFAnalysis[B1900M].ulInputPower, sizeof(strMibData.rFAnalysis[B1900M].ulInputPower));
             break;
 
 
@@ -10152,7 +10152,7 @@ handle_ulInputOverLevel2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B1].ulInputOverLevel));
+                                    &strMibData.rFAnalysis[B1900M].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B1900M].ulInputOverLevel));
             break;
 
 
@@ -10167,8 +10167,8 @@ handle_ulInputOverLevel2100M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
 //                if ((value >= -4500 ) && (value <= -1500))	{
    				  if ((value >= -4500 ) && (value <= 0))	  {
-                    strMibData.rFAnalysis[B1].ulInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->ulInputOverLevelSpec[B1] = strMibData.rFAnalysis[B1].ulInputOverLevel;
+                    strMibData.rFAnalysis[B1900M].ulInputOverLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->ulInputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].ulInputOverLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -10239,7 +10239,7 @@ handle_ulOutputPower2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulOutputPower, sizeof(strMibData.rFAnalysis[B1].ulOutputPower));
+                                    &strMibData.rFAnalysis[B1900M].ulOutputPower, sizeof(strMibData.rFAnalysis[B1900M].ulOutputPower));
             break;
 
 
@@ -10268,7 +10268,7 @@ handle_ulOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1].ulOutputOverLevelTarget));
+                                    &strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget));
             break;
 
         /*
@@ -10287,8 +10287,8 @@ handle_ulOutputOverLevelTarget2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverLevelTarget2100M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= -3000 ) && (value <= 2750))	{
-                 strMibData.rFAnalysis[B1].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
-                 rpt_ptr->ulOutputOverLevelTarget[B1] =  strMibData.rFAnalysis[B1].ulOutputOverLevelTarget;
+                 strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
+                 rpt_ptr->ulOutputOverLevelTarget[B1900M] =  strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -10360,7 +10360,7 @@ handle_ulOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1].ulOutputOverLevelSpec));
+                                    &strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec));
             break;
 
         /*
@@ -10379,8 +10379,8 @@ handle_ulOutputOverLevelSpec2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverLevelSpec2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 3000))	{
-                    strMibData.rFAnalysis[B1].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->ulOutputOverLevelSpec[B1] = strMibData.rFAnalysis[B1].ulOutputOverLevelSpec;
+                    strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
+                    rpt_ptr->ulOutputOverLevelSpec[B1900M] = strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -10452,7 +10452,7 @@ handle_ulALCOnOff2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulALCOnOff, sizeof(strMibData.rFAnalysis[B1].ulALCOnOff));
+                                    &strMibData.rFAnalysis[B1900M].ulALCOnOff, sizeof(strMibData.rFAnalysis[B1900M].ulALCOnOff));
             break;
 
         /*
@@ -10471,8 +10471,8 @@ handle_ulALCOnOff2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulALCOnOff2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B1].ulALCOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->ulAlcOnoff[B1] = strMibData.rFAnalysis[B1].ulALCOnOff;
+                    strMibData.rFAnalysis[B1900M].ulALCOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->ulAlcOnoff[B1900M] = strMibData.rFAnalysis[B1900M].ulALCOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -10544,7 +10544,7 @@ handle_linkBalancedOnOff2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B1].linkBalancedOnOff));
+                                    &strMibData.rFAnalysis[B1900M].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B1900M].linkBalancedOnOff));
             break;
 
         /*
@@ -10563,8 +10563,8 @@ handle_linkBalancedOnOff2100M(netsnmp_mib_handler *handler,
                 log_to_file("set linkBalancedOnOff2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B1].linkBalancedOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->LinkBalancedOnOff[B1] = strMibData.rFAnalysis[B1].linkBalancedOnOff;
+                    strMibData.rFAnalysis[B1900M].linkBalancedOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->LinkBalancedOnOff[B1900M] = strMibData.rFAnalysis[B1900M].linkBalancedOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -10636,7 +10636,7 @@ handle_ulGainOffset2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulGainOffset, sizeof(strMibData.rFAnalysis[B1].ulGainOffset));
+                                    &strMibData.rFAnalysis[B1900M].ulGainOffset, sizeof(strMibData.rFAnalysis[B1900M].ulGainOffset));
             break;
 
         /*
@@ -10655,8 +10655,8 @@ handle_ulGainOffset2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainOffset2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= -5000 ) && (value <= 5000))	{
-                    strMibData.rFAnalysis[B1].ulGainOffset = *requests->requestvb->val.integer ;
-                    rpt_ptr->ulGainoffset[B1] = strMibData.rFAnalysis[B1].ulGainOffset;
+                    strMibData.rFAnalysis[B1900M].ulGainOffset = *requests->requestvb->val.integer ;
+                    rpt_ptr->ulGainoffset[B1900M] = strMibData.rFAnalysis[B1900M].ulGainOffset;
                     // saveRepeaterInfo(rpt_ptr); 
                     updateRepeaterInfo();				
                 }
@@ -10727,7 +10727,7 @@ handle_isolation2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].isolation, sizeof(strMibData.rFAnalysis[B1].isolation));
+                                    &strMibData.rFAnalysis[B1900M].isolation, sizeof(strMibData.rFAnalysis[B1900M].isolation));
             break;
 
 
@@ -10756,7 +10756,7 @@ handle_lowIsolationLevel2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B1].lowIsolationLevel));
+                                    &strMibData.rFAnalysis[B1900M].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B1900M].lowIsolationLevel));
             break;
 
         /*
@@ -10775,8 +10775,8 @@ handle_lowIsolationLevel2100M(netsnmp_mib_handler *handler,
                 log_to_file("set lowIsolationLevel2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= 5500 ) && (value <= 8500))	{
-                    strMibData.rFAnalysis[B1].lowIsolationLevel = *requests->requestvb->val.integer ;
-                    rpt_ptr->LowIsolationLevel[B1] = strMibData.rFAnalysis[B1].lowIsolationLevel;
+                    strMibData.rFAnalysis[B1900M].lowIsolationLevel = *requests->requestvb->val.integer ;
+                    rpt_ptr->LowIsolationLevel[B1900M] = strMibData.rFAnalysis[B1900M].lowIsolationLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -10848,7 +10848,7 @@ handle_isolationSDLevel2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].isolationSDLevel, sizeof(strMibData.rFAnalysis[B1].isolationSDLevel));
+                                    &strMibData.rFAnalysis[B1900M].isolationSDLevel, sizeof(strMibData.rFAnalysis[B1900M].isolationSDLevel));
             break;
 
         /*
@@ -10867,8 +10867,8 @@ handle_isolationSDLevel2100M(netsnmp_mib_handler *handler,
                 log_to_file("set isolationSDLevel2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= 4000 ) && (value <= 7000))	{
-                    strMibData.rFAnalysis[B1].isolationSDLevel = *requests->requestvb->val.integer ;
-                    rpt_ptr->isolationSDAlarm[B1] = strMibData.rFAnalysis[B1].isolationSDLevel;
+                    strMibData.rFAnalysis[B1900M].isolationSDLevel = *requests->requestvb->val.integer ;
+                    rpt_ptr->isolationSDAlarm[B1900M] = strMibData.rFAnalysis[B1900M].isolationSDLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -10939,7 +10939,7 @@ handle_dlInputLowerAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B1].dlInputLowerAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlInputLowerAlarmState));
             break;
 
 
@@ -10967,7 +10967,7 @@ handle_dlInputOverSpecAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].dlInputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlInputOverSpecAlarmState));
             break;
 
 
@@ -10995,7 +10995,7 @@ handle_dlOutputOverTargetAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1].dlOutputOverTargetAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverTargetAlarmState));
             break;
 
 
@@ -11023,7 +11023,7 @@ handle_dlOutputOverSpecAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].dlOutputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverSpecAlarmState));
             break;
 
 
@@ -11051,7 +11051,7 @@ handle_dlGainAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B1].dlGainAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlGainAlarmState));
             break;
 
 
@@ -11079,7 +11079,7 @@ handle_ulInputOverSpecAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].ulInputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulInputOverSpecAlarmState));
             break;
 
 
@@ -11107,7 +11107,7 @@ handle_ulOutputOverTargetAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                     &strMibData.rFAnalysis[B1].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1].ulOutputOverTargetAlarmState));
+                                     &strMibData.rFAnalysis[B1900M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverTargetAlarmState));
             break;
 
 
@@ -11135,7 +11135,7 @@ handle_ulOutputOverSpecAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].ulOutputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverSpecAlarmState));
             break;
 
 
@@ -11164,7 +11164,7 @@ handle_ulGainAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B1].ulGainAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulGainAlarmState));
             break;
 
         /*
@@ -11183,8 +11183,8 @@ handle_ulGainAlarmState2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainAlarmState2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B1].ulGainAlarmState = *requests->requestvb->val.integer;
-                    rpt_ptr->ulGainAlarm[B1] = strMibData.rFAnalysis[B1].ulGainAlarmState;
+                    strMibData.rFAnalysis[B1900M].ulGainAlarmState = *requests->requestvb->val.integer;
+                    rpt_ptr->ulGainAlarm[B1900M] = strMibData.rFAnalysis[B1900M].ulGainAlarmState;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -11255,7 +11255,7 @@ handle_lowIsolationAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B1].lowIsolationAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B1900M].lowIsolationAlarmState));
             break;
 
 
@@ -11283,7 +11283,7 @@ handle_isolationSDAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B1].isolationSDAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B1900M].isolationSDAlarmState));
             break;
 
 
@@ -11311,7 +11311,7 @@ handle_pLLAlarmState2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].pLLAlarmState, sizeof(strMibData.rFAnalysis[B1].pLLAlarmState));
+                                    &strMibData.rFAnalysis[B1900M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B1900M].pLLAlarmState));
             break;
 
 
@@ -11340,7 +11340,7 @@ handle_autoFilterOnOff2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                &strMibData.rFAnalysis[B1].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B1].autoFilterOnOff));
+                &strMibData.rFAnalysis[B1900M].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B1900M].autoFilterOnOff));
             break;
 
         /*
@@ -11359,8 +11359,8 @@ handle_autoFilterOnOff2100M(netsnmp_mib_handler *handler,
                 log_to_file("set autoFilterOnOff2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B1].autoFilterOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->AutoFilterOnOff[B1] = strMibData.rFAnalysis[B1].autoFilterOnOff;
+                    strMibData.rFAnalysis[B1900M].autoFilterOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->AutoFilterOnOff[B1900M] = strMibData.rFAnalysis[B1900M].autoFilterOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -11432,7 +11432,7 @@ handle_bandwidth2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].bandwidth, sizeof(strMibData.rFAnalysis[B1].bandwidth));
+                                    &strMibData.rFAnalysis[B1900M].bandwidth, sizeof(strMibData.rFAnalysis[B1900M].bandwidth));
             break;
 
         /*
@@ -11451,8 +11451,8 @@ handle_bandwidth2100M(netsnmp_mib_handler *handler,
                 log_to_file("set bandwidth2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 4))	{
-                    strMibData.rFAnalysis[B1].bandwidth = *requests->requestvb->val.integer;
-                    rpt_ptr->Bandwdith[B1] = strMibData.rFAnalysis[B1].bandwidth;
+                    strMibData.rFAnalysis[B1900M].bandwidth = *requests->requestvb->val.integer;
+                    rpt_ptr->Bandwdith[B1900M] = strMibData.rFAnalysis[B1900M].bandwidth;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
@@ -11524,7 +11524,7 @@ handle_earfcn2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].earfcn, strlen(strMibData.rFAnalysis[B1].earfcn));
+                                    &strMibData.rFAnalysis[B1900M].earfcn, strlen(strMibData.rFAnalysis[B1900M].earfcn));
             break;
 
 
@@ -11553,7 +11553,7 @@ handle_ampReset2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B1].ampReset, sizeof(strMibData.rFAnalysis[B1].ampReset));
+                                    &strMibData.rFAnalysis[B1900M].ampReset, sizeof(strMibData.rFAnalysis[B1900M].ampReset));
             break;
 
         /*
@@ -11572,12 +11572,12 @@ handle_ampReset2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ampReset2100M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B1].ampReset = *requests->requestvb->val.integer;
-                    rpt_ptr->AmpReset[B1] = strMibData.rFAnalysis[B1].ampReset;
+                    strMibData.rFAnalysis[B1900M].ampReset = *requests->requestvb->val.integer;
+                    rpt_ptr->AmpReset[B1900M] = strMibData.rFAnalysis[B1900M].ampReset;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
-                    rpt_ptr->AmpReset[B1] = 0;
+                    rpt_ptr->AmpReset[B1900M] = 0;
                 }
                 else {								
                  printf("out of range data: %ld(len:%d)\n", *requests->requestvb->val.integer, sizeof(requests->requestvb->val.integer));
@@ -11646,7 +11646,7 @@ handle_mainPlmn2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainPlmn, strlen(strMibData.rFAnalysis[B1].mainPlmn));
+                                    &strMibData.rFAnalysis[B1900M].mainPlmn, strlen(strMibData.rFAnalysis[B1900M].mainPlmn));
             break;
 
 
@@ -11674,7 +11674,7 @@ handle_mainEnbId2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainEnbId, strlen(strMibData.rFAnalysis[B1].mainEnbId));
+                                    &strMibData.rFAnalysis[B1900M].mainEnbId, strlen(strMibData.rFAnalysis[B1900M].mainEnbId));
             break;
 
 
@@ -11702,7 +11702,7 @@ handle_mainRB2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainRB, strlen(strMibData.rFAnalysis[B1].mainRB));
+                                    &strMibData.rFAnalysis[B1900M].mainRB, strlen(strMibData.rFAnalysis[B1900M].mainRB));
             break;
 
 
@@ -11730,7 +11730,7 @@ handle_mainPci2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainPci, strlen(strMibData.rFAnalysis[B1].mainPci));
+                                    &strMibData.rFAnalysis[B1900M].mainPci, strlen(strMibData.rFAnalysis[B1900M].mainPci));
             break;
 
 
@@ -11758,7 +11758,7 @@ handle_mainRsrp2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainRsrp, strlen(strMibData.rFAnalysis[B1].mainRsrp));
+                                    &strMibData.rFAnalysis[B1900M].mainRsrp, strlen(strMibData.rFAnalysis[B1900M].mainRsrp));
             break;
 
 
@@ -11786,7 +11786,7 @@ handle_mainRsrq2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainRsrq, strlen(strMibData.rFAnalysis[B1].mainRsrq));
+                                    &strMibData.rFAnalysis[B1900M].mainRsrq, strlen(strMibData.rFAnalysis[B1900M].mainRsrq));
             break;
 
 
@@ -11814,7 +11814,7 @@ handle_mainSinr2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].mainSinr, strlen(strMibData.rFAnalysis[B1].mainSinr));
+                                    &strMibData.rFAnalysis[B1900M].mainSinr, strlen(strMibData.rFAnalysis[B1900M].mainSinr));
             break;
 
 
@@ -11842,7 +11842,7 @@ handle_sub1Plmn2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1Plmn, strlen(strMibData.rFAnalysis[B1].sub1Plmn));
+                                    &strMibData.rFAnalysis[B1900M].sub1Plmn, strlen(strMibData.rFAnalysis[B1900M].sub1Plmn));
             break;
 
 
@@ -11870,7 +11870,7 @@ handle_sub1EnbId2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1EnbId, strlen(strMibData.rFAnalysis[B1].sub1EnbId));
+                                    &strMibData.rFAnalysis[B1900M].sub1EnbId, strlen(strMibData.rFAnalysis[B1900M].sub1EnbId));
             break;
 
 
@@ -11898,7 +11898,7 @@ handle_sub1RB2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1RB, strlen(strMibData.rFAnalysis[B1].sub1RB));
+                                    &strMibData.rFAnalysis[B1900M].sub1RB, strlen(strMibData.rFAnalysis[B1900M].sub1RB));
             break;
 
 
@@ -11926,7 +11926,7 @@ handle_sub1Pci2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1Pci, strlen(strMibData.rFAnalysis[B1].sub1Pci));
+                                    &strMibData.rFAnalysis[B1900M].sub1Pci, strlen(strMibData.rFAnalysis[B1900M].sub1Pci));
             break;
 
 
@@ -11954,7 +11954,7 @@ handle_sub1Rsrp2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1Rsrp, strlen(strMibData.rFAnalysis[B1].sub1Rsrp));
+                                    &strMibData.rFAnalysis[B1900M].sub1Rsrp, strlen(strMibData.rFAnalysis[B1900M].sub1Rsrp));
             break;
 
 
@@ -11982,7 +11982,7 @@ handle_sub1Rsrq2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1Rsrq, strlen(strMibData.rFAnalysis[B1].sub1Rsrq));
+                                    &strMibData.rFAnalysis[B1900M].sub1Rsrq, strlen(strMibData.rFAnalysis[B1900M].sub1Rsrq));
             break;
 
 
@@ -12010,7 +12010,7 @@ handle_sub1Sinr2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub1Sinr, strlen(strMibData.rFAnalysis[B1].sub1Sinr));
+                                    &strMibData.rFAnalysis[B1900M].sub1Sinr, strlen(strMibData.rFAnalysis[B1900M].sub1Sinr));
             break;
 
 
@@ -12038,7 +12038,7 @@ handle_sub2Plmn2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2Plmn, strlen(strMibData.rFAnalysis[B1].sub2Plmn));
+                                    &strMibData.rFAnalysis[B1900M].sub2Plmn, strlen(strMibData.rFAnalysis[B1900M].sub2Plmn));
             break;
 
 
@@ -12066,7 +12066,7 @@ handle_sub2EnbId2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2EnbId, strlen(strMibData.rFAnalysis[B1].sub2EnbId));
+                                    &strMibData.rFAnalysis[B1900M].sub2EnbId, strlen(strMibData.rFAnalysis[B1900M].sub2EnbId));
             break;
 
 
@@ -12094,7 +12094,7 @@ handle_sub2RB2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2RB, strlen(strMibData.rFAnalysis[B1].sub2RB));
+                                    &strMibData.rFAnalysis[B1900M].sub2RB, strlen(strMibData.rFAnalysis[B1900M].sub2RB));
             break;
 
 
@@ -12122,7 +12122,7 @@ handle_sub2Pci2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2Pci, strlen(strMibData.rFAnalysis[B1].sub2Pci));
+                                    &strMibData.rFAnalysis[B1900M].sub2Pci, strlen(strMibData.rFAnalysis[B1900M].sub2Pci));
             break;
 
 
@@ -12150,7 +12150,7 @@ handle_sub2Rsrp2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2Rsrp, strlen(strMibData.rFAnalysis[B1].sub2Rsrp));
+                                    &strMibData.rFAnalysis[B1900M].sub2Rsrp, strlen(strMibData.rFAnalysis[B1900M].sub2Rsrp));
             break;
 
 
@@ -12178,7 +12178,7 @@ handle_sub2Rsrq2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2Rsrq, strlen(strMibData.rFAnalysis[B1].sub2Rsrq));
+                                    &strMibData.rFAnalysis[B1900M].sub2Rsrq, strlen(strMibData.rFAnalysis[B1900M].sub2Rsrq));
             break;
 
 
@@ -12206,7 +12206,7 @@ handle_sub2Sinr2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B1].sub2Sinr, strlen(strMibData.rFAnalysis[B1].sub2Sinr));
+                                    &strMibData.rFAnalysis[B1900M].sub2Sinr, strlen(strMibData.rFAnalysis[B1900M].sub2Sinr));
             break;
 
 
@@ -12234,7 +12234,7 @@ handle_dlGain1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlGain, sizeof(strMibData.rFAnalysis[B3].dlGain));
+                                    &strMibData.rFAnalysis[B800M].dlGain, sizeof(strMibData.rFAnalysis[B800M].dlGain));
             break;
 
 
@@ -12263,7 +12263,7 @@ handle_dlGainSet1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlGainSet, sizeof(strMibData.rFAnalysis[B3].dlGainSet));
+                                    &strMibData.rFAnalysis[B800M].dlGainSet, sizeof(strMibData.rFAnalysis[B800M].dlGainSet));
             break;
 
         /*
@@ -12282,8 +12282,8 @@ handle_dlGainSet1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlGainSet1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer ;
 				if ((value >= 4000 ) && (value <= 7000)) {
-					strMibData.rFAnalysis[B3].dlGainSet = *requests->requestvb->val.integer ;
-                    rpt_ptr->dlSetGain[B3] = strMibData.rFAnalysis[B3].dlGainSet;
+					strMibData.rFAnalysis[B800M].dlGainSet = *requests->requestvb->val.integer ;
+                    rpt_ptr->dlSetGain[B800M] = strMibData.rFAnalysis[B800M].dlGainSet;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12354,7 +12354,7 @@ handle_dlInputPower1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+                                    &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
             break;
 
 
@@ -12383,7 +12383,7 @@ handle_dlInputLowLevel1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B3].dlInputLowLevel));
+                                    &strMibData.rFAnalysis[B800M].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B800M].dlInputLowLevel));
             break;
 
         /*
@@ -12402,8 +12402,8 @@ handle_dlInputLowLevel1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowLevel1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -9000 ) && (value <= -2500)) {
-					strMibData.rFAnalysis[B3].dlInputLowLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputLowLevel[B3] = strMibData.rFAnalysis[B3].dlInputLowLevel;
+					strMibData.rFAnalysis[B800M].dlInputLowLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputLowLevel[B800M] = strMibData.rFAnalysis[B800M].dlInputLowLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12475,7 +12475,7 @@ handle_dlInputOverLevel1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B3].dlInputOverLevel));
+                                    &strMibData.rFAnalysis[B800M].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B800M].dlInputOverLevel));
             break;
 
         /*
@@ -12494,8 +12494,8 @@ handle_dlInputOverLevel1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputOverLevel1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -4300 ) && (value <= -1300)) {
-					strMibData.rFAnalysis[B3].dlInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputOverLevelSpec[B3] = strMibData.rFAnalysis[B3].dlInputOverLevel;
+					strMibData.rFAnalysis[B800M].dlInputOverLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].dlInputOverLevel;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12566,7 +12566,7 @@ handle_dlOutputPower1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+                                    &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
             break;
 
 
@@ -12595,7 +12595,7 @@ handle_dlOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B3].dlOutputOverLevelTarget));
+                                    &strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget));
             break;
 
         /*
@@ -12614,8 +12614,8 @@ handle_dlOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverLevelTarget1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= -6000 ) && (value <= 2400)) {
-					strMibData.rFAnalysis[B3].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelTarget[B3] = strMibData.rFAnalysis[B3].dlOutputOverLevelTarget;
+					strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget = *requests->requestvb->val.integer;
+                    rpt_ptr->dlOutputOverLevelTarget[B800M] = strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12687,7 +12687,7 @@ handle_dlOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                &strMibData.rFAnalysis[B3].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B3].dlOutputOverLevelSpec));
+                &strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec));
             break;
 
         /*
@@ -12706,8 +12706,8 @@ handle_dlOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverLevelSpec1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 2700)) {
-					strMibData.rFAnalysis[B3].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->dlOutputOverLevelSpec[B3] = strMibData.rFAnalysis[B3].dlOutputOverLevelSpec;
+					strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec = *requests->requestvb->val.integer;
+                    rpt_ptr->dlOutputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec;
 					// saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
 				}
@@ -12779,7 +12779,7 @@ handle_dlALCOnOff1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlALCOnOff, sizeof(strMibData.rFAnalysis[B3].dlALCOnOff));
+                                    &strMibData.rFAnalysis[B800M].dlALCOnOff, sizeof(strMibData.rFAnalysis[B800M].dlALCOnOff));
             break;
 
         /*
@@ -12798,8 +12798,8 @@ handle_dlALCOnOff1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlALCOnOff1700M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
-                 strMibData.rFAnalysis[B3].dlALCOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->dlAlcOnoff[B3] = strMibData.rFAnalysis[B3].dlALCOnOff;
+                 strMibData.rFAnalysis[B800M].dlALCOnOff = *requests->requestvb->val.integer;
+                 rpt_ptr->dlAlcOnoff[B800M] = strMibData.rFAnalysis[B800M].dlALCOnOff;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -12871,7 +12871,7 @@ handle_ampOnOff1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ampOnOff, sizeof(strMibData.rFAnalysis[B3].ampOnOff));
+                                    &strMibData.rFAnalysis[B800M].ampOnOff, sizeof(strMibData.rFAnalysis[B800M].ampOnOff));
             break;
 
         /*
@@ -12890,10 +12890,10 @@ handle_ampOnOff1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ampOnOff1700M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
-                 strMibData.rFAnalysis[B3].ampOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->AmpOnoff[B3] = strMibData.rFAnalysis[B3].ampOnOff;
-				 rpt_ptr->AmpoffReason[B3] =	rpt_ptr->AmpOnoff[B3];
-				//  AmpoffFlag[B3] = 1;
+                 strMibData.rFAnalysis[B800M].ampOnOff = *requests->requestvb->val.integer;
+                 rpt_ptr->AmpOnoff[B800M] = strMibData.rFAnalysis[B800M].ampOnOff;
+				 rpt_ptr->AmpoffReason[B800M] =	rpt_ptr->AmpOnoff[B800M];
+				//  AmpoffFlag[B800M] = 1;
 				 
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
@@ -12966,7 +12966,7 @@ handle_ulGain1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulGain, sizeof(strMibData.rFAnalysis[B3].ulGain));
+                                    &strMibData.rFAnalysis[B800M].ulGain, sizeof(strMibData.rFAnalysis[B800M].ulGain));
             break;
 
 
@@ -12995,7 +12995,7 @@ handle_ulGainSet1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulGainSet, sizeof(strMibData.rFAnalysis[B3].ulGainSet));
+                                    &strMibData.rFAnalysis[B800M].ulGainSet, sizeof(strMibData.rFAnalysis[B800M].ulGainSet));
             break;
 
         /*
@@ -13014,8 +13014,8 @@ handle_ulGainSet1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainSet1700M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer ;
              if ((value >= 4000 ) && (value <= 7000))	{
-                 strMibData.rFAnalysis[B3].ulGainSet = *requests->requestvb->val.integer ;
-                 rpt_ptr->ulSetGain[B3] = strMibData.rFAnalysis[B3].ulGainSet;
+                 strMibData.rFAnalysis[B800M].ulGainSet = *requests->requestvb->val.integer ;
+                 rpt_ptr->ulSetGain[B800M] = strMibData.rFAnalysis[B800M].ulGainSet;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -13086,7 +13086,7 @@ handle_ulInputPower1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulInputPower, sizeof(strMibData.rFAnalysis[B3].ulInputPower));
+                                    &strMibData.rFAnalysis[B800M].ulInputPower, sizeof(strMibData.rFAnalysis[B800M].ulInputPower));
             break;
 
 
@@ -13115,7 +13115,7 @@ handle_ulInputOverLevel1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B3].ulInputOverLevel));
+                                    &strMibData.rFAnalysis[B800M].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B800M].ulInputOverLevel));
             break;
 
 
@@ -13130,8 +13130,8 @@ handle_ulInputOverLevel1700M(netsnmp_mib_handler *handler,
                 value = *requests->requestvb->val.integer;
 //                if ((value >= -4500 ) && (value <= -1500))	{
 				  if ((value >= -4500 ) && (value <= 0))	  {
-                    strMibData.rFAnalysis[B3].ulInputOverLevel = *requests->requestvb->val.integer;
-                    rpt_ptr->ulInputOverLevelSpec[B3] = strMibData.rFAnalysis[B3].ulInputOverLevel;
+                    strMibData.rFAnalysis[B800M].ulInputOverLevel = *requests->requestvb->val.integer;
+                    rpt_ptr->ulInputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].ulInputOverLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13202,7 +13202,7 @@ handle_ulOutputPower1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulOutputPower, sizeof(strMibData.rFAnalysis[B3].ulOutputPower));
+                                    &strMibData.rFAnalysis[B800M].ulOutputPower, sizeof(strMibData.rFAnalysis[B800M].ulOutputPower));
             break;
 
 
@@ -13231,7 +13231,7 @@ handle_ulOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B3].ulOutputOverLevelTarget));
+                                    &strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget));
             break;
 
         /*
@@ -13250,8 +13250,8 @@ handle_ulOutputOverLevelTarget1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverLevelTarget1700M: %ld\n", *requests->requestvb->val.integer);
              value = *requests->requestvb->val.integer;
              if ((value >= -3000 ) && (value <= 2750))	{
-                 strMibData.rFAnalysis[B3].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
-                 rpt_ptr->ulOutputOverLevelTarget[B3] = strMibData.rFAnalysis[B3].ulOutputOverLevelTarget;
+                 strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget = *requests->requestvb->val.integer;
+                 rpt_ptr->ulOutputOverLevelTarget[B800M] = strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -13323,7 +13323,7 @@ handle_ulOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B3].ulOutputOverLevelSpec));
+                                    &strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec));
             break;
 
         /*
@@ -13342,8 +13342,8 @@ handle_ulOutputOverLevelSpec1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverLevelSpec1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 3000))	{
-                    strMibData.rFAnalysis[B3].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
-                    rpt_ptr->ulOutputOverLevelSpec[B3] = strMibData.rFAnalysis[B3].ulOutputOverLevelSpec;
+                    strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec = *requests->requestvb->val.integer;
+                    rpt_ptr->ulOutputOverLevelSpec[B800M] = strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13415,7 +13415,7 @@ handle_ulALCOnOff1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulALCOnOff, sizeof(strMibData.rFAnalysis[B3].ulALCOnOff));
+                                    &strMibData.rFAnalysis[B800M].ulALCOnOff, sizeof(strMibData.rFAnalysis[B800M].ulALCOnOff));
             break;
 
         /*
@@ -13434,8 +13434,8 @@ handle_ulALCOnOff1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulALCOnOff1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B3].ulALCOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->ulAlcOnoff[B3] = strMibData.rFAnalysis[B3].ulALCOnOff;
+                    strMibData.rFAnalysis[B800M].ulALCOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->ulAlcOnoff[B800M] = strMibData.rFAnalysis[B800M].ulALCOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13507,7 +13507,7 @@ handle_linkBalancedOnOff1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B3].linkBalancedOnOff));
+                                    &strMibData.rFAnalysis[B800M].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B800M].linkBalancedOnOff));
             break;
 
         /*
@@ -13526,8 +13526,8 @@ handle_linkBalancedOnOff1700M(netsnmp_mib_handler *handler,
                 log_to_file("set linkBalancedOnOff1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B3].linkBalancedOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->LinkBalancedOnOff[B3] = strMibData.rFAnalysis[B3].linkBalancedOnOff;
+                    strMibData.rFAnalysis[B800M].linkBalancedOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->LinkBalancedOnOff[B800M] = strMibData.rFAnalysis[B800M].linkBalancedOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13599,7 +13599,7 @@ handle_ulGainOffset1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulGainOffset, sizeof(strMibData.rFAnalysis[B3].ulGainOffset));
+                                    &strMibData.rFAnalysis[B800M].ulGainOffset, sizeof(strMibData.rFAnalysis[B800M].ulGainOffset));
             break;
 
         /*
@@ -13618,8 +13618,8 @@ handle_ulGainOffset1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainOffset1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= -5000 ) && (value <= 5000))	{
-                    strMibData.rFAnalysis[B3].ulGainOffset = *requests->requestvb->val.integer ;
-                    rpt_ptr->ulGainoffset[B3] = strMibData.rFAnalysis[B3].ulGainOffset;
+                    strMibData.rFAnalysis[B800M].ulGainOffset = *requests->requestvb->val.integer ;
+                    rpt_ptr->ulGainoffset[B800M] = strMibData.rFAnalysis[B800M].ulGainOffset;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13690,7 +13690,7 @@ handle_isolation1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].isolation, sizeof(strMibData.rFAnalysis[B3].isolation));
+                                    &strMibData.rFAnalysis[B800M].isolation, sizeof(strMibData.rFAnalysis[B800M].isolation));
             break;
 
 
@@ -13719,7 +13719,7 @@ handle_lowIsolationLevel1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B3].lowIsolationLevel));
+                                    &strMibData.rFAnalysis[B800M].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B800M].lowIsolationLevel));
             break;
 
         /*
@@ -13738,8 +13738,8 @@ handle_lowIsolationLevel1700M(netsnmp_mib_handler *handler,
                 log_to_file("set lowIsolationLevel1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= 5500 ) && (value <= 8500))	{
-                    strMibData.rFAnalysis[B3].lowIsolationLevel = *requests->requestvb->val.integer ;
-                    rpt_ptr->LowIsolationLevel[B3] = strMibData.rFAnalysis[B3].lowIsolationLevel;
+                    strMibData.rFAnalysis[B800M].lowIsolationLevel = *requests->requestvb->val.integer ;
+                    rpt_ptr->LowIsolationLevel[B800M] = strMibData.rFAnalysis[B800M].lowIsolationLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13811,7 +13811,7 @@ handle_isolationSDLevel1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].isolationSDLevel, sizeof(strMibData.rFAnalysis[B3].isolationSDLevel));
+                                    &strMibData.rFAnalysis[B800M].isolationSDLevel, sizeof(strMibData.rFAnalysis[B800M].isolationSDLevel));
             break;
 
         /*
@@ -13830,8 +13830,8 @@ handle_isolationSDLevel1700M(netsnmp_mib_handler *handler,
                 log_to_file("set isolationSDLevel1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer ;
                 if ((value >= 4000 ) && (value <= 7000))	{
-                    strMibData.rFAnalysis[B3].isolationSDLevel = *requests->requestvb->val.integer ;
-                    rpt_ptr->isolationSDAlarm[B3] = strMibData.rFAnalysis[B3].isolationSDLevel;
+                    strMibData.rFAnalysis[B800M].isolationSDLevel = *requests->requestvb->val.integer ;
+                    rpt_ptr->isolationSDAlarm[B800M] = strMibData.rFAnalysis[B800M].isolationSDLevel;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -13902,7 +13902,7 @@ handle_dlInputLowerAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B3].dlInputLowerAlarmState));
+                                    &strMibData.rFAnalysis[B800M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlInputLowerAlarmState));
             break;
 
 
@@ -13930,7 +13930,7 @@ handle_dlInputOverSpecAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].dlInputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B800M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlInputOverSpecAlarmState));
             break;
 
 
@@ -13958,7 +13958,7 @@ handle_dlOutputOverTargetAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B3].dlOutputOverTargetAlarmState));
+                                    &strMibData.rFAnalysis[B800M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverTargetAlarmState));
             break;
 
 
@@ -13986,7 +13986,7 @@ handle_dlOutputOverSpecAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].dlOutputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B800M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverSpecAlarmState));
             break;
 
 
@@ -14014,7 +14014,7 @@ handle_dlGainAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B3].dlGainAlarmState));
+                                    &strMibData.rFAnalysis[B800M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlGainAlarmState));
             break;
 
 
@@ -14042,7 +14042,7 @@ handle_ulInputOverSpecAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].ulInputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B800M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulInputOverSpecAlarmState));
             break;
 
 
@@ -14070,7 +14070,7 @@ handle_ulOutputOverTargetAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                     &strMibData.rFAnalysis[B3].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B3].ulOutputOverTargetAlarmState));
+                                     &strMibData.rFAnalysis[B800M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverTargetAlarmState));
             break;
 
 
@@ -14098,7 +14098,7 @@ handle_ulOutputOverSpecAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].ulOutputOverSpecAlarmState));
+                                    &strMibData.rFAnalysis[B800M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverSpecAlarmState));
             break;
 
 
@@ -14127,7 +14127,7 @@ handle_ulGainAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B3].ulGainAlarmState));
+                                    &strMibData.rFAnalysis[B800M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulGainAlarmState));
             break;
 
         /*
@@ -14146,8 +14146,8 @@ handle_ulGainAlarmState1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainAlarmState1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B3].ulGainAlarmState = *requests->requestvb->val.integer;
-                    rpt_ptr->ulGainAlarm[B3] = strMibData.rFAnalysis[B3].ulGainAlarmState;
+                    strMibData.rFAnalysis[B800M].ulGainAlarmState = *requests->requestvb->val.integer;
+                    rpt_ptr->ulGainAlarm[B800M] = strMibData.rFAnalysis[B800M].ulGainAlarmState;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -14218,7 +14218,7 @@ handle_lowIsolationAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B3].lowIsolationAlarmState));
+                                    &strMibData.rFAnalysis[B800M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B800M].lowIsolationAlarmState));
             break;
 
 
@@ -14246,7 +14246,7 @@ handle_isolationSDAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B3].isolationSDAlarmState));
+                                    &strMibData.rFAnalysis[B800M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B800M].isolationSDAlarmState));
             break;
 
 
@@ -14274,7 +14274,7 @@ handle_pLLAlarmState1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].pLLAlarmState, sizeof(strMibData.rFAnalysis[B3].pLLAlarmState));
+                                    &strMibData.rFAnalysis[B800M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B800M].pLLAlarmState));
             break;
 
 
@@ -14303,7 +14303,7 @@ handle_autoFilterOnOff1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                &strMibData.rFAnalysis[B3].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B3].autoFilterOnOff));
+                &strMibData.rFAnalysis[B800M].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B800M].autoFilterOnOff));
             break;
 
         /*
@@ -14322,8 +14322,8 @@ handle_autoFilterOnOff1700M(netsnmp_mib_handler *handler,
                 log_to_file("set autoFilterOnOff1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B3].autoFilterOnOff = *requests->requestvb->val.integer;
-                    rpt_ptr->AutoFilterOnOff[B3] = strMibData.rFAnalysis[B3].autoFilterOnOff;
+                    strMibData.rFAnalysis[B800M].autoFilterOnOff = *requests->requestvb->val.integer;
+                    rpt_ptr->AutoFilterOnOff[B800M] = strMibData.rFAnalysis[B800M].autoFilterOnOff;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                 }
@@ -14395,7 +14395,7 @@ handle_bandwidth1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].bandwidth, sizeof(strMibData.rFAnalysis[B3].bandwidth));
+                                    &strMibData.rFAnalysis[B800M].bandwidth, sizeof(strMibData.rFAnalysis[B800M].bandwidth));
             break;
 
         /*
@@ -14414,8 +14414,8 @@ handle_bandwidth1700M(netsnmp_mib_handler *handler,
                 log_to_file("set bandwidth1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 4))	{
-                    strMibData.rFAnalysis[B3].bandwidth = *requests->requestvb->val.integer;
-                    rpt_ptr->Bandwdith[B3] = strMibData.rFAnalysis[B3].bandwidth;
+                    strMibData.rFAnalysis[B800M].bandwidth = *requests->requestvb->val.integer;
+                    rpt_ptr->Bandwdith[B800M] = strMibData.rFAnalysis[B800M].bandwidth;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
@@ -14487,7 +14487,7 @@ handle_earfcn1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].earfcn, strlen(strMibData.rFAnalysis[B3].earfcn));
+                                    &strMibData.rFAnalysis[B800M].earfcn, strlen(strMibData.rFAnalysis[B800M].earfcn));
             break;
 
 
@@ -14516,7 +14516,7 @@ handle_ampReset1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.rFAnalysis[B3].ampReset, sizeof(strMibData.rFAnalysis[B3].ampReset));
+                                    &strMibData.rFAnalysis[B800M].ampReset, sizeof(strMibData.rFAnalysis[B800M].ampReset));
             break;
 
         /*
@@ -14535,12 +14535,12 @@ handle_ampReset1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ampReset1700M: %ld\n", *requests->requestvb->val.integer);
                 value = *requests->requestvb->val.integer;
                 if ((value >= 0 ) && (value <= 1))	{
-                    strMibData.rFAnalysis[B3].ampReset = *requests->requestvb->val.integer;
-                    rpt_ptr->AmpReset[B3] = strMibData.rFAnalysis[B3].ampReset;
+                    strMibData.rFAnalysis[B800M].ampReset = *requests->requestvb->val.integer;
+                    rpt_ptr->AmpReset[B800M] = strMibData.rFAnalysis[B800M].ampReset;
                     // saveRepeaterInfo(rpt_ptr); 				
                     updateRepeaterInfo();
                     rpt_Ctrl(rpt_ptr);
-                    rpt_ptr->AmpReset[B3] = 0;
+                    rpt_ptr->AmpReset[B800M] = 0;
                 }
                 else {								
                  printf("out of range data: %ld(len:%d)\n", *requests->requestvb->val.integer, sizeof(requests->requestvb->val.integer));
@@ -14609,7 +14609,7 @@ handle_mainPlmn1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainPlmn, strlen(strMibData.rFAnalysis[B3].mainPlmn));
+                                    &strMibData.rFAnalysis[B800M].mainPlmn, strlen(strMibData.rFAnalysis[B800M].mainPlmn));
             break;
 
 
@@ -14637,7 +14637,7 @@ handle_mainEnbId1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainEnbId, strlen(strMibData.rFAnalysis[B3].mainEnbId));
+                                    &strMibData.rFAnalysis[B800M].mainEnbId, strlen(strMibData.rFAnalysis[B800M].mainEnbId));
             break;
 
 
@@ -14665,7 +14665,7 @@ handle_mainRB1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainRB, strlen(strMibData.rFAnalysis[B3].mainRB));
+                                    &strMibData.rFAnalysis[B800M].mainRB, strlen(strMibData.rFAnalysis[B800M].mainRB));
             break;
 
 
@@ -14693,7 +14693,7 @@ handle_mainPci1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainPci, strlen(strMibData.rFAnalysis[B3].mainPci));
+                                    &strMibData.rFAnalysis[B800M].mainPci, strlen(strMibData.rFAnalysis[B800M].mainPci));
             break;
 
 
@@ -14721,7 +14721,7 @@ handle_mainRsrp1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainRsrp, strlen(strMibData.rFAnalysis[B3].mainRsrp));
+                                    &strMibData.rFAnalysis[B800M].mainRsrp, strlen(strMibData.rFAnalysis[B800M].mainRsrp));
             break;
 
 
@@ -14749,7 +14749,7 @@ handle_mainRsrq1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainRsrq, strlen(strMibData.rFAnalysis[B3].mainRsrq));
+                                    &strMibData.rFAnalysis[B800M].mainRsrq, strlen(strMibData.rFAnalysis[B800M].mainRsrq));
             break;
 
 
@@ -14777,7 +14777,7 @@ handle_mainSinr1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].mainSinr, strlen(strMibData.rFAnalysis[B3].mainSinr));
+                                    &strMibData.rFAnalysis[B800M].mainSinr, strlen(strMibData.rFAnalysis[B800M].mainSinr));
             break;
 
 
@@ -14805,7 +14805,7 @@ handle_sub1Plmn1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1Plmn, strlen(strMibData.rFAnalysis[B3].sub1Plmn));
+                                    &strMibData.rFAnalysis[B800M].sub1Plmn, strlen(strMibData.rFAnalysis[B800M].sub1Plmn));
             break;
 
 
@@ -14833,7 +14833,7 @@ handle_sub1EnbId1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1EnbId, strlen(strMibData.rFAnalysis[B3].sub1EnbId));
+                                    &strMibData.rFAnalysis[B800M].sub1EnbId, strlen(strMibData.rFAnalysis[B800M].sub1EnbId));
             break;
 
 
@@ -14861,7 +14861,7 @@ handle_sub1RB1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1RB, strlen(strMibData.rFAnalysis[B3].sub1RB));
+                                    &strMibData.rFAnalysis[B800M].sub1RB, strlen(strMibData.rFAnalysis[B800M].sub1RB));
             break;
 
 
@@ -14889,7 +14889,7 @@ handle_sub1Pci1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1Pci, strlen(strMibData.rFAnalysis[B3].sub1Pci));
+                                    &strMibData.rFAnalysis[B800M].sub1Pci, strlen(strMibData.rFAnalysis[B800M].sub1Pci));
             break;
 
 
@@ -14917,7 +14917,7 @@ handle_sub1Rsrp1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1Rsrp, strlen(strMibData.rFAnalysis[B3].sub1Rsrp));
+                                    &strMibData.rFAnalysis[B800M].sub1Rsrp, strlen(strMibData.rFAnalysis[B800M].sub1Rsrp));
             break;
 
 
@@ -14945,7 +14945,7 @@ handle_sub1Rsrq1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1Rsrq, strlen(strMibData.rFAnalysis[B3].sub1Rsrq));
+                                    &strMibData.rFAnalysis[B800M].sub1Rsrq, strlen(strMibData.rFAnalysis[B800M].sub1Rsrq));
             break;
 
 
@@ -14973,7 +14973,7 @@ handle_sub1Sinr1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub1Sinr, strlen(strMibData.rFAnalysis[B3].sub1Sinr));
+                                    &strMibData.rFAnalysis[B800M].sub1Sinr, strlen(strMibData.rFAnalysis[B800M].sub1Sinr));
             break;
 
 
@@ -15001,7 +15001,7 @@ handle_sub2Plmn1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2Plmn, strlen(strMibData.rFAnalysis[B3].sub2Plmn));
+                                    &strMibData.rFAnalysis[B800M].sub2Plmn, strlen(strMibData.rFAnalysis[B800M].sub2Plmn));
             break;
 
 
@@ -15029,7 +15029,7 @@ handle_sub2EnbId1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2EnbId, strlen(strMibData.rFAnalysis[B3].sub2EnbId));
+                                    &strMibData.rFAnalysis[B800M].sub2EnbId, strlen(strMibData.rFAnalysis[B800M].sub2EnbId));
             break;
 
 
@@ -15057,7 +15057,7 @@ handle_sub2RB1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2RB, strlen(strMibData.rFAnalysis[B3].sub2RB));
+                                    &strMibData.rFAnalysis[B800M].sub2RB, strlen(strMibData.rFAnalysis[B800M].sub2RB));
             break;
 
 
@@ -15085,7 +15085,7 @@ handle_sub2Pci1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2Pci, strlen(strMibData.rFAnalysis[B3].sub2Pci));
+                                    &strMibData.rFAnalysis[B800M].sub2Pci, strlen(strMibData.rFAnalysis[B800M].sub2Pci));
             break;
 
 
@@ -15113,7 +15113,7 @@ handle_sub2Rsrp1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2Rsrp, strlen(strMibData.rFAnalysis[B3].sub2Rsrp));
+                                    &strMibData.rFAnalysis[B800M].sub2Rsrp, strlen(strMibData.rFAnalysis[B800M].sub2Rsrp));
             break;
 
 
@@ -15141,7 +15141,7 @@ handle_sub2Rsrq1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2Rsrq, strlen(strMibData.rFAnalysis[B3].sub2Rsrq));
+                                    &strMibData.rFAnalysis[B800M].sub2Rsrq, strlen(strMibData.rFAnalysis[B800M].sub2Rsrq));
             break;
 
 
@@ -15169,7 +15169,7 @@ handle_sub2Sinr1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_OCTET_STR,
-                                    &strMibData.rFAnalysis[B3].sub2Sinr, strlen(strMibData.rFAnalysis[B3].sub2Sinr));
+                                    &strMibData.rFAnalysis[B800M].sub2Sinr, strlen(strMibData.rFAnalysis[B800M].sub2Sinr));
             break;
 
 
@@ -16112,7 +16112,7 @@ handle_dlInputLowerAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlInputLowerAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlInputLowerAlarmMask));
             break;
 
         /*
@@ -16131,8 +16131,8 @@ handle_dlInputLowerAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowerAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].dlInputLowerAlarmMask = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputLowerAlarmMask[B18] = value;
+					strMibData.alarmMask.bandAlarmMask[B700M].dlInputLowerAlarmMask = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputLowerAlarmMask[B700M] = value;
 					// saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16204,7 +16204,7 @@ handle_dlInputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlInputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlInputOverSpecAlarmMask));
             break;
 
         /*
@@ -16223,8 +16223,8 @@ handle_dlInputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputOverSpecAlarmMask800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].dlInputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputOverSpecAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].dlInputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlInputOverSpecAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16296,7 +16296,7 @@ handle_dlOutputOverTargetAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverTargetAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverTargetAlarmMask));
             break;
 
         /*
@@ -16315,8 +16315,8 @@ handle_dlOutputOverTargetAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverTargetAlarmMask800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlOutputOverTargetAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlOutputOverTargetAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16388,7 +16388,7 @@ handle_dlOutputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverSpecAlarmMask));
             break;
 
         /*
@@ -16407,8 +16407,8 @@ handle_dlOutputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverSpecAlarmMask800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlOutputOverSpecAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlOutputOverSpecAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16480,7 +16480,7 @@ handle_dlGainAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlGainAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlGainAlarmMask));
             break;
 
         /*
@@ -16499,8 +16499,8 @@ handle_dlGainAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set dlGainAlarmMask 800M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].dlGainAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlGainAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].dlGainAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlGainAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16572,7 +16572,7 @@ handle_ulInputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulInputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulInputOverSpecAlarmMask));
             break;
 
         /*
@@ -16591,8 +16591,8 @@ handle_ulInputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulInputOverSpecAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].ulInputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulInputOverSpecAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].ulInputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulInputOverSpecAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16664,7 +16664,7 @@ handle_ulOutputOverTargetAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverTargetAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverTargetAlarmMask));
             break;
 
         /*
@@ -16683,8 +16683,8 @@ handle_ulOutputOverTargetAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverTargetAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulOutputOverTargetAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulOutputOverTargetAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16756,7 +16756,7 @@ handle_ulOutputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverSpecAlarmMask));
             break;
 
         /*
@@ -16775,8 +16775,8 @@ handle_ulOutputOverSpecAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverSpecAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulOutputOverSpecAlarmMask[B18] = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulOutputOverSpecAlarmMask[B700M] = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16848,7 +16848,7 @@ handle_ulGainAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulGainAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulGainAlarmMask));
             break;
 
         /*
@@ -16867,8 +16867,8 @@ handle_ulGainAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].ulGainAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulGainAlarmMask[B18]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].ulGainAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulGainAlarmMask[B700M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -16940,7 +16940,7 @@ handle_lowIsolationAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].lowIsolationAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].lowIsolationAlarmMask));
             break;
 
         /*
@@ -16959,8 +16959,8 @@ handle_lowIsolationAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set lowIsolationAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].lowIsolationAlarmMask = *requests->requestvb->val.integer;
-                    rpt_ptr->lowIsolationAlarmMask[B18]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].lowIsolationAlarmMask = *requests->requestvb->val.integer;
+                    rpt_ptr->lowIsolationAlarmMask[B700M]  = (uint8_t)value;
 					// saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17032,7 +17032,7 @@ handle_isolationSDAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].isolationSDAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].isolationSDAlarmMask));
             break;
 
         /*
@@ -17051,8 +17051,8 @@ handle_isolationSDAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set isolationSDAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].isolationSDAlarmMask = *requests->requestvb->val.integer;
-                    rpt_ptr->isolationSDAlarmMask[B18]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].isolationSDAlarmMask = *requests->requestvb->val.integer;
+                    rpt_ptr->isolationSDAlarmMask[B700M]  = (uint8_t)value;
 					// saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17124,7 +17124,7 @@ handle_pLLAlarmMask800M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B18].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].pLLAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B700M].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].pLLAlarmMask));
             break;
 
         /*
@@ -17143,8 +17143,8 @@ handle_pLLAlarmMask800M(netsnmp_mib_handler *handler,
                 log_to_file("set pLLAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B18].pLLAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->pllAlarmMask[B18]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B700M].pLLAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->pllAlarmMask[B700M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17216,7 +17216,7 @@ handle_dlInputLowerAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlInputLowerAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlInputLowerAlarmMask));
             break;
 
         /*
@@ -17235,8 +17235,8 @@ handle_dlInputLowerAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowerAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].dlInputLowerAlarmMask = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputLowerAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].dlInputLowerAlarmMask = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputLowerAlarmMask[B1900M]  = (uint8_t)value;
 					// saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17308,7 +17308,7 @@ handle_dlInputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlInputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlInputOverSpecAlarmMask));
             break;
 
         /*
@@ -17327,8 +17327,8 @@ handle_dlInputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputOverSpecAlarmMask2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].dlInputOverSpecAlarmMask = *requests->requestvb->val.integer;
-                    rpt_ptr->dlInputOverSpecAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].dlInputOverSpecAlarmMask = *requests->requestvb->val.integer;
+                    rpt_ptr->dlInputOverSpecAlarmMask[B1900M]  = (uint8_t)value;
 					// saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17400,7 +17400,7 @@ handle_dlOutputOverTargetAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverTargetAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverTargetAlarmMask));
             break;
 
         /*
@@ -17419,8 +17419,8 @@ handle_dlOutputOverTargetAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverTargetAlarmMask2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlOutputOverTargetAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlOutputOverTargetAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17492,7 +17492,7 @@ handle_dlOutputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverSpecAlarmMask));
             break;
 
         /*
@@ -17511,8 +17511,8 @@ handle_dlOutputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverSpecAlarmMask2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlOutputOverSpecAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlOutputOverSpecAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17584,7 +17584,7 @@ handle_dlGainAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlGainAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlGainAlarmMask));
             break;
 
         /*
@@ -17603,8 +17603,8 @@ handle_dlGainAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set dlGainAlarmMask 2100M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].dlGainAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlGainAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].dlGainAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlGainAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17676,7 +17676,7 @@ handle_ulInputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulInputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulInputOverSpecAlarmMask));
             break;
 
         /*
@@ -17695,8 +17695,8 @@ handle_ulInputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulInputOverSpecAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].ulInputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulInputOverSpecAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].ulInputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulInputOverSpecAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17768,7 +17768,7 @@ handle_ulOutputOverTargetAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverTargetAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverTargetAlarmMask));
             break;
 
         /*
@@ -17787,8 +17787,8 @@ handle_ulOutputOverTargetAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverTargetAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulOutputOverTargetAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulOutputOverTargetAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17860,7 +17860,7 @@ handle_ulOutputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverSpecAlarmMask));
             break;
 
         /*
@@ -17879,8 +17879,8 @@ handle_ulOutputOverSpecAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverSpecAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulOutputOverSpecAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulOutputOverSpecAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -17952,7 +17952,7 @@ handle_ulGainAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulGainAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulGainAlarmMask));
             break;
 
         /*
@@ -17971,8 +17971,8 @@ handle_ulGainAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].ulGainAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulGainAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].ulGainAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulGainAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18044,7 +18044,7 @@ handle_lowIsolationAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].lowIsolationAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].lowIsolationAlarmMask));
             break;
 
         /*
@@ -18063,8 +18063,8 @@ handle_lowIsolationAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set lowIsolationAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].lowIsolationAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->lowIsolationAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].lowIsolationAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->lowIsolationAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18136,7 +18136,7 @@ handle_isolationSDAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].isolationSDAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].isolationSDAlarmMask));
             break;
 
         /*
@@ -18155,8 +18155,8 @@ handle_isolationSDAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set isolationSDAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].isolationSDAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->isolationSDAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].isolationSDAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->isolationSDAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18228,7 +18228,7 @@ handle_pLLAlarmMask2100M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B1].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].pLLAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B1900M].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].pLLAlarmMask));
             break;
 
         /*
@@ -18247,8 +18247,8 @@ handle_pLLAlarmMask2100M(netsnmp_mib_handler *handler,
                 log_to_file("set pLLAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B1].pLLAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->pllAlarmMask[B1]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B1900M].pLLAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->pllAlarmMask[B1900M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18320,7 +18320,7 @@ handle_dlInputLowerAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlInputLowerAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlInputLowerAlarmMask));
             break;
 
         /*
@@ -18339,8 +18339,8 @@ handle_dlInputLowerAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowerAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].dlInputLowerAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputLowerAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].dlInputLowerAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlInputLowerAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18412,7 +18412,7 @@ handle_dlInputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlInputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlInputOverSpecAlarmMask));
             break;
 
         /*
@@ -18431,8 +18431,8 @@ handle_dlInputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlInputLowerAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].dlInputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlInputOverSpecAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].dlInputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlInputOverSpecAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18504,7 +18504,7 @@ handle_dlOutputOverTargetAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverTargetAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverTargetAlarmMask));
             break;
 
         /*
@@ -18523,8 +18523,8 @@ handle_dlOutputOverTargetAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverTargetAlarmMask1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlOutputOverTargetAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlOutputOverTargetAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18596,7 +18596,7 @@ handle_dlOutputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverSpecAlarmMask));
             break;
 
         /*
@@ -18615,8 +18615,8 @@ handle_dlOutputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlOutputOverSpecAlarmMask1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlOutputOverSpecAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlOutputOverSpecAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18688,7 +18688,7 @@ handle_dlGainAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlGainAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlGainAlarmMask));
             break;
 
         /*
@@ -18707,8 +18707,8 @@ handle_dlGainAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set dlGainAlarmMask 1700M: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].dlGainAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->dlGainAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].dlGainAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->dlGainAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18780,7 +18780,7 @@ handle_ulInputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulInputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulInputOverSpecAlarmMask));
             break;
 
         /*
@@ -18799,8 +18799,8 @@ handle_ulInputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulInputOverSpecAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].ulInputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulInputOverSpecAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].ulInputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulInputOverSpecAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18872,7 +18872,7 @@ handle_ulOutputOverTargetAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverTargetAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverTargetAlarmMask));
             break;
 
         /*
@@ -18891,8 +18891,8 @@ handle_ulOutputOverTargetAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverTargetAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulOutputOverTargetAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverTargetAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulOutputOverTargetAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -18964,7 +18964,7 @@ handle_ulOutputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverSpecAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverSpecAlarmMask));
             break;
 
         /*
@@ -18983,8 +18983,8 @@ handle_ulOutputOverSpecAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulOutputOverSpecAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulOutputOverSpecAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverSpecAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulOutputOverSpecAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -19056,7 +19056,7 @@ handle_ulGainAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulGainAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulGainAlarmMask));
             break;
 
         /*
@@ -19075,8 +19075,8 @@ handle_ulGainAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set ulGainAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].ulGainAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->ulGainAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].ulGainAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->ulGainAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -19148,7 +19148,7 @@ handle_lowIsolationAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].lowIsolationAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].lowIsolationAlarmMask));
             break;
 
         /*
@@ -19167,8 +19167,8 @@ handle_lowIsolationAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set lowIsolationAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].lowIsolationAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->lowIsolationAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].lowIsolationAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->lowIsolationAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -19240,7 +19240,7 @@ handle_isolationSDAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].isolationSDAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].isolationSDAlarmMask));
             break;
 
         /*
@@ -19259,8 +19259,8 @@ handle_isolationSDAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set isolationSDAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].isolationSDAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->isolationSDAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].isolationSDAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->isolationSDAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}
@@ -19332,7 +19332,7 @@ handle_pLLAlarmMask1700M(netsnmp_mib_handler *handler,
 
         case MODE_GET:
             snmp_set_var_typed_value(requests->requestvb, ASN_INTEGER,
-                                    &strMibData.alarmMask.bandAlarmMask[B3].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].pLLAlarmMask));
+                                    &strMibData.alarmMask.bandAlarmMask[B800M].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].pLLAlarmMask));
             break;
 
         /*
@@ -19351,8 +19351,8 @@ handle_pLLAlarmMask1700M(netsnmp_mib_handler *handler,
                 log_to_file("set pLLAlarmMask: %ld\n", *requests->requestvb->val.integer);
 				value = *requests->requestvb->val.integer;
 				if ((value >= 0 ) && (value <= 1)) {
-					strMibData.alarmMask.bandAlarmMask[B3].pLLAlarmMask = *requests->requestvb->val.integer;
-					rpt_ptr->pllAlarmMask[B3]  = (uint8_t)value;
+					strMibData.alarmMask.bandAlarmMask[B800M].pLLAlarmMask = *requests->requestvb->val.integer;
+					rpt_ptr->pllAlarmMask[B800M]  = (uint8_t)value;
                     // saveSnmpInfo();
                     updateRepeaterInfo();
 				}

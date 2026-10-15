@@ -356,68 +356,68 @@ void getRepeaterInfo()
     memcpy(strMibData.repeaterType,rpt_ptr->repeaterType,sizeof(rpt_ptr->repeaterType));
     memcpy(strMibData.repeaterMaker,rpt_ptr->repeaterMaker,sizeof(rpt_ptr->repeaterMaker));
     memcpy(strMibData.serialNumber,rpt_ptr->serialNumber,sizeof(rpt_ptr->serialNumber));
-    snprintf(strMibData.firmwareVersion, sizeof(strMibData.firmwareVersion), "%x.%x%x",(rpt_ptr->cpuVer[0]) & 0xf, (rpt_ptr->cpuVer[1] >>4) & 0xf, (rpt_ptr->cpuVer[1]) & 0xf); 
+    //snprintf(strMibData.firmwareVersion, sizeof(strMibData.firmwareVersion), "%x.%x%x",(rpt_ptr->cpuVer[0]) & 0xf, (rpt_ptr->cpuVer[1] >>4) & 0xf, (rpt_ptr->cpuVer[1]) & 0xf); 
    // printf("firmwareVersion %s",strMibData.firmwareVersion);
     //printf("DEBUG: fpgaVer[0] = 0x%x, fpgaVer[1] = 0x%x\n", rpt_ptr->fpgaVer[0], rpt_ptr->fpgaVer[1]);
     snprintf(strMibData.fpgaVersion, sizeof(strMibData.fpgaVersion), "%x.%02x", rpt_ptr->fpgaVer[0] & 0xf, rpt_ptr->fpgaVer[1]);
     //printf("DEBUG: strMibData.fpgaVersion = %s\n", strMibData.fpgaVersion);
-    memcpy(strMibData.modemType,rpt_ptr->modemType,sizeof(rpt_ptr->modemType));
-    memcpy(strMibData.modemMaker,rpt_ptr->modemMaker,sizeof(rpt_ptr->modemMaker));
-    memcpy(strMibData.modemVersion,rpt_ptr->modemVer,sizeof(rpt_ptr->modemVer));
-    memcpy(strMibData.modemMSNNumber,rpt_ptr->usimNnumber,sizeof(rpt_ptr->usimNnumber));
-    memcpy(strMibData.modemIMEI,rpt_ptr->modemImei,sizeof(rpt_ptr->modemImei));
-    memcpy(&strMibData.modemLocalIPAddress,rpt_ptr->modemLocalIp,sizeof(rpt_ptr->modemLocalIp));
-    memcpy(&strMibData.emsIPAddress1,rpt_ptr->ems1Ip,sizeof(rpt_ptr->ems1Ip));
-    memcpy(&strMibData.emsIPAddress2,rpt_ptr->ems2Ip,sizeof(rpt_ptr->ems2Ip));
-    memcpy(strMibData.gwAPNNumber,rpt_ptr->ApnAddress, sizeof(rpt_ptr->ApnAddress));
-    memcpy(strMibData.gwUserID,rpt_ptr->ApnId_New, sizeof(rpt_ptr->ApnId_New));
-    memcpy(strMibData.gwPassword,rpt_ptr->ApnPassword, sizeof(rpt_ptr->ApnPassword));
+    //memcpy(strMibData.modemType,rpt_ptr->modemType,sizeof(rpt_ptr->modemType));
+    //memcpy(strMibData.modemMaker,rpt_ptr->modemMaker,sizeof(rpt_ptr->modemMaker));
+    // memcpy(strMibData.modemVersion,rpt_ptr->modemVer,sizeof(rpt_ptr->modemVer));
+    // memcpy(strMibData.modemMSNNumber,rpt_ptr->usimNnumber,sizeof(rpt_ptr->usimNnumber));
+    // memcpy(strMibData.modemIMEI,rpt_ptr->modemImei,sizeof(rpt_ptr->modemImei));
+    // memcpy(&strMibData.modemLocalIPAddress,rpt_ptr->modemLocalIp,sizeof(rpt_ptr->modemLocalIp));
+    // memcpy(&strMibData.emsIPAddress1,rpt_ptr->ems1Ip,sizeof(rpt_ptr->ems1Ip));
+    // memcpy(&strMibData.emsIPAddress2,rpt_ptr->ems2Ip,sizeof(rpt_ptr->ems2Ip));
+    // memcpy(strMibData.gwAPNNumber,rpt_ptr->ApnAddress, sizeof(rpt_ptr->ApnAddress));
+    // memcpy(strMibData.gwUserID,rpt_ptr->ApnId_New, sizeof(rpt_ptr->ApnId_New));
+    // memcpy(strMibData.gwPassword,rpt_ptr->ApnPassword, sizeof(rpt_ptr->ApnPassword));
     strMibData.temperature = rpt_ptr->temperature;
     strMibData.tempHigh = rpt_ptr->tempHighLimit;
-    memcpy(&strMibData.heartbeatTime,rpt_ptr->HeartbeatTime, sizeof(rpt_ptr->HeartbeatTime));
+    //memcpy(&strMibData.heartbeatTime,rpt_ptr->HeartbeatTime, sizeof(rpt_ptr->HeartbeatTime));
     strMibData.alarmDuration = rpt_ptr->alarmDuration;
-    memcpy(strMibData.bootTime, rpt_ptr->BootTime, sizeof(rpt_ptr->BootTime));
+    //memcpy(strMibData.bootTime, rpt_ptr->BootTime, sizeof(rpt_ptr->BootTime));
     memcpy(strMibData.currentTime, rpt_ptr->RealTime, sizeof(rpt_ptr->RealTime));
     memcpy(strMibData.operatingTime, rpt_ptr->OperatingTime, sizeof(rpt_ptr->OperatingTime));
-    strMibData.external1AlarmType = rpt_ptr->ext1_alarm_type;
-    strMibData.external2AlarmType = rpt_ptr->ext2_alarm_type;
-    strMibData.external3AlarmType = rpt_ptr->ext3_alarm_type;
-    strMibData.external4AlarmType = rpt_ptr->ext4_alarm_type;
-    strMibData.external5AlarmType = rpt_ptr->ext5_alarm_type;
-    memcpy(strMibData.external1AlarmName, rpt_ptr->ext1_alarm_name, sizeof(rpt_ptr->ext1_alarm_name));
-    memcpy(strMibData.external2AlarmName, rpt_ptr->ext2_alarm_name, sizeof(rpt_ptr->ext2_alarm_name));
-    memcpy(strMibData.external3AlarmName, rpt_ptr->ext3_alarm_name, sizeof(rpt_ptr->ext3_alarm_name));
-    memcpy(strMibData.external4AlarmName, rpt_ptr->ext4_alarm_name, sizeof(rpt_ptr->ext4_alarm_name));
-    memcpy(strMibData.external5AlarmName, rpt_ptr->ext5_alarm_name, sizeof(rpt_ptr->ext5_alarm_name));
-    strMibData.repeaterReset = rpt_ptr->RepeaterReset;
-    strMibData.modemReset = rpt_ptr->ModemReset;
-    strMibData.fwDownload = rpt_ptr->FwDownload;
-    strMibData.fwDownloadResult = rpt_ptr->FwDownloadResult;
-    memcpy(&strMibData.fwDownloadServerIPAddress, rpt_ptr->FwDownloadSvrIP, sizeof(rpt_ptr->FwDownloadSvrIP));
-    memcpy(strMibData.fwDownloadFilePath, rpt_ptr->FwDownloadFilePath, sizeof(rpt_ptr->FwDownloadFilePath));
-    memcpy(strMibData.fwName1, rpt_ptr->FwName1, sizeof(rpt_ptr->FwName1));
-    memcpy(strMibData.fwName2, rpt_ptr->FwName2, sizeof(rpt_ptr->FwName2));
-    memcpy(strMibData.fwDownloadServerUserID, rpt_ptr->FwDownloadUserID, sizeof(rpt_ptr->FwDownloadUserID));
-    memcpy(strMibData.fwDownloadServerPassword, rpt_ptr->FwDownloadPassword, sizeof(rpt_ptr->FwDownloadPassword));
-    memcpy(strMibData.authenticationKey, rpt_ptr->AuthenticationKey, sizeof(rpt_ptr->AuthenticationKey));
-    memcpy(&strMibData.logFileUpload, rpt_ptr->LogFileUpload, sizeof(rpt_ptr->LogFileUpload));
-    memcpy(&strMibData.logFileResult, rpt_ptr->LogFileResult, sizeof(rpt_ptr->LogFileResult));
-    memcpy(&strMibData.logFilePath, rpt_ptr->LogFilePath, sizeof(rpt_ptr->LogFilePath));
-    memcpy(&strMibData.logFileName1, rpt_ptr->LogFileName1, sizeof(rpt_ptr->LogFileName1));
-    memcpy(&strMibData.logFileName2, rpt_ptr->LogFileName2, sizeof(rpt_ptr->LogFileName2));
-    memcpy(&strMibData.usimICCID, rpt_ptr->usimICCID, sizeof(rpt_ptr->usimICCID));
+    // strMibData.external1AlarmType = rpt_ptr->ext1_alarm_type;
+    // strMibData.external2AlarmType = rpt_ptr->ext2_alarm_type;
+    // strMibData.external3AlarmType = rpt_ptr->ext3_alarm_type;
+    // strMibData.external4AlarmType = rpt_ptr->ext4_alarm_type;
+    // strMibData.external5AlarmType = rpt_ptr->ext5_alarm_type;
+    // memcpy(strMibData.external1AlarmName, rpt_ptr->ext1_alarm_name, sizeof(rpt_ptr->ext1_alarm_name));
+    // memcpy(strMibData.external2AlarmName, rpt_ptr->ext2_alarm_name, sizeof(rpt_ptr->ext2_alarm_name));
+    // memcpy(strMibData.external3AlarmName, rpt_ptr->ext3_alarm_name, sizeof(rpt_ptr->ext3_alarm_name));
+    // memcpy(strMibData.external4AlarmName, rpt_ptr->ext4_alarm_name, sizeof(rpt_ptr->ext4_alarm_name));
+    // memcpy(strMibData.external5AlarmName, rpt_ptr->ext5_alarm_name, sizeof(rpt_ptr->ext5_alarm_name));
+    // strMibData.repeaterReset = rpt_ptr->RepeaterReset;
+    // strMibData.modemReset = rpt_ptr->ModemReset;
+    // strMibData.fwDownload = rpt_ptr->FwDownload;
+    // strMibData.fwDownloadResult = rpt_ptr->FwDownloadResult;
+    // memcpy(&strMibData.fwDownloadServerIPAddress, rpt_ptr->FwDownloadSvrIP, sizeof(rpt_ptr->FwDownloadSvrIP));
+    // memcpy(strMibData.fwDownloadFilePath, rpt_ptr->FwDownloadFilePath, sizeof(rpt_ptr->FwDownloadFilePath));
+    // memcpy(strMibData.fwName1, rpt_ptr->FwName1, sizeof(rpt_ptr->FwName1));
+    // memcpy(strMibData.fwName2, rpt_ptr->FwName2, sizeof(rpt_ptr->FwName2));
+    // memcpy(strMibData.fwDownloadServerUserID, rpt_ptr->FwDownloadUserID, sizeof(rpt_ptr->FwDownloadUserID));
+    // memcpy(strMibData.fwDownloadServerPassword, rpt_ptr->FwDownloadPassword, sizeof(rpt_ptr->FwDownloadPassword));
+    // memcpy(strMibData.authenticationKey, rpt_ptr->AuthenticationKey, sizeof(rpt_ptr->AuthenticationKey));
+    // memcpy(&strMibData.logFileUpload, rpt_ptr->LogFileUpload, sizeof(rpt_ptr->LogFileUpload));
+    // memcpy(&strMibData.logFileResult, rpt_ptr->LogFileResult, sizeof(rpt_ptr->LogFileResult));
+    // memcpy(&strMibData.logFilePath, rpt_ptr->LogFilePath, sizeof(rpt_ptr->LogFilePath));
+    // memcpy(&strMibData.logFileName1, rpt_ptr->LogFileName1, sizeof(rpt_ptr->LogFileName1));
+    // memcpy(&strMibData.logFileName2, rpt_ptr->LogFileName2, sizeof(rpt_ptr->LogFileName2));
+    // memcpy(&strMibData.usimICCID, rpt_ptr->usimICCID, sizeof(rpt_ptr->usimICCID));
     //
     //Modem Info
-    memcpy(strMibData.plmn,rpt_ptr->Plmn,sizeof(rpt_ptr->Plmn));
-    memcpy(strMibData.eNBID,rpt_ptr->Neid,sizeof(rpt_ptr->Neid));
-    snprintf(strMibData.channelInformation,sizeof(strMibData.channelInformation),"%d",rpt_ptr->ChannelInformation);
-    snprintf(strMibData.pci,sizeof(strMibData.pci),"%d",rpt_ptr->ModemPCI);
-    snprintf(strMibData.rsrp,sizeof(strMibData.rsrp),"%d",rpt_ptr->ModemRSRP);
-    snprintf(strMibData.rsrq,sizeof(strMibData.rsrq),"%d",rpt_ptr->ModemRSRQ);
-    snprintf(strMibData.sinr,sizeof(strMibData.sinr),"%d",rpt_ptr->ModemSINR);
-    snprintf(strMibData.rssi,sizeof(strMibData.rssi),"%d",rpt_ptr->ModemRSSI);
-    snprintf(strMibData.txPower,sizeof(strMibData.txPower),"%d",rpt_ptr->TxPower);
-    strMibData.modemBandSelect = rpt_ptr->ModemBandSelect;
+    // memcpy(strMibData.plmn,rpt_ptr->Plmn,sizeof(rpt_ptr->Plmn));
+    // memcpy(strMibData.eNBID,rpt_ptr->Neid,sizeof(rpt_ptr->Neid));
+    // snprintf(strMibData.channelInformation,sizeof(strMibData.channelInformation),"%d",rpt_ptr->ChannelInformation);
+    // snprintf(strMibData.pci,sizeof(strMibData.pci),"%d",rpt_ptr->ModemPCI);
+    // snprintf(strMibData.rsrp,sizeof(strMibData.rsrp),"%d",rpt_ptr->ModemRSRP);
+    // snprintf(strMibData.rsrq,sizeof(strMibData.rsrq),"%d",rpt_ptr->ModemRSRQ);
+    // snprintf(strMibData.sinr,sizeof(strMibData.sinr),"%d",rpt_ptr->ModemSINR);
+    // snprintf(strMibData.rssi,sizeof(strMibData.rssi),"%d",rpt_ptr->ModemRSSI);
+    // snprintf(strMibData.txPower,sizeof(strMibData.txPower),"%d",rpt_ptr->TxPower);
+    // strMibData.modemBandSelect = rpt_ptr->ModemBandSelect;
     //end Modem Info
     
     for(i = 0; i < MAX_BAND_RF ; i++)
@@ -543,45 +543,45 @@ void updateRepeaterInfo()
 	memcpy(rpt_ptr->serialNumber,strMibData.serialNumber,sizeof(rpt_ptr->serialNumber));
     memcpy(rpt_ptr->ems1Ip,&strMibData.emsIPAddress1,sizeof(strMibData.emsIPAddress1));
     memcpy(rpt_ptr->ems2Ip,&strMibData.emsIPAddress2,sizeof(strMibData.emsIPAddress2));
-    memcpy(rpt_ptr->ApnAddress,&strMibData.gwAPNNumber,sizeof(strMibData.gwAPNNumber));
-    memcpy(rpt_ptr->ApnId_New,&strMibData.gwUserID,sizeof(strMibData.gwUserID));
-    memcpy(rpt_ptr->ApnPassword,&strMibData.gwPassword,sizeof(strMibData.gwPassword));
+    // memcpy(rpt_ptr->ApnAddress,&strMibData.gwAPNNumber,sizeof(strMibData.gwAPNNumber));
+    // memcpy(rpt_ptr->ApnId_New,&strMibData.gwUserID,sizeof(strMibData.gwUserID));
+    // memcpy(rpt_ptr->ApnPassword,&strMibData.gwPassword,sizeof(strMibData.gwPassword));
 
 	rpt_ptr->tempHighLimit = strMibData.tempHigh;
-    memcpy(rpt_ptr->HeartbeatTime,&strMibData.heartbeatTime,sizeof(strMibData.heartbeatTime));
+    //memcpy(rpt_ptr->HeartbeatTime,&strMibData.heartbeatTime,sizeof(strMibData.heartbeatTime));
 
     rpt_ptr->alarmDuration = strMibData.alarmDuration;
 
-    rpt_ptr->RepeaterReset = strMibData.repeaterReset;
-    rpt_ptr->ModemReset = strMibData.modemReset;
-    rpt_ptr->FwDownload = strMibData.fwDownload;
-    memcpy(rpt_ptr->FwDownloadSvrIP,&strMibData.fwDownloadServerIPAddress,sizeof(strMibData.fwDownloadServerIPAddress));
-    memcpy(rpt_ptr->FwDownloadFilePath,strMibData.fwDownloadFilePath,sizeof(strMibData.fwDownloadFilePath));
-    memcpy(rpt_ptr->FwName1,strMibData.fwName1,sizeof(strMibData.fwName1));
-    memcpy(rpt_ptr->FwName2,strMibData.fwName2,sizeof(strMibData.fwName2));
-    memcpy(rpt_ptr->FwDownloadUserID,strMibData.fwDownloadServerUserID,sizeof(strMibData.fwDownloadServerUserID));
-    memcpy(rpt_ptr->FwDownloadPassword,strMibData.fwDownloadServerPassword,sizeof(strMibData.fwDownloadServerPassword));
-    memcpy(rpt_ptr->AuthenticationKey,strMibData.authenticationKey,sizeof(strMibData.authenticationKey));
-    memcpy(rpt_ptr->LogFileUpload,&strMibData.logFileUpload,sizeof(strMibData.logFileUpload));
-    memcpy(rpt_ptr->LogFilePath,&strMibData.logFilePath,sizeof(strMibData.logFilePath));
-    memcpy(rpt_ptr->LogFileName1,&strMibData.logFileName1,sizeof(strMibData.logFileName1));
-    memcpy(rpt_ptr->LogFileName2,&strMibData.logFileName2,sizeof(strMibData.logFileName2));
+    // rpt_ptr->RepeaterReset = strMibData.repeaterReset;
+    // rpt_ptr->ModemReset = strMibData.modemReset;
+    // rpt_ptr->FwDownload = strMibData.fwDownload;
+    // memcpy(rpt_ptr->FwDownloadSvrIP,&strMibData.fwDownloadServerIPAddress,sizeof(strMibData.fwDownloadServerIPAddress));
+    // memcpy(rpt_ptr->FwDownloadFilePath,strMibData.fwDownloadFilePath,sizeof(strMibData.fwDownloadFilePath));
+    // memcpy(rpt_ptr->FwName1,strMibData.fwName1,sizeof(strMibData.fwName1));
+    // memcpy(rpt_ptr->FwName2,strMibData.fwName2,sizeof(strMibData.fwName2));
+    // memcpy(rpt_ptr->FwDownloadUserID,strMibData.fwDownloadServerUserID,sizeof(strMibData.fwDownloadServerUserID));
+    // memcpy(rpt_ptr->FwDownloadPassword,strMibData.fwDownloadServerPassword,sizeof(strMibData.fwDownloadServerPassword));
+    // memcpy(rpt_ptr->AuthenticationKey,strMibData.authenticationKey,sizeof(strMibData.authenticationKey));
+    // memcpy(rpt_ptr->LogFileUpload,&strMibData.logFileUpload,sizeof(strMibData.logFileUpload));
+    // memcpy(rpt_ptr->LogFilePath,&strMibData.logFilePath,sizeof(strMibData.logFilePath));
+    // memcpy(rpt_ptr->LogFileName1,&strMibData.logFileName1,sizeof(strMibData.logFileName1));
+    // memcpy(rpt_ptr->LogFileName2,&strMibData.logFileName2,sizeof(strMibData.logFileName2));
 
-	rpt_ptr->ModemBandSelect = strMibData.modemBandSelect;
+	// rpt_ptr->ModemBandSelect = strMibData.modemBandSelect;
 
- 	//end Modem Info
-	rpt_ptr->ext1_alarm_type = strMibData.external1AlarmType;
-	rpt_ptr->ext2_alarm_type = strMibData.external2AlarmType;
-	rpt_ptr->ext3_alarm_type = strMibData.external3AlarmType;
-	rpt_ptr->ext4_alarm_type = strMibData.external4AlarmType;
-	rpt_ptr->ext5_alarm_type = strMibData.external5AlarmType;
+ 	// //end Modem Info
+	// rpt_ptr->ext1_alarm_type = strMibData.external1AlarmType;
+	// rpt_ptr->ext2_alarm_type = strMibData.external2AlarmType;
+	// rpt_ptr->ext3_alarm_type = strMibData.external3AlarmType;
+	// rpt_ptr->ext4_alarm_type = strMibData.external4AlarmType;
+	// rpt_ptr->ext5_alarm_type = strMibData.external5AlarmType;
 
-	memcpy(rpt_ptr->ext1_alarm_name,strMibData.external1AlarmName,sizeof(rpt_ptr->ext1_alarm_name));
-	memcpy(rpt_ptr->ext2_alarm_name,strMibData.external2AlarmName,sizeof(rpt_ptr->ext2_alarm_name));
-	memcpy(rpt_ptr->ext3_alarm_name,strMibData.external3AlarmName,sizeof(rpt_ptr->ext3_alarm_name));
-	memcpy(rpt_ptr->ext4_alarm_name,strMibData.external4AlarmName,sizeof(rpt_ptr->ext4_alarm_name));
-	memcpy(rpt_ptr->ext5_alarm_name,strMibData.external5AlarmName,sizeof(rpt_ptr->ext5_alarm_name));
-	memcpy(rpt_ptr->ext5_alarm_name,strMibData.external5AlarmName,sizeof(rpt_ptr->ext5_alarm_name));
+	// memcpy(rpt_ptr->ext1_alarm_name,strMibData.external1AlarmName,sizeof(rpt_ptr->ext1_alarm_name));
+	// memcpy(rpt_ptr->ext2_alarm_name,strMibData.external2AlarmName,sizeof(rpt_ptr->ext2_alarm_name));
+	// memcpy(rpt_ptr->ext3_alarm_name,strMibData.external3AlarmName,sizeof(rpt_ptr->ext3_alarm_name));
+	// memcpy(rpt_ptr->ext4_alarm_name,strMibData.external4AlarmName,sizeof(rpt_ptr->ext4_alarm_name));
+	// memcpy(rpt_ptr->ext5_alarm_name,strMibData.external5AlarmName,sizeof(rpt_ptr->ext5_alarm_name));
+	// memcpy(rpt_ptr->ext5_alarm_name,strMibData.external5AlarmName,sizeof(rpt_ptr->ext5_alarm_name));
 
 	for(i = 0; i < MAX_BAND_RF ; i++)
 	{
@@ -1150,12 +1150,12 @@ int loadSnmpInfo()
     memcpy(strMibData.gwUserID, strSnmpInfo.gwUserID, sizeof(strSnmpInfo.gwUserID));
     memcpy(strMibData.gwPassword, strSnmpInfo.gwPassword, sizeof(strSnmpInfo.gwPassword));
 
-    memcpy(rpt_ptr->ApnAddress,strMibData.gwAPNNumber,sizeof(strMibData.gwAPNNumber));
-    memcpy(rpt_ptr->ApnId_New,strMibData.gwUserID,sizeof(strMibData.gwUserID));
-    memcpy(rpt_ptr->ApnPassword,strMibData.gwPassword,sizeof(strMibData.gwPassword));
+    // memcpy(rpt_ptr->ApnAddress,strMibData.gwAPNNumber,sizeof(strMibData.gwAPNNumber));
+    // memcpy(rpt_ptr->ApnId_New,strMibData.gwUserID,sizeof(strMibData.gwUserID));
+    // memcpy(rpt_ptr->ApnPassword,strMibData.gwPassword,sizeof(strMibData.gwPassword));
 
-    strMibData.heartbeatTime = strSnmpInfo.heartbeatTime;
-    memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
+    // strMibData.heartbeatTime = strSnmpInfo.heartbeatTime;
+    // memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
 
     // strMibData.heartbeatControl = strSnmpInfo.heartbeatControl;
     // strMibData.autoResetTime = strSnmpInfo.autoResetTime;
@@ -1299,11 +1299,11 @@ void saveSnmpInfoDef()
     memcpy(rpt_ptr->ems1Ip, &strMibData.emsIPAddress1, sizeof(strMibData.emsIPAddress1));
     memcpy(rpt_ptr->ems2Ip, &strMibData.emsIPAddress2, sizeof(strMibData.emsIPAddress2));
     
-    memcpy(rpt_ptr->ApnAddress,strMibData.gwAPNNumber,sizeof(strMibData.gwAPNNumber));
-    memcpy(rpt_ptr->ApnId_New,strMibData.gwUserID,sizeof(strMibData.gwUserID));
-    memcpy(rpt_ptr->ApnPassword,strMibData.gwPassword,sizeof(strMibData.gwPassword));
+    // memcpy(rpt_ptr->ApnAddress,strMibData.gwAPNNumber,sizeof(strMibData.gwAPNNumber));
+    // memcpy(rpt_ptr->ApnId_New,strMibData.gwUserID,sizeof(strMibData.gwUserID));
+    // memcpy(rpt_ptr->ApnPassword,strMibData.gwPassword,sizeof(strMibData.gwPassword));
 
-    memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
+    // memcpy(rpt_ptr->HeartbeatTime, &strMibData.heartbeatTime, sizeof(strMibData.heartbeatTime));
 
     // strMibData.heartbeatControl = 1;   // On : 1, off :0
     // strMibData.autoResetTime = 24;     // 24�ð��� �⺻���� ���Դϴ�. 24

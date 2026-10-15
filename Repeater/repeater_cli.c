@@ -593,8 +593,8 @@ Rpt(int argc, char *argv[])
 	}
 	else if (strcmp(arg1, "pwr") == 0) {
 
-		prpt->dlRfOutputPower[B18] = getDLOutPwr_B18();
-		printf("getDLOutPwr_B18:[%d]\n", prpt->dlRfOutputPower[B18]);
+		prpt->dlRfOutputPower[B700M] = getDLOutPwr_B700M();
+		printf("getDLOutPwr_B700M:[%d]\n", prpt->dlRfOutputPower[B700M]);
 	}
 	else if (strcmp(arg1, "bw") == 0) {
 
@@ -602,9 +602,9 @@ Rpt(int argc, char *argv[])
 //		finalCellInfo.rb[0] = 20;
 		plmnbw  = val;
 
-//		prpt->MainRB[B18] = val;
-//		prpt->MainRB[B3] = val;
-//		prpt->MainRB[B1] = val;
+//		prpt->MainRB[B700M] = val;
+//		prpt->MainRB[B800M] = val;
+//		prpt->MainRB[B1900M] = val;
 //		OneDayMax = 60;
 		printf("bw:[%d]\n", val);
 	}		

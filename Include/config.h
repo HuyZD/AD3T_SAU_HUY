@@ -92,11 +92,11 @@
 
 #define INCLUDE_REPEATER_ATT 1
 
-#define MAX_BAND				3
-#define BAND0					0
-#define BAND1					1
-#define BAND2					2
-#define BAND3					3
+#define MAX_BAND				4
+#define BAND0					0    // 700Mhz
+#define BAND1					1    // 800Mhz
+#define BAND2					2    // 1900Mhz
+#define BAND3					3    // 2100Mhz
 
 
 

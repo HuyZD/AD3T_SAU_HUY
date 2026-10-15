@@ -123,37 +123,37 @@ void runLteDlInAgc(struct repeater_struct *prpt)
 			 Curr_pwr = ldev->ddc_pwr[DL] - ldev->lms_pwr[DL];
 			 in_attn[band] =  prpt->AdjAtt[DL][band];
 
-			//if(band == B1)
+			//if(band == B1900M)
 			//	 printf("0 tp[%d]:[%d][%d][%d]>[%d]->[%d] \n\r ",band,ldev->ddc_pwr[DL],ldev->lms_pwr[DL],Curr_pwr,ldev->alc_pk[DL],dlpaprMax[band]);
 
-//			 else if( Curr_pwr1 > 2000)   	 /// Å¸ »ç ¿Í ÀÚ»ç ÀÔ·Â ÀÌ 15 dB ÀÌ »ó Â÷ ÀÌ 
-			 if(( dlpaprMax[band] > 20)&&( ldev->ddc_pwr[DL]> -6000)) 	 /// Å¸ »ç ¿Í ÀÚ»ç ÀÔ·Â ÀÌ 15 dB ÀÌ »ó Â÷ ÀÌ 
+//			 else if( Curr_pwr1 > 2000)   	 /// Å¸ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ú»ï¿½ ï¿½Ô·ï¿½ ï¿½ï¿½ 15 dB ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ 
+			 if(( dlpaprMax[band] > 20)&&( ldev->ddc_pwr[DL]> -6000)) 	 /// Å¸ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ú»ï¿½ ï¿½Ô·ï¿½ ï¿½ï¿½ 15 dB ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ 
 			 {
 				 in_attn[band] += 100; 
-			//	 if(band == B1)
+			//	 if(band == B1900M)
 			//		 printf("2 tp[%d]:[%d] \n\r ",band,in_attn[band]);
 				 if(Clearflag[band] == 1)
 				 {
 					 init_pwr[band] = Curr_pwr; 
 					 Clearflag[band] = 0;
-				//	 if(band == B1)
+				//	 if(band == B1900M)
 				//		 printf("0 init_pwr[%d]:[%d][%d]\n\r ",band,init_pwr[band] ,Curr_pwr1);
 				 
 				 }
 			 }
-			 else if((ldev->alc_pk[DL] > -1000))  /// ALC Peak -10dBm ÀÌ »ó ADC º¸ È£ , ADC Æ÷È­ ½Ã PAPRÀÌ 20  ÀÌ »ó ¹ß»ý , 
+			 else if((ldev->alc_pk[DL] > -1000))  /// ALC Peak -10dBm ï¿½ï¿½ ï¿½ï¿½ ADC ï¿½ï¿½ È£ , ADC ï¿½ï¿½È­ ï¿½ï¿½ PAPRï¿½ï¿½ 20  ï¿½ï¿½ ï¿½ï¿½ ï¿½ß»ï¿½ , 
 			{
 			  in_attn[band] += 200; 
-			//   if(band == B1)
+			//   if(band == B1900M)
 			// 	  printf("1 tp[%d]:[%d] \n\r ",band,in_attn[band]);
 			}
 //			 else if((ldev->alc_pk[DL] < -1500)&&(prpt->papr_sts[band] < 2000))
 //			 else if( Curr_pwr1 < 1500) 
 			 else if( (Curr_pwr-200) < init_pwr[band]) 
 			 {
-///  UDC ATTÀ»¼³Á¤ ½Ã ADC ÀÔ·Â Á¤»ó PAPR -20 ÀÌÇÏ °¨ ¼Ò 
+///  UDC ATTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ADC ï¿½Ô·ï¿½ ï¿½ï¿½ï¿½ï¿½ PAPR -20 ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ 
 				 in_attn[band] -= 50;
-			//	if(band == B1)
+			//	if(band == B1900M)
 			//		 printf("3 tp[%d]:[%d] \n\r ",band,in_attn[band]);
 			 }
 
@@ -205,33 +205,33 @@ void runLteUlInAgc(struct repeater_struct *prpt)
 			Curr_pwr = ldev->ddc_pwr[UL] - ldev->lms_pwr[UL];
 			in_attn[band] =  prpt->AdjAtt[UL][band];
 
-//			if(band == B1)
+//			if(band == B1900M)
 //				printf("0 UL tp[%d]:[%d][%d][%d]>[%d]->[%d][%d] \n\r ",band,ldev->ddc_pwr[UL],ldev->lms_pwr[UL],Curr_pwr,ldev->alc_pk[UL],ulpaprMax[band],init_pwr[band]);
 
 
-			if(( ulpaprMax[band] > 20)&&( ldev->ddc_pwr[UL]> -6000)) 	 /// Å¸ »ç ¿Í ÀÚ»ç ÀÔ·Â ÀÌ 15 dB ÀÌ »ó Â÷ ÀÌ 
+			if(( ulpaprMax[band] > 20)&&( ldev->ddc_pwr[UL]> -6000)) 	 /// Å¸ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ú»ï¿½ ï¿½Ô·ï¿½ ï¿½ï¿½ 15 dB ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ 
 			{
 				in_attn[band] += 100; 
-//				if(band == B1)
+//				if(band == B1900M)
 //					printf("2 tp[%d]:[%d] \n\r ",band,in_attn[band]);
 
 				if(Clearflag[band] == 1)
 				{
 					init_pwr[band] = Curr_pwr; 
 					Clearflag[band] = 0;
-//					if(band == B1)
+//					if(band == B1900M)
 //						printf("0 init_pwr[%d]:[%d][%d]\n\r ",band,init_pwr[band] ,Curr_pwr);
 				}
 			}
-			else if((ldev->alc_pk[UL] > -1000)) /// ALC Peak -10dBm ÀÌ »ó ADC º¸ È£ , ADC Æ÷È­ ½Ã PAPRÀÌ 20  ÀÌ »ó ¹ß»ý ,  
+			else if((ldev->alc_pk[UL] > -1000)) /// ALC Peak -10dBm ï¿½ï¿½ ï¿½ï¿½ ADC ï¿½ï¿½ È£ , ADC ï¿½ï¿½È­ ï¿½ï¿½ PAPRï¿½ï¿½ 20  ï¿½ï¿½ ï¿½ï¿½ ï¿½ß»ï¿½ ,  
 			{
 				in_attn[band] += 200; 
-//				if(band == B1)
+//				if(band == B1900M)
 //					printf("1 tp[%d]:[%d] \n\r ",band,in_attn[band]);
 			}
 
 			/*
-			else if( Curr_pwr1 > 1500)   /// Å¸ »ç ¿Í ÀÚ»ç ÀÔ·Â ÀÌ 15 dB ÀÌ »ó Â÷ ÀÌ 
+			else if( Curr_pwr1 > 1500)   /// Å¸ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ú»ï¿½ ï¿½Ô·ï¿½ ï¿½ï¿½ 15 dB ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ 
 			{
 			in_attn[band] += 200; 
 			// 				 if(band == 1)
@@ -243,10 +243,10 @@ void runLteUlInAgc(struct repeater_struct *prpt)
 				
 			else if( (Curr_pwr-400) < init_pwr[band]) 
 			{
-			///  UDC ATTÀ»¼³Á¤ ½Ã ADC ÀÔ·Â Á¤»ó PAPR -20 ÀÌÇÏ °¨ ¼Ò 
+			///  UDC ATTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ADC ï¿½Ô·ï¿½ ï¿½ï¿½ï¿½ï¿½ PAPR -20 ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ 
 
 				in_attn[band] -= 50;
-//				if(band == B1)
+//				if(band == B1900M)
 //					printf("3 tp[%d]:[%d] \n\r ",band,in_attn[band]);
 			}
 
@@ -286,7 +286,7 @@ void runRSRPAlc(struct repeater_struct *prpt)
 	RSRPTargetpwr = 2300;
 	
 	for (band=0;band<MAX_BAND;band++) {
-		if(band == B18) {
+		if(band == B700M) {
 			tmp_gain = MAX_GAIN_60dB;
 		
 		} else {
@@ -335,7 +335,7 @@ static void runSysDLAlc(struct repeater_struct *prpt)
 			prpt->sys_dl_alc_level_pk[band] = prpt->dlOutputOverLevelTarget[band] + prpt->sys_dl_alc_papr[band];
 	//		if(band == 0)
 	//			printf("sys_dl_dnc_tot[%d]:[%d][%d]: [%d] \n\r ",band,prpt->dlOutputOverLevelTarget[band],prpt->sys_dl_alc_papr[band],prpt->sys_dl_alc_level_pk[band]);
-			if(band == B18) {
+			if(band == B700M) {
 				tmp_gain = MAX_GAIN_60dB;
 			//	tmp_gain = prpt->dlSetGain[band];
 
@@ -476,7 +476,7 @@ static void runSysULAlc(struct repeater_struct *prpt)
 
 			prpt->sys_ul_alc_level[band] = prpt->ulOutputOverLevelTarget[band]+ prpt->sys_ul_alc_papr[band];;  ///800M 8.5dB  7.5
 
-			if(band == B18) {
+			if(band == B700M) {
 				tmp_gain = MAX_GAIN_60dB;
 			} else {
 				tmp_gain = MAX_GAIN_70dB;

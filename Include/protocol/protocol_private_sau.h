@@ -210,8 +210,6 @@
 
 //////////////////////////////// AID
 
-#define B3 1
-#define B1 2
 #define N78 3
 
 #define Aid_RepeaterAlarm 0x0001

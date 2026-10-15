@@ -241,16 +241,16 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
 	switch (index)
 	{
 		case PLMN_Log:
-			if (buf[len] == 1)
-			{
-				PLMN_LOG_DEBGUG = 2;
-				prpt->Plmn_log = 1;
-			}
-			else
-			{
-				PLMN_LOG_DEBGUG = 0;
-				prpt->Plmn_log = 0;
-			}	
+			// if (buf[len] == 1)
+			// {
+			// 	PLMN_LOG_DEBGUG = 2;
+			// 	prpt->Plmn_log = 1;
+			// }
+			// else
+			// {
+			// 	PLMN_LOG_DEBGUG = 0;
+			// 	prpt->Plmn_log = 0;
+			// }	
 			break;
 			
 		default:
@@ -298,9 +298,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 	{
 		case A_DL_Input_Low_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlInputLowerAlarmMask[B18] =  swap8;
+			prpt->dlInputLowerAlarmMask[B700M] =  swap8;
 
-			if (prpt->dlInputOverSpecAlarmMask[B18])
+			if (prpt->dlInputOverSpecAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input Low Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input LowAlarm Mask OFF");
@@ -310,9 +310,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Input_Low_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlInputLowerAlarmMask[B1] =  swap8;
+			prpt->dlInputLowerAlarmMask[B1900M] =  swap8;
 
-			if (prpt->dlInputOverSpecAlarmMask[B1])
+			if (prpt->dlInputOverSpecAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input Low Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input LowAlarm Mask OFF");
@@ -322,9 +322,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Input_Low_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlInputLowerAlarmMask[B3] =  swap8;
+			prpt->dlInputLowerAlarmMask[B800M] =  swap8;
 
-			if (prpt->dlInputOverSpecAlarmMask[B3])
+			if (prpt->dlInputOverSpecAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input Low Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input LowAlarm Mask OFF");
@@ -335,9 +335,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Input_Over_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlInputOverSpecAlarmMask[B18] =  swap8;
+			prpt->dlInputOverSpecAlarmMask[B700M] =  swap8;
 
-			if (prpt->dlInputOverSpecAlarmMask[B18])
+			if (prpt->dlInputOverSpecAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input Over(Spec) Alarm Mask OFF");
@@ -347,9 +347,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Input_Over_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlInputOverSpecAlarmMask[B1] =  swap8;
+			prpt->dlInputOverSpecAlarmMask[B1900M] =  swap8;
 
-			if (prpt->dlInputOverSpecAlarmMask[B1])
+			if (prpt->dlInputOverSpecAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input Over(Spec) Alarm Mask OFF");
@@ -359,9 +359,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Input_Over_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlInputOverSpecAlarmMask[B3] =  swap8;
+			prpt->dlInputOverSpecAlarmMask[B800M] =  swap8;
 
-			if (prpt->dlInputOverSpecAlarmMask[B3])
+			if (prpt->dlInputOverSpecAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input Over(Spec) Alarm Mask OFF");
@@ -371,9 +371,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Output_Over_T_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlOutputOverTargetAlarmMask[B18] =  swap8;
+			prpt->dlOutputOverTargetAlarmMask[B700M] =  swap8;
 
-			if (prpt->dlOutputOverTargetAlarmMask[B18])
+			if (prpt->dlOutputOverTargetAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Target) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Target) Alarm Mask OFF");
@@ -383,9 +383,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Output_Over_T_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlOutputOverTargetAlarmMask[B1] =  swap8;
+			prpt->dlOutputOverTargetAlarmMask[B1900M] =  swap8;
 
-			if (prpt->dlOutputOverTargetAlarmMask[B1])
+			if (prpt->dlOutputOverTargetAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Target) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Target) Alarm Mask OFF");
@@ -395,9 +395,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Output_Over_T_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlOutputOverTargetAlarmMask[B3] =  swap8;
+			prpt->dlOutputOverTargetAlarmMask[B800M] =  swap8;
 
-			if (prpt->dlOutputOverTargetAlarmMask[B3])
+			if (prpt->dlOutputOverTargetAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Target) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Target) Alarm Mask OFF");
@@ -407,9 +407,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Output_Over_S_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlOutputOverSpecAlarmMask[B18] =  swap8;
+			prpt->dlOutputOverSpecAlarmMask[B700M] =  swap8;
 		
-			if (prpt->dlOutputOverSpecAlarmMask[B18])
+			if (prpt->dlOutputOverSpecAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Spec) Alarm Mask OFF");
@@ -419,9 +419,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Output_Over_S_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlOutputOverSpecAlarmMask[B1] =  swap8;
+			prpt->dlOutputOverSpecAlarmMask[B1900M] =  swap8;
 	
-			if (prpt->dlOutputOverSpecAlarmMask[B1])
+			if (prpt->dlOutputOverSpecAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Spec) Alarm Mask OFF");
@@ -431,9 +431,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Output_Over_S_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlOutputOverSpecAlarmMask[B3] =  swap8;
+			prpt->dlOutputOverSpecAlarmMask[B800M] =  swap8;
 
-			if (prpt->dlOutputOverSpecAlarmMask[B3])
+			if (prpt->dlOutputOverSpecAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Spec) Alarm Mask OFF");
@@ -443,9 +443,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Gain_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlGainAlarmMask[B18] =  swap8;
+			prpt->dlGainAlarmMask[B700M] =  swap8;
 
-			if (prpt->dlGainAlarmMask[B18])
+			if (prpt->dlGainAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Gain Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Gain Alarm Mask OFF");
@@ -455,9 +455,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Gain_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlGainAlarmMask[B1] =  swap8;
+			prpt->dlGainAlarmMask[B1900M] =  swap8;
 		
-			if (prpt->dlGainAlarmMask[B1])
+			if (prpt->dlGainAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Gain Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Gain Alarm Mask OFF");
@@ -467,9 +467,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_DL_Gain_1700: 
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->dlGainAlarmMask[B3] =  swap8;
+			prpt->dlGainAlarmMask[B800M] =  swap8;
 
-			if (prpt->dlGainAlarmMask[B3])
+			if (prpt->dlGainAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Gain Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Gain Alarm Mask OFF");
@@ -479,9 +479,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_Low_Isolation_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->lowIsolationAlarmMask[B18] =  swap8;
+			prpt->lowIsolationAlarmMask[B700M] =  swap8;
 		
-			if (prpt->lowIsolationAlarmMask[B18])
+			if (prpt->lowIsolationAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M Low Isolation Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M Low Isolation Alarm Mask OFF");
@@ -491,9 +491,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 			
 		case A_Low_Isolation_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->lowIsolationAlarmMask[B1] =  swap8;
+			prpt->lowIsolationAlarmMask[B1900M] =  swap8;
 
-			if (prpt->lowIsolationAlarmMask[B1])
+			if (prpt->lowIsolationAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Low Isolation Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Low Isolation Alarm Mask OFF");
@@ -503,9 +503,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_Low_Isolation_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->lowIsolationAlarmMask[B3] =  swap8;
+			prpt->lowIsolationAlarmMask[B800M] =  swap8;
 
-			if (prpt->lowIsolationAlarmMask[B3])
+			if (prpt->lowIsolationAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Low Isolation Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Low Isolation Alarm Mask OFF");
@@ -515,9 +515,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_Isolation_SD_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->isolationSDAlarmMask[B18] =  swap8;
+			prpt->isolationSDAlarmMask[B700M] =  swap8;
 
-			if (prpt->isolationSDAlarmMask[B18])
+			if (prpt->isolationSDAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M Isolation SD Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M Isolation SD Alarm Mask OFF");
@@ -527,9 +527,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_Isolation_SD_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->isolationSDAlarmMask[B1] =  swap8;
+			prpt->isolationSDAlarmMask[B1900M] =  swap8;
 	
-			if (prpt->isolationSDAlarmMask[B1])
+			if (prpt->isolationSDAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Isolation SD Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Isolation SD Alarm Mask OFF");
@@ -539,9 +539,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_Isolation_SD_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->isolationSDAlarmMask[B3] =  swap8;
+			prpt->isolationSDAlarmMask[B800M] =  swap8;
 
-			if (prpt->isolationSDAlarmMask[B3])
+			if (prpt->isolationSDAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Isolation SD Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Isolation SD Alarm Mask OFF");
@@ -551,9 +551,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_PLL_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->pllAlarmMask[B18] =  swap8;
+			prpt->pllAlarmMask[B700M] =  swap8;
 
-			if (prpt->pllAlarmMask[B18])
+			if (prpt->pllAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M PLL Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M PLL Alarm Mask OFF");
@@ -563,9 +563,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_PLL_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->pllAlarmMask[B1] =  swap8;
+			prpt->pllAlarmMask[B1900M] =  swap8;
 
-			if (prpt->pllAlarmMask[B1])
+			if (prpt->pllAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M PLL Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M PLL Alarm Mask OFF");
@@ -575,9 +575,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_PLL_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->pllAlarmMask[B3] =  swap8;
+			prpt->pllAlarmMask[B800M] =  swap8;
 
-			if (prpt->pllAlarmMask[B3])
+			if (prpt->pllAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M PLL Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M PLL Alarm Mask OFF");
@@ -587,9 +587,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Input_Over_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulInputOverSpecAlarmMask[B18] =  swap8;
+			prpt->ulInputOverSpecAlarmMask[B700M] =  swap8;
 
-			if (prpt->ulInputOverSpecAlarmMask[B18])
+			if (prpt->ulInputOverSpecAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Input Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Input Over(Spec) Alarm Mask OFF");
@@ -599,9 +599,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Input_Over_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulInputOverSpecAlarmMask[B1] =  swap8;
+			prpt->ulInputOverSpecAlarmMask[B1900M] =  swap8;
 
-			if (prpt->ulInputOverSpecAlarmMask[B1])
+			if (prpt->ulInputOverSpecAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Input Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Input Over(Spec) Alarm Mask OFF");
@@ -611,9 +611,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Input_Over_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulInputOverSpecAlarmMask[B3] =  swap8;
+			prpt->ulInputOverSpecAlarmMask[B800M] =  swap8;
 
-			if (prpt->ulInputOverSpecAlarmMask[B3])
+			if (prpt->ulInputOverSpecAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Input Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Input Over(Spec) Alarm Mask OFF");
@@ -623,9 +623,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Output_Over_T_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulOutputOverTargetAlarmMask[B18] =  swap8;
+			prpt->ulOutputOverTargetAlarmMask[B700M] =  swap8;
 
-			if (prpt->ulOutputOverTargetAlarmMask[B18])
+			if (prpt->ulOutputOverTargetAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Target) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Target) Alarm Mask OFF");
@@ -635,9 +635,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Output_Over_T_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulOutputOverTargetAlarmMask[B1] =  swap8;
+			prpt->ulOutputOverTargetAlarmMask[B1900M] =  swap8;
 	
-			if (prpt->ulOutputOverTargetAlarmMask[B1])
+			if (prpt->ulOutputOverTargetAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M MUL Output Over(Target) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Output Over(Target) Alarm Mask OFF");
@@ -647,9 +647,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Output_Over_T_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulOutputOverTargetAlarmMask[B3] =  swap8;
+			prpt->ulOutputOverTargetAlarmMask[B800M] =  swap8;
 
-			if (prpt->ulOutputOverTargetAlarmMask[B3])
+			if (prpt->ulOutputOverTargetAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Target) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Target) Alarm Mask OFF");
@@ -659,9 +659,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Output_Over_S_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulOutputOverSpecAlarmMask[B18] =  swap8;
+			prpt->ulOutputOverSpecAlarmMask[B700M] =  swap8;
 
-			if (prpt->ulOutputOverSpecAlarmMask[B18])
+			if (prpt->ulOutputOverSpecAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Spec) Alarm Mask OFF");
@@ -671,9 +671,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Output_Over_S_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulOutputOverSpecAlarmMask[B1] =  swap8;
+			prpt->ulOutputOverSpecAlarmMask[B1900M] =  swap8;
 
-			if (prpt->ulOutputOverSpecAlarmMask[B1])
+			if (prpt->ulOutputOverSpecAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Output Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Output Over(Spec) Alarm Mask OFF");
@@ -683,9 +683,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Output_Over_S_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulOutputOverSpecAlarmMask[B3] =  swap8;
+			prpt->ulOutputOverSpecAlarmMask[B800M] =  swap8;
 		
-			if (prpt->ulOutputOverSpecAlarmMask[B3])
+			if (prpt->ulOutputOverSpecAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Spec) Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Spec) Alarm Mask OFF");
@@ -695,9 +695,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Gain_800:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulGainAlarmMask[B18] =  swap8;
+			prpt->ulGainAlarmMask[B700M] =  swap8;
 		
-			if (prpt->ulGainAlarmMask[B18])
+			if (prpt->ulGainAlarmMask[B700M])
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Gain Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Gain Alarm Mask OFF");
@@ -707,9 +707,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Gain_2000:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulGainAlarmMask[B1] =  swap8;
+			prpt->ulGainAlarmMask[B1900M] =  swap8;
 
-			if (prpt->ulGainAlarmMask[B1])
+			if (prpt->ulGainAlarmMask[B1900M])
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Gain Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Gain Alarm Mask OFF");
@@ -719,9 +719,9 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_UL_Gain_1700:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ulGainAlarmMask[B3] =  swap8;
+			prpt->ulGainAlarmMask[B800M] =  swap8;
 
-			if (prpt->ulGainAlarmMask[B3])
+			if (prpt->ulGainAlarmMask[B800M])
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Gain Alarm Mask ON");
 			else
 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Gain Alarm Mask OFF");
@@ -827,7 +827,7 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 
 		case A_Test_Alarm:
 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-			prpt->ShipDefaultSetting =  swap8;
+			//makeprpt->ShipDefaultSetting =  swap8;
 			prpt->testAlarm = swap8;
 			if (prpt->testAlarm)
 				snprintf(buff_log, sizeof(buff_log), "%s","Test Alarm ON");
@@ -900,32 +900,32 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 	{
 	case DL_Input_Low_800:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputLowLevel[B18] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Low ", prpt->dlInputLowLevel[B18], " (dBm)");
+		prpt->dlInputLowLevel[B700M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Low ", prpt->dlInputLowLevel[B700M], " (dBm)");
 
 		save_flag = 1;		
 		break;
 	
 	case DL_Input_Low_2000:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputLowLevel[B1] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Low ", prpt->dlInputLowLevel[B1], " (dBm)");
+		prpt->dlInputLowLevel[B1900M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Low ", prpt->dlInputLowLevel[B1900M], " (dBm)");
 
 		save_flag = 1;		
 		break;
 
 	case DL_Input_Low_1700:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputLowLevel[B3] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Low ", prpt->dlInputLowLevel[B18], " (dBm)");
+		prpt->dlInputLowLevel[B800M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Low ", prpt->dlInputLowLevel[B700M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
 	case DL_Input_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputOverLevelSpec[B18] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Over ", prpt->dlInputOverLevelSpec[B18], " (dBm)");
+		prpt->dlInputOverLevelSpec[B700M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Over ", prpt->dlInputOverLevelSpec[B700M], " (dBm)");
 
 		save_flag = 1;
 
@@ -933,16 +933,16 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Input_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputOverLevelSpec[B1] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Over ", prpt->dlInputOverLevelSpec[B1], " (dBm)");
+		prpt->dlInputOverLevelSpec[B1900M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Over ", prpt->dlInputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
 	case DL_Input_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputOverLevelSpec[B3] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Over ", prpt->dlInputOverLevelSpec[B3], " (dBm)");
+		prpt->dlInputOverLevelSpec[B800M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Over ", prpt->dlInputOverLevelSpec[B800M], " (dBm)");
 
 
 		save_flag = 1;
@@ -950,33 +950,33 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Output_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->dlOutputOverLevelSpec[B18] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Output Over ", prpt->dlOutputOverLevelSpec[B18], " (dBm)");
+		prpt->dlOutputOverLevelSpec[B700M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Output Over ", prpt->dlOutputOverLevelSpec[B700M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case DL_Output_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->dlOutputOverLevelSpec[B1] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Output Over ", prpt->dlOutputOverLevelSpec[B1], " (dBm)");
+		prpt->dlOutputOverLevelSpec[B1900M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Output Over ", prpt->dlOutputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case DL_Output_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->dlOutputOverLevelSpec[B3] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Output Over ", prpt->dlOutputOverLevelSpec[B3], " (dBm)");
+		prpt->dlOutputOverLevelSpec[B800M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Output Over ", prpt->dlOutputOverLevelSpec[B800M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case DL_ALC_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B18] =  swap8;
+		prpt->dlAlcOnoff[B700M] =  swap8;
 
-		if (prpt->dlAlcOnoff[B18])
+		if (prpt->dlAlcOnoff[B700M])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC OFF");
@@ -986,9 +986,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B1] =  swap8;
+		prpt->dlAlcOnoff[B1900M] =  swap8;
 
-		if (prpt->dlAlcOnoff[B1])
+		if (prpt->dlAlcOnoff[B1900M])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC OFF");
@@ -998,9 +998,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B3] =  swap8;
+		prpt->dlAlcOnoff[B800M] =  swap8;
 
-		if (prpt->dlAlcOnoff[B3])
+		if (prpt->dlAlcOnoff[B800M])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC OFF");
@@ -1010,57 +1010,57 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Low_Isolation_800:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->LowIsolationLevel[B18] =  (swap16 * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M Low Isolation ", prpt->LowIsolationLevel[B18], " (dB)");
+		prpt->LowIsolationLevel[B700M] =  (swap16 * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M Low Isolation ", prpt->LowIsolationLevel[B700M], " (dB)");
 
 		save_flag = 1;
 		break;
 
     case Low_Isolation_2000:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->LowIsolationLevel[B1] =  (swap16 * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M Low Isolation ", prpt->LowIsolationLevel[B1], " (dB)");
+		prpt->LowIsolationLevel[B1900M] =  (swap16 * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M Low Isolation ", prpt->LowIsolationLevel[B1900M], " (dB)");
 
 		save_flag = 1;
 		break;
 
     case Low_Isolation_1700:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->LowIsolationLevel[B3] =  (swap16 * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M Low Isolation ", prpt->LowIsolationLevel[B3], " (dB)");
+		prpt->LowIsolationLevel[B800M] =  (swap16 * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M Low Isolation ", prpt->LowIsolationLevel[B800M], " (dB)");
 
 		save_flag = 1;
 		break;
 
     case Isolation_SD_800:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->IsolationSDLevel[B18] =  (swap16 * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M Isolation SD ", prpt->IsolationSDLevel[B18], " (dB)");
+		prpt->IsolationSDLevel[B700M] =  (swap16 * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M Isolation SD ", prpt->IsolationSDLevel[B700M], " (dB)");
 
 		save_flag = 1;
 		break;
 
     case Isolation_SD_2000:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->IsolationSDLevel[B1] =  (swap16 * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M Isolation SD ", prpt->IsolationSDLevel[B1], " (dB)");
+		prpt->IsolationSDLevel[B1900M] =  (swap16 * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M Isolation SD ", prpt->IsolationSDLevel[B1900M], " (dB)");
 
 		save_flag = 1;
 		break;
 
     case Isolation_SD_1700:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->IsolationSDLevel[B3] =  (swap16 * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M Isolation SD ", prpt->IsolationSDLevel[B3], " (dB)");
+		prpt->IsolationSDLevel[B800M] =  (swap16 * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M Isolation SD ", prpt->IsolationSDLevel[B800M], " (dB)");
 
 		save_flag = 1;
 		break;
 
     case Link_Balanced_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->LinkBalancedOnOff[B18] =  swap8;
+		prpt->LinkBalancedOnOff[B700M] =  swap8;
 
-		if (prpt->LinkBalancedOnOff[B18])
+		if (prpt->LinkBalancedOnOff[B700M])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M Link Balanced ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M Link Balanced OFF");
@@ -1070,9 +1070,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Link_Balanced_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->LinkBalancedOnOff[B1] =  swap8;
+		prpt->LinkBalancedOnOff[B1900M] =  swap8;
 
-		if (prpt->LinkBalancedOnOff[B1])
+		if (prpt->LinkBalancedOnOff[B1900M])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M Link Balanced ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M Link Balanced OFF");
@@ -1082,9 +1082,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Link_Balanced_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->LinkBalancedOnOff[B3] =  swap8;
+		prpt->LinkBalancedOnOff[B800M] =  swap8;
 
-		if (prpt->LinkBalancedOnOff[B3])
+		if (prpt->LinkBalancedOnOff[B800M])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M Link Balanced ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M Link Balanced OFF");
@@ -1094,8 +1094,8 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_Input_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->ulInputOverLevelSpec[B18] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Input Ovev ", prpt->ulInputOverLevelSpec[B18], " (dBm)");
+		prpt->ulInputOverLevelSpec[B700M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Input Ovev ", prpt->ulInputOverLevelSpec[B700M], " (dBm)");
 
 
 		save_flag = 1;
@@ -1103,25 +1103,25 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_Input_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->ulInputOverLevelSpec[B1] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Input Ovev ", prpt->ulInputOverLevelSpec[B1], " (dBm)");
+		prpt->ulInputOverLevelSpec[B1900M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Input Ovev ", prpt->ulInputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case UL_Input_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->ulInputOverLevelSpec[B3] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Input Ovev ", prpt->ulInputOverLevelSpec[B3], " (dBm)");
+		prpt->ulInputOverLevelSpec[B800M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Input Ovev ", prpt->ulInputOverLevelSpec[B800M], " (dBm)");
 
 		save_flag = 1;
 		break;
 		
     case UL_ALC_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ulAlcOnoff[B18] =  swap8;
+		prpt->ulAlcOnoff[B700M] =  swap8;
 
-		if (prpt->ulAlcOnoff[B18])
+		if (prpt->ulAlcOnoff[B700M])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M UL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M UL ALC OFF");
@@ -1131,9 +1131,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_ALC_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ulAlcOnoff[B1] =  swap8;
+		prpt->ulAlcOnoff[B1900M] =  swap8;
 
-		if (prpt->ulAlcOnoff[B1])
+		if (prpt->ulAlcOnoff[B1900M])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M UL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M UL ALC OFF");
@@ -1143,9 +1143,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_ALC_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ulAlcOnoff[B3] =  swap8;
+		prpt->ulAlcOnoff[B800M] =  swap8;
 
-		if (prpt->ulAlcOnoff[B3])
+		if (prpt->ulAlcOnoff[B800M])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M UL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M UL ALC OFF");
@@ -1155,33 +1155,33 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_Output_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->ulOutputOverLevelSpec[B18] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Output Over ", prpt->ulOutputOverLevelSpec[B18], " (dBm)");
+		prpt->ulOutputOverLevelSpec[B700M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Output Over ", prpt->ulOutputOverLevelSpec[B700M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case UL_Output_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->ulOutputOverLevelSpec[B1] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Output Over ", prpt->ulOutputOverLevelSpec[B1], " (dBm)");
+		prpt->ulOutputOverLevelSpec[B1900M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Output Over ", prpt->ulOutputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case UL_Output_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->ulOutputOverLevelSpec[B3] =  (f_starget * 100);
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Output Over ", prpt->ulOutputOverLevelSpec[B3], " (dBm)");
+		prpt->ulOutputOverLevelSpec[B800M] =  (f_starget * 100);
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Output Over ", prpt->ulOutputOverLevelSpec[B800M], " (dBm)");
 
 		save_flag = 1;
 		break;
 
     case Auto_Filter_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->AutoFilterOnOff[B18] =  swap8;
+		prpt->AutoFilterOnOff[B700M] =  swap8;
 
-		if (prpt->AutoFilterOnOff[B18])
+		if (prpt->AutoFilterOnOff[B700M])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M Auto Filter Auto");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M Auto Filter Manual");
@@ -1191,9 +1191,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Auto_Filter_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->AutoFilterOnOff[B1] =  swap8;
+		prpt->AutoFilterOnOff[B1900M] =  swap8;
 		
-		if (prpt->AutoFilterOnOff[B1])
+		if (prpt->AutoFilterOnOff[B1900M])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M Auto Filter Auto");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M Auto Filter Manual");
@@ -1203,9 +1203,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Auto_Filter_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->AutoFilterOnOff[B3] =  swap8;
+		prpt->AutoFilterOnOff[B800M] =  swap8;
 
-		if (prpt->AutoFilterOnOff[B3])
+		if (prpt->AutoFilterOnOff[B800M])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M Auto Filter Auto");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M Auto Filter Manual");
@@ -1215,9 +1215,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Filter_BW_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->Bandwdith[B18] =  swap8;
+		prpt->Bandwdith[B700M] =  swap8;
 
-		switch (prpt->Bandwdith[B18])
+		switch (prpt->Bandwdith[B700M])
 		{
 		case 0:
 			snprintf(buff_log, sizeof(buff_log), "%s","800M Filter BW OFF");
@@ -1239,9 +1239,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Filter_BW_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->Bandwdith[B1] =  swap8;
+		prpt->Bandwdith[B1900M] =  swap8;
 
-		switch (prpt->Bandwdith[B1])
+		switch (prpt->Bandwdith[B1900M])
 		{
 		case 0:
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW OFF");
@@ -1272,10 +1272,10 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Filter_BW_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->Bandwdith[B3] =  swap8;
+		prpt->Bandwdith[B800M] =  swap8;
 		save_flag = 1;
 
-		switch (prpt->Bandwdith[B3])
+		switch (prpt->Bandwdith[B800M])
 		{
 		case 0:
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M Filter BW OFF");
@@ -1308,127 +1308,127 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case External_Alarm1:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ext1_alarm_type =  swap8;
+		// prpt->ext1_alarm_type =  swap8;
 
-		if (prpt->ext1_alarm_type)
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 ON");
-		else
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 OFF");
+		// if (prpt->ext1_alarm_type)
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 ON");
+		// else
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 OFF");
 
 		save_flag = 1;
 		break;
 
     case External_Alarm2:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ext2_alarm_type =  swap8;
+		// prpt->ext2_alarm_type =  swap8;
 
-		if (prpt->ext2_alarm_type)
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 ON");
-		else
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 OFF");
+		// if (prpt->ext2_alarm_type)
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 ON");
+		// else
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 OFF");
 
 		save_flag = 1;
 		break;
 
     case External_Alarm3:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ext3_alarm_type =  swap8;
+		// prpt->ext3_alarm_type =  swap8;
 
-		if (prpt->ext3_alarm_type)
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 ON");
-		else
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 OFF");
+		// if (prpt->ext3_alarm_type)
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 ON");
+		// else
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 OFF");
 
 		save_flag = 1;
 		break;
 
     case External_Alarm4:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ext4_alarm_type =  swap8;
+		// prpt->ext4_alarm_type =  swap8;
 
-		if (prpt->ext4_alarm_type)
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 ON");
-		else
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 OFF");
+		// if (prpt->ext4_alarm_type)
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 ON");
+		// else
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 OFF");
 
 		save_flag = 1;
 		break;
 
     case External_Alarm5:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ext5_alarm_type =  swap8;
+		//prpt->ext5_alarm_type =  swap8;
 
-		if (prpt->ext5_alarm_type)
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 ON");
-		else
-			snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 OFF");
+		// if (prpt->ext5_alarm_type)
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 ON");
+		// else
+		// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 OFF");
 
 		save_flag = 1;
 		break;
 
     case External_Alarm1_Name:
-		memcpy(prpt->ext1_alarm_name, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm1 Name", prpt->ext1_alarm_name);
+		// memcpy(prpt->ext1_alarm_name, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm1 Name", prpt->ext1_alarm_name);
 		
 		save_flag = 1;
 		break;
 
     case External_Alarm2_Name:
-		memcpy(prpt->ext2_alarm_name, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm2 Name", prpt->ext2_alarm_name);
+		// memcpy(prpt->ext2_alarm_name, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm2 Name", prpt->ext2_alarm_name);
 
-		save_flag = 1;
+		// save_flag = 1;
 
 		break;
 
     case External_Alarm3_Name:
-		memcpy(prpt->ext3_alarm_name, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm3 Name", prpt->ext3_alarm_name);
+		// memcpy(prpt->ext3_alarm_name, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm3 Name", prpt->ext3_alarm_name);
 
-		save_flag = 1;
+		// save_flag = 1;
 
 		break;
 
     case External_Alarm4_Name:
-		memcpy(prpt->ext4_alarm_name, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm4 Name", prpt->ext4_alarm_name);
+		// memcpy(prpt->ext4_alarm_name, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm4 Name", prpt->ext4_alarm_name);
 
-		save_flag = 1;
+		// save_flag = 1;
 
 		break;
 
     case External_Alarm5_Name:
-		memcpy(prpt->ext5_alarm_name, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm5 Name", prpt->ext5_alarm_name);
+		// memcpy(prpt->ext5_alarm_name, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm5 Name", prpt->ext5_alarm_name);
 
-		save_flag = 1;
+		// save_flag = 1;
 
 		break;
 
     case APN_Address:
-		memcpy(prpt->ApnAddress, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","APN Address", prpt->ApnAddress);
+		// memcpy(prpt->ApnAddress, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","APN Address", prpt->ApnAddress);
 
-		s_web.anp_add = 1;
-		save_flag = 1;
+		// s_web.anp_add = 1;
+		// save_flag = 1;
 
 		break;
 
     case APN_ID:
-		memcpy(prpt->ApnId_New, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","APN ID", prpt->ApnId_New);
+		// memcpy(prpt->ApnId_New, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","APN ID", prpt->ApnId_New);
 
-		s_web.anp_id = 1;
-		save_flag = 1;
+		// s_web.anp_id = 1;
+		// save_flag = 1;
 
 		break;
 
     case APN_PW:
-		memcpy(prpt->ApnPassword, &buf[len], (leng - len));
-		snprintf(buff_log, sizeof(buff_log), "%s%s","APN PW", prpt->ApnPassword);
+		// memcpy(prpt->ApnPassword, &buf[len], (leng - len));
+		// snprintf(buff_log, sizeof(buff_log), "%s%s","APN PW", prpt->ApnPassword);
 		
-		s_web.app_pw = 1;
-		save_flag = 1;
+		// s_web.app_pw = 1;
+		// save_flag = 1;
 		break;
 
     case EMS_1_IP:
@@ -1455,12 +1455,12 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 		break;
 
 	case Modem_Reset:
-		prpt->ModemReset = 1;
+		//prpt->ModemReset = 1;
 		break;
 
 	case Modem_Band:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->ModemBandSelect =  swap8;
+		//prpt->ModemBandSelect =  swap8;
 		save_flag = 1;
 		break;
 
@@ -1534,160 +1534,160 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Gain_Set_800:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->dlSetGain[B18] =  (swap16 * 100);
-//		curr_att = MAX_Gain_B18 - prpt->dlSetGain[B18];    ///20250929 Mask
-//		prpt->sys_dl_dnc_attn_offset[B18] = curr_att;	   ///20250929 Mask
+		prpt->dlSetGain[B700M] =  (swap16 * 100);
+//		curr_att = MAX_Gain_B18 - prpt->dlSetGain[B700M];    ///20250929 Mask
+//		prpt->sys_dl_dnc_attn_offset[B700M] = curr_att;	   ///20250929 Mask
 		save_flag = 1;
 		
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Target Gain ", prpt->dlSetGain[B18], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Target Gain ", prpt->dlSetGain[B700M], "dB");
 
 		break;
 	
 	case DL_Gain_Set_2000:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->dlSetGain[B1] =  (swap16 * 100);
-//		curr_att = MAX_Gain_B1 - prpt->dlSetGain[B1];	///20250929 Mask
-//		prpt->sys_dl_dnc_attn_offset[B1] = curr_att;	///20250929 Mask
+		prpt->dlSetGain[B1900M] =  (swap16 * 100);
+//		curr_att = MAX_Gain_B1 - prpt->dlSetGain[B1900M];	///20250929 Mask
+//		prpt->sys_dl_dnc_attn_offset[B1900M] = curr_att;	///20250929 Mask
 		save_flag = 1;	
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Target Gain ", prpt->dlSetGain[B1], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Target Gain ", prpt->dlSetGain[B1900M], "dB");
 
 		break;
 	
 	case DL_Gain_Set_1700:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->dlSetGain[B3] =  (swap16 * 100);
-//		curr_att = MAX_Gain_B3 - prpt->dlSetGain[B3];	///20250929 Mask
-//		prpt->sys_dl_dnc_attn_offset[B3] = curr_att;	///20250929 Mask
+		prpt->dlSetGain[B800M] =  (swap16 * 100);
+//		curr_att = MAX_Gain_B3 - prpt->dlSetGain[B800M];	///20250929 Mask
+//		prpt->sys_dl_dnc_attn_offset[B800M] = curr_att;	///20250929 Mask
 		save_flag = 1;
 		
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Target Gain ", prpt->dlSetGain[B3], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Target Gain ", prpt->dlSetGain[B800M], "dB");
 
 		break;
 
 	case DL_Output_Over_Level_800:
 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
 		f_target = atof(&buf[len]);
-		prpt->dlOutputOverLevelTarget[B18] = (f_target * 100);
+		prpt->dlOutputOverLevelTarget[B700M] = (f_target * 100);
 		save_flag = 1;	
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B18], "dBm");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B700M], "dBm");
 
 		break;	
 
 	case DL_Output_Over_Level_2000:
 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
 		f_target = atof(&buf[len]);
-		prpt->dlOutputOverLevelTarget[B1] = (f_target * 100);	
+		prpt->dlOutputOverLevelTarget[B1900M] = (f_target * 100);	
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B1], "dBm");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B1900M], "dBm");
 			  
 		break;
 
 	case DL_Output_Over_Level_1700:
 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
 		f_target = atof(&buf[len]);
-		prpt->dlOutputOverLevelTarget[B3] = (f_target * 100);
+		prpt->dlOutputOverLevelTarget[B800M] = (f_target * 100);
 		save_flag = 1;
 		
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B3], "dBm");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B800M], "dBm");
 
 		break;	
 
     case UL_Gain_SET_800:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->ulSetGain[B18] =  (swap16 * 100);
-		curr_att = MAX_Gain_B18 - prpt->ulSetGain[B18];
-		prpt->sys_ul_dnc_attn_offset[B18] = curr_att;
+		prpt->ulSetGain[B700M] =  (swap16 * 100);
+		curr_att = MAX_Gain_B18 - prpt->ulSetGain[B700M];
+		prpt->sys_ul_dnc_attn_offset[B700M] = curr_att;
 		save_flag = 1;
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Target Gain ", prpt->ulSetGain[B18], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Target Gain ", prpt->ulSetGain[B700M], "dB");
 
 		break;
     case UL_Gain_SET_2000:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->ulSetGain[B1] =  (swap16 * 100);
-		curr_att = MAX_Gain_B1 - prpt->ulSetGain[B1];
-		prpt->sys_ul_dnc_attn_offset[B1] = curr_att;
+		prpt->ulSetGain[B1900M] =  (swap16 * 100);
+		curr_att = MAX_Gain_B1 - prpt->ulSetGain[B1900M];
+		prpt->sys_ul_dnc_attn_offset[B1900M] = curr_att;
 		save_flag = 1;
 		
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Target Gain ", prpt->ulSetGain[B1], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Target Gain ", prpt->ulSetGain[B1900M], "dB");
 
 		break;
 
     case UL_Gain_SET_1700:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->ulSetGain[B3] =  (swap16 * 100);
-		curr_att = MAX_Gain_B3 - prpt->ulSetGain[B3];
-		prpt->sys_ul_dnc_attn_offset[B3] = curr_att;		
+		prpt->ulSetGain[B800M] =  (swap16 * 100);
+		curr_att = MAX_Gain_B3 - prpt->ulSetGain[B800M];
+		prpt->sys_ul_dnc_attn_offset[B800M] = curr_att;		
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Target Gain ", prpt->ulSetGain[B3], "dBM");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Target Gain ", prpt->ulSetGain[B800M], "dBM");
 
 		break;
 
 	case UL_Output_Over_Level_800:
 		f_target = atof(&buf[len]);
-		prpt->ulOutputOverLevelTarget[B18] = (f_target * 100);
+		prpt->ulOutputOverLevelTarget[B700M] = (f_target * 100);
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B18], "dBM");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B700M], "dBM");
 
 		break;
 
 	case UL_Output_Over_Level_2000:
 		f_target = atof(&buf[len]);
-		prpt->ulOutputOverLevelTarget[B1] = (f_target * 100);
+		prpt->ulOutputOverLevelTarget[B1900M] = (f_target * 100);
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B1], "dBM");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B1900M], "dBM");
 
 		break;
 
 	case UL_Output_Over_Level_1700:
 		f_target = atof(&buf[len]);
-		prpt->ulOutputOverLevelTarget[B3] = (f_target * 100);
+		prpt->ulOutputOverLevelTarget[B800M] = (f_target * 100);
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B3], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B800M], "dB");
 
 		break;
 
 	case UL_Gain_offset_800:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->ulGainoffset[B18] = (swap16 * 100);
+		prpt->ulGainoffset[B700M] = (swap16 * 100);
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Gain offset ", prpt->ulGainoffset[B18], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Gain offset ", prpt->ulGainoffset[B700M], "dB");
 
 		break;
 
 	case UL_Gain_offset_2000:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->ulGainoffset[B1] = (swap16 * 100);
+		prpt->ulGainoffset[B1900M] = (swap16 * 100);
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Gain offset ", prpt->ulGainoffset[B1], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Gain offset ", prpt->ulGainoffset[B1900M], "dB");
 
 		break;
 
 	case UL_Gain_offset_1700:
 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		prpt->ulGainoffset[B3] = (swap16 * 100);
+		prpt->ulGainoffset[B800M] = (swap16 * 100);
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Gain offset ", prpt->ulGainoffset[B3], "dB");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Gain offset ", prpt->ulGainoffset[B800M], "dB");
 
 		break;
 
     case Amp_On_Off_800:
-		prpt->AmpOnoff[B18] =  buf[len];
-		prpt->AmpoffReason[B18] =  buf[len];
+		prpt->AmpOnoff[B700M] =  buf[len];
+		prpt->AmpoffReason[B700M] =  buf[len];
 		
-		// AmpoffFlag[B18]	= 1;
+		// AmpoffFlag[B700M]	= 1;
 		save_flag = 1;
 
-		if (prpt->AmpOnoff[B18])
+		if (prpt->AmpOnoff[B700M])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M AMP ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M AMP OFF");
@@ -1695,13 +1695,13 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 		break;
 
     case Amp_On_Off_2000:
-		prpt->AmpOnoff[B1] =  buf[len];
-		prpt->AmpoffReason[B1] =  buf[len];
+		prpt->AmpOnoff[B1900M] =  buf[len];
+		prpt->AmpoffReason[B1900M] =  buf[len];
 		
-		// AmpoffFlag[B1]	= 1;
+		// AmpoffFlag[B1900M]	= 1;
 		save_flag = 1;
 
-		if (prpt->AmpOnoff[B1])
+		if (prpt->AmpOnoff[B1900M])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M AMP ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M AMP OFF");
@@ -1709,13 +1709,13 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 		break;
 		
     case Amp_On_Off_1700:
-		prpt->AmpOnoff[B3] =  buf[len];
-		prpt->AmpoffReason[B3] =  buf[len];
-		// AmpoffFlag[B3]	= 1;
+		prpt->AmpOnoff[B800M] =  buf[len];
+		prpt->AmpoffReason[B800M] =  buf[len];
+		// AmpoffFlag[B800M]	= 1;
 		
 		save_flag = 1;
 
-		if (prpt->AmpOnoff[B3])
+		if (prpt->AmpOnoff[B800M])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M AMP ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M AMP OFF");
@@ -1723,20 +1723,20 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 		break;
 
 	case Repeater_Reset:
-		prpt->RepeaterReset = 1;
-		save_flag = 1;   ///20251009
+		// prpt->RepeaterReset = 1;
+		// save_flag = 1;   ///20251009
 		break;
 
 	case Amp_Reset_800:
-		prpt->AmpReset[B18] =  buf[len];
+		prpt->AmpReset[B700M] =  buf[len];
 		break;
 
 	case Amp_Reset_2000:
-		prpt->AmpReset[B1] =  buf[len];
+		prpt->AmpReset[B1900M] =  buf[len];
 		break;
 
 	case Amp_Reset_1700:
-		prpt->AmpReset[B3] =  buf[len];
+		prpt->AmpReset[B800M] =  buf[len];
 		break;
 
 	default:
@@ -2643,18 +2643,18 @@ void messageProc(char *data, unsigned int length)
 			len = MainStatAck_Web(tx_buf, Band_sel, ACK_PASS);
 			sendPacket(tx_buf, len);
 
-			if(prpt->RepeaterReset) {
-				char *path_file = "/data/app/reboot.sh";
+			// if(prpt->RepeaterReset) {
+			// 	char *path_file = "/data/app/reboot.sh";
 
-				prpt->RepeaterReset = 0;
-				if(!access(path_file, F_OK)) {
-					//printf("S/W File Update.....\n");
-					execl("/data/app/reboot.sh","sh", NULL);
-				}
-				else {
-					printf("Not Exist Update Script File!\n");	               
-				}    										    			    			
-	    	}
+			// 	prpt->RepeaterReset = 0;
+			// 	if(!access(path_file, F_OK)) {
+			// 		//printf("S/W File Update.....\n");
+			// 		execl("/data/app/reboot.sh","sh", NULL);
+			// 	}
+			// 	else {
+			// 		printf("Not Exist Update Script File!\n");	               
+			// 	}    										    			    			
+	    	// }
 
 			break;
 
@@ -2715,18 +2715,18 @@ void messageProc(char *data, unsigned int length)
 			len = ModemStatAck_Web(tx_buf, Band_sel, MODEM_CTRL_ACK);
 			sendPacket(tx_buf,len);
 			
-			if(prpt->RepeaterReset) {
-				char *path_file = "/data/app/reboot.sh";
+			// if(prpt->RepeaterReset) {
+			// 	char *path_file = "/data/app/reboot.sh";
 
-				prpt->RepeaterReset = 0;
-				if(!access(path_file, F_OK)) {
-					//printf("S/W File Update.....\n");
-					execl("/data/app/reboot.sh","sh", NULL);
-				}
-				else {
-					printf("Not Exist Update Script File!\n");	               
-				}    										    			    			
-			}
+			// 	prpt->RepeaterReset = 0;
+			// 	if(!access(path_file, F_OK)) {
+			// 		//printf("S/W File Update.....\n");
+			// 		execl("/data/app/reboot.sh","sh", NULL);
+			// 	}
+			// 	else {
+			// 		printf("Not Exist Update Script File!\n");	               
+			// 	}    										    			    			
+			// }
 			break;		
 			
 		case FACTO_CTRL_REQ :		/* Not Used */
@@ -2736,7 +2736,7 @@ void messageProc(char *data, unsigned int length)
 			{
 				char *path_file = "/data/app/reboot.sh";
 
-				prpt->RepeaterReset = 0;
+				//prpt->RepeaterReset = 0;
 				if(!access(path_file, F_OK)) {
 					//printf("S/W File Update.....\n");
 					execl("/data/app/reboot.sh","sh", NULL);

@@ -16,7 +16,7 @@ static void runSysDlAttn(struct repeater_struct *prpt)
 	short 			tmp_gain;
 
 	for (band=0;band<MAX_BAND;band++) {
-		if(band == B18) {
+		if(band == B700M) {
 			tmp_gain = MAX_GAIN_60dB;
 		} else {
 			tmp_gain = MAX_GAIN_70dB;
@@ -24,7 +24,7 @@ static void runSysDlAttn(struct repeater_struct *prpt)
 
 		attn = tmp_gain - prpt->dlSetGain[band];
 		
-		// Sys AttenÀº ÃÖ´ë 30dB
+		// Sys Attenï¿½ï¿½ ï¿½Ö´ï¿½ 30dB
 		if(attn >= SYS_ALC_RANGE)
 			attn = SYS_ALC_RANGE;
 		
@@ -54,7 +54,7 @@ static void runSysUlAttn(struct repeater_struct *prpt)
 				prpt->sys_ul_sys_att1[band]=SYS_ALC_RANGE;
 				
 		} else {
-			if(band == B18) {
+			if(band == B700M) {
 				tmp_gain = MAX_GAIN_60dB;
 			} else {
 				tmp_gain = MAX_GAIN_70dB;
@@ -62,7 +62,7 @@ static void runSysUlAttn(struct repeater_struct *prpt)
 	
 			attn = tmp_gain - prpt->ulSetGain[band];
 			
-			// Sys AttenÀº ÃÖ´ë 30dB
+			// Sys Attenï¿½ï¿½ ï¿½Ö´ï¿½ 30dB
 			if(attn >= SYS_ALC_RANGE)
 				attn = SYS_ALC_RANGE;
 			

@@ -318,27 +318,27 @@ void runShutDown(struct repeater_struct *pdev)
 		{
 			if (status_DL[i] == -1) {		// 
 			//	printf("3 AmpOff\n\r");
-				pdev->AmpOnoff[B18+i] = _Off;
+				pdev->AmpOnoff[B700M+i] = _Off;
 				rpt_Ctrl(pdev);
 			}
 			else if (status_DL[i] == 2) {		// 
 			//	printf("4 Ampon\n\r");
- 				pdev->AmpOnoff[B18+i] = _On;
+ 				pdev->AmpOnoff[B700M+i] = _On;
 				rpt_Ctrl(pdev);
 			}
 		}
 		else if(Type == 2)///Isolation SD Retry
 		{
 			if (status_DL[i] == -1) {		// 
-				pdev->AmpOnoff[B18+i] = _Off;
+				pdev->AmpOnoff[B700M+i] = _Off;
 				rpt_Ctrl(pdev);
 			}		
 		//	else if (status_DL[i] == 5) {		// 
-		//		pdev->AmpOnoff[B18+i] = _Off;
+		//		pdev->AmpOnoff[B700M+i] = _Off;
 		//		rpt_Ctrl(pdev);
 		//	}		
 			else if (status_DL[i] == 1) {		// 
-				pdev->AmpOnoff[B18+i] = _On;
+				pdev->AmpOnoff[B700M+i] = _On;
 				rpt_Ctrl(pdev);
 				
 				CurrAlarmCnt[isolationSDAlarmCnt_B18+i] = 0;
@@ -364,15 +364,15 @@ void runShutDown(struct repeater_struct *pdev)
  	state[3] = sdn_fsm[UL][0].state;
 
 	if (status_UL[0] == -1) {		// 
-		pdev->AmpOnoff[B18] = _Off;
-		pdev->AmpOnoff[B3] = _Off;
-		pdev->AmpOnoff[B1] = _Off;
+		pdev->AmpOnoff[B700M] = _Off;
+		pdev->AmpOnoff[B800M] = _Off;
+		pdev->AmpOnoff[B1900M] = _Off;
 		rpt_Ctrl(pdev);
 	}
 	else if (status_UL[0] == 2) { 		// 
-		pdev->AmpOnoff[B18] = _On;
-		pdev->AmpOnoff[B3] = _On;
-		pdev->AmpOnoff[B1] = _On;
+		pdev->AmpOnoff[B700M] = _On;
+		pdev->AmpOnoff[B800M] = _On;
+		pdev->AmpOnoff[B1900M] = _On;
 		rpt_Ctrl(pdev);
 	}		
   #endif

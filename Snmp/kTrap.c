@@ -283,13 +283,13 @@ void AlarmCheck()
                 log_to_file("%s dlInputLower Alarm state = %d\n",data_labels[i],strMibData.rFAnalysis[i].dlInputLowerAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlInputLowerAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlInputLowerAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlInputLowerAlarm1700M_trap();
                         break;
                 }
@@ -300,13 +300,13 @@ void AlarmCheck()
                 log_to_file("%s dlInputLower Alarm state = %d\n",data_labels[i],strMibData.rFAnalysis[i].dlInputLowerAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlInputLowerAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlInputLowerAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlInputLowerAlarm1700M_trap();
                         break;
                 }	
@@ -322,13 +322,13 @@ void AlarmCheck()
                 log_to_file("%s dlInputOverSpec Alarm state = %d\n", data_labels[i], strMibData.rFAnalysis[i].dlInputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlInputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlInputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlInputOverSpecAlarm1700M_trap();
                         break;
                 }
@@ -339,13 +339,13 @@ void AlarmCheck()
                 log_to_file("%s dlInputOverSpec Alarm state = %d\n", data_labels[i], strMibData.rFAnalysis[i].dlInputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlInputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlInputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlInputOverSpecAlarm1700M_trap();
                         break;
                 }			
@@ -361,13 +361,13 @@ void AlarmCheck()
                 log_to_file("%s dlOutputOverTarget Alarm state = %d\n",data_labels[i], strMibData.rFAnalysis[i].dlOutputOverTargetAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlOutputOverTargetAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlOutputOverTargetAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlOutputOverTargetAlarm1700M_trap();
                         break;
                 }		 
@@ -377,13 +377,13 @@ void AlarmCheck()
                 log_to_file("%s dlOutputOverTarget Alarm state = %d\n",data_labels[i], strMibData.rFAnalysis[i].dlOutputOverTargetAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlOutputOverTargetAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlOutputOverTargetAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlOutputOverTargetAlarm1700M_trap();
                         break;
                 }				
@@ -399,13 +399,13 @@ void AlarmCheck()
                 log_to_file("%s dlOutputOverSpec Alarm state = %d\n", data_labels[i], strMibData.rFAnalysis[i].dlOutputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlOutputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlOutputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlOutputOverSpecAlarm1700M_trap();
                         break;
                 }	 
@@ -415,13 +415,13 @@ void AlarmCheck()
                 log_to_file("%s dlOutputOverSpec Alarm state = %d\n", data_labels[i], strMibData.rFAnalysis[i].dlOutputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlOutputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlOutputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlOutputOverSpecAlarm1700M_trap();
                         break;
                 }	 			
@@ -437,13 +437,13 @@ void AlarmCheck()
                 log_to_file("%s dlGain Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].dlGainAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlGainAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlGainAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlGainAlarm1700M_trap();
                         break;
                 }	  
@@ -453,13 +453,13 @@ void AlarmCheck()
                 log_to_file("%s dlGain Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].dlGainAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_dlGainAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_dlGainAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_dlGainAlarm1700M_trap();
                         break;
                 }			
@@ -476,13 +476,13 @@ void AlarmCheck()
                 log_to_file("%s ulInputOverSpec Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulInputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulInputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulInputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulInputOverSpecAlarm1700M_trap();
                         break;
                 }	  
@@ -492,13 +492,13 @@ void AlarmCheck()
                 switch (i)
                 {
                     log_to_file("%s ulInputOverSpec Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulInputOverSpecAlarmState);
-                    case B18:
+                    case B700M:
                         send_ulInputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulInputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulInputOverSpecAlarm1700M_trap();
                         break;
                 }			
@@ -514,13 +514,13 @@ void AlarmCheck()
                 log_to_file("%s ulOutputOverTarget Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulOutputOverTargetAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulOutputOverTargetAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulOutputOverTargetAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulOutputOverTargetAlarm1700M_trap();
                         break;
                 }	  
@@ -530,13 +530,13 @@ void AlarmCheck()
                 log_to_file("%s ulOutputOverTarget Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulOutputOverTargetAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulOutputOverTargetAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulOutputOverTargetAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulOutputOverTargetAlarm1700M_trap();
                         break;
                 }			
@@ -552,13 +552,13 @@ void AlarmCheck()
                 log_to_file("%s ulOutputOverSpec Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulOutputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulOutputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulOutputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulOutputOverSpecAlarm1700M_trap();
                         break;
                 }	  
@@ -568,13 +568,13 @@ void AlarmCheck()
                 log_to_file("%s ulOutputOverSpec Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulOutputOverSpecAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulOutputOverSpecAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulOutputOverSpecAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulOutputOverSpecAlarm1700M_trap();
                         break;
                 }			
@@ -591,13 +591,13 @@ void AlarmCheck()
                 log_to_file("%s ulGainAlarm Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulGainAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulGainAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulGainAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulGainAlarm1700M_trap();
                         break;
                 }	  
@@ -607,13 +607,13 @@ void AlarmCheck()
                 log_to_file("%s ulGainAlarm Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].ulGainAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_ulGainAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_ulGainAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_ulGainAlarm1700M_trap();
                         break;
                 }			
@@ -629,13 +629,13 @@ void AlarmCheck()
                 log_to_file("%s lowIsolation Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].lowIsolationAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_lowIsolationAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_lowIsolationAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_lowIsolationAlarm1700M_trap();
                         break;
                 }	  
@@ -645,13 +645,13 @@ void AlarmCheck()
                 log_to_file("%s lowIsolation Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].lowIsolationAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_lowIsolationAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_lowIsolationAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_lowIsolationAlarm1700M_trap();
                         break;
                 }			
@@ -667,13 +667,13 @@ void AlarmCheck()
                 log_to_file("%s isolationSD Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].isolationSDAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_isolationSDAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_isolationSDAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_isolationSDAlarm1700M_trap();
                         break;
                 }	  
@@ -683,13 +683,13 @@ void AlarmCheck()
                 log_to_file("%s isolationSD Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].isolationSDAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_isolationSDAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_isolationSDAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_isolationSDAlarm1700M_trap();
                         break;
                 }			
@@ -705,13 +705,13 @@ void AlarmCheck()
                 log_to_file("%s pLLAlarmState Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].pLLAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_pLLAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_pLLAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_pLLAlarm1700M_trap();
                         break;
                 }	  
@@ -721,13 +721,13 @@ void AlarmCheck()
                 log_to_file("%s pLLAlarmState Alarm state = %d\n", data_labels[i],strMibData.rFAnalysis[i].pLLAlarmState);
                 switch (i)
                 {
-                    case B18:
+                    case B700M:
                         send_pLLAlarm800M_trap();
                         break;
-                    case B1:
+                    case B1900M:
                         send_pLLAlarm2100M_trap();
                         break;
-                    case B3:
+                    case B800M:
                         send_pLLAlarm1700M_trap();
                         break;
                 }			
@@ -1408,17 +1408,17 @@ send_dlInputLowerAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputLowerAlarmState800M_oid, OID_LENGTH(dlInputLowerAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputLowerAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B18].dlInputLowerAlarmState));
+        &strMibData.rFAnalysis[B700M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlInputLowerAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -1475,22 +1475,22 @@ send_dlInputOverSpecAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputOverSpecAlarmState800M_oid, OID_LENGTH(dlInputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].dlInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff800M_oid, OID_LENGTH(ampOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff800M */
-        &strMibData.rFAnalysis[B18].ampOnOff, sizeof(strMibData.rFAnalysis[B18].ampOnOff));
+        &strMibData.rFAnalysis[B700M].ampOnOff, sizeof(strMibData.rFAnalysis[B700M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -1546,17 +1546,17 @@ send_dlOutputOverTargetAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverTargetAlarmState800M_oid, OID_LENGTH(dlOutputOverTargetAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverTargetAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B18].dlOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B700M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverTargetAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -1612,17 +1612,17 @@ send_dlOutputOverSpecAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverSpecAlarmState800M_oid, OID_LENGTH(dlOutputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].dlOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverSpecAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -1679,22 +1679,22 @@ send_dlGainAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlGain800M_oid, OID_LENGTH(dlGain800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGain800M */
-        &strMibData.rFAnalysis[B18].dlGain, sizeof(strMibData.rFAnalysis[B18].dlGain));
+        &strMibData.rFAnalysis[B700M].dlGain, sizeof(strMibData.rFAnalysis[B700M].dlGain));
     snmp_varlist_add_variable(&var_list,
         dlGainAlarmState800M_oid, OID_LENGTH(dlGainAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGainAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B18].dlGainAlarmState));
+        &strMibData.rFAnalysis[B700M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlGainAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -1751,22 +1751,22 @@ send_ulInputOverSpecAlarm800M_trap( void )
         ulInputPower800M_oid, OID_LENGTH(ulInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower800M */
-        &strMibData.rFAnalysis[B18].ulInputPower, sizeof(strMibData.rFAnalysis[B18].ulInputPower));
+        &strMibData.rFAnalysis[B700M].ulInputPower, sizeof(strMibData.rFAnalysis[B700M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower800M_oid, OID_LENGTH(ulOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower800M */
-        &strMibData.rFAnalysis[B18].ulOutputPower, sizeof(strMibData.rFAnalysis[B18].ulOutputPower));
+        &strMibData.rFAnalysis[B700M].ulOutputPower, sizeof(strMibData.rFAnalysis[B700M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulInputOverSpecAlarmState800M_oid, OID_LENGTH(ulInputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].ulInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff800M_oid, OID_LENGTH(ampOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff800M */
-        &strMibData.rFAnalysis[B18].ampOnOff, sizeof(strMibData.rFAnalysis[B18].ampOnOff));
+        &strMibData.rFAnalysis[B700M].ampOnOff, sizeof(strMibData.rFAnalysis[B700M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -1822,17 +1822,17 @@ send_ulOutputOverTargetAlarm800M_trap( void )
         ulInputPower800M_oid, OID_LENGTH(ulInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower800M */
-        &strMibData.rFAnalysis[B18].ulInputPower, sizeof(strMibData.rFAnalysis[B18].ulInputPower));
+        &strMibData.rFAnalysis[B700M].ulInputPower, sizeof(strMibData.rFAnalysis[B700M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower800M_oid, OID_LENGTH(ulOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower800M */
-        &strMibData.rFAnalysis[B18].ulOutputPower, sizeof(strMibData.rFAnalysis[B18].ulOutputPower));
+        &strMibData.rFAnalysis[B700M].ulOutputPower, sizeof(strMibData.rFAnalysis[B700M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverTargetAlarmState800M_oid, OID_LENGTH(ulOutputOverTargetAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverTargetAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B18].ulOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B700M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverTargetAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -1888,17 +1888,17 @@ send_ulOutputOverSpecAlarm800M_trap( void )
         ulInputPower800M_oid, OID_LENGTH(ulInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower800M */
-        &strMibData.rFAnalysis[B18].ulInputPower, sizeof(strMibData.rFAnalysis[B18].ulInputPower));
+        &strMibData.rFAnalysis[B700M].ulInputPower, sizeof(strMibData.rFAnalysis[B700M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower800M_oid, OID_LENGTH(ulOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower800M */
-        &strMibData.rFAnalysis[B18].ulOutputPower, sizeof(strMibData.rFAnalysis[B18].ulOutputPower));
+        &strMibData.rFAnalysis[B700M].ulOutputPower, sizeof(strMibData.rFAnalysis[B700M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverSpecAlarmState800M_oid, OID_LENGTH(ulOutputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].ulOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverSpecAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -1955,22 +1955,22 @@ send_ulGainAlarm800M_trap( void )
         ulInputPower800M_oid, OID_LENGTH(ulInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower800M */
-        &strMibData.rFAnalysis[B18].ulInputPower, sizeof(strMibData.rFAnalysis[B18].ulInputPower));
+        &strMibData.rFAnalysis[B700M].ulInputPower, sizeof(strMibData.rFAnalysis[B700M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower800M_oid, OID_LENGTH(ulOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower800M */
-        &strMibData.rFAnalysis[B18].ulOutputPower, sizeof(strMibData.rFAnalysis[B18].ulOutputPower));
+        &strMibData.rFAnalysis[B700M].ulOutputPower, sizeof(strMibData.rFAnalysis[B700M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulGain800M_oid, OID_LENGTH(ulGain800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGain800M */
-        &strMibData.rFAnalysis[B18].ulGain, sizeof(strMibData.rFAnalysis[B18].ulGain));
+        &strMibData.rFAnalysis[B700M].ulGain, sizeof(strMibData.rFAnalysis[B700M].ulGain));
     snmp_varlist_add_variable(&var_list,
         ulGainAlarmState800M_oid, OID_LENGTH(ulGainAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGainAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B18].ulGainAlarmState));
+        &strMibData.rFAnalysis[B700M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulGainAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2027,22 +2027,22 @@ send_lowIsolationAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         isolation800M_oid, OID_LENGTH(isolation800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation800M */
-        &strMibData.rFAnalysis[B18].isolation, sizeof(strMibData.rFAnalysis[B18].isolation));
+        &strMibData.rFAnalysis[B700M].isolation, sizeof(strMibData.rFAnalysis[B700M].isolation));
     snmp_varlist_add_variable(&var_list,
         lowIsolationAlarmState800M_oid, OID_LENGTH(lowIsolationAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for lowIsolationAlarmState800M */
-        &strMibData.rFAnalysis[B18].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B18].lowIsolationAlarmState));
+        &strMibData.rFAnalysis[B700M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B700M].lowIsolationAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2100,27 +2100,27 @@ send_isolationSDAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         isolation800M_oid, OID_LENGTH(isolation800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation800M */
-        &strMibData.rFAnalysis[B18].isolation, sizeof(strMibData.rFAnalysis[B18].isolation));
+        &strMibData.rFAnalysis[B700M].isolation, sizeof(strMibData.rFAnalysis[B700M].isolation));
     snmp_varlist_add_variable(&var_list,
         isolationSDAlarmState800M_oid, OID_LENGTH(isolationSDAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolationSDAlarmState800M */
-        &strMibData.rFAnalysis[B18].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B18].isolationSDAlarmState));
+        &strMibData.rFAnalysis[B700M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B700M].isolationSDAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff800M_oid, OID_LENGTH(ampOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff800M */
-        &strMibData.rFAnalysis[B18].ampOnOff, sizeof(strMibData.rFAnalysis[B18].ampOnOff));
+        &strMibData.rFAnalysis[B700M].ampOnOff, sizeof(strMibData.rFAnalysis[B700M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -2177,22 +2177,22 @@ send_pLLAlarm800M_trap( void )
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         pLLAlarmState800M_oid, OID_LENGTH(pLLAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for pLLAlarmState800M */
-        &strMibData.rFAnalysis[B18].pLLAlarmState, sizeof(strMibData.rFAnalysis[B18].pLLAlarmState));
+        &strMibData.rFAnalysis[B700M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B700M].pLLAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff800M_oid, OID_LENGTH(ampOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff800M */
-        &strMibData.rFAnalysis[B18].ampOnOff, sizeof(strMibData.rFAnalysis[B18].ampOnOff));
+        &strMibData.rFAnalysis[B700M].ampOnOff, sizeof(strMibData.rFAnalysis[B700M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -2248,17 +2248,17 @@ send_dlInputLowerAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputLowerAlarmState2100M_oid, OID_LENGTH(dlInputLowerAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputLowerAlarmState2100M */
-        &strMibData.rFAnalysis[B1].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B1].dlInputLowerAlarmState));
+        &strMibData.rFAnalysis[B1900M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlInputLowerAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2315,22 +2315,22 @@ send_dlInputOverSpecAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputOverSpecAlarmState2100M_oid, OID_LENGTH(dlInputOverSpecAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputOverSpecAlarmState2100M */
-        &strMibData.rFAnalysis[B1].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].dlInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B1900M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff2100M_oid, OID_LENGTH(ampOnOff2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff2100M */
-        &strMibData.rFAnalysis[B1].ampOnOff, sizeof(strMibData.rFAnalysis[B1].ampOnOff));
+        &strMibData.rFAnalysis[B1900M].ampOnOff, sizeof(strMibData.rFAnalysis[B1900M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -2386,17 +2386,17 @@ send_dlOutputOverTargetAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverTargetAlarmState2100M_oid, OID_LENGTH(dlOutputOverTargetAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverTargetAlarmState2100M */
-        &strMibData.rFAnalysis[B1].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1].dlOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B1900M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverTargetAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2452,17 +2452,17 @@ send_dlOutputOverSpecAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverSpecAlarmState2100M_oid, OID_LENGTH(dlOutputOverSpecAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverSpecAlarmState2100M */
-        &strMibData.rFAnalysis[B1].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].dlOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B1900M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverSpecAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2519,22 +2519,22 @@ send_dlGainAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlGain2100M_oid, OID_LENGTH(dlGain2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGain2100M */
-        &strMibData.rFAnalysis[B1].dlGain, sizeof(strMibData.rFAnalysis[B1].dlGain));
+        &strMibData.rFAnalysis[B1900M].dlGain, sizeof(strMibData.rFAnalysis[B1900M].dlGain));
     snmp_varlist_add_variable(&var_list,
         dlGainAlarmState2100M_oid, OID_LENGTH(dlGainAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGainAlarmState2100M */
-        &strMibData.rFAnalysis[B1].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B1].dlGainAlarmState));
+        &strMibData.rFAnalysis[B1900M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlGainAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2591,22 +2591,22 @@ send_ulInputOverSpecAlarm2100M_trap( void )
         ulInputPower2100M_oid, OID_LENGTH(ulInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower2100M */
-        &strMibData.rFAnalysis[B1].ulInputPower, sizeof(strMibData.rFAnalysis[B1].ulInputPower));
+        &strMibData.rFAnalysis[B1900M].ulInputPower, sizeof(strMibData.rFAnalysis[B1900M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower2100M_oid, OID_LENGTH(ulOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower2100M */
-        &strMibData.rFAnalysis[B1].ulOutputPower, sizeof(strMibData.rFAnalysis[B1].ulOutputPower));
+        &strMibData.rFAnalysis[B1900M].ulOutputPower, sizeof(strMibData.rFAnalysis[B1900M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulInputOverSpecAlarmState2100M_oid, OID_LENGTH(ulInputOverSpecAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputOverSpecAlarmState2100M */
-        &strMibData.rFAnalysis[B1].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].ulInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B1900M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff2100M_oid, OID_LENGTH(ampOnOff2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff2100M */
-        &strMibData.rFAnalysis[B1].ampOnOff, sizeof(strMibData.rFAnalysis[B1].ampOnOff));
+        &strMibData.rFAnalysis[B1900M].ampOnOff, sizeof(strMibData.rFAnalysis[B1900M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -2662,17 +2662,17 @@ send_ulOutputOverTargetAlarm2100M_trap( void )
         ulInputPower2100M_oid, OID_LENGTH(ulInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower2100M */
-        &strMibData.rFAnalysis[B1].ulInputPower, sizeof(strMibData.rFAnalysis[B1].ulInputPower));
+        &strMibData.rFAnalysis[B1900M].ulInputPower, sizeof(strMibData.rFAnalysis[B1900M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower2100M_oid, OID_LENGTH(ulOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower2100M */
-        &strMibData.rFAnalysis[B1].ulOutputPower, sizeof(strMibData.rFAnalysis[B1].ulOutputPower));
+        &strMibData.rFAnalysis[B1900M].ulOutputPower, sizeof(strMibData.rFAnalysis[B1900M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverTargetAlarmState2100M_oid, OID_LENGTH(ulOutputOverTargetAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverTargetAlarmState2100M */
-        &strMibData.rFAnalysis[B1].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1].ulOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B1900M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverTargetAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2728,17 +2728,17 @@ send_ulOutputOverSpecAlarm2100M_trap( void )
         ulInputPower2100M_oid, OID_LENGTH(ulInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower2100M */
-        &strMibData.rFAnalysis[B1].ulInputPower, sizeof(strMibData.rFAnalysis[B1].ulInputPower));
+        &strMibData.rFAnalysis[B1900M].ulInputPower, sizeof(strMibData.rFAnalysis[B1900M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower2100M_oid, OID_LENGTH(ulOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower2100M */
-        &strMibData.rFAnalysis[B1].ulOutputPower, sizeof(strMibData.rFAnalysis[B1].ulOutputPower));
+        &strMibData.rFAnalysis[B1900M].ulOutputPower, sizeof(strMibData.rFAnalysis[B1900M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverSpecAlarmState2100M_oid, OID_LENGTH(ulOutputOverSpecAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverSpecAlarmState2100M */
-        &strMibData.rFAnalysis[B1].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].ulOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B1900M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverSpecAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2795,22 +2795,22 @@ send_ulGainAlarm2100M_trap( void )
         ulInputPower2100M_oid, OID_LENGTH(ulInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower2100M */
-        &strMibData.rFAnalysis[B1].ulInputPower, sizeof(strMibData.rFAnalysis[B1].ulInputPower));
+        &strMibData.rFAnalysis[B1900M].ulInputPower, sizeof(strMibData.rFAnalysis[B1900M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower2100M_oid, OID_LENGTH(ulOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower2100M */
-        &strMibData.rFAnalysis[B1].ulOutputPower, sizeof(strMibData.rFAnalysis[B1].ulOutputPower));
+        &strMibData.rFAnalysis[B1900M].ulOutputPower, sizeof(strMibData.rFAnalysis[B1900M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulGain2100M_oid, OID_LENGTH(ulGain2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGain2100M */
-        &strMibData.rFAnalysis[B1].ulGain, sizeof(strMibData.rFAnalysis[B1].ulGain));
+        &strMibData.rFAnalysis[B1900M].ulGain, sizeof(strMibData.rFAnalysis[B1900M].ulGain));
     snmp_varlist_add_variable(&var_list,
         ulGainAlarmState2100M_oid, OID_LENGTH(ulGainAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGainAlarmState2100M */
-        &strMibData.rFAnalysis[B1].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B1].ulGainAlarmState));
+        &strMibData.rFAnalysis[B1900M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulGainAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2867,22 +2867,22 @@ send_lowIsolationAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         isolation2100M_oid, OID_LENGTH(isolation2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation2100M */
-        &strMibData.rFAnalysis[B1].isolation, sizeof(strMibData.rFAnalysis[B1].isolation));
+        &strMibData.rFAnalysis[B1900M].isolation, sizeof(strMibData.rFAnalysis[B1900M].isolation));
     snmp_varlist_add_variable(&var_list,
         lowIsolationAlarmState2100M_oid, OID_LENGTH(lowIsolationAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for lowIsolationAlarmState2100M */
-        &strMibData.rFAnalysis[B1].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B1].lowIsolationAlarmState));
+        &strMibData.rFAnalysis[B1900M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B1900M].lowIsolationAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -2940,27 +2940,27 @@ send_isolationSDAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         isolation2100M_oid, OID_LENGTH(isolation2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation2100M */
-        &strMibData.rFAnalysis[B1].isolation, sizeof(strMibData.rFAnalysis[B1].isolation));
+        &strMibData.rFAnalysis[B1900M].isolation, sizeof(strMibData.rFAnalysis[B1900M].isolation));
     snmp_varlist_add_variable(&var_list,
         isolationSDAlarmState2100M_oid, OID_LENGTH(isolationSDAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolationSDAlarmState2100M */
-        &strMibData.rFAnalysis[B1].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B1].isolationSDAlarmState));
+        &strMibData.rFAnalysis[B1900M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B1900M].isolationSDAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff2100M_oid, OID_LENGTH(ampOnOff2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff2100M */
-        &strMibData.rFAnalysis[B1].ampOnOff, sizeof(strMibData.rFAnalysis[B1].ampOnOff));
+        &strMibData.rFAnalysis[B1900M].ampOnOff, sizeof(strMibData.rFAnalysis[B1900M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -3017,22 +3017,22 @@ send_pLLAlarm2100M_trap( void )
         dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower2100M */
-        &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+        &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower2100M */
-        &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+        &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         pLLAlarmState2100M_oid, OID_LENGTH(pLLAlarmState2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for pLLAlarmState2100M */
-        &strMibData.rFAnalysis[B1].pLLAlarmState, sizeof(strMibData.rFAnalysis[B1].pLLAlarmState));
+        &strMibData.rFAnalysis[B1900M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B1900M].pLLAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff2100M_oid, OID_LENGTH(ampOnOff2100M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff2100M */
-        &strMibData.rFAnalysis[B1].ampOnOff, sizeof(strMibData.rFAnalysis[B1].ampOnOff));
+        &strMibData.rFAnalysis[B1900M].ampOnOff, sizeof(strMibData.rFAnalysis[B1900M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -3088,17 +3088,17 @@ send_dlInputLowerAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputLowerAlarmState1700M_oid, OID_LENGTH(dlInputLowerAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputLowerAlarmState1700M */
-        &strMibData.rFAnalysis[B3].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B3].dlInputLowerAlarmState));
+        &strMibData.rFAnalysis[B800M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlInputLowerAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3155,22 +3155,22 @@ send_dlInputOverSpecAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputOverSpecAlarmState1700M_oid, OID_LENGTH(dlInputOverSpecAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputOverSpecAlarmState1700M */
-        &strMibData.rFAnalysis[B3].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].dlInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B800M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff1700M_oid, OID_LENGTH(ampOnOff1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff1700M */
-        &strMibData.rFAnalysis[B3].ampOnOff, sizeof(strMibData.rFAnalysis[B3].ampOnOff));
+        &strMibData.rFAnalysis[B800M].ampOnOff, sizeof(strMibData.rFAnalysis[B800M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -3226,17 +3226,17 @@ send_dlOutputOverTargetAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverTargetAlarmState1700M_oid, OID_LENGTH(dlOutputOverTargetAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverTargetAlarmState1700M */
-        &strMibData.rFAnalysis[B3].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B3].dlOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B800M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverTargetAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3292,17 +3292,17 @@ send_dlOutputOverSpecAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverSpecAlarmState1700M_oid, OID_LENGTH(dlOutputOverSpecAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverSpecAlarmState1700M */
-        &strMibData.rFAnalysis[B3].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].dlOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B800M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverSpecAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3359,22 +3359,22 @@ send_dlGainAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlGain1700M_oid, OID_LENGTH(dlGain1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGain1700M */
-        &strMibData.rFAnalysis[B3].dlGain, sizeof(strMibData.rFAnalysis[B3].dlGain));
+        &strMibData.rFAnalysis[B800M].dlGain, sizeof(strMibData.rFAnalysis[B800M].dlGain));
     snmp_varlist_add_variable(&var_list,
         dlGainAlarmState1700M_oid, OID_LENGTH(dlGainAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGainAlarmState1700M */
-        &strMibData.rFAnalysis[B3].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B3].dlGainAlarmState));
+        &strMibData.rFAnalysis[B800M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlGainAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3431,22 +3431,22 @@ send_ulInputOverSpecAlarm1700M_trap( void )
         ulInputPower1700M_oid, OID_LENGTH(ulInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower1700M */
-        &strMibData.rFAnalysis[B3].ulInputPower, sizeof(strMibData.rFAnalysis[B3].ulInputPower));
+        &strMibData.rFAnalysis[B800M].ulInputPower, sizeof(strMibData.rFAnalysis[B800M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower1700M_oid, OID_LENGTH(ulOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower1700M */
-        &strMibData.rFAnalysis[B3].ulOutputPower, sizeof(strMibData.rFAnalysis[B3].ulOutputPower));
+        &strMibData.rFAnalysis[B800M].ulOutputPower, sizeof(strMibData.rFAnalysis[B800M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulInputOverSpecAlarmState1700M_oid, OID_LENGTH(ulInputOverSpecAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputOverSpecAlarmState1700M */
-        &strMibData.rFAnalysis[B3].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].ulInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B800M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff1700M_oid, OID_LENGTH(ampOnOff1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff1700M */
-        &strMibData.rFAnalysis[B3].ampOnOff, sizeof(strMibData.rFAnalysis[B3].ampOnOff));
+        &strMibData.rFAnalysis[B800M].ampOnOff, sizeof(strMibData.rFAnalysis[B800M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -3502,17 +3502,17 @@ send_ulOutputOverTargetAlarm1700M_trap( void )
         ulInputPower1700M_oid, OID_LENGTH(ulInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower1700M */
-        &strMibData.rFAnalysis[B3].ulInputPower, sizeof(strMibData.rFAnalysis[B3].ulInputPower));
+        &strMibData.rFAnalysis[B800M].ulInputPower, sizeof(strMibData.rFAnalysis[B800M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower1700M_oid, OID_LENGTH(ulOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower1700M */
-        &strMibData.rFAnalysis[B3].ulOutputPower, sizeof(strMibData.rFAnalysis[B3].ulOutputPower));
+        &strMibData.rFAnalysis[B800M].ulOutputPower, sizeof(strMibData.rFAnalysis[B800M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverTargetAlarmState1700M_oid, OID_LENGTH(ulOutputOverTargetAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverTargetAlarmState1700M */
-        &strMibData.rFAnalysis[B3].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B3].ulOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B800M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverTargetAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3568,17 +3568,17 @@ send_ulOutputOverSpecAlarm1700M_trap( void )
         ulInputPower1700M_oid, OID_LENGTH(ulInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower1700M */
-        &strMibData.rFAnalysis[B3].ulInputPower, sizeof(strMibData.rFAnalysis[B3].ulInputPower));
+        &strMibData.rFAnalysis[B800M].ulInputPower, sizeof(strMibData.rFAnalysis[B800M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower1700M_oid, OID_LENGTH(ulOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower1700M */
-        &strMibData.rFAnalysis[B3].ulOutputPower, sizeof(strMibData.rFAnalysis[B3].ulOutputPower));
+        &strMibData.rFAnalysis[B800M].ulOutputPower, sizeof(strMibData.rFAnalysis[B800M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverSpecAlarmState1700M_oid, OID_LENGTH(ulOutputOverSpecAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverSpecAlarmState1700M */
-        &strMibData.rFAnalysis[B3].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].ulOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B800M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverSpecAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3635,22 +3635,22 @@ send_ulGainAlarm1700M_trap( void )
         ulInputPower1700M_oid, OID_LENGTH(ulInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower1700M */
-        &strMibData.rFAnalysis[B3].ulInputPower, sizeof(strMibData.rFAnalysis[B3].ulInputPower));
+        &strMibData.rFAnalysis[B800M].ulInputPower, sizeof(strMibData.rFAnalysis[B800M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower1700M_oid, OID_LENGTH(ulOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower1700M */
-        &strMibData.rFAnalysis[B3].ulOutputPower, sizeof(strMibData.rFAnalysis[B3].ulOutputPower));
+        &strMibData.rFAnalysis[B800M].ulOutputPower, sizeof(strMibData.rFAnalysis[B800M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulGain1700M_oid, OID_LENGTH(ulGain1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGain1700M */
-        &strMibData.rFAnalysis[B3].ulGain, sizeof(strMibData.rFAnalysis[B3].ulGain));
+        &strMibData.rFAnalysis[B800M].ulGain, sizeof(strMibData.rFAnalysis[B800M].ulGain));
     snmp_varlist_add_variable(&var_list,
         ulGainAlarmState1700M_oid, OID_LENGTH(ulGainAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGainAlarmState1700M */
-        &strMibData.rFAnalysis[B3].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B3].ulGainAlarmState));
+        &strMibData.rFAnalysis[B800M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulGainAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3707,22 +3707,22 @@ send_lowIsolationAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         isolation1700M_oid, OID_LENGTH(isolation1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation1700M */
-        &strMibData.rFAnalysis[B3].isolation, sizeof(strMibData.rFAnalysis[B3].isolation));
+        &strMibData.rFAnalysis[B800M].isolation, sizeof(strMibData.rFAnalysis[B800M].isolation));
     snmp_varlist_add_variable(&var_list,
         lowIsolationAlarmState1700M_oid, OID_LENGTH(lowIsolationAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for lowIsolationAlarmState1700M */
-        &strMibData.rFAnalysis[B3].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B3].lowIsolationAlarmState));
+        &strMibData.rFAnalysis[B800M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B800M].lowIsolationAlarmState));
     /*
      * Add any extra (optional) objects here
      */
@@ -3780,27 +3780,27 @@ send_isolationSDAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         isolation1700M_oid, OID_LENGTH(isolation1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation1700M */
-        &strMibData.rFAnalysis[B3].isolation, sizeof(strMibData.rFAnalysis[B3].isolation));
+        &strMibData.rFAnalysis[B800M].isolation, sizeof(strMibData.rFAnalysis[B800M].isolation));
     snmp_varlist_add_variable(&var_list,
         isolationSDAlarmState1700M_oid, OID_LENGTH(isolationSDAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolationSDAlarmState1700M */
-        &strMibData.rFAnalysis[B3].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B3].isolationSDAlarmState));
+        &strMibData.rFAnalysis[B800M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B800M].isolationSDAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff1700M_oid, OID_LENGTH(ampOnOff1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff1700M */
-        &strMibData.rFAnalysis[B3].ampOnOff, sizeof(strMibData.rFAnalysis[B3].ampOnOff));
+        &strMibData.rFAnalysis[B800M].ampOnOff, sizeof(strMibData.rFAnalysis[B800M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -3857,22 +3857,22 @@ send_pLLAlarm1700M_trap( void )
         dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower1700M */
-        &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+        &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower1700M */
-        &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+        &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         pLLAlarmState1700M_oid, OID_LENGTH(pLLAlarmState1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for pLLAlarmState1700M */
-        &strMibData.rFAnalysis[B3].pLLAlarmState, sizeof(strMibData.rFAnalysis[B3].pLLAlarmState));
+        &strMibData.rFAnalysis[B800M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B800M].pLLAlarmState));
     snmp_varlist_add_variable(&var_list,
         ampOnOff1700M_oid, OID_LENGTH(ampOnOff1700M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff1700M */
-        &strMibData.rFAnalysis[B3].ampOnOff, sizeof(strMibData.rFAnalysis[B3].ampOnOff));
+        &strMibData.rFAnalysis[B800M].ampOnOff, sizeof(strMibData.rFAnalysis[B800M].ampOnOff));
     /*
      * Add any extra (optional) objects here
      */
@@ -4575,303 +4575,303 @@ send_heartbeatNotification_trap( void )
         dlGain800M_oid, OID_LENGTH(dlGain800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGain800M */
-        &strMibData.rFAnalysis[B18].dlGain, sizeof(strMibData.rFAnalysis[B18].dlGain));
+        &strMibData.rFAnalysis[B700M].dlGain, sizeof(strMibData.rFAnalysis[B700M].dlGain));
     snmp_varlist_add_variable(&var_list,
         dlGainSet800M_oid, OID_LENGTH(dlGainSet800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGainSet800M */
-        &strMibData.rFAnalysis[B18].dlGainSet, sizeof(strMibData.rFAnalysis[B18].dlGainSet));
+        &strMibData.rFAnalysis[B700M].dlGainSet, sizeof(strMibData.rFAnalysis[B700M].dlGainSet));
     snmp_varlist_add_variable(&var_list,
         dlInputPower800M_oid, OID_LENGTH(dlInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputPower800M */
-        &strMibData.rFAnalysis[B18].dlInputPower, sizeof(strMibData.rFAnalysis[B18].dlInputPower));
+        &strMibData.rFAnalysis[B700M].dlInputPower, sizeof(strMibData.rFAnalysis[B700M].dlInputPower));
     snmp_varlist_add_variable(&var_list,
         dlInputLowLevel800M_oid, OID_LENGTH(dlInputLowLevel800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputLowLevel800M */
-        &strMibData.rFAnalysis[B18].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B18].dlInputLowLevel));
+        &strMibData.rFAnalysis[B700M].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B700M].dlInputLowLevel));
     snmp_varlist_add_variable(&var_list,
         dlInputOverLevel800M_oid, OID_LENGTH(dlInputOverLevel800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputOverLevel800M */
-        &strMibData.rFAnalysis[B18].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B18].dlInputOverLevel));
+        &strMibData.rFAnalysis[B700M].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B700M].dlInputOverLevel));
     snmp_varlist_add_variable(&var_list,
         dlOutputPower800M_oid, OID_LENGTH(dlOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputPower800M */
-        &strMibData.rFAnalysis[B18].dlOutputPower, sizeof(strMibData.rFAnalysis[B18].dlOutputPower));
+        &strMibData.rFAnalysis[B700M].dlOutputPower, sizeof(strMibData.rFAnalysis[B700M].dlOutputPower));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverLevelTarget800M_oid, OID_LENGTH(dlOutputOverLevelTarget800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverLevelTarget800M */
-        &strMibData.rFAnalysis[B18].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B18].dlOutputOverLevelTarget));
+        &strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverLevelTarget));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverLevelSpec800M_oid, OID_LENGTH(dlOutputOverLevelSpec800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverLevelSpec800M */
-        &strMibData.rFAnalysis[B18].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B18].dlOutputOverLevelSpec));
+        &strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverLevelSpec));
     snmp_varlist_add_variable(&var_list,
         dlALCOnOff800M_oid, OID_LENGTH(dlALCOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlALCOnOff800M */
-        &strMibData.rFAnalysis[B18].dlALCOnOff, sizeof(strMibData.rFAnalysis[B18].dlALCOnOff));
+        &strMibData.rFAnalysis[B700M].dlALCOnOff, sizeof(strMibData.rFAnalysis[B700M].dlALCOnOff));
     snmp_varlist_add_variable(&var_list,
         ampOnOff800M_oid, OID_LENGTH(ampOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampOnOff800M */
-        &strMibData.rFAnalysis[B18].ampOnOff, sizeof(strMibData.rFAnalysis[B18].ampOnOff));
+        &strMibData.rFAnalysis[B700M].ampOnOff, sizeof(strMibData.rFAnalysis[B700M].ampOnOff));
     snmp_varlist_add_variable(&var_list,
         ulGain800M_oid, OID_LENGTH(ulGain800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGain800M */
-        &strMibData.rFAnalysis[B18].ulGain, sizeof(strMibData.rFAnalysis[B18].ulGain));
+        &strMibData.rFAnalysis[B700M].ulGain, sizeof(strMibData.rFAnalysis[B700M].ulGain));
     snmp_varlist_add_variable(&var_list,
         ulGainSet800M_oid, OID_LENGTH(ulGainSet800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGainSet800M */
-        &strMibData.rFAnalysis[B18].ulGainSet, sizeof(strMibData.rFAnalysis[B18].ulGainSet));
+        &strMibData.rFAnalysis[B700M].ulGainSet, sizeof(strMibData.rFAnalysis[B700M].ulGainSet));
     snmp_varlist_add_variable(&var_list,
         ulInputPower800M_oid, OID_LENGTH(ulInputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputPower800M */
-        &strMibData.rFAnalysis[B18].ulInputPower, sizeof(strMibData.rFAnalysis[B18].ulInputPower));
+        &strMibData.rFAnalysis[B700M].ulInputPower, sizeof(strMibData.rFAnalysis[B700M].ulInputPower));
     snmp_varlist_add_variable(&var_list,
         ulInputOverLevel800M_oid, OID_LENGTH(ulInputOverLevel800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputOverLevel800M */
-        &strMibData.rFAnalysis[B18].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B18].ulInputOverLevel));
+        &strMibData.rFAnalysis[B700M].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B700M].ulInputOverLevel));
     snmp_varlist_add_variable(&var_list,
         ulOutputPower800M_oid, OID_LENGTH(ulOutputPower800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputPower800M */
-        &strMibData.rFAnalysis[B18].ulOutputPower, sizeof(strMibData.rFAnalysis[B18].ulOutputPower));
+        &strMibData.rFAnalysis[B700M].ulOutputPower, sizeof(strMibData.rFAnalysis[B700M].ulOutputPower));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverLevelTarget800M_oid, OID_LENGTH(ulOutputOverLevelTarget800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverLevelTarget800M */
-        &strMibData.rFAnalysis[B18].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B18].ulOutputOverLevelTarget));
+        &strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverLevelTarget));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverLevelSpec800M_oid, OID_LENGTH(ulOutputOverLevelSpec800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverLevelSpec800M */
-        &strMibData.rFAnalysis[B18].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B18].ulOutputOverLevelSpec));
+        &strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverLevelSpec));
     snmp_varlist_add_variable(&var_list,
         ulALCOnOff800M_oid, OID_LENGTH(ulALCOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulALCOnOff800M */
-        &strMibData.rFAnalysis[B18].ulALCOnOff, sizeof(strMibData.rFAnalysis[B18].ulALCOnOff));
+        &strMibData.rFAnalysis[B700M].ulALCOnOff, sizeof(strMibData.rFAnalysis[B700M].ulALCOnOff));
     snmp_varlist_add_variable(&var_list,
         linkBalancedOnOff800M_oid, OID_LENGTH(linkBalancedOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for linkBalancedOnOff800M */
-        &strMibData.rFAnalysis[B18].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B18].linkBalancedOnOff));
+        &strMibData.rFAnalysis[B700M].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B700M].linkBalancedOnOff));
     snmp_varlist_add_variable(&var_list,
         ulGainOffset800M_oid, OID_LENGTH(ulGainOffset800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGainOffset800M */
-        &strMibData.rFAnalysis[B18].ulGainOffset, sizeof(strMibData.rFAnalysis[B18].ulGainOffset));
+        &strMibData.rFAnalysis[B700M].ulGainOffset, sizeof(strMibData.rFAnalysis[B700M].ulGainOffset));
     snmp_varlist_add_variable(&var_list,
         isolation800M_oid, OID_LENGTH(isolation800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolation800M */
-        &strMibData.rFAnalysis[B18].isolation, sizeof(strMibData.rFAnalysis[B18].isolation));
+        &strMibData.rFAnalysis[B700M].isolation, sizeof(strMibData.rFAnalysis[B700M].isolation));
     snmp_varlist_add_variable(&var_list,
         lowIsolationLevel800M_oid, OID_LENGTH(lowIsolationLevel800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for lowIsolationLevel800M */
-        &strMibData.rFAnalysis[B18].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B18].lowIsolationLevel));
+        &strMibData.rFAnalysis[B700M].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B700M].lowIsolationLevel));
     snmp_varlist_add_variable(&var_list,
         isolationSDLevel800M_oid, OID_LENGTH(isolationSDLevel800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolationSDLevel800M */
-        &strMibData.rFAnalysis[B18].isolationSDLevel, sizeof(strMibData.rFAnalysis[B18].isolationSDLevel));
+        &strMibData.rFAnalysis[B700M].isolationSDLevel, sizeof(strMibData.rFAnalysis[B700M].isolationSDLevel));
     snmp_varlist_add_variable(&var_list,
         dlInputLowerAlarmState800M_oid, OID_LENGTH(dlInputLowerAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputLowerAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B18].dlInputLowerAlarmState));
+        &strMibData.rFAnalysis[B700M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlInputLowerAlarmState));
     snmp_varlist_add_variable(&var_list,
         dlInputOverSpecAlarmState800M_oid, OID_LENGTH(dlInputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlInputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].dlInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverTargetAlarmState800M_oid, OID_LENGTH(dlOutputOverTargetAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverTargetAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B18].dlOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B700M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverTargetAlarmState));
     snmp_varlist_add_variable(&var_list,
         dlOutputOverSpecAlarmState800M_oid, OID_LENGTH(dlOutputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlOutputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].dlOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlOutputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         dlGainAlarmState800M_oid, OID_LENGTH(dlGainAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for dlGainAlarmState800M */
-        &strMibData.rFAnalysis[B18].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B18].dlGainAlarmState));
+        &strMibData.rFAnalysis[B700M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B700M].dlGainAlarmState));
     snmp_varlist_add_variable(&var_list,
         ulInputOverSpecAlarmState800M_oid, OID_LENGTH(ulInputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulInputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].ulInputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulInputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverTargetAlarmState800M_oid, OID_LENGTH(ulOutputOverTargetAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverTargetAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B18].ulOutputOverTargetAlarmState));
+        &strMibData.rFAnalysis[B700M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverTargetAlarmState));
     snmp_varlist_add_variable(&var_list,
         ulOutputOverSpecAlarmState800M_oid, OID_LENGTH(ulOutputOverSpecAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulOutputOverSpecAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B18].ulOutputOverSpecAlarmState));
+        &strMibData.rFAnalysis[B700M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulOutputOverSpecAlarmState));
     snmp_varlist_add_variable(&var_list,
         ulGainAlarmState800M_oid, OID_LENGTH(ulGainAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ulGainAlarmState800M */
-        &strMibData.rFAnalysis[B18].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B18].ulGainAlarmState));
+        &strMibData.rFAnalysis[B700M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B700M].ulGainAlarmState));
     snmp_varlist_add_variable(&var_list,
         lowIsolationAlarmState800M_oid, OID_LENGTH(lowIsolationAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for lowIsolationAlarmState800M */
-        &strMibData.rFAnalysis[B18].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B18].lowIsolationAlarmState));
+        &strMibData.rFAnalysis[B700M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B700M].lowIsolationAlarmState));
     snmp_varlist_add_variable(&var_list,
         isolationSDAlarmState800M_oid, OID_LENGTH(isolationSDAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for isolationSDAlarmState800M */
-        &strMibData.rFAnalysis[B18].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B18].isolationSDAlarmState));
+        &strMibData.rFAnalysis[B700M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B700M].isolationSDAlarmState));
     snmp_varlist_add_variable(&var_list,
         pLLAlarmState800M_oid, OID_LENGTH(pLLAlarmState800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for pLLAlarmState800M */
-        &strMibData.rFAnalysis[B18].pLLAlarmState, sizeof(strMibData.rFAnalysis[B18].pLLAlarmState));
+        &strMibData.rFAnalysis[B700M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B700M].pLLAlarmState));
     snmp_varlist_add_variable(&var_list,
         autoFilterOnOff800M_oid, OID_LENGTH(autoFilterOnOff800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for autoFilterOnOff800M */
-        &strMibData.rFAnalysis[B18].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B18].autoFilterOnOff));
+        &strMibData.rFAnalysis[B700M].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B700M].autoFilterOnOff));
     snmp_varlist_add_variable(&var_list,
         bandwidth800M_oid, OID_LENGTH(bandwidth800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for bandwidth800M */
-        &strMibData.rFAnalysis[B18].bandwidth, sizeof(strMibData.rFAnalysis[B18].bandwidth));
+        &strMibData.rFAnalysis[B700M].bandwidth, sizeof(strMibData.rFAnalysis[B700M].bandwidth));
          
     snmp_varlist_add_variable(&var_list,
         earfcn800M_oid, OID_LENGTH(earfcn800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for earfcn800M */
-        &strMibData.rFAnalysis[B18].earfcn, strlen(strMibData.rFAnalysis[B18].earfcn));  
+        &strMibData.rFAnalysis[B700M].earfcn, strlen(strMibData.rFAnalysis[B700M].earfcn));  
     snmp_varlist_add_variable(&var_list,
         ampReset800M_oid, OID_LENGTH(ampReset800M_oid),
         ASN_INTEGER,
         /* Set an appropriate value for ampReset800M */
-        &strMibData.rFAnalysis[B18].ampReset, sizeof(strMibData.rFAnalysis[B18].ampReset));
+        &strMibData.rFAnalysis[B700M].ampReset, sizeof(strMibData.rFAnalysis[B700M].ampReset));
     snmp_varlist_add_variable(&var_list,
         mainPlmn800M_oid, OID_LENGTH(mainPlmn800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainPlmn800M */
-        &strMibData.rFAnalysis[B18].mainPlmn, strlen(strMibData.rFAnalysis[B18].mainPlmn));  
+        &strMibData.rFAnalysis[B700M].mainPlmn, strlen(strMibData.rFAnalysis[B700M].mainPlmn));  
     snmp_varlist_add_variable(&var_list,
         mainEnbId800M_oid, OID_LENGTH(mainEnbId800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainEnbId800M */
-        &strMibData.rFAnalysis[B18].mainEnbId, strlen(strMibData.rFAnalysis[B18].mainEnbId));  
+        &strMibData.rFAnalysis[B700M].mainEnbId, strlen(strMibData.rFAnalysis[B700M].mainEnbId));  
     snmp_varlist_add_variable(&var_list,
         mainRB800M_oid, OID_LENGTH(mainRB800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainRB800M */
-        &strMibData.rFAnalysis[B18].mainRB, strlen(strMibData.rFAnalysis[B18].mainRB));  
+        &strMibData.rFAnalysis[B700M].mainRB, strlen(strMibData.rFAnalysis[B700M].mainRB));  
     snmp_varlist_add_variable(&var_list,
         mainPci800M_oid, OID_LENGTH(mainPci800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainPci800M */
-        &strMibData.rFAnalysis[B18].mainPci, strlen(strMibData.rFAnalysis[B18].mainPci));  
+        &strMibData.rFAnalysis[B700M].mainPci, strlen(strMibData.rFAnalysis[B700M].mainPci));  
     snmp_varlist_add_variable(&var_list,
         mainRsrp800M_oid, OID_LENGTH(mainRsrp800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainRsrp800M */
-        &strMibData.rFAnalysis[B18].mainRsrp, strlen(strMibData.rFAnalysis[B18].mainRsrp));  
+        &strMibData.rFAnalysis[B700M].mainRsrp, strlen(strMibData.rFAnalysis[B700M].mainRsrp));  
     snmp_varlist_add_variable(&var_list,
         mainRsrq800M_oid, OID_LENGTH(mainRsrq800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainRsrq800M */
-        &strMibData.rFAnalysis[B18].mainRsrq, strlen(strMibData.rFAnalysis[B18].mainRsrq));  
+        &strMibData.rFAnalysis[B700M].mainRsrq, strlen(strMibData.rFAnalysis[B700M].mainRsrq));  
     snmp_varlist_add_variable(&var_list,
         mainSinr800M_oid, OID_LENGTH(mainSinr800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for mainSinr800M */
-        &strMibData.rFAnalysis[B18].mainSinr, strlen(strMibData.rFAnalysis[B18].mainSinr));  
+        &strMibData.rFAnalysis[B700M].mainSinr, strlen(strMibData.rFAnalysis[B700M].mainSinr));  
     snmp_varlist_add_variable(&var_list,
         sub1Plmn800M_oid, OID_LENGTH(sub1Plmn800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1Plmn800M */
-        &strMibData.rFAnalysis[B18].sub1Plmn, strlen(strMibData.rFAnalysis[B18].sub1Plmn));  
+        &strMibData.rFAnalysis[B700M].sub1Plmn, strlen(strMibData.rFAnalysis[B700M].sub1Plmn));  
     snmp_varlist_add_variable(&var_list,
         sub1EnbId800M_oid, OID_LENGTH(sub1EnbId800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1EnbId800M */
-        &strMibData.rFAnalysis[B18].sub1EnbId, strlen(strMibData.rFAnalysis[B18].sub1EnbId));  
+        &strMibData.rFAnalysis[B700M].sub1EnbId, strlen(strMibData.rFAnalysis[B700M].sub1EnbId));  
     snmp_varlist_add_variable(&var_list,
         sub1RB800M_oid, OID_LENGTH(sub1RB800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1RB800M */
-        &strMibData.rFAnalysis[B18].sub1RB, strlen(strMibData.rFAnalysis[B18].sub1RB));  
+        &strMibData.rFAnalysis[B700M].sub1RB, strlen(strMibData.rFAnalysis[B700M].sub1RB));  
     snmp_varlist_add_variable(&var_list,
         sub1Pci800M_oid, OID_LENGTH(sub1Pci800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1Pci800M */
-        &strMibData.rFAnalysis[B18].sub1Pci, strlen(strMibData.rFAnalysis[B18].sub1Pci));  
+        &strMibData.rFAnalysis[B700M].sub1Pci, strlen(strMibData.rFAnalysis[B700M].sub1Pci));  
     snmp_varlist_add_variable(&var_list,
         sub1Rsrp800M_oid, OID_LENGTH(sub1Rsrp800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1Rsrp800M */
-        &strMibData.rFAnalysis[B18].sub1Rsrp, strlen(strMibData.rFAnalysis[B18].sub1Rsrp));  
+        &strMibData.rFAnalysis[B700M].sub1Rsrp, strlen(strMibData.rFAnalysis[B700M].sub1Rsrp));  
     snmp_varlist_add_variable(&var_list,
         sub1Rsrq800M_oid, OID_LENGTH(sub1Rsrq800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1Rsrq800M */
-        &strMibData.rFAnalysis[B18].sub1Rsrq, strlen(strMibData.rFAnalysis[B18].sub1Rsrq));  
+        &strMibData.rFAnalysis[B700M].sub1Rsrq, strlen(strMibData.rFAnalysis[B700M].sub1Rsrq));  
     snmp_varlist_add_variable(&var_list,
         sub1Sinr800M_oid, OID_LENGTH(sub1Sinr800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub1Sinr800M */
-        &strMibData.rFAnalysis[B18].sub1Sinr, strlen(strMibData.rFAnalysis[B18].sub1Sinr));  
+        &strMibData.rFAnalysis[B700M].sub1Sinr, strlen(strMibData.rFAnalysis[B700M].sub1Sinr));  
     snmp_varlist_add_variable(&var_list,
         sub2Plmn800M_oid, OID_LENGTH(sub2Plmn800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2Plmn800M */
-        &strMibData.rFAnalysis[B18].sub2Plmn, strlen(strMibData.rFAnalysis[B18].sub2Plmn));  
+        &strMibData.rFAnalysis[B700M].sub2Plmn, strlen(strMibData.rFAnalysis[B700M].sub2Plmn));  
     snmp_varlist_add_variable(&var_list,
         sub2EnbId800M_oid, OID_LENGTH(sub2EnbId800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2EnbId800M */
-        &strMibData.rFAnalysis[B18].sub2EnbId, strlen(strMibData.rFAnalysis[B18].sub2EnbId));  
+        &strMibData.rFAnalysis[B700M].sub2EnbId, strlen(strMibData.rFAnalysis[B700M].sub2EnbId));  
     snmp_varlist_add_variable(&var_list,
         sub2RB800M_oid, OID_LENGTH(sub2RB800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2RB800M */
-        &strMibData.rFAnalysis[B18].sub2RB, strlen(strMibData.rFAnalysis[B18].sub2RB));  
+        &strMibData.rFAnalysis[B700M].sub2RB, strlen(strMibData.rFAnalysis[B700M].sub2RB));  
     snmp_varlist_add_variable(&var_list,
         sub2Pci800M_oid, OID_LENGTH(sub2Pci800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2Pci800M */
-        &strMibData.rFAnalysis[B18].sub2Pci, strlen(strMibData.rFAnalysis[B18].sub2Pci));  
+        &strMibData.rFAnalysis[B700M].sub2Pci, strlen(strMibData.rFAnalysis[B700M].sub2Pci));  
     snmp_varlist_add_variable(&var_list,
         sub2Rsrp800M_oid, OID_LENGTH(sub2Rsrp800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2Rsrp800M */
-        &strMibData.rFAnalysis[B18].sub2Rsrp, strlen(strMibData.rFAnalysis[B18].sub2Rsrp));  
+        &strMibData.rFAnalysis[B700M].sub2Rsrp, strlen(strMibData.rFAnalysis[B700M].sub2Rsrp));  
     snmp_varlist_add_variable(&var_list,
         sub2Rsrq800M_oid, OID_LENGTH(sub2Rsrq800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2Rsrq800M */
-        &strMibData.rFAnalysis[B18].sub2Rsrq, strlen(strMibData.rFAnalysis[B18].sub2Rsrq));  
+        &strMibData.rFAnalysis[B700M].sub2Rsrq, strlen(strMibData.rFAnalysis[B700M].sub2Rsrq));  
     snmp_varlist_add_variable(&var_list,
         sub2Sinr800M_oid, OID_LENGTH(sub2Sinr800M_oid),
         ASN_OCTET_STR,
         /* Set an appropriate value for sub2Sinr800M */
-        &strMibData.rFAnalysis[B18].sub2Sinr, strlen(strMibData.rFAnalysis[B18].sub2Sinr));  
+        &strMibData.rFAnalysis[B700M].sub2Sinr, strlen(strMibData.rFAnalysis[B700M].sub2Sinr));  
 
        
 
@@ -4879,603 +4879,603 @@ send_heartbeatNotification_trap( void )
             dlGain2100M_oid, OID_LENGTH(dlGain2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGain2100M */
-            &strMibData.rFAnalysis[B1].dlGain, sizeof(strMibData.rFAnalysis[B1].dlGain));
+            &strMibData.rFAnalysis[B1900M].dlGain, sizeof(strMibData.rFAnalysis[B1900M].dlGain));
         snmp_varlist_add_variable(&var_list,
             dlGainSet2100M_oid, OID_LENGTH(dlGainSet2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainSet2100M */
-            &strMibData.rFAnalysis[B1].dlGainSet, sizeof(strMibData.rFAnalysis[B1].dlGainSet));
+            &strMibData.rFAnalysis[B1900M].dlGainSet, sizeof(strMibData.rFAnalysis[B1900M].dlGainSet));
         snmp_varlist_add_variable(&var_list,
             dlInputPower2100M_oid, OID_LENGTH(dlInputPower2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputPower2100M */
-            &strMibData.rFAnalysis[B1].dlInputPower, sizeof(strMibData.rFAnalysis[B1].dlInputPower));
+            &strMibData.rFAnalysis[B1900M].dlInputPower, sizeof(strMibData.rFAnalysis[B1900M].dlInputPower));
         snmp_varlist_add_variable(&var_list,
             dlInputLowLevel2100M_oid, OID_LENGTH(dlInputLowLevel2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowLevel2100M */
-            &strMibData.rFAnalysis[B1].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B1].dlInputLowLevel));
+            &strMibData.rFAnalysis[B1900M].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B1900M].dlInputLowLevel));
         snmp_varlist_add_variable(&var_list,
             dlInputOverLevel2100M_oid, OID_LENGTH(dlInputOverLevel2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverLevel2100M */
-            &strMibData.rFAnalysis[B1].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B1].dlInputOverLevel));
+            &strMibData.rFAnalysis[B1900M].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B1900M].dlInputOverLevel));
         snmp_varlist_add_variable(&var_list,
             dlOutputPower2100M_oid, OID_LENGTH(dlOutputPower2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputPower2100M */
-            &strMibData.rFAnalysis[B1].dlOutputPower, sizeof(strMibData.rFAnalysis[B1].dlOutputPower));
+            &strMibData.rFAnalysis[B1900M].dlOutputPower, sizeof(strMibData.rFAnalysis[B1900M].dlOutputPower));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverLevelTarget2100M_oid, OID_LENGTH(dlOutputOverLevelTarget2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverLevelTarget2100M */
-            &strMibData.rFAnalysis[B1].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1].dlOutputOverLevelTarget));
+            &strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverLevelTarget));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverLevelSpec2100M_oid, OID_LENGTH(dlOutputOverLevelSpec2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverLevelSpec2100M */
-            &strMibData.rFAnalysis[B1].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1].dlOutputOverLevelSpec));
+            &strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverLevelSpec));
         snmp_varlist_add_variable(&var_list,
             dlALCOnOff2100M_oid, OID_LENGTH(dlALCOnOff2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlALCOnOff2100M */
-            &strMibData.rFAnalysis[B1].dlALCOnOff, sizeof(strMibData.rFAnalysis[B1].dlALCOnOff));
+            &strMibData.rFAnalysis[B1900M].dlALCOnOff, sizeof(strMibData.rFAnalysis[B1900M].dlALCOnOff));
         snmp_varlist_add_variable(&var_list,
             ampOnOff2100M_oid, OID_LENGTH(ampOnOff2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ampOnOff2100M */
-            &strMibData.rFAnalysis[B1].ampOnOff, sizeof(strMibData.rFAnalysis[B1].ampOnOff));
+            &strMibData.rFAnalysis[B1900M].ampOnOff, sizeof(strMibData.rFAnalysis[B1900M].ampOnOff));
         snmp_varlist_add_variable(&var_list,
             ulGain2100M_oid, OID_LENGTH(ulGain2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGain2100M */
-            &strMibData.rFAnalysis[B1].ulGain, sizeof(strMibData.rFAnalysis[B1].ulGain));
+            &strMibData.rFAnalysis[B1900M].ulGain, sizeof(strMibData.rFAnalysis[B1900M].ulGain));
         snmp_varlist_add_variable(&var_list,
             ulGainSet2100M_oid, OID_LENGTH(ulGainSet2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainSet2100M */
-            &strMibData.rFAnalysis[B1].ulGainSet, sizeof(strMibData.rFAnalysis[B1].ulGainSet));
+            &strMibData.rFAnalysis[B1900M].ulGainSet, sizeof(strMibData.rFAnalysis[B1900M].ulGainSet));
         snmp_varlist_add_variable(&var_list,
             ulInputPower2100M_oid, OID_LENGTH(ulInputPower2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputPower2100M */
-            &strMibData.rFAnalysis[B1].ulInputPower, sizeof(strMibData.rFAnalysis[B1].ulInputPower));
+            &strMibData.rFAnalysis[B1900M].ulInputPower, sizeof(strMibData.rFAnalysis[B1900M].ulInputPower));
         snmp_varlist_add_variable(&var_list,
             ulInputOverLevel2100M_oid, OID_LENGTH(ulInputOverLevel2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverLevel2100M */
-            &strMibData.rFAnalysis[B1].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B1].ulInputOverLevel));
+            &strMibData.rFAnalysis[B1900M].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B1900M].ulInputOverLevel));
         snmp_varlist_add_variable(&var_list,
             ulOutputPower2100M_oid, OID_LENGTH(ulOutputPower2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputPower2100M */
-            &strMibData.rFAnalysis[B1].ulOutputPower, sizeof(strMibData.rFAnalysis[B1].ulOutputPower));
+            &strMibData.rFAnalysis[B1900M].ulOutputPower, sizeof(strMibData.rFAnalysis[B1900M].ulOutputPower));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverLevelTarget2100M_oid, OID_LENGTH(ulOutputOverLevelTarget2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverLevelTarget2100M */
-            &strMibData.rFAnalysis[B1].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1].ulOutputOverLevelTarget));
+            &strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverLevelTarget));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverLevelSpec2100M_oid, OID_LENGTH(ulOutputOverLevelSpec2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverLevelSpec2100M */
-            &strMibData.rFAnalysis[B1].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1].ulOutputOverLevelSpec));
+            &strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverLevelSpec));
         snmp_varlist_add_variable(&var_list,
             ulALCOnOff2100M_oid, OID_LENGTH(ulALCOnOff2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulALCOnOff2100M */
-            &strMibData.rFAnalysis[B1].ulALCOnOff, sizeof(strMibData.rFAnalysis[B1].ulALCOnOff));
+            &strMibData.rFAnalysis[B1900M].ulALCOnOff, sizeof(strMibData.rFAnalysis[B1900M].ulALCOnOff));
         snmp_varlist_add_variable(&var_list,
             linkBalancedOnOff2100M_oid, OID_LENGTH(linkBalancedOnOff2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for linkBalancedOnOff2100M */
-            &strMibData.rFAnalysis[B1].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B1].linkBalancedOnOff));
+            &strMibData.rFAnalysis[B1900M].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B1900M].linkBalancedOnOff));
         snmp_varlist_add_variable(&var_list,
             ulGainOffset2100M_oid, OID_LENGTH(ulGainOffset2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainOffset2100M */
-            &strMibData.rFAnalysis[B1].ulGainOffset, sizeof(strMibData.rFAnalysis[B1].ulGainOffset));
+            &strMibData.rFAnalysis[B1900M].ulGainOffset, sizeof(strMibData.rFAnalysis[B1900M].ulGainOffset));
         snmp_varlist_add_variable(&var_list,
             isolation2100M_oid, OID_LENGTH(isolation2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolation2100M */
-            &strMibData.rFAnalysis[B1].isolation, sizeof(strMibData.rFAnalysis[B1].isolation));
+            &strMibData.rFAnalysis[B1900M].isolation, sizeof(strMibData.rFAnalysis[B1900M].isolation));
         snmp_varlist_add_variable(&var_list,
             lowIsolationLevel2100M_oid, OID_LENGTH(lowIsolationLevel2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationLevel2100M */
-            &strMibData.rFAnalysis[B1].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B1].lowIsolationLevel));
+            &strMibData.rFAnalysis[B1900M].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B1900M].lowIsolationLevel));
         snmp_varlist_add_variable(&var_list,
             isolationSDLevel2100M_oid, OID_LENGTH(isolationSDLevel2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDLevel2100M */
-            &strMibData.rFAnalysis[B1].isolationSDLevel, sizeof(strMibData.rFAnalysis[B1].isolationSDLevel));
+            &strMibData.rFAnalysis[B1900M].isolationSDLevel, sizeof(strMibData.rFAnalysis[B1900M].isolationSDLevel));
         snmp_varlist_add_variable(&var_list,
             dlInputLowerAlarmState2100M_oid, OID_LENGTH(dlInputLowerAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowerAlarmState2100M */
-            &strMibData.rFAnalysis[B1].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B1].dlInputLowerAlarmState));
+            &strMibData.rFAnalysis[B1900M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlInputLowerAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlInputOverSpecAlarmState2100M_oid, OID_LENGTH(dlInputOverSpecAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverSpecAlarmState2100M */
-            &strMibData.rFAnalysis[B1].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].dlInputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B1900M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlInputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverTargetAlarmState2100M_oid, OID_LENGTH(dlOutputOverTargetAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverTargetAlarmState2100M */
-            &strMibData.rFAnalysis[B1].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1].dlOutputOverTargetAlarmState));
+            &strMibData.rFAnalysis[B1900M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverTargetAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverSpecAlarmState2100M_oid, OID_LENGTH(dlOutputOverSpecAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverSpecAlarmState2100M */
-            &strMibData.rFAnalysis[B1].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].dlOutputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B1900M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlOutputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlGainAlarmState2100M_oid, OID_LENGTH(dlGainAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainAlarmState2100M */
-            &strMibData.rFAnalysis[B1].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B1].dlGainAlarmState));
+            &strMibData.rFAnalysis[B1900M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B1900M].dlGainAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulInputOverSpecAlarmState2100M_oid, OID_LENGTH(ulInputOverSpecAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverSpecAlarmState2100M */
-            &strMibData.rFAnalysis[B1].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].ulInputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B1900M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulInputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverTargetAlarmState2100M_oid, OID_LENGTH(ulOutputOverTargetAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverTargetAlarmState2100M */
-            &strMibData.rFAnalysis[B1].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1].ulOutputOverTargetAlarmState));
+            &strMibData.rFAnalysis[B1900M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverTargetAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverSpecAlarmState2100M_oid, OID_LENGTH(ulOutputOverSpecAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverSpecAlarmState2100M */
-            &strMibData.rFAnalysis[B1].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1].ulOutputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B1900M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulOutputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulGainAlarmState2100M_oid, OID_LENGTH(ulGainAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainAlarmState2100M */
-            &strMibData.rFAnalysis[B1].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B1].ulGainAlarmState));
+            &strMibData.rFAnalysis[B1900M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B1900M].ulGainAlarmState));
         snmp_varlist_add_variable(&var_list,
             lowIsolationAlarmState2100M_oid, OID_LENGTH(lowIsolationAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationAlarmState2100M */
-            &strMibData.rFAnalysis[B1].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B1].lowIsolationAlarmState));
+            &strMibData.rFAnalysis[B1900M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B1900M].lowIsolationAlarmState));
         snmp_varlist_add_variable(&var_list,
             isolationSDAlarmState2100M_oid, OID_LENGTH(isolationSDAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDAlarmState2100M */
-            &strMibData.rFAnalysis[B1].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B1].isolationSDAlarmState));
+            &strMibData.rFAnalysis[B1900M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B1900M].isolationSDAlarmState));
         snmp_varlist_add_variable(&var_list,
             pLLAlarmState2100M_oid, OID_LENGTH(pLLAlarmState2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulPLLAlarmState2100M */
-            &strMibData.rFAnalysis[B1].pLLAlarmState, sizeof(strMibData.rFAnalysis[B1].pLLAlarmState));
+            &strMibData.rFAnalysis[B1900M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B1900M].pLLAlarmState));
         snmp_varlist_add_variable(&var_list,
             autoFilterOnOff2100M_oid, OID_LENGTH(autoFilterOnOff2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for autoFilterOnOff2100M */
-            &strMibData.rFAnalysis[B1].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B1].autoFilterOnOff));
+            &strMibData.rFAnalysis[B1900M].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B1900M].autoFilterOnOff));
         snmp_varlist_add_variable(&var_list,
             bandwidth2100M_oid, OID_LENGTH(bandwidth2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for bandwidth2100M */
-            &strMibData.rFAnalysis[B1].bandwidth, sizeof(strMibData.rFAnalysis[B1].bandwidth));
+            &strMibData.rFAnalysis[B1900M].bandwidth, sizeof(strMibData.rFAnalysis[B1900M].bandwidth));
         snmp_varlist_add_variable(&var_list,
             earfcn2100M_oid, OID_LENGTH(earfcn2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for earfcn2100M */
-            &strMibData.rFAnalysis[B1].earfcn, strlen(strMibData.rFAnalysis[B1].earfcn));  
+            &strMibData.rFAnalysis[B1900M].earfcn, strlen(strMibData.rFAnalysis[B1900M].earfcn));  
         snmp_varlist_add_variable(&var_list,
             ampReset2100M_oid, OID_LENGTH(ampReset2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ampReset2100M */
-            &strMibData.rFAnalysis[B1].ampReset, sizeof(strMibData.rFAnalysis[B1].ampReset));
+            &strMibData.rFAnalysis[B1900M].ampReset, sizeof(strMibData.rFAnalysis[B1900M].ampReset));
         snmp_varlist_add_variable(&var_list,
             mainPlmn2100M_oid, OID_LENGTH(mainPlmn2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainPlmn2100M */
-            &strMibData.rFAnalysis[B1].mainPlmn, strlen(strMibData.rFAnalysis[B1].mainPlmn));  
+            &strMibData.rFAnalysis[B1900M].mainPlmn, strlen(strMibData.rFAnalysis[B1900M].mainPlmn));  
         snmp_varlist_add_variable(&var_list,
             mainEnbId2100M_oid, OID_LENGTH(mainEnbId2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainEnbId2100M */
-            &strMibData.rFAnalysis[B1].mainEnbId, strlen(strMibData.rFAnalysis[B1].mainEnbId));  
+            &strMibData.rFAnalysis[B1900M].mainEnbId, strlen(strMibData.rFAnalysis[B1900M].mainEnbId));  
         snmp_varlist_add_variable(&var_list,
             mainRB2100M_oid, OID_LENGTH(mainRB2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainRB2100M */
-            &strMibData.rFAnalysis[B1].mainRB, strlen(strMibData.rFAnalysis[B1].mainRB));  
+            &strMibData.rFAnalysis[B1900M].mainRB, strlen(strMibData.rFAnalysis[B1900M].mainRB));  
         snmp_varlist_add_variable(&var_list,
             mainPci2100M_oid, OID_LENGTH(mainPci2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainPci2100M */
-            &strMibData.rFAnalysis[B1].mainPci, strlen(strMibData.rFAnalysis[B1].mainPci));  
+            &strMibData.rFAnalysis[B1900M].mainPci, strlen(strMibData.rFAnalysis[B1900M].mainPci));  
         snmp_varlist_add_variable(&var_list,
             mainRsrp2100M_oid, OID_LENGTH(mainRsrp2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainRsrp2100M */
-            &strMibData.rFAnalysis[B1].mainRsrp, strlen(strMibData.rFAnalysis[B1].mainRsrp));  
+            &strMibData.rFAnalysis[B1900M].mainRsrp, strlen(strMibData.rFAnalysis[B1900M].mainRsrp));  
         snmp_varlist_add_variable(&var_list,
             mainRsrq2100M_oid, OID_LENGTH(mainRsrq2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainRsrq2100M */
-            &strMibData.rFAnalysis[B1].mainRsrq, strlen(strMibData.rFAnalysis[B1].mainRsrq));  
+            &strMibData.rFAnalysis[B1900M].mainRsrq, strlen(strMibData.rFAnalysis[B1900M].mainRsrq));  
         snmp_varlist_add_variable(&var_list,
             mainSinr2100M_oid, OID_LENGTH(mainSinr2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainSinr2100M */
-            &strMibData.rFAnalysis[B1].mainSinr, strlen(strMibData.rFAnalysis[B1].mainSinr));  
+            &strMibData.rFAnalysis[B1900M].mainSinr, strlen(strMibData.rFAnalysis[B1900M].mainSinr));  
         snmp_varlist_add_variable(&var_list,
             sub1Plmn2100M_oid, OID_LENGTH(sub1Plmn2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Plmn2100M */
-            &strMibData.rFAnalysis[B1].sub1Plmn, strlen(strMibData.rFAnalysis[B1].sub1Plmn));  
+            &strMibData.rFAnalysis[B1900M].sub1Plmn, strlen(strMibData.rFAnalysis[B1900M].sub1Plmn));  
         snmp_varlist_add_variable(&var_list,
             sub1EnbId2100M_oid, OID_LENGTH(sub1EnbId2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1EnbId2100M */
-            &strMibData.rFAnalysis[B1].sub1EnbId, strlen(strMibData.rFAnalysis[B1].sub1EnbId));  
+            &strMibData.rFAnalysis[B1900M].sub1EnbId, strlen(strMibData.rFAnalysis[B1900M].sub1EnbId));  
         snmp_varlist_add_variable(&var_list,
             sub1RB2100M_oid, OID_LENGTH(sub1RB2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1RB2100M */
-            &strMibData.rFAnalysis[B1].sub1RB, strlen(strMibData.rFAnalysis[B1].sub1RB));  
+            &strMibData.rFAnalysis[B1900M].sub1RB, strlen(strMibData.rFAnalysis[B1900M].sub1RB));  
         snmp_varlist_add_variable(&var_list,
             sub1Pci2100M_oid, OID_LENGTH(sub1Pci2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Pci2100M */
-            &strMibData.rFAnalysis[B1].sub1Pci, strlen(strMibData.rFAnalysis[B1].sub1Pci));  
+            &strMibData.rFAnalysis[B1900M].sub1Pci, strlen(strMibData.rFAnalysis[B1900M].sub1Pci));  
         snmp_varlist_add_variable(&var_list,
             sub1Rsrp2100M_oid, OID_LENGTH(sub1Rsrp2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Rsrp2100M */
-            &strMibData.rFAnalysis[B1].sub1Rsrp, strlen(strMibData.rFAnalysis[B1].sub1Rsrp));  
+            &strMibData.rFAnalysis[B1900M].sub1Rsrp, strlen(strMibData.rFAnalysis[B1900M].sub1Rsrp));  
         snmp_varlist_add_variable(&var_list,
             sub1Rsrq2100M_oid, OID_LENGTH(sub1Rsrq2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Rsrq2100M */
-            &strMibData.rFAnalysis[B1].sub1Rsrq, strlen(strMibData.rFAnalysis[B1].sub1Rsrq));  
+            &strMibData.rFAnalysis[B1900M].sub1Rsrq, strlen(strMibData.rFAnalysis[B1900M].sub1Rsrq));  
         snmp_varlist_add_variable(&var_list,
             sub1Sinr2100M_oid, OID_LENGTH(sub1Sinr2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Sinr2100M */
-            &strMibData.rFAnalysis[B1].sub1Sinr, strlen(strMibData.rFAnalysis[B1].sub1Sinr));  
+            &strMibData.rFAnalysis[B1900M].sub1Sinr, strlen(strMibData.rFAnalysis[B1900M].sub1Sinr));  
         snmp_varlist_add_variable(&var_list,
             sub2Plmn2100M_oid, OID_LENGTH(sub2Plmn2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Plmn2100M */
-            &strMibData.rFAnalysis[B1].sub2Plmn, strlen(strMibData.rFAnalysis[B1].sub2Plmn));  
+            &strMibData.rFAnalysis[B1900M].sub2Plmn, strlen(strMibData.rFAnalysis[B1900M].sub2Plmn));  
         snmp_varlist_add_variable(&var_list,
             sub2EnbId2100M_oid, OID_LENGTH(sub2EnbId2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2EnbId2100M */
-            &strMibData.rFAnalysis[B1].sub2EnbId, strlen(strMibData.rFAnalysis[B1].sub2EnbId));  
+            &strMibData.rFAnalysis[B1900M].sub2EnbId, strlen(strMibData.rFAnalysis[B1900M].sub2EnbId));  
         snmp_varlist_add_variable(&var_list,
             sub2RB2100M_oid, OID_LENGTH(sub2RB2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2RB2100M */
-            &strMibData.rFAnalysis[B1].sub2RB, strlen(strMibData.rFAnalysis[B1].sub2RB));  
+            &strMibData.rFAnalysis[B1900M].sub2RB, strlen(strMibData.rFAnalysis[B1900M].sub2RB));  
         snmp_varlist_add_variable(&var_list,
             sub2Pci2100M_oid, OID_LENGTH(sub2Pci2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Pci2100M */
-            &strMibData.rFAnalysis[B1].sub2Pci, strlen(strMibData.rFAnalysis[B1].sub2Pci));  
+            &strMibData.rFAnalysis[B1900M].sub2Pci, strlen(strMibData.rFAnalysis[B1900M].sub2Pci));  
         snmp_varlist_add_variable(&var_list,
             sub2Rsrp2100M_oid, OID_LENGTH(sub2Rsrp2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Rsrp2100M */
-            &strMibData.rFAnalysis[B1].sub2Rsrp, strlen(strMibData.rFAnalysis[B1].sub2Rsrp));  
+            &strMibData.rFAnalysis[B1900M].sub2Rsrp, strlen(strMibData.rFAnalysis[B1900M].sub2Rsrp));  
         snmp_varlist_add_variable(&var_list,
             sub2Rsrq2100M_oid, OID_LENGTH(sub2Rsrq2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Rsrq2100M */
-            &strMibData.rFAnalysis[B1].sub2Rsrq, strlen(strMibData.rFAnalysis[B1].sub2Rsrq));  
+            &strMibData.rFAnalysis[B1900M].sub2Rsrq, strlen(strMibData.rFAnalysis[B1900M].sub2Rsrq));  
         snmp_varlist_add_variable(&var_list,
             sub2Sinr2100M_oid, OID_LENGTH(sub2Sinr2100M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Sinr2100M */
-            &strMibData.rFAnalysis[B1].sub2Sinr, strlen(strMibData.rFAnalysis[B1].sub2Sinr));  
+            &strMibData.rFAnalysis[B1900M].sub2Sinr, strlen(strMibData.rFAnalysis[B1900M].sub2Sinr));  
             
         snmp_varlist_add_variable(&var_list,
             dlGain1700M_oid, OID_LENGTH(dlGain1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGain1700M */
-            &strMibData.rFAnalysis[B3].dlGain, sizeof(strMibData.rFAnalysis[B3].dlGain));
+            &strMibData.rFAnalysis[B800M].dlGain, sizeof(strMibData.rFAnalysis[B800M].dlGain));
         snmp_varlist_add_variable(&var_list,
             dlGainSet1700M_oid, OID_LENGTH(dlGainSet1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainSet1700M */
-            &strMibData.rFAnalysis[B3].dlGainSet, sizeof(strMibData.rFAnalysis[B3].dlGainSet));
+            &strMibData.rFAnalysis[B800M].dlGainSet, sizeof(strMibData.rFAnalysis[B800M].dlGainSet));
         snmp_varlist_add_variable(&var_list,
             dlInputPower1700M_oid, OID_LENGTH(dlInputPower1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputPower1700M */
-            &strMibData.rFAnalysis[B3].dlInputPower, sizeof(strMibData.rFAnalysis[B3].dlInputPower));
+            &strMibData.rFAnalysis[B800M].dlInputPower, sizeof(strMibData.rFAnalysis[B800M].dlInputPower));
         snmp_varlist_add_variable(&var_list,
             dlInputLowLevel1700M_oid, OID_LENGTH(dlInputLowLevel1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowLevel1700M */
-            &strMibData.rFAnalysis[B3].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B3].dlInputLowLevel));
+            &strMibData.rFAnalysis[B800M].dlInputLowLevel, sizeof(strMibData.rFAnalysis[B800M].dlInputLowLevel));
         snmp_varlist_add_variable(&var_list,
             dlInputOverLevel1700M_oid, OID_LENGTH(dlInputOverLevel1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverLevel1700M */
-            &strMibData.rFAnalysis[B3].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B3].dlInputOverLevel));
+            &strMibData.rFAnalysis[B800M].dlInputOverLevel, sizeof(strMibData.rFAnalysis[B800M].dlInputOverLevel));
         snmp_varlist_add_variable(&var_list,
             dlOutputPower1700M_oid, OID_LENGTH(dlOutputPower1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputPower1700M */
-            &strMibData.rFAnalysis[B3].dlOutputPower, sizeof(strMibData.rFAnalysis[B3].dlOutputPower));
+            &strMibData.rFAnalysis[B800M].dlOutputPower, sizeof(strMibData.rFAnalysis[B800M].dlOutputPower));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverLevelTarget1700M_oid, OID_LENGTH(dlOutputOverLevelTarget1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverLevelTarget1700M */
-            &strMibData.rFAnalysis[B3].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B3].dlOutputOverLevelTarget));
+            &strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverLevelTarget));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverLevelSpec1700M_oid, OID_LENGTH(dlOutputOverLevelSpec1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverLevelSpec1700M */
-            &strMibData.rFAnalysis[B3].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B3].dlOutputOverLevelSpec));
+            &strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverLevelSpec));
         snmp_varlist_add_variable(&var_list,
             dlALCOnOff1700M_oid, OID_LENGTH(dlALCOnOff1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlALCOnOff1700M */
-            &strMibData.rFAnalysis[B3].dlALCOnOff, sizeof(strMibData.rFAnalysis[B3].dlALCOnOff));
+            &strMibData.rFAnalysis[B800M].dlALCOnOff, sizeof(strMibData.rFAnalysis[B800M].dlALCOnOff));
         snmp_varlist_add_variable(&var_list,
             ampOnOff1700M_oid, OID_LENGTH(ampOnOff1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ampOnOff1700M */
-            &strMibData.rFAnalysis[B3].ampOnOff, sizeof(strMibData.rFAnalysis[B3].ampOnOff));
+            &strMibData.rFAnalysis[B800M].ampOnOff, sizeof(strMibData.rFAnalysis[B800M].ampOnOff));
         snmp_varlist_add_variable(&var_list,
             ulGain1700M_oid, OID_LENGTH(ulGain1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGain1700M */
-            &strMibData.rFAnalysis[B3].ulGain, sizeof(strMibData.rFAnalysis[B3].ulGain));
+            &strMibData.rFAnalysis[B800M].ulGain, sizeof(strMibData.rFAnalysis[B800M].ulGain));
         snmp_varlist_add_variable(&var_list,
             ulGainSet1700M_oid, OID_LENGTH(ulGainSet1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainSet1700M */
-            &strMibData.rFAnalysis[B3].ulGainSet, sizeof(strMibData.rFAnalysis[B3].ulGainSet));
+            &strMibData.rFAnalysis[B800M].ulGainSet, sizeof(strMibData.rFAnalysis[B800M].ulGainSet));
         snmp_varlist_add_variable(&var_list,
             ulInputPower1700M_oid, OID_LENGTH(ulInputPower1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputPower1700M */
-            &strMibData.rFAnalysis[B3].ulInputPower, sizeof(strMibData.rFAnalysis[B3].ulInputPower));
+            &strMibData.rFAnalysis[B800M].ulInputPower, sizeof(strMibData.rFAnalysis[B800M].ulInputPower));
         snmp_varlist_add_variable(&var_list,
             ulInputOverLevel1700M_oid, OID_LENGTH(ulInputOverLevel1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverLevel1700M */
-            &strMibData.rFAnalysis[B3].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B3].ulInputOverLevel));
+            &strMibData.rFAnalysis[B800M].ulInputOverLevel, sizeof(strMibData.rFAnalysis[B800M].ulInputOverLevel));
         snmp_varlist_add_variable(&var_list,
             ulOutputPower1700M_oid, OID_LENGTH(ulOutputPower1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputPower1700M */
-            &strMibData.rFAnalysis[B3].ulOutputPower, sizeof(strMibData.rFAnalysis[B3].ulOutputPower));
+            &strMibData.rFAnalysis[B800M].ulOutputPower, sizeof(strMibData.rFAnalysis[B800M].ulOutputPower));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverLevelTarget1700M_oid, OID_LENGTH(ulOutputOverLevelTarget1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverLevelTarget1700M */
-            &strMibData.rFAnalysis[B3].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B3].ulOutputOverLevelTarget));
+            &strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverLevelTarget));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverLevelSpec1700M_oid, OID_LENGTH(ulOutputOverLevelSpec1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverLevelSpec1700M */
-            &strMibData.rFAnalysis[B3].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B3].ulOutputOverLevelSpec));
+            &strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverLevelSpec));
         snmp_varlist_add_variable(&var_list,
             ulALCOnOff1700M_oid, OID_LENGTH(ulALCOnOff1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulALCOnOff1700M */
-            &strMibData.rFAnalysis[B3].ulALCOnOff, sizeof(strMibData.rFAnalysis[B3].ulALCOnOff));
+            &strMibData.rFAnalysis[B800M].ulALCOnOff, sizeof(strMibData.rFAnalysis[B800M].ulALCOnOff));
         snmp_varlist_add_variable(&var_list,
             linkBalancedOnOff1700M_oid, OID_LENGTH(linkBalancedOnOff1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for linkBalancedOnOff1700M */
-            &strMibData.rFAnalysis[B3].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B3].linkBalancedOnOff));
+            &strMibData.rFAnalysis[B800M].linkBalancedOnOff, sizeof(strMibData.rFAnalysis[B800M].linkBalancedOnOff));
         snmp_varlist_add_variable(&var_list,
             ulGainOffset1700M_oid, OID_LENGTH(ulGainOffset1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainOffset1700M */
-            &strMibData.rFAnalysis[B3].ulGainOffset, sizeof(strMibData.rFAnalysis[B3].ulGainOffset));
+            &strMibData.rFAnalysis[B800M].ulGainOffset, sizeof(strMibData.rFAnalysis[B800M].ulGainOffset));
         snmp_varlist_add_variable(&var_list,
             isolation1700M_oid, OID_LENGTH(isolation1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolation1700M */
-            &strMibData.rFAnalysis[B3].isolation, sizeof(strMibData.rFAnalysis[B3].isolation));
+            &strMibData.rFAnalysis[B800M].isolation, sizeof(strMibData.rFAnalysis[B800M].isolation));
         snmp_varlist_add_variable(&var_list,
             lowIsolationLevel1700M_oid, OID_LENGTH(lowIsolationLevel1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationLevel1700M */
-            &strMibData.rFAnalysis[B3].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B3].lowIsolationLevel));
+            &strMibData.rFAnalysis[B800M].lowIsolationLevel, sizeof(strMibData.rFAnalysis[B800M].lowIsolationLevel));
         snmp_varlist_add_variable(&var_list,
             isolationSDLevel1700M_oid, OID_LENGTH(isolationSDLevel1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDLevel1700M */
-            &strMibData.rFAnalysis[B3].isolationSDLevel, sizeof(strMibData.rFAnalysis[B3].isolationSDLevel));
+            &strMibData.rFAnalysis[B800M].isolationSDLevel, sizeof(strMibData.rFAnalysis[B800M].isolationSDLevel));
         snmp_varlist_add_variable(&var_list,
             dlInputLowerAlarmState1700M_oid, OID_LENGTH(dlInputLowerAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowerAlarmState1700M */
-            &strMibData.rFAnalysis[B3].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B3].dlInputLowerAlarmState));
+            &strMibData.rFAnalysis[B800M].dlInputLowerAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlInputLowerAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlInputOverSpecAlarmState1700M_oid, OID_LENGTH(dlInputOverSpecAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverSpecAlarmState1700M */
-            &strMibData.rFAnalysis[B3].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].dlInputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B800M].dlInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlInputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverTargetAlarmState1700M_oid, OID_LENGTH(dlOutputOverTargetAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverTargetAlarmState1700M */
-            &strMibData.rFAnalysis[B3].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B3].dlOutputOverTargetAlarmState));
+            &strMibData.rFAnalysis[B800M].dlOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverTargetAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverSpecAlarmState1700M_oid, OID_LENGTH(dlOutputOverSpecAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverSpecAlarmState1700M */
-            &strMibData.rFAnalysis[B3].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].dlOutputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B800M].dlOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlOutputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             dlGainAlarmState1700M_oid, OID_LENGTH(dlGainAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainAlarmState1700M */
-            &strMibData.rFAnalysis[B3].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B3].dlGainAlarmState));
+            &strMibData.rFAnalysis[B800M].dlGainAlarmState, sizeof(strMibData.rFAnalysis[B800M].dlGainAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulInputOverSpecAlarmState1700M_oid, OID_LENGTH(ulInputOverSpecAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverSpecAlarmState1700M */
-            &strMibData.rFAnalysis[B3].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].ulInputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B800M].ulInputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulInputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverTargetAlarmState1700M_oid, OID_LENGTH(ulOutputOverTargetAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverTargetAlarmState1700M */
-            &strMibData.rFAnalysis[B3].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B3].ulOutputOverTargetAlarmState));
+            &strMibData.rFAnalysis[B800M].ulOutputOverTargetAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverTargetAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverSpecAlarmState1700M_oid, OID_LENGTH(ulOutputOverSpecAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverSpecAlarmState1700M */
-            &strMibData.rFAnalysis[B3].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B3].ulOutputOverSpecAlarmState));
+            &strMibData.rFAnalysis[B800M].ulOutputOverSpecAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulOutputOverSpecAlarmState));
         snmp_varlist_add_variable(&var_list,
             ulGainAlarmState1700M_oid, OID_LENGTH(ulGainAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainAlarmState1700M */
-            &strMibData.rFAnalysis[B3].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B3].ulGainAlarmState));
+            &strMibData.rFAnalysis[B800M].ulGainAlarmState, sizeof(strMibData.rFAnalysis[B800M].ulGainAlarmState));
         snmp_varlist_add_variable(&var_list,
             lowIsolationAlarmState1700M_oid, OID_LENGTH(lowIsolationAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationAlarmState1700M */
-            &strMibData.rFAnalysis[B3].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B3].lowIsolationAlarmState));
+            &strMibData.rFAnalysis[B800M].lowIsolationAlarmState, sizeof(strMibData.rFAnalysis[B800M].lowIsolationAlarmState));
         snmp_varlist_add_variable(&var_list,
             isolationSDAlarmState1700M_oid, OID_LENGTH(isolationSDAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDAlarmState1700M */
-            &strMibData.rFAnalysis[B3].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B3].isolationSDAlarmState));
+            &strMibData.rFAnalysis[B800M].isolationSDAlarmState, sizeof(strMibData.rFAnalysis[B800M].isolationSDAlarmState));
         snmp_varlist_add_variable(&var_list,
             pLLAlarmState1700M_oid, OID_LENGTH(pLLAlarmState1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulPLLAlarmState1700M */
-            &strMibData.rFAnalysis[B3].pLLAlarmState, sizeof(strMibData.rFAnalysis[B3].pLLAlarmState));
+            &strMibData.rFAnalysis[B800M].pLLAlarmState, sizeof(strMibData.rFAnalysis[B800M].pLLAlarmState));
         snmp_varlist_add_variable(&var_list,
             autoFilterOnOff1700M_oid, OID_LENGTH(autoFilterOnOff1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for autoFilterOnOff1700M */
-            &strMibData.rFAnalysis[B3].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B3].autoFilterOnOff));
+            &strMibData.rFAnalysis[B800M].autoFilterOnOff, sizeof(strMibData.rFAnalysis[B800M].autoFilterOnOff));
         snmp_varlist_add_variable(&var_list,
             bandwidth1700M_oid, OID_LENGTH(bandwidth1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for bandwidth1700M */
-            &strMibData.rFAnalysis[B3].bandwidth, sizeof(strMibData.rFAnalysis[B3].bandwidth));
+            &strMibData.rFAnalysis[B800M].bandwidth, sizeof(strMibData.rFAnalysis[B800M].bandwidth));
         snmp_varlist_add_variable(&var_list,
             earfcn1700M_oid, OID_LENGTH(earfcn1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for earfcn1700M */
-            &strMibData.rFAnalysis[B3].earfcn, strlen(strMibData.rFAnalysis[B3].earfcn));  
+            &strMibData.rFAnalysis[B800M].earfcn, strlen(strMibData.rFAnalysis[B800M].earfcn));  
         snmp_varlist_add_variable(&var_list,
             ampReset1700M_oid, OID_LENGTH(ampReset1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ampReset1700M */
-            &strMibData.rFAnalysis[B3].ampReset, sizeof(strMibData.rFAnalysis[B3].ampReset));
+            &strMibData.rFAnalysis[B800M].ampReset, sizeof(strMibData.rFAnalysis[B800M].ampReset));
         snmp_varlist_add_variable(&var_list,
             mainPlmn1700M_oid, OID_LENGTH(mainPlmn1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainPlmn1700M */
-            &strMibData.rFAnalysis[B3].mainPlmn, strlen(strMibData.rFAnalysis[B3].mainPlmn));  
+            &strMibData.rFAnalysis[B800M].mainPlmn, strlen(strMibData.rFAnalysis[B800M].mainPlmn));  
         snmp_varlist_add_variable(&var_list,
             mainEnbId1700M_oid, OID_LENGTH(mainEnbId1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainEnbId1700M */
-            &strMibData.rFAnalysis[B3].mainEnbId, strlen(strMibData.rFAnalysis[B3].mainEnbId));  
+            &strMibData.rFAnalysis[B800M].mainEnbId, strlen(strMibData.rFAnalysis[B800M].mainEnbId));  
         snmp_varlist_add_variable(&var_list,
             mainRB1700M_oid, OID_LENGTH(mainRB1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainRB1700M */
-            &strMibData.rFAnalysis[B3].mainRB, strlen(strMibData.rFAnalysis[B3].mainRB));  
+            &strMibData.rFAnalysis[B800M].mainRB, strlen(strMibData.rFAnalysis[B800M].mainRB));  
         snmp_varlist_add_variable(&var_list,
             mainPci1700M_oid, OID_LENGTH(mainPci1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainPci1700M */
-            &strMibData.rFAnalysis[B3].mainPci, strlen(strMibData.rFAnalysis[B3].mainPci));  
+            &strMibData.rFAnalysis[B800M].mainPci, strlen(strMibData.rFAnalysis[B800M].mainPci));  
         snmp_varlist_add_variable(&var_list,
             mainRsrp1700M_oid, OID_LENGTH(mainRsrp1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainRsrp1700M */
-            &strMibData.rFAnalysis[B3].mainRsrp, strlen(strMibData.rFAnalysis[B3].mainRsrp));  
+            &strMibData.rFAnalysis[B800M].mainRsrp, strlen(strMibData.rFAnalysis[B800M].mainRsrp));  
         snmp_varlist_add_variable(&var_list,
             mainRsrq1700M_oid, OID_LENGTH(mainRsrq1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainRsrq1700M */
-            &strMibData.rFAnalysis[B3].mainRsrq, strlen(strMibData.rFAnalysis[B3].mainRsrq));  
+            &strMibData.rFAnalysis[B800M].mainRsrq, strlen(strMibData.rFAnalysis[B800M].mainRsrq));  
         snmp_varlist_add_variable(&var_list,
             mainSinr1700M_oid, OID_LENGTH(mainSinr1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for mainSinr1700M */
-            &strMibData.rFAnalysis[B3].mainSinr, strlen(strMibData.rFAnalysis[B3].mainSinr));  
+            &strMibData.rFAnalysis[B800M].mainSinr, strlen(strMibData.rFAnalysis[B800M].mainSinr));  
         snmp_varlist_add_variable(&var_list,
             sub1Plmn1700M_oid, OID_LENGTH(sub1Plmn1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Plmn1700M */
-            &strMibData.rFAnalysis[B3].sub1Plmn, strlen(strMibData.rFAnalysis[B3].sub1Plmn));  
+            &strMibData.rFAnalysis[B800M].sub1Plmn, strlen(strMibData.rFAnalysis[B800M].sub1Plmn));  
         snmp_varlist_add_variable(&var_list,
             sub1EnbId1700M_oid, OID_LENGTH(sub1EnbId1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1EnbId1700M */
-            &strMibData.rFAnalysis[B3].sub1EnbId, strlen(strMibData.rFAnalysis[B3].sub1EnbId));  
+            &strMibData.rFAnalysis[B800M].sub1EnbId, strlen(strMibData.rFAnalysis[B800M].sub1EnbId));  
         snmp_varlist_add_variable(&var_list,
             sub1RB1700M_oid, OID_LENGTH(sub1RB1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1RB1700M */
-            &strMibData.rFAnalysis[B3].sub1RB, strlen(strMibData.rFAnalysis[B3].sub1RB));  
+            &strMibData.rFAnalysis[B800M].sub1RB, strlen(strMibData.rFAnalysis[B800M].sub1RB));  
         snmp_varlist_add_variable(&var_list,
             sub1Pci1700M_oid, OID_LENGTH(sub1Pci1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Pci1700M */
-            &strMibData.rFAnalysis[B3].sub1Pci, strlen(strMibData.rFAnalysis[B3].sub1Pci));  
+            &strMibData.rFAnalysis[B800M].sub1Pci, strlen(strMibData.rFAnalysis[B800M].sub1Pci));  
         snmp_varlist_add_variable(&var_list,
             sub1Rsrp1700M_oid, OID_LENGTH(sub1Rsrp1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Rsrp1700M */
-            &strMibData.rFAnalysis[B3].sub1Rsrp, strlen(strMibData.rFAnalysis[B3].sub1Rsrp));  
+            &strMibData.rFAnalysis[B800M].sub1Rsrp, strlen(strMibData.rFAnalysis[B800M].sub1Rsrp));  
         snmp_varlist_add_variable(&var_list,
             sub1Rsrq1700M_oid, OID_LENGTH(sub1Rsrq1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Rsrq1700M */
-            &strMibData.rFAnalysis[B3].sub1Rsrq, strlen(strMibData.rFAnalysis[B3].sub1Rsrq));  
+            &strMibData.rFAnalysis[B800M].sub1Rsrq, strlen(strMibData.rFAnalysis[B800M].sub1Rsrq));  
         snmp_varlist_add_variable(&var_list,
             sub1Sinr1700M_oid, OID_LENGTH(sub1Sinr1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub1Sinr1700M */
-            &strMibData.rFAnalysis[B3].sub1Sinr, strlen(strMibData.rFAnalysis[B3].sub1Sinr));  
+            &strMibData.rFAnalysis[B800M].sub1Sinr, strlen(strMibData.rFAnalysis[B800M].sub1Sinr));  
         snmp_varlist_add_variable(&var_list,
             sub2Plmn1700M_oid, OID_LENGTH(sub2Plmn1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Plmn1700M */
-            &strMibData.rFAnalysis[B3].sub2Plmn, strlen(strMibData.rFAnalysis[B3].sub2Plmn));  
+            &strMibData.rFAnalysis[B800M].sub2Plmn, strlen(strMibData.rFAnalysis[B800M].sub2Plmn));  
         snmp_varlist_add_variable(&var_list,
             sub2EnbId1700M_oid, OID_LENGTH(sub2EnbId1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2EnbId1700M */
-            &strMibData.rFAnalysis[B3].sub2EnbId, strlen(strMibData.rFAnalysis[B3].sub2EnbId));  
+            &strMibData.rFAnalysis[B800M].sub2EnbId, strlen(strMibData.rFAnalysis[B800M].sub2EnbId));  
         snmp_varlist_add_variable(&var_list,
             sub2RB1700M_oid, OID_LENGTH(sub2RB1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2RB1700M */
-            &strMibData.rFAnalysis[B3].sub2RB, strlen(strMibData.rFAnalysis[B3].sub2RB));  
+            &strMibData.rFAnalysis[B800M].sub2RB, strlen(strMibData.rFAnalysis[B800M].sub2RB));  
         snmp_varlist_add_variable(&var_list,
             sub2Pci1700M_oid, OID_LENGTH(sub2Pci1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Pci1700M */
-            &strMibData.rFAnalysis[B3].sub2Pci, strlen(strMibData.rFAnalysis[B3].sub2Pci));  
+            &strMibData.rFAnalysis[B800M].sub2Pci, strlen(strMibData.rFAnalysis[B800M].sub2Pci));  
         snmp_varlist_add_variable(&var_list,
             sub2Rsrp1700M_oid, OID_LENGTH(sub2Rsrp1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Rsrp1700M */
-            &strMibData.rFAnalysis[B3].sub2Rsrp, strlen(strMibData.rFAnalysis[B3].sub2Rsrp));  
+            &strMibData.rFAnalysis[B800M].sub2Rsrp, strlen(strMibData.rFAnalysis[B800M].sub2Rsrp));  
         snmp_varlist_add_variable(&var_list,
             sub2Rsrq1700M_oid, OID_LENGTH(sub2Rsrq1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Rsrq1700M */
-            &strMibData.rFAnalysis[B3].sub2Rsrq, strlen(strMibData.rFAnalysis[B3].sub2Rsrq));  
+            &strMibData.rFAnalysis[B800M].sub2Rsrq, strlen(strMibData.rFAnalysis[B800M].sub2Rsrq));  
         snmp_varlist_add_variable(&var_list,
             sub2Sinr1700M_oid, OID_LENGTH(sub2Sinr1700M_oid),
             ASN_OCTET_STR,
             /* Set an appropriate value for sub2Sinr1700M */
-            &strMibData.rFAnalysis[B3].sub2Sinr, strlen(strMibData.rFAnalysis[B3].sub2Sinr));  
+            &strMibData.rFAnalysis[B800M].sub2Sinr, strlen(strMibData.rFAnalysis[B800M].sub2Sinr));  
         snmp_varlist_add_variable(&var_list,
             tempHighAlarmMask_oid, OID_LENGTH(tempHighAlarmMask_oid),
             ASN_INTEGER,
@@ -5530,182 +5530,182 @@ send_heartbeatNotification_trap( void )
             dlInputLowerAlarmMask800M_oid, OID_LENGTH(dlInputLowerAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowerAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlInputLowerAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlInputLowerAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlInputOverSpecAlarmMask800M_oid, OID_LENGTH(dlInputOverSpecAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverSpecAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlInputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlInputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverTargetAlarmMask800M_oid, OID_LENGTH(dlOutputOverTargetAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverTargetAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverTargetAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverTargetAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverSpecAlarmMask800M_oid, OID_LENGTH(dlOutputOverSpecAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverSpecAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlOutputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlOutputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlGainAlarmMask800M_oid, OID_LENGTH(dlGainAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].dlGainAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].dlGainAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulInputOverSpecAlarmMask800M_oid, OID_LENGTH(ulInputOverSpecAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverSpecAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulInputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulInputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverTargetAlarmMask800M_oid, OID_LENGTH(ulOutputOverTargetAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverTargetAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverTargetAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverTargetAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverSpecAlarmMask800M_oid, OID_LENGTH(ulOutputOverSpecAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverSpecAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulOutputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulOutputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulGainAlarmMask800M_oid, OID_LENGTH(ulGainAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].ulGainAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].ulGainAlarmMask));
         snmp_varlist_add_variable(&var_list,
             lowIsolationAlarmMask800M_oid, OID_LENGTH(lowIsolationAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].lowIsolationAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].lowIsolationAlarmMask));
         snmp_varlist_add_variable(&var_list,
             isolationSDAlarmMask800M_oid, OID_LENGTH(isolationSDAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].isolationSDAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].isolationSDAlarmMask));
         snmp_varlist_add_variable(&var_list,
             pLLAlarmMask800M_oid, OID_LENGTH(pLLAlarmMask800M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for pLLAlarmMask800M */
-            &strMibData.alarmMask.bandAlarmMask[B18].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B18].pLLAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B700M].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B700M].pLLAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlInputLowerAlarmMask2100M_oid, OID_LENGTH(dlInputLowerAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowerAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlInputLowerAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlInputLowerAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlInputOverSpecAlarmMask2100M_oid, OID_LENGTH(dlInputOverSpecAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverSpecAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlInputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlInputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverTargetAlarmMask2100M_oid, OID_LENGTH(dlOutputOverTargetAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverTargetAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverTargetAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverTargetAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverSpecAlarmMask2100M_oid, OID_LENGTH(dlOutputOverSpecAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverSpecAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlOutputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlOutputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlGainAlarmMask2100M_oid, OID_LENGTH(dlGainAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].dlGainAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].dlGainAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulInputOverSpecAlarmMask2100M_oid, OID_LENGTH(ulInputOverSpecAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverSpecAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulInputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulInputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverTargetAlarmMask2100M_oid, OID_LENGTH(ulOutputOverTargetAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverTargetAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverTargetAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverTargetAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverSpecAlarmMask2100M_oid, OID_LENGTH(ulOutputOverSpecAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverSpecAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulOutputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulOutputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulGainAlarmMask2100M_oid, OID_LENGTH(ulGainAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].ulGainAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].ulGainAlarmMask));
         snmp_varlist_add_variable(&var_list,
             lowIsolationAlarmMask2100M_oid, OID_LENGTH(lowIsolationAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].lowIsolationAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].lowIsolationAlarmMask));
         snmp_varlist_add_variable(&var_list,
             isolationSDAlarmMask2100M_oid, OID_LENGTH(isolationSDAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].isolationSDAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].isolationSDAlarmMask));
         snmp_varlist_add_variable(&var_list,
             pLLAlarmMask2100M_oid, OID_LENGTH(pLLAlarmMask2100M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for pLLAlarmMask2100M */
-            &strMibData.alarmMask.bandAlarmMask[B1].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1].pLLAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B1900M].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B1900M].pLLAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlInputLowerAlarmMask1700M_oid, OID_LENGTH(dlInputLowerAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputLowerAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlInputLowerAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].dlInputLowerAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlInputLowerAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlInputOverSpecAlarmMask1700M_oid, OID_LENGTH(dlInputOverSpecAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlInputOverSpecAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlInputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].dlInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlInputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverTargetAlarmMask1700M_oid, OID_LENGTH(dlOutputOverTargetAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverTargetAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverTargetAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverTargetAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlOutputOverSpecAlarmMask1700M_oid, OID_LENGTH(dlOutputOverSpecAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlOutputOverSpecAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlOutputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlOutputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             dlGainAlarmMask1700M_oid, OID_LENGTH(dlGainAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for dlGainAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].dlGainAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].dlGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].dlGainAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulInputOverSpecAlarmMask1700M_oid, OID_LENGTH(ulInputOverSpecAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulInputOverSpecAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulInputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].ulInputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulInputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverTargetAlarmMask1700M_oid, OID_LENGTH(ulOutputOverTargetAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverTargetAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverTargetAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverTargetAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverTargetAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulOutputOverSpecAlarmMask1700M_oid, OID_LENGTH(ulOutputOverSpecAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulOutputOverSpecAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulOutputOverSpecAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverSpecAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulOutputOverSpecAlarmMask));
         snmp_varlist_add_variable(&var_list,
             ulGainAlarmMask1700M_oid, OID_LENGTH(ulGainAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for ulGainAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].ulGainAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].ulGainAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].ulGainAlarmMask));
         snmp_varlist_add_variable(&var_list,
             lowIsolationAlarmMask1700M_oid, OID_LENGTH(lowIsolationAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for lowIsolationAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].lowIsolationAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].lowIsolationAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].lowIsolationAlarmMask));
         snmp_varlist_add_variable(&var_list,
             isolationSDAlarmMask1700M_oid, OID_LENGTH(isolationSDAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for isolationSDAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].isolationSDAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].isolationSDAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].isolationSDAlarmMask));
         snmp_varlist_add_variable(&var_list,
             pLLAlarmMask1700M_oid, OID_LENGTH(pLLAlarmMask1700M_oid),
             ASN_INTEGER,
             /* Set an appropriate value for pLLAlarmMask1700M */
-            &strMibData.alarmMask.bandAlarmMask[B3].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B3].pLLAlarmMask));
+            &strMibData.alarmMask.bandAlarmMask[B800M].pLLAlarmMask, sizeof(strMibData.alarmMask.bandAlarmMask[B800M].pLLAlarmMask));
     /*
      * Add any extra (optional) objects here
      */
