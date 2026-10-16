@@ -357,7 +357,7 @@ static void runSysDLAlc(struct repeater_struct *prpt)
 					/*	If alc off or not supported by FPGA, the variable is initialized to '0'.
 					*/		
 					//	0: OFF, 1: ON 
-					if (!prpt->dlAlcOnoff[band] || !prpt->bandAlive[band]) {
+					if (!prpt->dlAlcOnoff[band][sb][mnoId] || !prpt->bandAlive[band]) {
 						prpt->sys_dl_dsp_alc_attn[band] = 0;
 						sys_dl_alc_over_attn[band] = 0;
 						prpt->sys_dl_dnc_alc_attn[band] = 0;

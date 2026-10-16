@@ -179,7 +179,6 @@ struct repeater_struct
 
     /* No. 26 - DL Input power[4] (8 bytes total) */
     uint16_t dlInputPwr[MAX_BAND][MAX_SB][MAX_MNO]; //[MAX_MNO];
-	s16 dlInputLowLevel[MAX_BAND][MAX_SB][MAX_MNO];
 	s16 dlInputOverLevelSpec[MAX_BAND][MAX_SB][MAX_MNO];
 	
 
@@ -207,13 +206,13 @@ struct repeater_struct
 	uint16_t dlOutputOffset[MAX_BAND]; //[MAX_MNO];
 
     /* No. 33 - DL ALC On Off (1 byte total) */
-    uint8_t DL_ALC_On_Off[MAX_BAND][MAX_MNO];
+    uint8_t dlAlcOnoff[MAX_BAND][MAX_SB][MAX_MNO];
 
     /* No. 34 - DL Path On Off[4] (4 bytes total) */
     uint8_t DL_Path_On_Off[MAX_BAND][MAX_MNO];
 
     /* No. 35 - DL Amp On Off[4] (4 bytes total) */
-    uint8_t DL_Amp_On_Off[MAX_BAND][MAX_MNO];
+    uint8_t dlAmpOnoff[MAX_BAND][MAX_SB][MAX_MNO];
 
     /* No. 36 - DL Isolation[4] (8 bytes total) */
     uint16_t DL_Isolation[MAX_BAND][MAX_MNO];
@@ -249,13 +248,13 @@ struct repeater_struct
 	s16 ulInputOverLevelSpec[MAX_BAND];
 
     /* No. 45 - UL ALC On Off (1 byte total) */
-    uint8_t UL_ALC_On_Off[MAX_BAND];
+    uint8_t ulAlcOnoff[MAX_BAND];
 
     /* No. 46 - UL Pam On/Off[4] (4 bytes total) */
     uint8_t UL_Pam_On_Off[MAX_BAND][MAX_MNO];
 
     /* No. 47 - UL Amp On Off[4] (4 bytes total) */
-    uint8_t UL_Amp_On_Off[MAX_BAND][MAX_MNO];
+    uint8_t ulAmpOnoff[MAX_BAND][MAX_SB][MAX_MNO];
 
     /* No. 48 - UL Sleep Level (2 bytes total) */
     uint16_t UL_Sleep_Level[MAX_BAND];
@@ -283,7 +282,7 @@ struct repeater_struct
     uint16_t tempHighLimit;
 
     /* No. 139 - DL Input Low Level[4] (8 bytes total) */
-    uint16_t DL_Input_Low_Level[4];
+    uint16_t dlInputLowLevel[MAX_BAND][MAX_SB][MAX_MNO];
 
     /* No. 140 - DL Input Over Level[4] (8 bytes total) */
     uint16_t DL_Input_Over_Level[4];
@@ -572,8 +571,8 @@ struct repeater_struct
 	/*108. Sub2 SINR   (R)*/
 	s16 Sub2SINR[MAX_BAND];
 
-	s8 dlAlcOnoff[MAX_BAND];
-	s8 ulAlcOnoff[MAX_BAND];
+	
+	//s8 ulAlcOnoff[MAX_BAND];
 	s16 rsrpAlc_Att[MAX_BAND];
 	s16 sys_dl_alc_level_pk[MAX_BAND];
 	s16 sys_ul_alc_level[MAX_BAND];
@@ -589,8 +588,8 @@ struct repeater_struct
 	int	RptAlive;
 	s8 AmpOnoff[MAX_BAND];
 	s8 AmpoffReason[MAX_BAND];
-	u8 dlAmpOnoff[MAX_BAND];
-	u8 ulAmpOnoff[MAX_BAND];
+	//u8 dlAmpOnoff[MAX_BAND];
+	//u8 ulAmpOnoff[MAX_BAND];
 
 	/// PLMN
 	s16 AdjPwr[2][MAX_BAND];

@@ -1152,16 +1152,16 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 	if(pdev->AmpOnoff[B700M] != CurrAmpOnoff[B700M])
 	{
 		CurrAmpOnoff[B700M] = pdev->AmpOnoff[B700M];
-		printf("AmpOnoff B700M[%d]:[%d][%d] \n",pdev->AmpOnoff[B700M],pdev->dlAmpOnoff[B700M],pdev->ulAmpOnoff[B700M]);
+		printf("AmpOnoff B700M[%d]:[%d][%d] \n",pdev->AmpOnoff[B700M],pdev->dlAmpOnoff[B700M][sb][mnoId],pdev->ulAmpOnoff[B700M]);
 		if(pdev->AmpOnoff[B700M] == _Off)
 		{
-			pdev->dlAmpOnoff[B700M] = _Off;
-			pdev->ulAmpOnoff[B700M] = _Off;
+			pdev->dlAmpOnoff[B700M][sb][mnoId] = _Off;
+			pdev->ulAmpOnoff[B700M][sb][mnoId] = _Off;
 		}
 		else
 		{
-			pdev->dlAmpOnoff[B700M] = _On;
-			pdev->ulAmpOnoff[B700M] = _On;
+			pdev->dlAmpOnoff[B700M][sb][mnoId] = _On;
+			pdev->ulAmpOnoff[B700M][sb][mnoId] = _On;
 		}	
 		
 		if( pdev->AmpOnoff[B700M] == _On)
@@ -1184,17 +1184,17 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 	if(pdev->AmpOnoff[B800M] != CurrAmpOnoff[B800M])
 	{
 		CurrAmpOnoff[B800M] = pdev->AmpOnoff[B800M];
-		printf("AmpOnoff B800M[%d]:[%d][%d] \n",pdev->AmpOnoff[B800M],pdev->dlAmpOnoff[B800M],pdev->ulAmpOnoff[B800M]);
+		printf("AmpOnoff B800M[%d]:[%d][%d] \n",pdev->AmpOnoff[B800M],pdev->dlAmpOnoff[B800M][sb][mnoId],pdev->ulAmpOnoff[B800M]);
 		
 		if(pdev->AmpOnoff[B800M] == _Off)
 		{
-			pdev->dlAmpOnoff[B800M] = _Off;
-			pdev->ulAmpOnoff[B800M] = _Off;
+			pdev->dlAmpOnoff[B800M][sb][mnoId] = _Off;
+			pdev->ulAmpOnoff[B800M][sb][mnoId] = _Off;
 		}
 		else
 		{
-			pdev->dlAmpOnoff[B800M] = _On;
-			pdev->ulAmpOnoff[B800M] = _On;
+			pdev->dlAmpOnoff[B800M][sb][mnoId] = _On;
+			pdev->ulAmpOnoff[B800M][sb][mnoId] = _On;
 		}		
 		
 		if( pdev->AmpOnoff[B800M] == _On)
@@ -1218,13 +1218,13 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 		
 		if(pdev->AmpOnoff[B1900M] == _Off)
 		{
-			pdev->dlAmpOnoff[B1900M] = _Off;
-			pdev->ulAmpOnoff[B1900M] = _Off;
+			pdev->dlAmpOnoff[B1900M][sb][mnoId] = _Off;
+			pdev->ulAmpOnoff[B1900M][sb][mnoId] = _Off;
 		}
 		else
 		{
-			pdev->dlAmpOnoff[B1900M] = _On;
-			pdev->ulAmpOnoff[B1900M] = _On;
+			pdev->dlAmpOnoff[B1900M][sb][mnoId] = _On;
+			pdev->ulAmpOnoff[B1900M][sb][mnoId] = _On;
 		}		
 		
 		if( pdev->AmpOnoff[B1900M] == _On)

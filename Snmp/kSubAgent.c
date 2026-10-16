@@ -6856,6 +6856,9 @@ handle_dlALCOnOff800M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -6886,7 +6889,7 @@ handle_dlALCOnOff800M(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
                  strMibData.rFAnalysis[B700M].dlALCOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->dlAlcOnoff[B700M] = strMibData.rFAnalysis[B700M].dlALCOnOff;
+                 rpt_ptr->dlAlcOnoff[B700M][sb][mnoId] = strMibData.rFAnalysis[B700M].dlALCOnOff;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -9845,6 +9848,9 @@ handle_dlALCOnOff2100M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -9875,7 +9881,7 @@ handle_dlALCOnOff2100M(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
                  strMibData.rFAnalysis[B1900M].dlALCOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->dlAlcOnoff[B1900M] = strMibData.rFAnalysis[B1900M].dlALCOnOff;
+                 rpt_ptr->dlAlcOnoff[B1900M][sb][mnoId] = strMibData.rFAnalysis[B1900M].dlALCOnOff;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }
@@ -12831,6 +12837,9 @@ handle_dlALCOnOff1700M(netsnmp_mib_handler *handler,
                           netsnmp_request_info         *requests)
 {
     int ret;
+    MNO_TYPE mnoId = MNO0;
+    uint8_t sb = 0;
+    
     /* We are never called for a GETNEXT if it's registered as a
        "instance", as it's "magically" handled for us.  */
 
@@ -12861,7 +12870,7 @@ handle_dlALCOnOff1700M(netsnmp_mib_handler *handler,
              value = *requests->requestvb->val.integer;
              if ((value >= 0 ) && (value <= 1))	{
                  strMibData.rFAnalysis[B800M].dlALCOnOff = *requests->requestvb->val.integer;
-                 rpt_ptr->dlAlcOnoff[B800M] = strMibData.rFAnalysis[B800M].dlALCOnOff;
+                 rpt_ptr->dlAlcOnoff[B800M][sb][mnoId] = strMibData.rFAnalysis[B800M].dlALCOnOff;
                 //  saveRepeaterInfo(rpt_ptr); 				
                 updateRepeaterInfo();
              }

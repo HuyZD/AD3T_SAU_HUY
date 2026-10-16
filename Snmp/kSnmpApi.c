@@ -441,6 +441,8 @@ void getRepeaterInfo()
                 strMibData.rFAnalysis[i].ulOutputPower= (int)rpt_ptr->ulOutputPwr[i][sb][mnoId];
 
                 strMibData.rFAnalysis[i].ulGain= (int)rpt_ptr->ulGain[i][sb][mnoId];
+
+                strMibData.rFAnalysis[i].dlALCOnOff= (int)rpt_ptr->dlAlcOnoff[i][sb][mnoId];
             }
         }
 
@@ -450,7 +452,7 @@ void getRepeaterInfo()
         
         
   
-        strMibData.rFAnalysis[i].dlALCOnOff= (int)rpt_ptr->dlAlcOnoff[i];
+      
         strMibData.rFAnalysis[i].ampOnOff= (int)rpt_ptr->AmpOnoff[i];
     
         strMibData.rFAnalysis[i].ulGainSet= (int)rpt_ptr->ulSetGain[i];
@@ -616,7 +618,7 @@ void updateRepeaterInfo()
                 rpt_ptr->dlInputOverLevelSpec[i][sb][mnoId]	    = strMibData.rFAnalysis[i].dlInputOverLevel;
                 rpt_ptr->dlOutputOverLevelTarget[i][sb][mnoId]	= strMibData.rFAnalysis[i].dlOutputOverLevelTarget;
                 rpt_ptr->dlOutputOverLevelSpec[i][sb][mnoId]	= strMibData.rFAnalysis[i].dlOutputOverLevelSpec;
-                rpt_ptr->dlAlcOnoff[i]				= strMibData.rFAnalysis[i].dlALCOnOff;	
+                rpt_ptr->dlAlcOnoff[i][sb][mnoId]				= strMibData.rFAnalysis[i].dlALCOnOff;	
                 rpt_ptr->AmpOnoff[i]				= strMibData.rFAnalysis[i].ampOnOff;		
                 rpt_ptr->ulSetGain[i]				= strMibData.rFAnalysis[i].ulGainSet;
                 rpt_ptr->ulInputOverLevelSpec[i]	= strMibData.rFAnalysis[i].ulInputOverLevel;

@@ -976,9 +976,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B700M] =  swap8;
+		prpt->dlAlcOnoff[B700M][sb][mnoId] =  swap8;
 
-		if (prpt->dlAlcOnoff[B700M])
+		if (prpt->dlAlcOnoff[B700M][sb][mnoId])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC OFF");
@@ -988,9 +988,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B1900M] =  swap8;
+		prpt->dlAlcOnoff[B1900M][sb][mnoId] =  swap8;
 
-		if (prpt->dlAlcOnoff[B1900M])
+		if (prpt->dlAlcOnoff[B1900M][sb][mnoId])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC OFF");
@@ -1000,9 +1000,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B800M] =  swap8;
+		prpt->dlAlcOnoff[B800M][sb][mnoId] =  swap8;
 
-		if (prpt->dlAlcOnoff[B800M])
+		if (prpt->dlAlcOnoff[B800M][sb][mnoId])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC OFF");
