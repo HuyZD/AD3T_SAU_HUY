@@ -142,16 +142,14 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 		if (pdev->bandAlive[i]) 
 		{
 			for (uint8_t sb = 0; sb < MAX_SB; sb++)	
-			{
-				for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) 
-				{
+			{				
 					/*110. DL Input Low Alarm State   (R/A)*/
 					if(pdev->dlInputLowerAlarmDummy[i]== _On) 			//	If Dummy 1, then Alarm 
 						pdev->dlInputLowerAlarm[i] = 1;
 					else if(pdev->dlInputLowerAlarmMask[i] == _Off)			// Alarm Mask		
 						pdev->dlInputLowerAlarm[i] = 0;
 					else {													// v°ǿ¡ µ�larm °⁤ 
-						if((pdev->dlInputPwr[i][sb][mnoId] < pdev->dlInputLowLevel[i][sb][mnoId])&&((pdev->AmpOnoff[i] == _On)))
+						if((pdev->dlInputPwr[i][sb] < pdev->dlInputLowLevel[i][sb])&&((pdev->AmpOnoff[i] == _On)))
 						{
 							CurrAlarmCnt[dlInputLowerAlarmCnt_B18+i] += 1;
 						}
@@ -182,7 +180,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 						//				if(pdev->AmpOnoff[i] == _On)
 						if(pdev->AmpoffReason[i] == _On)
 						{
-							if((pdev->dlInputPwr[i][sb][mnoId] > pdev->dlInputOverLevelSpec[i][sb][mnoId]))
+							if((pdev->dlInputPwr[i][sb] > pdev->dlInputOverLevelSpec[i][sb]))
 							{
 								CurrAlarmCnt[dlInputOverSpecAlarmCnt_B18+i] += 1;
 							}
@@ -214,7 +212,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 					else {	
 						if(pdev->AmpOnoff[i] == _On)
 						{
-							if((pdev->dlOutputPwr[i][sb][mnoId] > pdev->dlOutputOverLevelTarget[i][sb][mnoId])&&(pdev->sys_dl_Alc_Att[i] >= 3000))
+							if((pdev->dlOutputPwr[i][sb] > pdev->dlOutputOverLevelTarget[i][sb])&&(pdev->sys_dl_Alc_Att[i] >= 3000))
 							{
 								CurrAlarmCnt[dlOutputOverTargetAlarmCnt_B18+i] += 1;
 							}
@@ -239,7 +237,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 					else {											
 						if(pdev->AmpOnoff[i] == _On)
 						{
-							if(pdev->dlOutputPwr[i][sb][mnoId] > pdev->dlOutputOverLevelSpec[i][sb][mnoId])
+							if(pdev->dlOutputPwr[i][sb] > pdev->dlOutputOverLevelSpec[i][sb])
 							{
 								CurrAlarmCnt[dlOutputOverSpecAlarmCnt_B18+i] += 1;
 							}
@@ -273,8 +271,8 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 
 							if(pdev->AmpOnoff[i] == _On)
 							{
-								curr = pdev->dlOutputPwr[i][sb][mnoId] - pdev->dlRfOutputPower[i][sb][mnoId];
-								if((abs(curr) > currMax)&&(pdev->dlOutputPwr[i][sb][mnoId] >= 0)) //5dB deviation
+								curr = pdev->dlOutputPwr[i][sb] - pdev->dlRfOutputPower[i][sb];
+								if((abs(curr) > currMax)&&(pdev->dlOutputPwr[i][sb] >= 0)) //5dB deviation
 								{
 									CurrAlarmCnt[dlGainAlarmCnt_B18+i] += 1;
 								}
@@ -328,7 +326,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 						
 						if(pdev->AmpOnoff[i] == _On)
 						{
-							if((pdev->ulInputPwr[i] > pdev->ulOutputOverLevelTarget[i][sb][mnoId])&&(pdev->sys_ul_Alc_Att[i] >= 3000))
+							if((pdev->ulInputPwr[i] > pdev->ulOutputOverLevelTarget[i][sb])&&(pdev->sys_ul_Alc_Att[i] >= 3000))
 							{
 								CurrAlarmCnt[ulOutputOverTargetAlarmCnt_B18+i] += 1;
 							}
@@ -354,7 +352,7 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 					else {		
 						if(pdev->AmpOnoff[i] == _On)
 						{
-							if(pdev->ulOutputPwr[i][sb][mnoId] > pdev->ulOutputOverLevelSpec[i])
+							if(pdev->ulOutputPwr[i][sb] > pdev->ulOutputOverLevelSpec[i])
 							{
 								CurrAlarmCnt[ulOutputOverSpecAlarmCnt_B18+i] += 1;
 							}
@@ -383,8 +381,8 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 						
 						if(pdev->AmpOnoff[i] == _On)
 						{
-							curr = pdev->ulOutputPwr[i][sb][mnoId] - pdev->ulRfOutputPower[i][sb][mnoId];
-							if((abs(curr) > currMax)&&(pdev->ulOutputPwr[i][sb][mnoId] >= 0)) //5dB deviation
+							curr = pdev->ulOutputPwr[i][sb] - pdev->ulRfOutputPower[i][sb];
+							if((abs(curr) > currMax)&&(pdev->ulOutputPwr[i][sb] >= 0)) //5dB deviation
 							{
 								CurrAlarmCnt[ulGainAlarmCnt_B18+i] += 1;
 							}
@@ -498,7 +496,6 @@ void run_alarm_rpt(struct repeater_struct *pdev)
 						else if(CurrAlarmCnt[pllAlarmCnt_B18+i] == 0) 
 							pdev->pllAlarm[i] = 0;	
 					}
-				}
 			}
 		}
 		else

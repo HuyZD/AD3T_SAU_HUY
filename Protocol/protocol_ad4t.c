@@ -18,12 +18,15 @@
 // #include "history.h"
 #include "device.h"
 #include "topology.h"
+#include "uart.h"
+#include "protocol.h"
 
 #define DAU_ID						 257
 
 // extern struct tbl_temp_info_struct			tinfo;
 
 int errorStatus(char *buf, char *errMsg);
+extern UART_DEV_NAME uart_names[UART_NUM];
 
 ////////////////////////////////////////////////////////////////////////
 // 	Test
@@ -36,81 +39,34 @@ int errorStatus(char *buf, char *errMsg);
 // 	return &nms_dev;
 // }
 
-
-void TreeReq(char *buf, int *source_id, int *dest_id)
-{
-	unsigned int len = 0;
-
-	/* 3 Bytes : Source Id */
-	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	             ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-	/* 3 Bytes : Destination ID */
-	*dest_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	           ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-	/* 	1 Byte : Command	*/
-	len += 1;
-
-		/* 	2 Byte : Length	*/
-		len += 2;
-}
-
-int TreeAck(char *buf, int source_id, int dest_id, unsigned cmd)
+int TreeAck(char *buf, const frame_info* fr_info)
 {
     unsigned short len = 0;
     unsigned short dlen;
     unsigned short crc;
     unsigned short temp;
 
-    if (buf == NULL)
-        return -1;
+	len = MsgHeaderCommon2(buf, fr_info, TREE_ACK);
 
+	for (int i = 0; i < DAU_NUM_MAX; i++)
+	{
+		if (p_sau_info->dau[i].active)
+		{
+			buf[len++] = 0x01;
+		}
+		else
+		{
+			buf[len++] = 0x00;
+		}
+	}
 
-    /* SYNC */
-    buf[len++] = 0x16;
-    buf[len++] = 0x16;
-    buf[len++] = 0x16;
-    buf[len++] = 0x16;
+    buf[len++] = (p_sau_info->sau.type == DEV_TYPE_SAU) ? 0x01 : 0x00;
+    AddMuTree(buf, &len, &p_sau_info->mu);
 
-    /* Source ID = Request Destination */
-    buf[len++] = (dest_id >> 0)  & 0xFF;
-    buf[len++] = (dest_id >> 8)  & 0xFF;
-    buf[len++] = (dest_id >> 16) & 0xFF;
-
-    /* Destination ID = Request Source */
-    buf[len++] = (source_id >> 0)  & 0xFF;
-    buf[len++] = (source_id >> 8)  & 0xFF;
-    buf[len++] = (source_id >> 16) & 0xFF;
-
-    /* Command */
-    buf[len++] = cmd;
-
-    /* Length  */
-    len += 2;
-
-    buf[len++] = (sau_info.p_dau1 != NULL) ? 0x01 : 0x00;
-    buf[len++] = (sau_info.p_dau2 != NULL) ? 0x01 : 0x00;
-    buf[len++] = (sau_info.p_dau3 != NULL) ? 0x01 : 0x00;
-
-    buf[len++] = (sau_info.sau.type == DEV_TYPE_SAU_M) ? 0x01 : 0x00;
-    AddMuTree(buf, &len, &sau_info);
-
-
-    buf[len++] = (sau_info.p_sau_s1 != NULL) ? 0x01 : 0x00;
-    AddMuTree(buf, &len, sau_info.p_sau_s1);
-
-    buf[len++] = (sau_info.p_sau_s2 != NULL) ? 0x01 : 0x00;
-    AddMuTree(buf, &len, sau_info.p_sau_s2);
-
-
-    buf[len++] = (sau_info.p_sau_s3 != NULL) ? 0x01 : 0x00;
-    AddMuTree(buf, &len, sau_info.p_sau_s3);
-
-    buf[len++] = (sau_info.p_sau_s4 != NULL) ? 0x01 : 0x00;
-    AddMuTree(buf, &len, sau_info.p_sau_s4);
+	for (int i = 0; i < SAU_S_NUM_MAX; i++)
+	{
+		AddSauSlTree(buf, len, &p_sau_info->sau_sl[i]);
+	}
 
     dlen = len - 15;
 
@@ -128,52 +84,14 @@ int TreeAck(char *buf, int source_id, int dest_id, unsigned cmd)
     return len;
 }
 
-void DeviceIDLookupReq(char *buf, int *source_id, int *dest_id)
-{
-	unsigned int len = 0;
 
-	/* 3 Bytes : Source Id */
-	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	             ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-	/* 3 Bytes : Destination ID */
-	*dest_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	           ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-		/* 	1 Byte : Command	*/
-		len += 1;
-
-		/* 	2 Byte : Length	*/
-		len += 2;
-}
-int DeviceIDLookupAck(char *buf, int source_id, int dest_id, unsigned cmd)
+int DeviceIDLookupAck(char *buf, const frame_info *fr_info)
 {
 	unsigned short len = 0;
 	unsigned short dlen;
-	unsigned char sync = 0x16;
 	unsigned short crc, swap16;
 
-	memcpy((void *)&buf[len], (void *)&sync, 1); len += 1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len += 1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len += 1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len += 1;
-
-	/* Source ID (Response Source = Request Dest) */
-	buf[len++] = (dest_id) & 0xFF;
-	buf[len++] = (dest_id >> 8) & 0xFF;
-	buf[len++] = (dest_id >> 16) & 0xFF;
-
-	/* Dest ID (Response Dest = Request Source) */
-	buf[len++] = (source_id) & 0xFF;
-	buf[len++] = (source_id >> 8) & 0xFF;
-	buf[len++] = (source_id >> 16) & 0xFF;
-
-		/* Command type */
-		buf[len++] = cmd;
-		/* lengh */
-		len+=2;
+	len = MsgHeaderCommon2(buf, fr_info, DEVICE_ID_LOOKUP_ACK);
 
 
 	/* Repeater Id*/
@@ -344,8 +262,7 @@ void MainStatReq(char *buf, int *source_id, int *dest_id, short *band)
 // 	prpt->fpga_version = 0x10;
 // }
 
-int MainStatAck(char *buf, int source_id, int dest_id, short band,
-                unsigned cmd)
+int MainStatAck(char *buf, const frame_info *fr_info)
 {
 	unsigned short 					len = 0;
 	unsigned short 					dlen;
@@ -353,46 +270,29 @@ int MainStatAck(char *buf, int source_id, int dest_id, short band,
 	unsigned short 					crc,swap16;
 	int 							i;
 	unsigned int 					swap32;
-	// struct repeater_struct			*prpt;
+	struct repeater_struct			*prpt;
 
-//	lock_repeater();
-	// prpt = getRptDev();
+	prpt = getRptDev();
 
 	// Fill test data
 	// TestRrpt(prpt); // Disabled to prevent race conditions on global state
 
-	// Sync (4 bytes)
-	for(i=0; i<4; i++) buf[len++] = sync;
+	len = MsgHeaderCommon2(buf, fr_info, MAIN_STAT_ACK);
 
-	/* 	Source ID (Response Source = Request Dest) */
-	buf[len++] = (dest_id) & 0xFF;
-	buf[len++] = (dest_id >> 8) & 0xFF;
-	buf[len++] = (dest_id >> 16) & 0xFF;
-
-	/* Dest ID (Response Dest = Request Source) */
-	buf[len++] = (source_id) & 0xFF;
-	buf[len++] = (source_id >> 8) & 0xFF;
-	buf[len++] = (source_id >> 16) & 0xFF;
-
-	/* Command type (1 byte) */
-	buf[len++] = cmd;
-
-	/* length (2 bytes) - placeholder */
-	len+=2;
-
+	
 	/*	Body */
 
-// 	/*1. Repeater Operator, 16byte */
-// 	for(i=0;i<16;i++)
-// 		buf[len++] = prpt->repeater_operator[i];
+	/*1. Repeater Model Name, 10byte */
+	for(i=0;i<10;i++)
+		buf[len++] = prpt->repeaterModelName[i];
 
-// 	/*2. Repeater manufacturers, 16byte */
-// 	for(i=0;i<16;i++)
-// 		buf[len++] = prpt->repeater_maker[i];
+	/*2. Repeater type, 10byte */
+	for(i=0;i<10;i++)
+		buf[len++] = prpt->repeaterType[i];
 
-// 	/*3. Repeater type, 16byte */
-// 	for(i=0;i<16;i++)
-// 		buf[len++] = prpt->repeater_type[i];
+	/*3. Repeater Maker, 10 byte */
+	for(i=0;i<10;i++)
+		buf[len++] = prpt->repeaterMaker[i];
 
 // 	/*4. Repeater Capacity, 16byte */
 // 	for(i=0;i<16;i++)
@@ -4836,501 +4736,10 @@ int AdcStatAck(char *buf, int source_id, int dest_id, short band, unsigned char 
 	return (len);
 }
 
-int LogDataDelAck(char *buf, unsigned char cmd)
-{
-//	unsigned int 	len = 0;
-//	unsigned short 	dlen;
-//	unsigned char 	sync = 0x16;
-//	unsigned short	swap16;
-//	unsigned int 	crc;
-//	struct history_info *hdev;
-//
-//	hdev = getHfoDev();
-//
-//
-//	/* Erased */
-//	//logDataAllErase(hdev);
-//
-//	/* SYNC */
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//
-//	/* reserved */
-//	len+=1;
-//
-//	/* CMD */
-//	buf[len++] = cmd;
-//
-//	/* Length */
-//	len+=2;
-//
-//	/* CRC Insertion */
-//	dlen = len-8;
-//	dlen = swap2(dlen);
-//	memcpy((void *)&buf[6], (void *)&dlen, 2);
-//
-//	crc=Generate_CRC((char *)&buf[4],len-4);
-//	crc = swap2(crc);
-//	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-
-//	/* ST USB Tx 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 64byte 책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗р�뮤뮨ぢ뱄옙챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓, 64책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�쩔쩍 padding 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�흸�씳ヅ믭옙챙�쒋꽓.
-//	*/
-//	while(len%64 != 0 ) {
-//		buf[len++] = 0;
-//	}
-//
-//	/* 책占승졗�흸占시ヅ믭옙챙�쒋꽓 buffer size 책占승졗э옙�꽓챙�쒋꽓 2048책占승졗э옙�꽓챙�쒋꽓
-//	*/
-//	if(len > 2048)
-//		len = 2048;
-
-	return (0);
-}
-
-void LogDataLoadReq(char *buf, short *count)
-{
-	unsigned int 		len = 0;
-	unsigned short		swap16;
-
-	/*	reserved 	*/
-	len+=1;
-	/*	cmd 	*/
-	len+=1;
-	/*	Length 	*/
-	len+=2;
-
-	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	*count = swap2(swap16);
-}
-
-int LogDataLoadAck(char *buf, short count, unsigned char cmd)
-{
-//	unsigned int 			len = 0;
-//	unsigned short 			dlen;
-//	unsigned char 			sync = 0x16;
-//	unsigned short			swap16;
-//	unsigned int 			swap32;
-//	unsigned int 			crc;
-//	struct repeater_struct	*prpt;
-//	struct history_info 	*hdev;
-//
-//	hdev = getHfoDev();
-//
-//	prpt = getRptDev();
-//
-//	loadHistory(hdev,count);
-//
-//	/* SYNC */
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-//
-//	/* reserved */
-//	len+=1;
-//	/* CMD */
-//	buf[len++] = cmd;
-//	/* Length */
-//	len+=2;
-//
-//	/* 1. Log Data Point, 2byte  */
-//	swap16 = swap2(count);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 2. Log year, 1byte */
-//	buf[len++] = hdev->year;
-//
-//	/* 3. Log month, 1byte */
-//	buf[len++] = hdev->month;
-//
-//	/* 4. Log date, 1byte */
-//	buf[len++] = hdev->date;
-//
-//	/* 5. Log hour, 1byte */
-//	buf[len++] = hdev->hour;
-//
-//	/* 6. Log min, 1byte */
-//	buf[len++] = hdev->min;
-//
-//	/* 7. Log sec, 1byte */
-//	buf[len++] = hdev->sec;
-//
-//	/* 8. 900M SB0 dl_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_input_pwr[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 9. 900M SB0 dl_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_output_pwr[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 10. 900M SB0 dl_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_gain[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 11. 900M SB0 dl_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_iso[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 12. 900M SB1 dl_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_input_pwr[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 13. 900M SB1 dl_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_output_pwr[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 14. 900M SB1 dl_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_gain[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 15. 900M SB1 dl_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_iso[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 16. 900M Total dl_output power , 2byte  */
-//	swap16 = swap2(hdev->sys_dl_output_pwr[0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 17. 900M SB0 ul_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_input_pwr[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 18. 900M SB0 ul_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_output_pwr[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 19. 900M SB0 ul_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_gain[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 20. 900M SB0 ul_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_iso[0][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 21. 900M SB1 ul_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_input_pwr[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 22. 900M SB1 ul_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_output_pwr[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 23. 900M SB1 ul_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_gain[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 24. 900M SB1 ul_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_iso[0][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 25. 900M Total ul_output power , 2byte  */
-//	swap16 = swap2(hdev->sys_ul_output_pwr_tot[0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 26. 2.1G SB0 dl_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_input_pwr[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 27. 2.1G SB0 dl_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_output_pwr[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 28. 2.1G SB0 dl_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_gain[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 29. 2.1G SB0 dl_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_iso[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 30. 2.1G SB1 dl_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_input_pwr[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 31. 2.1G SB1 dl_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_output_pwr[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 32. 2.1G SB1 dl_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_gain[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 33. 2.1G SB1 dl_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_dl_iso[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 34. 2.1G Total dl_output power , 2byte  */
-//	swap16 = swap2(hdev->sys_dl_output_pwr[1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 35. 2.1G SB0 ul_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_input_pwr[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 36. 2.1G SB0 ul_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_output_pwr[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 37. 2.1G SB0 ul_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_gain[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 38. 2.1G SB0 ul_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_iso[1][0]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 39. 2.1G SB1 ul_input_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_input_pwr[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 40. 2.1G SB1 ul_output_pwr, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_output_pwr[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 41. 2.1G SB1 ul_gain, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_gain[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//
-//	/* 42. 2.1G SB1 ul_iso, 2byte  */
-//	swap16 = swap2(hdev->sys_ul_iso[1][1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//
-//	/* 43. 2.1G Total ul_output power , 2byte  */
-//	swap16 = swap2(hdev->sys_ul_output_pwr_tot[1]);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-//	/* 44. 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗�힋쨔챘�쑣맡��쒋꽓, 2byte */
-//
-//	swap16 = swap2(hdev->temperature*100);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-//	/* 45. 900M SB0 FA Select , 1byte */
-//	buf[len++] = hdev->sys_fa_ctrl[0][0];
-//
-//	/* 46. 900M SB1 FA Select , 1byte */
-//	buf[len++] = hdev->sys_fa_ctrl[0][1];
-//
-//	/* 47. 2.1G SB0 FA Select , 1byte */
-//	buf[len++] = hdev->sys_fa_ctrl[1][0];
-//
-//	/* 48. 2.1G SB1 FA Select , 1byte */
-//	buf[len++] = hdev->sys_fa_ctrl[1][1];
-
-//	/* 29. Alarm , 4byte*/
-//	swap32 = swap4(hdev->alarm_flag);
-//	memcpy((void *)&buf[len], (void *)&swap32, 4); len+=4;
-//
-//	/* CRC Insertion */
-//	dlen = len-8;
-//	dlen = swap2(dlen);
-//	memcpy((void *)&buf[6], (void *)&dlen, 2);
-//
-//	crc=Generate_CRC((char *)&buf[4],len-4);
-//	crc = swap2(crc);
-//	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-
-//	/* ST USB Tx 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 64byte 책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗р�뮤뮨ぢ뱄옙챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓, 64책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�쩔쩍 padding 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�흸�씳ヅ믭옙챙�쒋꽓.
-//	*/
-//	while(len%64 != 0 ) {
-//		buf[len++] = 0;
-//	}
-//
-//	/* 책占승졗�흸占시ヅ믭옙챙�쒋꽓 buffer size 책占승졗э옙�꽓챙�쒋꽓 2048책占승졗э옙�꽓챙�쒋꽓
-//	*/
-//	if(len > 2048)
-//		len = 2048;
-
-	return (0);
-}
-
-int LogDataCntAck(char *buf, unsigned char cmd)
-{
-	unsigned int 	len = 0;
-	unsigned short 	dlen;
-	unsigned char 	sync = 0x16;
-	unsigned short	swap16;
-	unsigned int 	crc;
-	struct repeater_struct	*prpt;
-
-	prpt = getRptDev();
-
-	/* SYNC */
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-
-	/* reserved */
-	len+=1;
-	/* CMD */
-	buf[len++] = cmd;
-	/* Length */
-	len+=2;
-
-	// swap16 = logDataCnt();
-	swap16 = swap2(swap16);
-	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
 
 
-	/* CRC Insertion */
-	dlen = len-8;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[6], (void *)&dlen, 2);
-
-	crc=Generate_CRC((char *)&buf[4],len-4);
-	crc = swap2(crc);
-	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-
-//	/* ST USB Tx 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 64byte 책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗р�뮤뮨ぢ뱄옙챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓, 64책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�쩔쩍 padding 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�흸�씳ヅ믭옙챙�쒋꽓.
-//	*/
-//	while(len%64 != 0 ) {
-//		buf[len++] = 0;
-//	}
-//
-//	/* 책占승졗�흸占시ヅ믭옙챙�쒋꽓 buffer size 책占승졗э옙�꽓챙�쒋꽓 2048책占승졗э옙�꽓챙�쒋꽓
-//	*/
-//	if(len > 2048)
-//		len = 2048;
-
-	return (len);
-}
-
-int UnInstallAck(char *buf, unsigned char cmd)
-{
-	unsigned int 	len = 0;
-	unsigned short 	dlen;
-	unsigned char 	sync = 0x16;
-	unsigned int 	crc;
-	struct repeater_struct	*prpt;
-	// struct nms_struct		*pnms;
-
-	// prpt = getRptDev();
-	// pnms = getNmsDev();
-
-//	prpt->modem_installed = 1;
-
-//	pnms->antenna_check_flag = 1;
-//	pnms->antenna_check_cnt = 0;
 
 
-	/* SYNC */
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-
-	/* reserved */
-	len+=1;
-
-	/* CMD */
-	buf[len++] = cmd;
-
-	/* Length */
-	len+=2;
-
-	/* CRC Insertion */
-	dlen = len-8;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[6], (void *)&dlen, 2);
-
-	crc=Generate_CRC((char *)&buf[4],len-4);
-	crc = swap2(crc);
-	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-
-//	/* ST USB Tx 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 64byte 책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗р�뮤뮨ぢ뱄옙챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓, 64책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�쩔쩍 padding 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�흸�씳ヅ믭옙챙�쒋꽓.
-//	*/
-//	while(len%64 != 0 ) {
-//		buf[len++] = 0;
-//	}
-//
-//	/* 책占승졗�흸占시ヅ믭옙챙�쒋꽓 buffer size 책占승졗э옙�꽓챙�쒋꽓 2048책占승졗э옙�꽓챙�쒋꽓
-//	*/
-//	if(len > 2048)
-//		len = 2048;
-
-	return(len);
-}
-
-//void ManualModemAck(char *buf, unsigned char cmd)
-//{
-////	unsigned int 	len = 0;
-////	unsigned short 	dlen;
-////	unsigned char 	sync = 0x16;
-////	unsigned short	swap16;
-////	unsigned int 	crc;
-////	char	data;
-//////	struct repeater_struct	*prpt;
-//////	prpt = getRptDev();
-////
-////	data = 1;
-////	setModemPara(MODEM_SERVICE_STATUS_MODE,data,&data);
-////
-////
-////	/* SYNC */
-////	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-////	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-////	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-////	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-////
-////	/* reserved */
-////	len+=1;
-////
-////	/* CMD */
-////	buf[len++] = cmd;
-////
-////	/* Length */
-////	len+=2;
-////
-////	/* CRC Insertion */
-////	dlen = len-8;
-////	dlen = swap2(dlen);
-////	memcpy((void *)&buf[6], (void *)&dlen, 2);
-////
-////	crc=Generate_CRC((char *)&buf[4],len-4);
-////	crc = swap2(crc);
-////	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-////
-//////	/* ST USB Tx 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 64byte 책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗р�뮤뮨ぢ뱄옙챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓, 64책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�쩔쩍 padding 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗�흸�씳ヅ믭옙챙�쒋꽓.
-//////	*/
-//////	while(len%64 != 0 ) {
-//////		buf[len++] = 0;
-//////	}
-//////
-//////	/* 책占승졗�흸占시ヅ믭옙챙�쒋꽓 buffer size 책占승졗э옙�꽓챙�쒋꽓 2048책占승졗э옙�꽓챙�쒋꽓
-//////	*/
-//////	if(len > 2048)
-//////		len = 2048;
-////
-////	putbytes(buf,len);
-//}
-//
-//
 void SysResetAck(char *buf, unsigned char cmd , char chan)
 {
 	unsigned int 	len = 0;
@@ -5374,161 +4783,13 @@ void SysResetAck(char *buf, unsigned char cmd , char chan)
 
 }
 
-int BtStatAck(char *buf, unsigned char cmd)
-{
-	int 			i;
-	unsigned int 	len = 0;
-	unsigned short 	dlen;
-	unsigned char 	sync = 0x16;
-	unsigned int 	crc;
-	// struct bluetooth_struct	*prpt;
 
-	// prpt = getBtDev();
 
-	/* SYNC */
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
 
-	/* reserved */
-	len+=1;
 
-	/* CMD */
-	buf[len++] = cmd;
 
-	/* Length */
-	len+=2;
 
-	/*	Body */
 
-	/*1. Bluetooth_name , 15byte */
-//	for(i=0;i<16;i++){
-//		buf[len++] = prpt->bluetooth_name[i];
-//	}
-//
-//	/*2. bluetooth_password, 8byte */
-//	for(i=0;i<9;i++){
-//		buf[len++] = prpt->bluetooth_password[i];
-//	}
-
-	/* CRC Insertion */
-	dlen = len-8;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[6], (void *)&dlen, 2);
-
-	crc=Generate_CRC((char *)&buf[4],len-4);
-	crc = swap2(crc);
-	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-
-	return (len);
-
-}
-
-void BtCtrlReq(char *buf)
-{
-	int 			i;
-	unsigned char 	mask[1];
-	unsigned int 	len = 0;
-	unsigned short 	dlen;
-	unsigned char 	sync = 0x16;
-	unsigned int 	crc;
-	// struct bluetooth_struct	*prpt;
-
-	// prpt = getBtDev();
-
-/* reserved */
-	len+=1;
-	/*	1Byte : CMD 	*/
-	len+=1;
-	/* 	2Byte : Length	*/
-	len+=2;
-
-	/*1. Bluetooth_name, 15byte */
-
-//	for(i=0;i<16;i++){
-//		prpt->bluetooth_name[i] = buf[len++];
-//	}
-//
-//	/*2. bluetooth_password, 8byte */
-//	for(i=0;i<9;i++){
-//		prpt->bluetooth_password[i] = buf[len++];
-//	}
-
-	/* Save Control Info */
-	// saveBluetoothInfo(prpt);
-
-}
-
-void BtNameSend(char *buf)
-{
-	unsigned int 	len = 0;
-	unsigned short 	dlen;
-	// struct bluetooth_struct	*prpt;
-
-	// prpt = getBtDev();
-
-//	len = sprintf(buf,"AT+BTNAME=%c%s%c",'"',prpt->bluetooth_name,'"');
-
-    //mon_printf("%s \n",buf);
-	// putbytes2(buf,len);
-//	UART6_PutChar(0x0D);
-
-}
-
-void BtPassSend(char *buf)
-{
-
-	unsigned int 	len = 0;
-
-	// struct bluetooth_struct	*prpt;
-
-	// prpt = getBtDev();
-
-//	len = sprintf(buf,"AT+CHPASS=%s",prpt->bluetooth_password);
-
-    //mon_printf("%s \n",buf);
-	// putbytes2(buf,len);
-//	UART6_PutChar(0x0D);
-
-}
-
-void BtCmdSend(char *buf)
-{
-
-	unsigned int 	len = 0;
-
-	// struct bluetooth_struct	*prpt;
-
-	// prpt = getBtDev();
-
-	len = sprintf(buf,"+++");
-
-    //mon_printf("%s\n",buf);
-	// putbytes2(buf,len);
-//	UART6_PutChar(0x0D);
-}
-
-void BtMode3Send(char *buf)
-{
-
-	unsigned int 	len = 0;
-
-	// struct bluetooth_struct	*prpt;
-
-	// prpt = getBtDev();
-
-	len = sprintf(buf,"AT+BTMODE,3");
-
-    //mon_printf("%s \n",buf);
-	// putbytes2(buf,len);
-//	UART6_PutChar(0x0D);
-}
-
-uint16_t logDataCnt()
-{
-	return 0;
-}
 
 int errorStatus(char *buf, char *errMsg)
 {
@@ -5571,3 +4832,176 @@ int errorStatus(char *buf, char *errMsg)
 	return(len);
 }
 
+int MsgHeaderCommon(char *buf, frame_info *fr_info, int cmd)
+{
+	unsigned short 	len = 0;
+	unsigned char 	sync = 0x16;
+
+	// 4bytes SYNC
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	
+	// 4 bytes source ID
+    buf[len++] = fr_info->srcID_type;
+    buf[len++] = fr_info->srcID_branch;
+	buf[len++] = fr_info->srcID_port;
+    buf[len++] = fr_info->srcID_id;
+
+    // 4 bytes destination ID
+    buf[len++] = fr_info->destID_type;   
+    buf[len++] = fr_info->destID_branch;
+	buf[len++] = fr_info->destID_port;
+    buf[len++] = fr_info->destID_id;
+
+    // 1 byte command
+    buf[len++] = cmd;
+
+	// 2 byte length as place holder
+	len += 2;
+
+	return len; // 13 bytes header length
+}
+
+int MsgHeaderCommon2(char *buf, frame_info *rx_fr_info, int cmd)
+{
+	unsigned short 	len = 0;
+	unsigned char 	sync = 0x16;
+
+	// 4bytes SYNC
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	
+	// 4 bytes source ID = destId from rx
+	buf[len++] = rx_fr_info->destID_type;   
+    buf[len++] = rx_fr_info->destID_branch;
+	buf[len++] = rx_fr_info->destID_port;
+    buf[len++] = rx_fr_info->destID_id;
+
+	// 4 bytes destination ID = sourceId from rx
+    buf[len++] = rx_fr_info->srcID_type;
+    buf[len++] = rx_fr_info->srcID_branch;
+	buf[len++] = rx_fr_info->srcID_port;
+    buf[len++] = rx_fr_info->srcID_id;
+
+    // 1 byte command
+    buf[len++] = cmd;
+
+	// 2 byte length as place holder
+	len += 2;
+
+	return len; // 13 bytes header length
+}
+
+int getsync(int idx)
+{
+    char   	sync[4];
+	int		i;
+
+	for(i=0;i<4;i++)
+		sync[i] = 0;
+
+	while (1) {
+		sync[3] = sync[2];
+		sync[2] = sync[1];
+		sync[1] = sync[0];
+		sync[0] = (char)uartRead(idx);
+
+		if (sync[0] == SYNC && sync[1] == SYNC && sync[2] == SYNC && sync[3] == SYNC) {
+			return  1;
+		}
+	}
+}
+
+int getPacket(int idx, char *cmd, char *tmppkt, char *err, frame_info *fr_info)
+{
+	char			*pkt;
+	unsigned char 	pkt_cmd;
+	unsigned short 	pkt_len;
+	unsigned short 	len;
+	unsigned short 	crc, pkt_crc=0;
+	char 			crc_h, crc_l;
+
+	/*	4Byte : SYNC (0x16,0x16,0x16,0x16) */
+	int rc = getsync(idx);
+    if (rc < 0)
+	{
+		printf(err, "getsync failed");
+    	return rc;
+	}
+    pkt = tmppkt;
+	len = 0;
+
+	/* 4 bytes Source ID */
+	fr_info->srcID_type = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->srcID_branch = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->srcID_port = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->srcID_id = *(pkt + len++) = (char)uartRead(idx);
+
+	/* reserved	Destination  ID */
+	fr_info->destID_type = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->destID_branch = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->destID_port = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->destID_id = *(pkt + len++) = (char)uartRead(idx);
+
+	/* cmd */
+	pkt_cmd = *(pkt + len++) = (char)uartRead(idx);
+
+	/* length */
+	*(pkt + len++) = uartRead(idx) & 0xFF;
+	*(pkt + len++) = uartRead(idx) & 0xFF;
+
+	pkt_len = pkt[len-2] & 0xFF;
+	pkt_len <<= 8;
+	pkt_len |= pkt[len-1] & 0xFF;
+
+	if(pkt_len > 1500 ) {
+		printf("pkg len too high : max %d, current %d (0x%x)", 1500, pkt_len, pkt_len);
+		return (-2);
+	}
+
+	uartReads(idx ,pkt+len,pkt_len);
+	len+=pkt_len;
+
+	crc_h = (char)uartRead(idx);
+	crc_l = (char)uartRead(idx);
+
+	/* get CRC */
+	pkt_crc = crc_h;
+	pkt_crc <<= 8;
+	pkt_crc |= crc_l & 0xFF;
+
+	// CRC calculation based on received data
+	crc = Generate_CRC((char *)(pkt), len);
+	if (crc != pkt_crc) {
+		printf("1 crc error, calculated 0x%04X, current read 0x%04X, msg len %d\n", crc, pkt_crc, len);
+		return (-2);
+	}
+	*(pkt + len++) = crc_h;
+	*(pkt + len++) = crc_l;
+
+	*cmd = pkt_cmd;
+
+	// Log incomming package
+	printf("--> [%s] len %d  : ", uart_names[idx], len + 4);
+    logPackage(pkt, len, true);
+
+	return (len);
+}
+
+void logPackage(char *msg, int len, bool logSync)
+{
+	if (logSync)
+	{
+		printf(" 0x16 0x16 0x16 0x16");
+	}
+
+	for (int index = 0; index < len; index ++)
+	{
+		printf(" 0x%x", msg[index]);
+	}
+	printf(" \r\n");
+}

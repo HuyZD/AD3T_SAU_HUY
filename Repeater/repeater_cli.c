@@ -275,8 +275,7 @@ Rpt(int argc, char *argv[])
 	struct repeater_struct *prpt;
 	struct lte_struct 	*ldev;
 	struct ics_struct 	*idev;
-	int    det0,det1,det2;
-	MNO_TYPE mnoId = MNO0;
+	int    det0,det1,det2;	
 	
 	prpt = getRptDev();
 //	idev = getIcsDev();
@@ -594,8 +593,8 @@ Rpt(int argc, char *argv[])
 	}
 	else if (strcmp(arg1, "pwr") == 0) {
 
-		prpt->dlRfOutputPower[B700M][sb][mnoId] = getDLOutPwr_B700M();
-		printf("getDLOutPwr_B700M:[%d]\n", prpt->dlRfOutputPower[B700M][sb][mnoId]);
+		prpt->dlRfOutputPower[B700M][sb] = getDLOutPwr_B700M();
+		printf("getDLOutPwr_B700M:[%d]\n", prpt->dlRfOutputPower[B700M][sb]);
 	}
 	else if (strcmp(arg1, "bw") == 0) {
 

@@ -17,8 +17,6 @@ static char ir_tx_buf[2500];
 static char rx_buf[2500];
 extern mu_dev_info mu_info;
 
-extern int MainStatAck(char *buf, int source_id, int dest_id, short band,
-                       unsigned cmd);
 
 typedef enum
 {

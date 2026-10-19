@@ -32,8 +32,11 @@ typedef enum
 } UART_TYPE;
 
 
+
 #define CTLC 0x03
 #define SYNC 0x16
+
+typedef char UART_DEV_NAME[16];
 
 int init_Uart(void);
 

@@ -108,6 +108,7 @@ char *UartHelp[] = {
 	"-t <test_option> => specify test option ",
 	"                      1: send 0x55 once,",
 	"                      2: send 0x55 continously for 10000 times",
+	"                      3: send 0x55 endless",
 	"",
     "Example:",	
 	"uart -p 0 -d 1        => enable TX of MU UART",  
@@ -126,6 +127,7 @@ int Uart(int argc, char *argv[])
 	UART_PORT		uart_port = UART_UNDEFINED;
 	UART_DIRECTION  direction = UART_TX;
 	int 	        test_option = 0;
+	int             len = 0;
 	
 	if (argc < 5) {
 		printf("Missing arguments, exiting... use help\n");
@@ -184,7 +186,7 @@ int Uart(int argc, char *argv[])
 	// Select UARt port and direction
 	uartSel(uart_port, direction);
 
-	// In case of test, send some test string to the selected UART port
+	
 	if (test_option > 0)
 	{
 		char test_str[64];
@@ -222,20 +224,44 @@ int Uart(int argc, char *argv[])
 		}
 
 		test_str[0] = 0x55;
-		// test_str[0] = 'a';
 		int i = 0;
-		while (true)
-		{
-			uartWrites(uartType, (u8 *)test_str, 1);
-			if (test_option == 1)
-			{
-				break;
-			}
+		// test_str[0] = 'a';
 
-			usleep(10000);  // sleep for 100ms
-			if (i++ == 10000)
+		// In case of TX test, 
+		if (direction == UART_TX)
+		{
+			while (true)
 			{
-				break;
+				uartWrites(uartType, (u8 *)test_str, 1);
+				if (test_option == 1)
+				{
+					break;
+				}
+
+				usleep(10000);  // sleep for 100ms
+				if (test_option == 2 && i++ == 10000)
+				{
+					break;
+				}
+			}
+		}
+		else
+		{
+			// TX test
+			while (true)
+			{
+				len = uartReads(uartType, (u8 *)test_str, 64);
+				
+				if (test_option == 1)
+				{
+					break;
+				}
+
+				
+				if (i++ == 10000)
+				{
+					break;
+				}
 			}
 		}
 	}

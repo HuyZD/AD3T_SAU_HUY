@@ -119,27 +119,26 @@ int cntClear = 0;
 void AdcRead_Buffer(struct repeater_struct *pdev)
 {
 	for (uint8_t sb = 0; sb < MAX_SB; sb++) {
-		for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
+		
 			// tbd: check sb and mnoId
-			pdev->dlOutputVolt[B700M][sb][mnoId] = (getAdcValue(0)*1800)/4095;
-			pdev->dlOutputVolt[B800M][sb][mnoId]	= (getAdcValue(1)*1800)/4095;
-			pdev->dlOutputVolt[B1900M][sb][mnoId]	= (getAdcValue(2)*1800)/4095;
+			pdev->dlOutputVolt[B700M][sb] = (getAdcValue(0)*1800)/4095;
+			pdev->dlOutputVolt[B800M][sb] = (getAdcValue(1)*1800)/4095;
+			pdev->dlOutputVolt[B1900M][sb]	= (getAdcValue(2)*1800)/4095;
 
-			pdev->ulOutputVolt[B700M][sb][mnoId] = (getAdcValue(3)*1800)/4095;	///2440  1.3V
-			pdev->ulOutputVolt[B800M][sb][mnoId]	= (getAdcValue(4)*1800)/4095;	 
-			pdev->ulOutputVolt[B1900M][sb][mnoId]	= (getAdcValue(5)*1800)/4095;	///749	 0.88V
+			pdev->ulOutputVolt[B700M][sb] = (getAdcValue(3)*1800)/4095;	///2440  1.3V
+			pdev->ulOutputVolt[B800M][sb]	= (getAdcValue(4)*1800)/4095;	 
+			pdev->ulOutputVolt[B1900M][sb]	= (getAdcValue(5)*1800)/4095;	///749	 0.88V
 		//	pdev->SuperCapVolt		= ((getAdcValue(6)*1800)/4095);	///*1.8
 			pdev->SuperCapVolt		= ((getAdcValue(6)*5000)/4095);	///*1.8
 
-			pdev->dlRfOutputPower[B700M][sb][mnoId] = getDLOutPwr_B700M() + pdev->dlOutputOffset[B700M];
-			pdev->ulRfOutputPower[B700M][sb][mnoId] = getULOutPwr_B700M() + pdev->ulOutputOffset[B700M];
+			pdev->dlRfOutputPower[B700M][sb] = getDLOutPwr_B700M() + pdev->dlOutputOffset[B700M][sb];
+			pdev->ulRfOutputPower[B700M][sb] = getULOutPwr_B700M() + pdev->ulOutputOffset[B700M][sb];
 			
-			pdev->dlRfOutputPower[B800M][sb][mnoId] = getDLOutPwr_B3() + pdev->dlOutputOffset[B800M];
-			pdev->ulRfOutputPower[B800M][sb][mnoId] = getULOutPwr_B3() + pdev->ulOutputOffset[B800M];
+			pdev->dlRfOutputPower[B800M][sb] = getDLOutPwr_B3() + pdev->dlOutputOffset[B800M][sb];
+			pdev->ulRfOutputPower[B800M][sb] = getULOutPwr_B3() + pdev->ulOutputOffset[B800M][sb];
 			
-			pdev->dlRfOutputPower[B1900M][sb][mnoId] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1900M];
-			pdev->ulRfOutputPower[B1900M][sb][mnoId] = getULOutPwr_B1() + pdev->ulOutputOffset[B1900M];
-		}
+			pdev->dlRfOutputPower[B1900M][sb] = getDLOutPwr_B1() + pdev->dlOutputOffset[B1900M][sb];
+			pdev->ulRfOutputPower[B1900M][sb] = getULOutPwr_B1() + pdev->ulOutputOffset[B1900M][sb];
 
 	}
 }
@@ -311,27 +310,25 @@ void run_rpt(struct repeater_struct *pdev)
 	pdev->temperature  = getTempSensor() + pdev->TempOffset;
 
 	for(band=0;band<MAX_BAND;band++) {
-		for (uint8_t sb = 0; sb < MAX_SB; sb++) {
-			for (MNO_TYPE mnoId = MNO0; mnoId < MAX_MNO; mnoId++)
-			{
+		for (uint8_t sb = 0; sb < MAX_SB; sb++) {			
 			/*	Check whether FPGA supports 800/1.7G/2.1G respectively.
 				MAX_BAND[3]
 				B80(0), B17(1), B21(2)
 			*/
 			ldev = getLteDev(band,SB0);
 			pdev->bandAlive[band] = isLteBandAlive(ldev);
-			if( pdev->Bandwidth[band][sb][mnoId]== BAND_Off)
+			if( pdev->Bandwidth[band][sb]== BAND_Off)
 				pdev->bandAlive[band] = 0;
 
 			/* 800M MaxGain 60dB, 1.7Ghz/2.1Ghz Max Gain 70dB
 			*/
 			if(pdev->bandAlive[band]) {
 				if(band == B700M) {
-					pdev->dlGain[band][sb][mnoId] 	= MAX_GAIN_60dB;			
-					pdev->ulGain[band][sb][mnoId] 	= MAX_GAIN_60dB;			
+					pdev->dlGain[band][sb] 	= MAX_GAIN_60dB;			
+					pdev->ulGain[band][sb] 	= MAX_GAIN_60dB;			
 				} else {
-					pdev->dlGain[band][sb][mnoId]	= MAX_GAIN_70dB;		
-					pdev->ulGain[band][sb][mnoId]	= MAX_GAIN_70dB;			
+					pdev->dlGain[band][sb]	= MAX_GAIN_70dB;		
+					pdev->ulGain[band][sb]	= MAX_GAIN_70dB;			
 				}			
 
 				/*	Get the system DL input signal level
@@ -340,29 +337,29 @@ void run_rpt(struct repeater_struct *pdev)
 
 
 				
-				pdev->dlInputPwr[band][sb][mnoId]	= ldev->lms_pwr[DL];
-				pdev->dlInputPwr[band][sb][mnoId]	-= pdev->dlDncGain[band];
-				pdev->dlInputPwr[band][sb][mnoId]	-= pdev->sys_dl_dnc_gain_offset[band];
-				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->sys_dl_dsp_alc_attn[band];
-				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->sys_dl_Alc_Att[band];
-				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->sys_dl_sys_att1[band];
-				pdev->dlInputPwr[band][sb][mnoId]	+= pdev->AdjAtt[DL][band];		// other signal Atten
-				if( pdev->dlInputPwr[band][sb][mnoId] <= -8500)
-				      pdev->dlInputPwr[band][sb][mnoId] = -8500;
+				pdev->dlInputPwr[band][sb]	= ldev->lms_pwr[DL];
+				pdev->dlInputPwr[band][sb]	-= pdev->dlDncGain[band];
+				pdev->dlInputPwr[band][sb]	-= pdev->sys_dl_dnc_gain_offset[band];
+				pdev->dlInputPwr[band][sb]	+= pdev->sys_dl_dsp_alc_attn[band];
+				pdev->dlInputPwr[band][sb]	+= pdev->sys_dl_Alc_Att[band];
+				pdev->dlInputPwr[band][sb]	+= pdev->sys_dl_sys_att1[band];
+				pdev->dlInputPwr[band][sb]	+= pdev->AdjAtt[DL][band];		// other signal Atten
+				if( pdev->dlInputPwr[band][sb] <= -8500)
+				      pdev->dlInputPwr[band][sb] = -8500;
 
 				/*	Get the DL system Output signal level
 					pdev->sys_dl_output_pwr[band] (average Power) : Monitoring purposes
 				*/
 				if(pdev->AmpOnoff[band] == _Off)
 				{
-					pdev->dlOutputPwr[band][sb][mnoId] = N0_Signal;	// N0_Signal
+					pdev->dlOutputPwr[band][sb] = N0_Signal;	// N0_Signal
 				} else {
-					pdev->dlOutputPwr[band][sb][mnoId]  = ldev->alc_pwr[DL];
-					pdev->dlOutputPwr[band][sb][mnoId]  += pdev->dlUpcGain[band];
-					pdev->dlOutputPwr[band][sb][mnoId]  += pdev->sys_dl_upc_gain_offset[band];
-					pdev->dlOutputPwr[band][sb][mnoId]  -= pdev->sys_dl_dsp_ilc_attn[band];	
+					pdev->dlOutputPwr[band][sb] = ldev->alc_pwr[DL];
+					pdev->dlOutputPwr[band][sb] += pdev->dlUpcGain[band];
+					pdev->dlOutputPwr[band][sb] += pdev->sys_dl_upc_gain_offset[band];
+					pdev->dlOutputPwr[band][sb] -= pdev->sys_dl_dsp_ilc_attn[band];	
 					
-					pdev->dlOutputPwr[band][sb][mnoId]	+= pdev->AdjAtt[DL][band];		// other signal Atten
+					pdev->dlOutputPwr[band][sb]	+= pdev->AdjAtt[DL][band];		// other signal Atten
 				}
 									
 				/*	Get the system UL input signal level
@@ -394,13 +391,13 @@ void run_rpt(struct repeater_struct *pdev)
 				*/
 				if(pdev->AmpOnoff[band] == _Off)
 				{
-					pdev->ulOutputPwr[band][sb][mnoId] = N0_Signal;
+					pdev->ulOutputPwr[band][sb] = N0_Signal;
 				} else {
-					pdev->ulOutputPwr[band][sb][mnoId]	= ldev->alc_pwr[UL];
-					pdev->ulOutputPwr[band][sb][mnoId]	+= pdev->ulUpcGain[band];
-					pdev->ulOutputPwr[band][sb][mnoId]	+= pdev->sys_ul_upc_gain_offset[band];
-					pdev->ulOutputPwr[band][sb][mnoId] -= pdev->sys_dl_dsp_ilc_attn[band];
-					pdev->ulOutputPwr[band][sb][mnoId]	+= pdev->AdjAtt[UL][band];		// other signal Atten
+					pdev->ulOutputPwr[band][sb]	= ldev->alc_pwr[UL];
+					pdev->ulOutputPwr[band][sb]	+= pdev->ulUpcGain[band];
+					pdev->ulOutputPwr[band][sb]	+= pdev->sys_ul_upc_gain_offset[band];
+					pdev->ulOutputPwr[band][sb] -= pdev->sys_dl_dsp_ilc_attn[band];
+					pdev->ulOutputPwr[band][sb]	+= pdev->AdjAtt[UL][band];		// other signal Atten
 				}
 
 				paprsts[band] = ldev->papr[DL]/100 - 13;	///100RB 13ÀÌ ±âÁØ 
@@ -427,25 +424,25 @@ void run_rpt(struct repeater_struct *pdev)
 				if(pdev->AmpOnoff[band] == _On) {
 					/*	Get the system DL/UL Gain
 					*/
-					pdev->dlGain[band][sb][mnoId]  -= MAX(pdev->sys_dl_sys_att1[band], pdev->sys_dl_Alc_Att[band]);
-					pdev->dlGain[band][sb][mnoId]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
+					pdev->dlGain[band][sb]  -= MAX(pdev->sys_dl_sys_att1[band], pdev->sys_dl_Alc_Att[band]);
+					pdev->dlGain[band][sb]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
 					
-					pdev->ulGain[band][sb][mnoId]  -= MAX(pdev->sys_ul_sys_att1[band], pdev->sys_ul_Alc_Att[band]);
-					pdev->ulGain[band][sb][mnoId]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
+					pdev->ulGain[band][sb]  -= MAX(pdev->sys_ul_sys_att1[band], pdev->sys_ul_Alc_Att[band]);
+					pdev->ulGain[band][sb]  -= pdev->sys_dl_dsp_ilc_attn[band];		//// ILC ATT
 
 					if(band == B700M) {
-						if( pdev->dlGain[band][sb][mnoId] <= 3000)
-							pdev->dlGain[band][sb][mnoId]  = 3000;	// Min Gain
+						if( pdev->dlGain[band][sb] <= 3000)
+							pdev->dlGain[band][sb]  = 3000;	// Min Gain
 						
-						if( pdev->ulGain[band][sb][mnoId] <= 3000)
-							pdev->ulGain[band][sb][mnoId]  = 3000;	// Min Gain
+						if( pdev->ulGain[band][sb] <= 3000)
+							pdev->ulGain[band][sb]  = 3000;	// Min Gain
 					} else {
 
-						if( pdev->dlGain[band][sb][mnoId] <= 4000)
-							pdev->dlGain[band][sb][mnoId] = 4000;	// Min Gain
+						if( pdev->dlGain[band][sb] <= 4000)
+							pdev->dlGain[band][sb] = 4000;	// Min Gain
 						
-						if( pdev->ulGain[band][sb][mnoId] <= 4000)
-							pdev->ulGain[band][sb][mnoId]  = 4000;	// Min Gain
+						if( pdev->ulGain[band][sb] <= 4000)
+							pdev->ulGain[band][sb]  = 4000;	// Min Gain
 					}
 
 					/* display Only */
@@ -464,7 +461,7 @@ void run_rpt(struct repeater_struct *pdev)
 
 					
 	#if 1
-					pdev->Isolation[band] = pdev->dlGain[band][sb][mnoId];
+					pdev->Isolation[band] = pdev->dlGain[band][sb];
 					pdev->Isolation[band] -= ldev->iso[DL];
 	//				pdev->Isolation[band] -= pdev->ISO[UL][band];
 	#endif
@@ -505,11 +502,11 @@ void run_rpt(struct repeater_struct *pdev)
 				}
 				else {
 					if(band == B700M) {
-						pdev->dlGain[band][sb][mnoId]  = 3000;	// Min Gain
-						pdev->ulGain[band][sb][mnoId]  = 3000;	// Min Gain
+						pdev->dlGain[band][sb] = 3000;	// Min Gain
+						pdev->ulGain[band][sb]  = 3000;	// Min Gain
 					} else {
-						pdev->dlGain[band][sb][mnoId]  = 4000;	// Min Gain
-						pdev->ulGain[band][sb][mnoId]  = 4000;	// Min Gain
+						pdev->dlGain[band][sb]  = 4000;	// Min Gain
+						pdev->ulGain[band][sb]  = 4000;	// Min Gain
 					}
 				}
 
@@ -536,7 +533,6 @@ void run_rpt(struct repeater_struct *pdev)
 				pdev->AdjPwr[UL][band] 		= ldev->AdjPwr[UL]; 
 
 			}
-		}
 		}
 	}
 
@@ -1490,30 +1486,28 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 	// prpt->Bandwidth[] , �� ������ �߰�⿡ ���� ����Ǿ� �ִ� ���� filter Bandwidth ��
 	//
 	for (uint8_t sb = 0; sb < MAX_SB; sb++)
-	{
-		for (MNO_TYPE mnoId = MNO0; mnoId < MAX_MNO; mnoId++)
-		{
+	{	
 			if(prpt->AutoFilterOnOff[B700M] == 1)
 			{
 			
 		//		printf("1 AutoFilterOnOff B700M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B700M],prpt->Bandwidth[B700M],prpt->MainRB[B700M],CurrMainRB[B700M],OneDayMax,BwCnt[B700M]);
 
 				// Decoding Bandwidth�� ���� ����� Bandwidth ���� Ŭ ���, �ٷ� ���� ����
-				if( prpt->Bandwidth[B700M][sb][mnoId] < CurrMainRB[B700M] )
+				if( prpt->Bandwidth[B700M][sb] < CurrMainRB[B700M] )
 				{
 		#if 1
 					if( CurrMainRB[B700M] <= 2) CurrMainRB[B700M] = 2;
 					if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
 
 		#endif
-					prpt->Bandwidth[B700M][sb][mnoId]  = CurrMainRB[B700M] ;
+					prpt->Bandwidth[B700M][sb]  = CurrMainRB[B700M] ;
 					rpt_Ctrl(prpt);
 					saveRepeaterInfo(prpt);
 					BwCnt[B700M] = 0;
 				}
 				// Decoding �� �Ǿ���, ���� �����Ǿ� �ִ� Filter ����, ���� Bandwidth�� �ν��� �ȴٸ�,
 				// Decoding �� Bandwidth�� �Ϸ� ���� ������ �ȴٸ�, �׶� ����.
-				else if((prpt->Bandwidth[B700M][sb][mnoId] > CurrMainRB[B700M])&&(CurrMainRB[B700M] != 0))
+				else if((prpt->Bandwidth[B700M][sb]> CurrMainRB[B700M])&&(CurrMainRB[B700M] != 0))
 				{
 
 					BwCnt[B700M] +=1;
@@ -1524,7 +1518,7 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 						if( CurrMainRB[B700M] >= 3) CurrMainRB[B700M] = 3;
 		#endif
 
-						prpt->Bandwidth[B700M][sb][mnoId]  = CurrMainRB[B700M] ;
+						prpt->Bandwidth[B700M][sb]  = CurrMainRB[B700M] ;
 
 						rpt_Ctrl(prpt);
 						saveRepeaterInfo(prpt);
@@ -1540,21 +1534,21 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 			{
 		//		printf("1 AutoFilterOnOff B1900M[%d]:[%d][%d][%d]>[%d][%d]\n\r",prpt->AutoFilterOnOff[B1900M],prpt->Bandwidth[B1900M],prpt->MainRB[B1900M],CurrMainRB[B1900M],OneDayMax,BwCnt[B1900M]);
 
-				if( prpt->Bandwidth[B1900M][sb][mnoId] < CurrMainRB[B1900M] )
+				if( prpt->Bandwidth[B1900M][sb] < CurrMainRB[B1900M] )
 				{
-					prpt->Bandwidth[B1900M][sb][mnoId]  = CurrMainRB[B1900M] ;
+					prpt->Bandwidth[B1900M][sb] = CurrMainRB[B1900M] ;
 					rpt_Ctrl(prpt);
 					saveRepeaterInfo(prpt);
 					
 					BwCnt[B1900M] = 0;
 				}
-				else if((prpt->Bandwidth[B1900M][sb][mnoId] > CurrMainRB[B1900M])&&(CurrMainRB[B1900M] != 0))
+				else if((prpt->Bandwidth[B1900M][sb]> CurrMainRB[B1900M])&&(CurrMainRB[B1900M] != 0))
 				{
 
 					BwCnt[B1900M] +=1;
 					if(BwCnt[B1900M]  >= OneDayMax) 
 					{
-						prpt->Bandwidth[B1900M][sb][mnoId]  = CurrMainRB[B1900M] ;
+						prpt->Bandwidth[B1900M][sb] = CurrMainRB[B1900M] ;
 
 						rpt_Ctrl(prpt);
 						saveRepeaterInfo(prpt);
@@ -1565,7 +1559,6 @@ void AutoFilterFunction(struct repeater_struct *prpt)
 					BwCnt[B1900M] = 0;
 				}
 			}
-		}
 	}
 }
 

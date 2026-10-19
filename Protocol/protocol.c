@@ -11,8 +11,7 @@
 // #include "tbl.h"
 #include "device.h"
 #include "uart.h"
-
-int fdUartTty5;
+#include "protocol.h"
 
 #define UART_BUF_SIZE 256
 #define TIMEOUT 10000L
@@ -241,81 +240,75 @@ static short table_index = 0;
 // extern unsigned int TotFrame;
 // extern unsigned char Dn_version;
 
-void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr) {
-  unsigned char cmd;
-  short band, chan;
-  int len, status = 0, retval = 0;
-  unsigned char graph_path;
-  /* Download Data*/
-  // short totFrame, curFrame;
-  // struct downDesc downDesc;
-  // struct downParam param;
-  /* Table Type */
-  struct tbl_desc *pdesc;
-  unsigned char tblFreq, tblType;
-  // extern int Reboot();
-  static char index = 0;
-  int source_id;
-  int dest_id;
-  char errMsg[128] = "";
+void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
 
-  cmd = (unsigned char)pkt_ptr[6];
+  	int len, status = 0, retval = 0;
+
+	/* Download Data*/
+	// short totFrame, curFrame;
+	// struct downDesc downDesc;
+	// struct downParam param;
+  	/* Table Type */
+	struct tbl_desc *pdesc;
+	unsigned char tblFreq, tblType;
+  	int source_id;
+  	int dest_id;
+  	char errMsg[128] = "";
+	int uart_idx = UART_CLI;
 
   switch (cmd) {
 
 
-  case TREE_REQ:
-    TreeReq(pkt_ptr, &source_id, &dest_id);
-    len = TreeAck(tx_buf, source_id, dest_id, TREE_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+	case TREE_REQ:		
+		len = TreeAck(tx_buf, fr_info);
+		uartWrites(uart_idx, (u8 *)tx_buf, len);
+		break;
 
-  case PSA_STAT_REQ:
-    // PsaStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &PSA_Chan);
-    // confPsaChpwr(4 * PSA_Freq + PSA_Chan, 0, 1024);
-    // len = PsaStatAck(tx_buf, source_id, dest_id, Band_sel, PSA_Chan,
-    //                  PSA_STAT_ACK);
-    // uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+	case PSA_STAT_REQ:
+		// PsaStatReq(rx_buf, &source_id, &dest_id, &Band_sel, &PSA_Chan);
+		// confPsaChpwr(4 * PSA_Freq + PSA_Chan, 0, 1024);
+		// len = PsaStatAck(tx_buf, source_id, dest_id, Band_sel, PSA_Chan,
+		//                  PSA_STAT_ACK);
+		// uartWrites(uart_idx, (u8 *)tx_buf, len);
+		break;
 
-  case DEVICE_ID_LOOKUP_REQ:
-    DeviceIDLookupReq(pkt_ptr, &source_id, &dest_id);
-    len = DeviceIDLookupAck(tx_buf, source_id, dest_id, DEVICE_ID_LOOKUP_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+	case DEVICE_ID_LOOKUP_REQ:	
+		len = DeviceIDLookupAck(tx_buf, fr_info);
+		uartWrites(uart_idx, (u8 *)tx_buf, len);
+		break;
 
   case MAIN_STAT_REQ:
-    MainStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel);
-    len = MainStatAck(tx_buf, source_id, dest_id, Band_sel, MAIN_STAT_ACK);
+    MainStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
+    len = MainStatAck(tx_buf, fr_info);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case MAIN_CTRL_REQ:
-    MainCtrlReq(pkt_ptr, &source_id, &dest_id, &Band_sel);
-    len = MainStatAck(tx_buf, source_id, dest_id, Band_sel, MAIN_CTRL_ACK);
+    MainCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel);
+    len = MainStatAck(tx_buf, fr_info);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case SYS_STAT_REQ:
-    SysStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel);
+    SysStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
     len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_STAT_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case SYS_CTRL_REQ:
-    SysCtrlReq(pkt_ptr, &source_id, &dest_id, &Band_sel);
+    SysCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel);
     len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_CTRL_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case MODEM_STAT_REQ:
-    ModemStatReq(pkt_ptr, &Band_sel);
+    ModemStatReq(rx_buf, &Band_sel);
     len = ModemStatAck(tx_buf, Band_sel, MODEM_STAT_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case MODEM_CTRL_REQ:
-    ModemCtrlReq(pkt_ptr, &Band_sel);
+    ModemCtrlReq(rx_buf, &Band_sel);
     len = ModemStatAck(tx_buf, Band_sel, MODEM_CTRL_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
@@ -333,25 +326,25 @@ void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr) {
     break;
 
   case TABLE_STAT_REQ:
-    TblStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
+    TblStatReq(rx_buf, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
     len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_STAT_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case TABLE_CTRL_REQ:
-    TblCtrlReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
+    TblCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
     len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_CTRL_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case TABLE_OFS_CTRL_REQ:
-    retval = TblOfsCtrlReq(pkt_ptr, &Band_sel, &tblType, &pdesc);
+    retval = TblOfsCtrlReq(rx_buf, &Band_sel, &tblType, &pdesc);
     len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_STAT_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case ADC_REQ:
-    AdcStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel);
+    AdcStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
     len = AdcStatAck(tx_buf, source_id, dest_id, Band_sel, ADC_ACK);
     uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
@@ -399,42 +392,7 @@ void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr) {
     SysResetAck(tx_buf, SYS_RST_ACK, 0);
     break;
 
-  case FACTO_CTRL_REQ:
-    FactoCtrlReq(pkt_ptr, &Band_sel);
-    len = FactoLoadAck(tx_buf, FACTO_CTRL_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    // OSTimeDly(1000);
-    // Reboot();
-    break;
 
-  case FACTO_LOAD_REQ:
-    len = FactoLoadAck(tx_buf, FACTO_LOAD_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
-
-  case LOG_CNT_REQ:
-    // mon_printf("LOG_CNT_REQ\n");
-    len = LogDataCntAck(tx_buf, LOG_CNT_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
-
-  case LOG_LOAD_REQ:
-    LogDataLoadReq(pkt_ptr, &count);
-    // mon_printf("LOG_LOAD_REQ\n");
-    len = LogDataLoadAck(tx_buf, count, LOG_LOAD_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
-
-  case LOG_ERASE_REQ:
-    len = LogDataDelAck(tx_buf, LOG_ERASE_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
-
-  case UNINSTALL_REQ:
-    // mon_printf("UNINSTALL_REQ\n");
-    len = UnInstallAck(tx_buf, UNINSTALL_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
 
   default:
     break;
@@ -449,9 +407,13 @@ void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr) {
 void protocol(void) {
   int total_len;
   int source_id, dest_id;
+  frame_info 				fr_info;
+  char 					    errMsg[128] = "";
+  UART_TYPE                 uartType;
+  unsigned char 			cmd;
 
   while (1) {
-    total_len = getPacketFromUART(UART_CLI, rx_buf); // 0 is Debug Console UART
+	total_len = getPacket(UART_CLI, &cmd, rx_buf, errMsg, &fr_info); // 0 is Debug Console UART
 
     if (total_len == -1) {
       return;
@@ -461,34 +423,42 @@ void protocol(void) {
       continue;
     }
 
-
-    /* Extract Destination ID from rx_buf (SYNC at 0-3, Source ID at 4-6, Dest ID at 7-9) */
-    dest_id = (unsigned char)rx_buf[7];
-    dest_id |= ((unsigned char)rx_buf[8] << 8); // Assuming short comparison
-    dest_id |= ((unsigned char)rx_buf[9] << 16);
-    dest_id |= ((unsigned char)rx_buf[10] << 24);
-
     /* Routing Logic based on Destination ID */
-    if (dest_id == DAU1) {
-      uartWrites(UART_DAU_1, (u8 *)rx_buf, total_len);
-    } else if(dest_id == DAU2){
-      uartWrites(UART_DAU_2, (u8 *)rx_buf, total_len);
-    } else if(dest_id == DAU3){
-      uartWrites(UART_DAU_3, (u8 *)rx_buf, total_len);
-    } else if(dest_id == MU){
-      uartWrites(UART_MU, (u8 *)rx_buf, total_len);
-    } else if(dest_id == SAU_S1){
-      uartWrites(UART_SAU_SL1, (u8 *)rx_buf, total_len);
-    } else if(dest_id == SAU_S2){
-      uartWrites(UART_SAU_SL2, (u8 *)rx_buf, total_len);
-    } else if (dest_id == SAU_S3) {
-      uartWrites(UART_SAU_SL3, (u8 *)rx_buf, total_len);
-    } else if (dest_id == SAU_S4) {
-      uartWrites(UART_SAU_SL4, (u8 *)rx_buf, total_len);
-    } else if (dest_id == SAU_M){
-      
-      Protocol_Handle_Local_Command(0, &rx_buf[4]); // Skip 4 SYNC bytes
-    }
+    if (fr_info.srcID_type == DEV_TYPE_LMT)          
+    {
+    	protocolHandleCmd(cmd, rx_buf, &fr_info); 
+    }	
+	else
+	{
+		switch (fr_info.destID_type)
+		{
+			case DEV_TYPE_DAU:
+				uartType = UART_DAU_1 + fr_info.destID_id;
+				break;
 
+			case DEV_TYPE_MU:
+				uartType = UART_MU;
+				break;
+
+			case DEV_TYPE_SAU:
+				uartType = UART_SAU_SL1 + fr_info.destID_id;
+				break;
+
+			case DEV_TYPE_RU:
+				if (fr_info.destID_branch == 0x00)
+				{
+					// Forward to MU
+					uartType = UART_MU;
+				}
+				else 
+				{
+					// Forward to SAU SL
+					uartType = UART_SAU_SL1 + fr_info.destID_branch - 1;
+				}
+				break;
+		}
+
+		uartWrites(uartType, (u8 *)rx_buf, total_len);
+	}
   }
 }

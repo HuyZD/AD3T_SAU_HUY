@@ -1082,11 +1082,10 @@ extern void PLL_Control_Test(struct repeater_struct *pdev,int CurrBand,u32 CurrF
 void rpt_Ctrl(struct repeater_struct *pdev)
 {
 	static s8 CurrAmpOnoff[MAX_BAND] = {0xff,0xff,0xff, 0xff};
-	static s8 CurrBandwdith[MAX_BAND][MAX_MNO] = {0xff,0xff,0xff, 0xff};
+	static s8 CurrBandwdith[MAX_BAND][MAX_SB] = {0xff, };
 	static s32 CurrCenterFrequency[MAX_BAND]= {0,};
 	static s8 CurrAmpReset[MAX_BAND] = {0,0,0, 0};
-	static s8 BW_Flag[MAX_BAND][MAX_SB][MAX_MNO]= {0xff,};
-	static uint8_t mnoId;
+	static s8 BW_Flag[MAX_BAND][MAX_SB] = {0xff,};
 	static uint8_t sb;
 
 //	printf("0 rpt_Ctrl[%d]\n\r",reset_flag);
@@ -1152,16 +1151,16 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 	if(pdev->AmpOnoff[B700M] != CurrAmpOnoff[B700M])
 	{
 		CurrAmpOnoff[B700M] = pdev->AmpOnoff[B700M];
-		printf("AmpOnoff B700M[%d]:[%d][%d] \n",pdev->AmpOnoff[B700M],pdev->dlAmpOnoff[B700M][sb][mnoId],pdev->ulAmpOnoff[B700M]);
+		printf("AmpOnoff B700M[%d]:[%d][%d] \n",pdev->AmpOnoff[B700M],pdev->dlAmpOnoff[B700M][sb],pdev->ulAmpOnoff[B700M]);
 		if(pdev->AmpOnoff[B700M] == _Off)
 		{
-			pdev->dlAmpOnoff[B700M][sb][mnoId] = _Off;
-			pdev->ulAmpOnoff[B700M][sb][mnoId] = _Off;
+			pdev->dlAmpOnoff[B700M][sb] = _Off;
+			pdev->ulAmpOnoff[B700M][sb] = _Off;
 		}
 		else
 		{
-			pdev->dlAmpOnoff[B700M][sb][mnoId] = _On;
-			pdev->ulAmpOnoff[B700M][sb][mnoId] = _On;
+			pdev->dlAmpOnoff[B700M][sb] = _On;
+			pdev->ulAmpOnoff[B700M][sb] = _On;
 		}	
 		
 		if( pdev->AmpOnoff[B700M] == _On)
@@ -1184,17 +1183,17 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 	if(pdev->AmpOnoff[B800M] != CurrAmpOnoff[B800M])
 	{
 		CurrAmpOnoff[B800M] = pdev->AmpOnoff[B800M];
-		printf("AmpOnoff B800M[%d]:[%d][%d] \n",pdev->AmpOnoff[B800M],pdev->dlAmpOnoff[B800M][sb][mnoId],pdev->ulAmpOnoff[B800M]);
+		printf("AmpOnoff B800M[%d]:[%d][%d] \n",pdev->AmpOnoff[B800M],pdev->dlAmpOnoff[B800M][sb],pdev->ulAmpOnoff[B800M]);
 		
 		if(pdev->AmpOnoff[B800M] == _Off)
 		{
-			pdev->dlAmpOnoff[B800M][sb][mnoId] = _Off;
-			pdev->ulAmpOnoff[B800M][sb][mnoId] = _Off;
+			pdev->dlAmpOnoff[B800M][sb] = _Off;
+			pdev->ulAmpOnoff[B800M][sb] = _Off;
 		}
 		else
 		{
-			pdev->dlAmpOnoff[B800M][sb][mnoId] = _On;
-			pdev->ulAmpOnoff[B800M][sb][mnoId] = _On;
+			pdev->dlAmpOnoff[B800M][sb] = _On;
+			pdev->ulAmpOnoff[B800M][sb] = _On;
 		}		
 		
 		if( pdev->AmpOnoff[B800M] == _On)
@@ -1218,13 +1217,13 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 		
 		if(pdev->AmpOnoff[B1900M] == _Off)
 		{
-			pdev->dlAmpOnoff[B1900M][sb][mnoId] = _Off;
-			pdev->ulAmpOnoff[B1900M][sb][mnoId] = _Off;
+			pdev->dlAmpOnoff[B1900M][sb] = _Off;
+			pdev->ulAmpOnoff[B1900M][sb] = _Off;
 		}
 		else
 		{
-			pdev->dlAmpOnoff[B1900M][sb][mnoId] = _On;
-			pdev->ulAmpOnoff[B1900M][sb][mnoId] = _On;
+			pdev->dlAmpOnoff[B1900M][sb] = _On;
+			pdev->ulAmpOnoff[B1900M][sb] = _On;
 		}		
 		
 		if( pdev->AmpOnoff[B1900M] == _On)
@@ -1243,141 +1242,142 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 #if 1	
 
 	for (sb = 0; sb < MAX_SB; sb++)	{
-		for (mnoId = 0; mnoId < MAX_MNO; mnoId++) {
-			if(pdev->Bandwidth[B700M][sb][mnoId] != CurrBandwdith[B700M][mnoId])
+		
+			if(pdev->Bandwidth[B700M][sb] != CurrBandwdith[B700M][sb])
 			{
-				CurrBandwdith[B700M][mnoId] = pdev->Bandwidth[B700M][sb][mnoId];
+				CurrBandwdith[B700M][sb] = pdev->Bandwidth[B700M][sb];
 
-				if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_20M)
-					pdev->Bandwidth[B700M][sb][mnoId] = BAND_15M;
+				if(pdev->Bandwidth[B700M][sb] == BAND_20M)
+					pdev->Bandwidth[B700M][sb] = BAND_15M;
 				
-				BW_Flag[B700M][sb][mnoId] = 1;
+				BW_Flag[B700M][sb] = 1;
 				
-				if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_5M)
+				if(pdev->Bandwidth[B700M][sb] == BAND_5M)
 				{
 					pdev->EARFCN[B700M] = 0; // tbd
-					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb] = 0; // tbd
 				}
-				else if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_10M) 
-					pdev->EARFCN[B700M] = 0; // tbd
-					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
-				}
-				else if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_15M) 
+				else if(pdev->Bandwidth[B700M][sb] == BAND_10M)
 				{
 					pdev->EARFCN[B700M] = 0; // tbd
-					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb] = 0; // tbd
 				}
-				else if(pdev->Bandwidth[B700M][sb][mnoId] == BAND_20M) 
+				else if(pdev->Bandwidth[B700M][sb] == BAND_15M) 
 				{
 					pdev->EARFCN[B700M] = 0; // tbd
-					pdev->CenterFrequency[B700M][sb][mnoId] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb] = 0; // tbd
+				}
+				else if(pdev->Bandwidth[B700M][sb] == BAND_20M) 
+				{
+					pdev->EARFCN[B700M] = 0; // tbd
+					pdev->CenterFrequency[B700M][sb] = 0; // tbd
 				}	
 			}
 			
-			if(pdev->Bandwidth[B800M][sb][mnoId] != CurrBandwdith[B800M][mnoId])
+			if(pdev->Bandwidth[B800M][sb] != CurrBandwdith[B800M][sb])
 			{
-				CurrBandwdith[B800M][mnoId] = pdev->Bandwidth[B800M][sb][mnoId];
-				BW_Flag[B800M][sb][mnoId] = 1;
+				CurrBandwdith[B800M][sb] = pdev->Bandwidth[B800M][sb];
+				BW_Flag[B800M][sb] = 1;
 				
-				if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_5M)
+				if(pdev->Bandwidth[B800M][sb] == BAND_5M)
 				{
 					pdev->EARFCN[B800M] = 0; // tbd
-					pdev->CenterFrequency[B800M][sb][mnoId] = 0;	 // tbd		
+					pdev->CenterFrequency[B800M][sb] = 0;	 // tbd		
 				}
-				else if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_10M) 
+				else if(pdev->Bandwidth[B800M][sb] == BAND_10M) 
 				{
 					pdev->EARFCN[B800M] = 0;
-					pdev->CenterFrequency[B800M][sb][mnoId] = 0;			
+					pdev->CenterFrequency[B800M][sb] = 0;			
 				}
-				else if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_15M) 
+				else if(pdev->Bandwidth[B800M][sb] == BAND_15M) 
 				{
 					pdev->EARFCN[B800M] = 0;
-					pdev->CenterFrequency[B800M][sb][mnoId] = 0;			
+					pdev->CenterFrequency[B800M][sb] = 0;			
 				}
-				else if(pdev->Bandwidth[B800M][sb][mnoId] == BAND_20M) 
+				else if(pdev->Bandwidth[B800M][sb] == BAND_20M) 
 				{
 					pdev->EARFCN[B800M] = 0;
-					pdev->CenterFrequency[B800M][sb][mnoId] = 0;
+					pdev->CenterFrequency[B800M][sb] = 0;
 				}	
 			}	
 
-			if(pdev->Bandwidth[B1900M][sb][mnoId] != CurrBandwdith[B1900M][mnoId])
+			if(pdev->Bandwidth[B1900M][sb] != CurrBandwdith[B1900M][sb])
 			{
-				CurrBandwdith[B1900M][mnoId] = pdev->Bandwidth[B1900M][sb][mnoId];
-				BW_Flag[B1900M][sb][mnoId] = 1;
-				if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_5M)
+				CurrBandwdith[B1900M][sb] = pdev->Bandwidth[B1900M][sb];
+				BW_Flag[B1900M][sb] = 1;
+				if(pdev->Bandwidth[B1900M][sb] == BAND_5M)
 				{
 					pdev->EARFCN[B1900M] = 0;
-					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+					pdev->CenterFrequency[B1900M][sb] = 0;
 				}
-				else if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_10M) 
+				else if(pdev->Bandwidth[B1900M][sb] == BAND_10M) 
 				{
 					pdev->EARFCN[B1900M] = 0;
-					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+					pdev->CenterFrequency[B1900M][sb] = 0;
 				}
-				else if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_15M) 
+				else if(pdev->Bandwidth[B1900M][sb] == BAND_15M) 
 				{
 					pdev->EARFCN[B1900M] = 0;
-					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+					pdev->CenterFrequency[B1900M][sb]= 0;
 				}
-				else if(pdev->Bandwidth[B1900M][sb][mnoId] == BAND_20M) 
+				else if(pdev->Bandwidth[B1900M][sb] == BAND_20M) 
 				{
 					pdev->EARFCN[B1900M] = 0;
-					pdev->CenterFrequency[B1900M][sb][mnoId] = 0;
+					pdev->CenterFrequency[B1900M][sb] = 0;
 				}
 			}
 
-			if(pdev->Bandwidth[B2100M][sb][mnoId] != CurrBandwdith[B2100M][mnoId])
+			if(pdev->Bandwidth[B2100M][sb] != CurrBandwdith[B2100M][sb])
 			{
-				CurrBandwdith[B2100M][mnoId] = pdev->Bandwidth[B2100M][sb][mnoId];
-				BW_Flag[B2100M][sb][mnoId] = 1;
-				if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_5M)
+				CurrBandwdith[B2100M][sb] = pdev->Bandwidth[B2100M][sb];
+				BW_Flag[B2100M][sb] = 1;
+				if(pdev->Bandwidth[B2100M][sb] == BAND_5M)
 				{
 					pdev->EARFCN[B2100M] = 25;
-					pdev->CenterFrequency[B2100M][sb][mnoId] = 2112500;
+					pdev->CenterFrequency[B2100M][sb] = 2112500;
 				}
-				else if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_10M) 
+				else if(pdev->Bandwidth[B2100M][sb] == BAND_10M) 
 				{
 					pdev->EARFCN[B2100M] = 150;
-					pdev->CenterFrequency[B2100M][sb][mnoId] = 2125000;
+					pdev->CenterFrequency[B2100M][sb] = 2125000;
 				}
-				else if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_15M) 
+				else if(pdev->Bandwidth[B2100M][sb] == BAND_15M) 
 				{
 					pdev->EARFCN[B2100M] = 125;
-					pdev->CenterFrequency[B2100M][sb][mnoId] = 2122500;
+					pdev->CenterFrequency[B2100M][sb] = 2122500;
 				}
-				else if(pdev->Bandwidth[B2100M][sb][mnoId] == BAND_20M) 
+				else if(pdev->Bandwidth[B2100M][sb] == BAND_20M) 
 				{
 					pdev->EARFCN[B2100M] = 100;
-					pdev->CenterFrequency[B2100M][sb][mnoId] = 2120000;
+					pdev->CenterFrequency[B2100M][sb] = 2120000;
 				}
 			}
 		
 
-			if(pdev->CenterFrequency[B700M][sb][mnoId] != CurrCenterFrequency[B700M])
+			if(pdev->CenterFrequency[B700M][sb] != CurrCenterFrequency[B700M])
 			{
-				CurrCenterFrequency[B700M] = pdev->CenterFrequency[B700M][sb][mnoId];
-				BW_Flag[B700M][sb][mnoId] = 1;
+				CurrCenterFrequency[B700M] = pdev->CenterFrequency[B700M][sb];
+				BW_Flag[B700M][sb] = 1;
 			}
 
-			if(pdev->CenterFrequency[B800M][sb][mnoId] != CurrCenterFrequency[B800M])
+			if(pdev->CenterFrequency[B800M][sb] != CurrCenterFrequency[B800M])
 			{
-				CurrCenterFrequency[B800M] = pdev->CenterFrequency[B800M][sb][mnoId];
-				BW_Flag[B800M][sb][mnoId] = 1;
+				CurrCenterFrequency[B800M] = pdev->CenterFrequency[B800M][sb];
+				BW_Flag[B800M][sb] = 1;
 			}
 			
-			if(pdev->CenterFrequency[B1900M][sb][mnoId] != CurrCenterFrequency[B1900M])
+			if(pdev->CenterFrequency[B1900M][sb] != CurrCenterFrequency[B1900M])
 			{
-				CurrCenterFrequency[B1900M] = pdev->CenterFrequency[B1900M][sb][mnoId];
-				BW_Flag[B1900M][sb][mnoId] = 1;
+				CurrCenterFrequency[B1900M] = pdev->CenterFrequency[B1900M][sb];
+				BW_Flag[B1900M][sb] = 1;
 			}
 		
 			///860 ~ 875
 			///2100 ~ 2130
 			///1805 ~ 1825
-			if(BW_Flag[B700M][sb][mnoId] == 1)
+			if(BW_Flag[B700M][sb]== 1)
 			{
-				BW_Flag[B700M][sb][mnoId] = 0;
+				BW_Flag[B700M][sb] = 0;
 
 		//		if(pdev->Bandwidth[B700M] != BAND_Off)
 		//		if( pdev->CenterFrequency[B700M] >= 860000) 
@@ -1386,18 +1386,18 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 					ldev = getLteDev(B700M,0);
 					// ldev->fco = Freg_to_Fco(B700M)/10;
 		//			setLteFirType(ldev, pdev->Bandwidth[B700M]-1);
-					setLteFaAlloc(ldev, pdev->Bandwidth[B700M][sb][mnoId]);
+					setLteFaAlloc(ldev, pdev->Bandwidth[B700M][sb]);
 					setLteFcoType(ldev, ldev->fco);
 
-					printf("Bandwidth B700M[%d][%d][%d]\n",pdev->Bandwidth[B700M][sb][mnoId],pdev->CenterFrequency[B700M],ldev->fco);
+					printf("Bandwidth B700M[%d][%d][%d]\n",pdev->Bandwidth[B700M][sb],pdev->CenterFrequency[B700M],ldev->fco);
 		//			PLL_Control_Test(pdev,B700M,pdev->CenterFrequency[B700M]-(ldev->fco*10) );
 		//			init_pll();
 				}
 			}
 			
-			if(BW_Flag[B800M][sb][mnoId] == 1)
+			if(BW_Flag[B800M][sb] == 1)
 			{
-				BW_Flag[B800M][sb][mnoId] = 0;
+				BW_Flag[B800M][sb] = 0;
 
 		//		if( pdev->CenterFrequency[B800M] >= 1805000) 
 				{
@@ -1405,17 +1405,17 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 					ldev = getLteDev(B800M,0);
 					// ldev->fco = Freg_to_Fco(B800M)/10;
 		//			setLteFirType(ldev, pdev->Bandwidth[B800M]-1);
-					setLteFaAlloc(ldev, pdev->Bandwidth[B800M][sb][mnoId]);
+					setLteFaAlloc(ldev, pdev->Bandwidth[B800M][sb]);
 					setLteFcoType(ldev, ldev->fco);
-					printf("Bandwidth B800M[%d][%d][%d]\n",pdev->Bandwidth[B800M][sb][mnoId],pdev->CenterFrequency[B800M],ldev->fco);
+					printf("Bandwidth B800M[%d][%d][%d]\n",pdev->Bandwidth[B800M][sb],pdev->CenterFrequency[B800M],ldev->fco);
 		//			PLL_Control_Test(pdev,B800M,pdev->CenterFrequency[B800M]-(ldev->fco*10) );
 		//			init_pll();
 				}
 			}
 
-			if(BW_Flag[B1900M][sb][mnoId] == 1)
+			if(BW_Flag[B1900M][sb] == 1)
 			{
-				BW_Flag[B1900M][sb][mnoId] = 0;
+				BW_Flag[B1900M][sb] = 0;
 
 		//		if( pdev->CenterFrequency[B1900M] >= 2110000) 
 				{
@@ -1423,14 +1423,15 @@ void rpt_Ctrl(struct repeater_struct *pdev)
 					ldev = getLteDev(B1900M,0);
 					// ldev->fco = Freg_to_Fco(B1900M)/10;
 		//			setLteFirType(ldev, pdev->Bandwidth[B1900M]-1);
-					setLteFaAlloc(ldev, pdev->Bandwidth[B1900M][sb][mnoId]);
+					setLteFaAlloc(ldev, pdev->Bandwidth[B1900M][sb]);
 					setLteFcoType(ldev, ldev->fco);
-					printf("Bandwidth B1900M[%d][%d][%d]\n",pdev->Bandwidth[B1900M][sb][mnoId],pdev->CenterFrequency[B1900M],ldev->fco*10);
+					printf("Bandwidth B1900M[%d][%d][%d]\n",pdev->Bandwidth[B1900M][sb],pdev->CenterFrequency[B1900M],ldev->fco*10);
 		//			PLL_Control_Test(pdev,B1900M,pdev->CenterFrequency[B1900M]-(ldev->fco*10) );
 		//			init_pll();
 				}
 			}
-		}
+	
+	}
 	
 #endif	
 
@@ -1525,85 +1526,79 @@ int getDetPwr(struct tbl_list *ptbl, unsigned short det)
 int getDLOutPwr_B700M(void)
 {
 	struct repeater_struct 	*prpt;
-	struct tbl_list *ptbl;
-	MNO_TYPE mnoId = MNO0;
+	struct tbl_list *ptbl;	
 	uint8_t sb = SB0;	
 	prpt = getRptDev();
 
 //	prpt->dlOutputVolt[B700M] = 1300;
 
 	ptbl = &dlPwrTbl_B18;
-	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B700M][sb][mnoId] )));
+	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B700M][sb])));
 }
 
 int getULOutPwr_B700M(void)
 {
 	struct repeater_struct 	*prpt;
-	struct tbl_list *ptbl;
-	MNO_TYPE mnoId = MNO0;
+	struct tbl_list *ptbl;	
 	uint8_t sb = SB0;
 	prpt = getRptDev();
 
 //	prpt->ulOutputVolt[B700M] = 1300;
 
 	ptbl = &ulPwrTbl_B18;
-	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B700M][sb][mnoId] )));
+	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B700M][sb])));
 }
 
 int getDLOutPwr_B3(void)
 {
 	struct repeater_struct 	*prpt;
-	struct tbl_list *ptbl;
-	MNO_TYPE mnoId = MNO0;
+	struct tbl_list *ptbl;	
 	uint8_t sb = SB0;
 	prpt = getRptDev();
 
 //	prpt->dlOutputVolt[B800M] = 1300;
 
 	ptbl = &dlPwrTbl_B3;
-	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B800M][sb][mnoId] )));
+	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B800M][sb])));
 }
 
 int getULOutPwr_B3(void)
 {
 	struct repeater_struct 	*prpt;
-	struct tbl_list *ptbl;
-	MNO_TYPE mnoId = MNO0;
+	struct tbl_list *ptbl;	
 	uint8_t sb = SB0;	
 	prpt = getRptDev();
 
 //	prpt->ulOutputVolt[B800M] = 1300;
 
 	ptbl = &ulPwrTbl_B3;
-	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B800M][sb][mnoId] )));
+	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B800M][sb])));
 }
 
 	
 int getDLOutPwr_B1(void)
 {
 	struct repeater_struct 	*prpt;
-	struct tbl_list *ptbl;
-	MNO_TYPE mnoId = MNO0;
+	struct tbl_list *ptbl;	
 	uint8_t sb = SB0;
 	prpt = getRptDev();
 
 //	prpt->dlOutputVolt[B1900M] = 1300;
 	ptbl = &dlPwrTbl_B1;
-	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B1900M][sb][mnoId] )));
+	return (getDetPwr(ptbl,(prpt->dlOutputVolt[B1900M][sb])));
 }
 
 int getULOutPwr_B1(void)
 {
 	struct repeater_struct 	*prpt;
-	struct tbl_list *ptbl;
-	MNO_TYPE mnoId = MNO0;
+	struct tbl_list *ptbl;	
 	uint8_t sb = SB0;	
 	prpt = getRptDev();
 
 //	prpt->ulOutputVolt[B1900M] = 1300;
 
 	ptbl = &ulPwrTbl_B1;
-	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B1900M][sb][mnoId] )));
+	return (getDetPwr(ptbl,(prpt->ulOutputVolt[B1900M][sb])));
 }
 
 

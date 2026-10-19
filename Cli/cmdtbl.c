@@ -120,7 +120,10 @@ extern  char *PamHelp[];
 
 extern  char *UartHelp[];
 extern  int Uart(int argc, char *argv[]);
- 
+
+extern char *UartPwmHelp[];
+int UartPwm(int argc, char *argv[]);
+
 struct Command cmdlist[80] = {
 	{ "exit",		Exit,		ExitHelp,		0 },
 	{ "help",       Help,       HelpHelp,       0 },
@@ -153,6 +156,7 @@ struct Command cmdlist[80] = {
     { "psareg",     PsaReg,     PsaRegHelp,        0 },
     { "pam",        Pam,        PamHelp,           0 },
     { "uart",       Uart,       UartHelp,          0 },
+    { "uartpwm",	UartPwm,	UartPwmHelp,		0 },
 	{ 0,0,0,0 }
 };
 

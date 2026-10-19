@@ -11,6 +11,7 @@
 #include "protocol_private_sau.h"
 #include "uart.h"
 #include "device.h"
+#include "topology.h"
 
 #define IR_RX_BUFFER_SIZE   2500
 
@@ -24,14 +25,8 @@ static char tx_buf[2500];
 
 
 extern unsigned short Generate_CRC(char *buf_ptr, int len);
-extern void TreeReq(char *buf, int *source_id, int *dest_id);
-extern int TreeAck(char *buf, int source_id, int dest_id, unsigned cmd);
-extern void DeviceIDLookupReq(char *buf, int *source_id, int *dest_id);
-extern int DeviceIDLookupAck(char *buf, int source_id, int dest_id,
-                             unsigned cmd);
-extern void MainStatReq(char *buf, int *source_id, int *dest_id, short *band);
-extern int MainStatAck(char *buf, int source_id, int dest_id, short band,
-                       unsigned cmd);
+
+
 extern void SysStatReq(char *buf, int *source_id, int *dest_id, short *band);
 extern int SysStatAck(char *buf, int source_id, int dest_id, short band,
                       unsigned cmd);
@@ -42,14 +37,8 @@ extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
 extern unsigned short swap2(unsigned short sval_in);
 
 
-extern void Protocol_Handle_Local_Command(int uart_idx, char *pkt_ptr);
-
-
-
 extern int UART_GetFd(UART_TYPE idx);
 extern void TopoAckReceived(uint32_t source_id);
-extern void UpdateMuTopology(unsigned char *buf);
-extern void UpdateDauTopology(unsigned char *buf);
 extern void PrintTopology(void);
 
 
@@ -253,8 +242,7 @@ static void HandlePacket(int uart_idx, char *packet, int packet_len)
                      source_id == DAU2 ||
                      source_id == DAU3)
             {
-                UpdateDauTopology(
-                    (unsigned char *)&packet[15]);
+                UpdateDauTopology((unsigned char *)&packet[15], source_id);
 
                 PrintTopology();
 
@@ -262,9 +250,9 @@ static void HandlePacket(int uart_idx, char *packet, int packet_len)
             }
         }
 
-        Protocol_Handle_Local_Command(
-            uart_idx,
-            &packet[4]);
+        // Protocol_Handle_Local_Command(
+        //     uart_idx,
+        //     &packet[4]);
 
         return;
     }

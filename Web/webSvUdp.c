@@ -882,8 +882,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 	unsigned char			swap8;
 	short curr_att;
 	unsigned char			index, save_flag = 0;
-	char buff_log[128] = {0};
-	MNO_TYPE mnoId = MNO0;  // TBD: set correct mnoID
+	char buff_log[128] = {0};	
 	uint8_t sb = SB0;       // TBD: set correct sb
 
 	struct repeater_struct	    	*prpt;
@@ -902,7 +901,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 	{
 	case DL_Input_Low_800:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputLowLevel[B700M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlInputLowLevel[B700M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Low ", prpt->dlInputLowLevel[B700M], " (dBm)");
 
 		save_flag = 1;		
@@ -910,7 +909,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 	
 	case DL_Input_Low_2000:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputLowLevel[B1900M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlInputLowLevel[B1900M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Low ", prpt->dlInputLowLevel[B1900M], " (dBm)");
 
 		save_flag = 1;		
@@ -918,7 +917,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Input_Low_1700:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputLowLevel[B800M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlInputLowLevel[B800M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Low ", prpt->dlInputLowLevel[B700M], " (dBm)");
 
 		save_flag = 1;
@@ -926,7 +925,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Input_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputOverLevelSpec[B700M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlInputOverLevelSpec[B700M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Over ", prpt->dlInputOverLevelSpec[B700M], " (dBm)");
 
 		save_flag = 1;
@@ -935,7 +934,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Input_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputOverLevelSpec[B1900M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlInputOverLevelSpec[B1900M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Over ", prpt->dlInputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
@@ -943,7 +942,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Input_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->dlInputOverLevelSpec[B800M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlInputOverLevelSpec[B800M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Over ", prpt->dlInputOverLevelSpec[B800M], " (dBm)");
 
 
@@ -952,7 +951,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 	case DL_Output_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->dlOutputOverLevelSpec[B700M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlOutputOverLevelSpec[B700M][sb]=  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Output Over ", prpt->dlOutputOverLevelSpec[B700M], " (dBm)");
 
 		save_flag = 1;
@@ -960,7 +959,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_Output_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->dlOutputOverLevelSpec[B1900M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlOutputOverLevelSpec[B1900M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Output Over ", prpt->dlOutputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
@@ -968,7 +967,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_Output_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->dlOutputOverLevelSpec[B800M][sb][mnoId] =  (f_starget * 100);
+		prpt->dlOutputOverLevelSpec[B800M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Output Over ", prpt->dlOutputOverLevelSpec[B800M], " (dBm)");
 
 		save_flag = 1;
@@ -976,9 +975,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B700M][sb][mnoId] =  swap8;
+		prpt->dlAlcOnoff[B700M][sb] =  swap8;
 
-		if (prpt->dlAlcOnoff[B700M][sb][mnoId])
+		if (prpt->dlAlcOnoff[B700M][sb])
 			snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC OFF");
@@ -988,9 +987,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B1900M][sb][mnoId] =  swap8;
+		prpt->dlAlcOnoff[B1900M][sb] =  swap8;
 
-		if (prpt->dlAlcOnoff[B1900M][sb][mnoId])
+		if (prpt->dlAlcOnoff[B1900M][sb])
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC OFF");
@@ -1000,9 +999,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case DL_ALC_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->dlAlcOnoff[B800M][sb][mnoId] =  swap8;
+		prpt->dlAlcOnoff[B800M][sb] =  swap8;
 
-		if (prpt->dlAlcOnoff[B800M][sb][mnoId])
+		if (prpt->dlAlcOnoff[B800M][sb])
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC ON");
 		else
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC OFF");
@@ -1157,7 +1156,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_Output_Over_800:
 		f_starget = atof(&buf[len]);
-		prpt->ulOutputOverLevelSpec[B700M][sb][mnoId] =  (f_starget * 100);
+		prpt->ulOutputOverLevelSpec[B700M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Output Over ", prpt->ulOutputOverLevelSpec[B700M], " (dBm)");
 
 		save_flag = 1;
@@ -1165,7 +1164,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_Output_Over_2000:
 		f_starget = atof(&buf[len]);
-		prpt->ulOutputOverLevelSpec[B1900M][sb][mnoId] =  (f_starget * 100);
+		prpt->ulOutputOverLevelSpec[B1900M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Output Over ", prpt->ulOutputOverLevelSpec[B1900M], " (dBm)");
 
 		save_flag = 1;
@@ -1173,7 +1172,7 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case UL_Output_Over_1700:
 		f_starget = atof(&buf[len]);
-		prpt->ulOutputOverLevelSpec[B800M][sb][mnoId] =  (f_starget * 100);
+		prpt->ulOutputOverLevelSpec[B800M][sb] =  (f_starget * 100);
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Output Over ", prpt->ulOutputOverLevelSpec[B800M], " (dBm)");
 
 		save_flag = 1;
@@ -1217,9 +1216,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Filter_BW_800:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->Bandwidth[B700M][sb][mnoId] =  swap8;
+		prpt->Bandwidth[B700M][sb] =  swap8;
 
-		switch (prpt->Bandwidth[B700M][sb][mnoId])
+		switch (prpt->Bandwidth[B700M][sb])
 		{
 		case 0:
 			snprintf(buff_log, sizeof(buff_log), "%s","800M Filter BW OFF");
@@ -1241,9 +1240,9 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Filter_BW_2000:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->Bandwidth[B1900M][sb][mnoId] =  swap8;
+		prpt->Bandwidth[B1900M][sb]=  swap8;
 
-		switch (prpt->Bandwidth[B1900M][sb][mnoId])
+		switch (prpt->Bandwidth[B1900M][sb])
 		{
 		case 0:
 			snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW OFF");
@@ -1274,10 +1273,10 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
     case Filter_BW_1700:
 		memcpy((void *)&swap8, (void *)&buf[len], 1);
-		prpt->Bandwidth[B800M][sb][mnoId] =  swap8;
+		prpt->Bandwidth[B800M][sb] =  swap8;
 		save_flag = 1;
 
-		switch (prpt->Bandwidth[B800M][sb][mnoId])
+		switch (prpt->Bandwidth[B800M][sb])
 		{
 		case 0:
 			snprintf(buff_log, sizeof(buff_log), "%s","1700M Filter BW OFF");
@@ -1506,8 +1505,7 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 	unsigned short			swap16;
 	short curr_att;
 	unsigned char			index, save_flag = 0;
-	char buff_log[128] = {0};
-	MNO_TYPE				mnoId;
+	char buff_log[128] = {0};	
 	uint8_t					sb;
 
 	struct repeater_struct	    	*prpt;
@@ -1572,30 +1570,30 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 	case DL_Output_Over_Level_800:
 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
 		f_target = atof(&buf[len]);
-		prpt->dlOutputOverLevelTarget[B700M][sb][mnoId] = (f_target * 100);
+		prpt->dlOutputOverLevelTarget[B700M][sb] = (f_target * 100);
 		save_flag = 1;	
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B700M][sb][mnoId], "dBm");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B700M][sb], "dBm");
 
 		break;	
 
 	case DL_Output_Over_Level_2000:
 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
 		f_target = atof(&buf[len]);
-		prpt->dlOutputOverLevelTarget[B1900M][sb][mnoId] = (f_target * 100);	
+		prpt->dlOutputOverLevelTarget[B1900M][sb] = (f_target * 100);	
 		save_flag = 1;
 
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B1900M][sb][mnoId], "dBm");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B1900M][sb], "dBm");
 			  
 		break;
 
 	case DL_Output_Over_Level_1700:
 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
 		f_target = atof(&buf[len]);
-		prpt->dlOutputOverLevelTarget[B800M][sb][mnoId] = (f_target * 100);
+		prpt->dlOutputOverLevelTarget[B800M][sb] = (f_target * 100);
 		save_flag = 1;
 		
-		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B800M][sb][mnoId], "dBm");
+		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B800M][sb], "dBm");
 
 		break;	
 
@@ -1632,7 +1630,7 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 
 	case UL_Output_Over_Level_800:
 		f_target = atof(&buf[len]);
-		prpt->ulOutputOverLevelTarget[B700M][sb][mnoId] = (f_target * 100);
+		prpt->ulOutputOverLevelTarget[B700M][sb] = (f_target * 100);
 		save_flag = 1;
 
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B700M], "dBM");
@@ -1641,7 +1639,7 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 
 	case UL_Output_Over_Level_2000:
 		f_target = atof(&buf[len]);
-		prpt->ulOutputOverLevelTarget[B1900M][sb][mnoId] = (f_target * 100);
+		prpt->ulOutputOverLevelTarget[B1900M][sb]= (f_target * 100);
 		save_flag = 1;
 
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B1900M], "dBM");
@@ -1650,7 +1648,7 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
 
 	case UL_Output_Over_Level_1700:
 		f_target = atof(&buf[len]);
-		prpt->ulOutputOverLevelTarget[B800M][sb][mnoId] = (f_target * 100);
+		prpt->ulOutputOverLevelTarget[B800M][sb] = (f_target * 100);
 		save_flag = 1;
 
 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B800M], "dB");

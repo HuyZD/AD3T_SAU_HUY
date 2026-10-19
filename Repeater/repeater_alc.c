@@ -287,7 +287,6 @@ void runRSRPAlc(struct repeater_struct *prpt)
 	
 	for (band=0;band<MAX_BAND;band++) {
 		for (int sb = 0; sb < MAX_SB; sb++) {
-			for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
 				if(band == B700M) {
 					tmp_gain = MAX_GAIN_60dB;
 				
@@ -296,7 +295,7 @@ void runRSRPAlc(struct repeater_struct *prpt)
 				}
 				if( prpt->MainRSRP[band] != 0)
 				{
-					alc_level_pk = prpt->dlOutputOverLevelTarget[band][sb][mnoId] - tmp_gain;
+					alc_level_pk = prpt->dlOutputOverLevelTarget[band][sb] - tmp_gain;
 					err = alc_level_pk - (prpt->MainRSRP[band]*100 + RSRPTargetpwr);
 					if (err < 0) {
 						attn[band] -= err;
@@ -305,9 +304,9 @@ void runRSRPAlc(struct repeater_struct *prpt)
 				}
 				else prpt->rsrpAlc_Att[band] = 0;
 
-				printf("sys_dl_dnc_tot[%d]:[%d][%d][%d]\n\r",band,prpt->dlOutputOverLevelTarget[band][sb][mnoId],tmp_gain,alc_level_pk);
+				printf("sys_dl_dnc_tot[%d]:[%d][%d][%d]\n\r",band,prpt->dlOutputOverLevelTarget[band][sb],tmp_gain,alc_level_pk);
 				printf("err[%d]:[%d][%d][%d][%d][%d]\n\r",band,alc_level_pk,prpt->MainRSRP[band]*100,RSRPTargetpwr,err,prpt->rsrpAlc_Att[band]);
-			}
+
 		}
 	}
 }
@@ -333,13 +332,12 @@ static void runSysDLAlc(struct repeater_struct *prpt)
 		if(prpt->bandAlive[band]) 
 		{
 			for (int sb = 0; sb < MAX_SB; sb++) {
-				for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
 
 					/*	ALC Level is the dlOutputOverLevelTarget variable.
 						We convert this ALC Level variable to an input reference.
 						For the Downlink Path,  the ALC function is implemented using the Peak power method obtained from Digital.		
 					*/		
-					prpt->sys_dl_alc_level_pk[band] = prpt->dlOutputOverLevelTarget[band][sb][mnoId] + prpt->sys_dl_alc_papr[band];
+					prpt->sys_dl_alc_level_pk[band] = prpt->dlOutputOverLevelTarget[band][sb] + prpt->sys_dl_alc_papr[band];
 			//		if(band == 0)
 			//			printf("sys_dl_dnc_tot[%d]:[%d][%d]: [%d] \n\r ",band,prpt->dlOutputOverLevelTarget[band],prpt->sys_dl_alc_papr[band],prpt->sys_dl_alc_level_pk[band]);
 					if(band == B700M) {
@@ -357,7 +355,7 @@ static void runSysDLAlc(struct repeater_struct *prpt)
 					/*	If alc off or not supported by FPGA, the variable is initialized to '0'.
 					*/		
 					//	0: OFF, 1: ON 
-					if (!prpt->dlAlcOnoff[band][sb][mnoId] || !prpt->bandAlive[band]) {
+					if (!prpt->dlAlcOnoff[band][sb] || !prpt->bandAlive[band]) {
 						prpt->sys_dl_dsp_alc_attn[band] = 0;
 						sys_dl_alc_over_attn[band] = 0;
 						prpt->sys_dl_dnc_alc_attn[band] = 0;
@@ -450,7 +448,7 @@ static void runSysDLAlc(struct repeater_struct *prpt)
 						prpt->sys_dl_dnc_alc_attn[band] = attn[band];
 						prpt->sys_dl_dsp_alc_attn[band] = 0;
 					}
-				}
+
 			}
 		}
 	}
@@ -478,15 +476,14 @@ static void runSysULAlc(struct repeater_struct *prpt)
 
 		if(prpt->bandAlive[band]) 
 		{
-			for (uint8_t sb = 0; sb < MAX_SB; sb++) {
-				for (MNO_TYPE mnoId = 0; mnoId < MAX_MNO; mnoId++) {
+			for (uint8_t sb = 0; sb < MAX_SB; sb++) {	
 
 					/*	ALC Level is the ulOutputOverLevelTarget variable.
 						We convert this ALC Level variable to an input reference.
 						For the Uplink Path,  the ALC function is implemented using the Peak power method obtained from Digital.		
 					*/		
 
-					prpt->sys_ul_alc_level[band] = prpt->ulOutputOverLevelTarget[band][sb][mnoId]+ prpt->sys_ul_alc_papr[band];;  ///800M 8.5dB  7.5
+					prpt->sys_ul_alc_level[band] = prpt->ulOutputOverLevelTarget[band][sb]+ prpt->sys_ul_alc_papr[band];;  ///800M 8.5dB  7.5
 
 					if(band == B700M) {
 						tmp_gain = MAX_GAIN_60dB;
@@ -587,7 +584,6 @@ static void runSysULAlc(struct repeater_struct *prpt)
 						prpt->sys_ul_dnc_alc_attn[band] = attn[band];
 						prpt->sys_ul_dsp_alc_attn[band] = 0;
 					}
-				}
 			}
 		}
 	}

@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include "stddefs.h"  
 #include "config.h"
+#include "device.h"
 
 //#define MAX_BAND 3 ///// Reserver, 800, 2.1, 1.7
 
@@ -108,6 +109,9 @@ typedef struct  {
 
 struct repeater_struct
 {
+	// Topology information on SAU MASTER
+	sau_dev_info sau_info;
+
     /* No. 1 - Repeater Model Name (10 bytes total) */
     u8 repeaterModelName[10];
 
@@ -163,98 +167,98 @@ struct repeater_struct
     u8 fpgaVer[2];
 
     /* No. 21 - MNO Insert[4] (4 bytes total) */
-    uint8_t MNO_Insert[MAX_BAND][MAX_MNO];
+    uint8_t MNO_Insert[MAX_BAND][MAX_SB];
 
     /* No. 22 - MNO Type[4] (4 bytes total) */
-    uint8_t MNO_Type[MAX_BAND][MAX_MNO];
+    uint8_t MNO_Type[MAX_BAND][MAX_SB];
 
     /* No. 23 - MNO_EN[4] (table says 1 byte; conflicts with [4]) */
-    uint8_t MNO_EN[MAX_BAND][MAX_MNO];
+    uint8_t MNO_EN[MAX_BAND][MAX_SB];
 
     /* No. 24 - Type[4] (4 bytes total) */
-    uint8_t Type[MAX_BAND][MAX_MNO];
+    uint8_t Type[MAX_BAND][MAX_SB];
 
     /* No. 25 - BW[4] (4 bytes total) */
-    uint8_t Bandwidth[MAX_BAND][MAX_SB][MAX_MNO];
+    uint8_t Bandwidth[MAX_BAND][MAX_SB];
 
     /* No. 26 - DL Input power[4] (8 bytes total) */
-    uint16_t dlInputPwr[MAX_BAND][MAX_SB][MAX_MNO]; //[MAX_MNO];
-	s16 dlInputOverLevelSpec[MAX_BAND][MAX_SB][MAX_MNO];
+    uint16_t dlInputPwr[MAX_BAND][MAX_SB]; //[MAX_SB];
+	s16 dlInputOverLevelSpec[MAX_BAND][MAX_SB];
 	
 
     /* No. 27 - DL Output power[4] (8 bytes total) */
-    uint16_t dlOutputPwr[MAX_BAND][MAX_SB][MAX_MNO]; // [MAX_MNO];
-	uint16_t dlOutputVolt[MAX_BAND][MAX_SB][MAX_MNO]; //[MAX_MNO];
-	uint16_t dlRfOutputPower[MAX_BAND][MAX_SB][MAX_MNO];
-	s16 dlOutputOverLevelSpec[MAX_BAND][MAX_SB][MAX_MNO];
-	s16 dlOutputOverLevelTarget[MAX_BAND][MAX_SB][MAX_MNO];
+    uint16_t dlOutputPwr[MAX_BAND][MAX_SB];
+	uint16_t dlOutputVolt[MAX_BAND][MAX_SB]; 
+	uint16_t dlRfOutputPower[MAX_BAND][MAX_SB];
+	s16 dlOutputOverLevelSpec[MAX_BAND][MAX_SB];
+	s16 dlOutputOverLevelTarget[MAX_BAND][MAX_SB];
 
     /* No. 28 - DL Gain[4] (8 bytes total) */
-    uint16_t dlGain[MAX_BAND][MAX_SB][MAX_MNO]; //[MAX_MNO];
+    uint16_t dlGain[MAX_BAND][MAX_SB]; 
 
     /* No. 29 - DL ATT1[4] (8 bytes total) */
-    uint16_t DL_ATT1[MAX_BAND][MAX_MNO];
+    uint16_t DL_ATT1[MAX_BAND][MAX_SB];
 
     /* No. 30 - DL ATT2[4] (8 bytes total) */
-    uint16_t DL_ATT2[MAX_BAND][MAX_MNO];
+    uint16_t DL_ATT2[MAX_BAND][MAX_SB];
 
     /* No. 31 - DL ALC Level[4] (8 bytes total) */
-    uint16_t DL_ALC_Level[MAX_BAND][MAX_MNO];
+    uint16_t DL_ALC_Level[MAX_BAND][MAX_SB];
 
     /* No. 32 - DL ALC Offset[4] (8 bytes total) */
-    //uint16_t DL_ALC_Offset[MAX_BAND][MAX_MNO];
-	uint16_t dlOutputOffset[MAX_BAND]; //[MAX_MNO];
+    //uint16_t DL_ALC_Offset[MAX_BAND][MAX_SB];
+	uint16_t dlOutputOffset[MAX_BAND][MAX_SB];
 
     /* No. 33 - DL ALC On Off (1 byte total) */
-    uint8_t dlAlcOnoff[MAX_BAND][MAX_SB][MAX_MNO];
+    uint8_t dlAlcOnoff[MAX_BAND][MAX_SB];
 
     /* No. 34 - DL Path On Off[4] (4 bytes total) */
-    uint8_t DL_Path_On_Off[MAX_BAND][MAX_MNO];
+    uint8_t DL_Path_On_Off[MAX_BAND][MAX_SB];
 
     /* No. 35 - DL Amp On Off[4] (4 bytes total) */
-    uint8_t dlAmpOnoff[MAX_BAND][MAX_SB][MAX_MNO];
+    uint8_t dlAmpOnoff[MAX_BAND][MAX_SB];
 
     /* No. 36 - DL Isolation[4] (8 bytes total) */
-    uint16_t DL_Isolation[MAX_BAND][MAX_MNO];
+    uint16_t DL_Isolation[MAX_BAND][MAX_SB];
 
     /* No. 37 - UL AGC On/Off (4 bytes total) */
-    uint8_t UL_AGC_On_Off[MAX_BAND][MAX_MNO];
+    uint8_t UL_AGC_On_Off[MAX_BAND][MAX_SB];
 
     /* No. 38 - UL AGC Offset (8 bytes total) */
-    uint16_t UL_AGC_Offset[MAX_BAND][MAX_MNO];
+    uint16_t UL_AGC_Offset[MAX_BAND][MAX_SB];
 
     /* No. 39 - UL Input power[4] (8 bytes total) */
-    uint16_t ulInputPwr[MAX_BAND]; //[MAX_MNO];
+    uint16_t ulInputPwr[MAX_BAND]; //[MAX_SB];
 
     /* No. 40 - UL Output power[4] (8 bytes total) */
-    uint16_t ulOutputPwr[MAX_BAND][MAX_SB][MAX_MNO];
-	uint16_t ulOutputVolt[MAX_BAND][MAX_SB][MAX_MNO];
-	uint16_t ulRfOutputPower[MAX_BAND][MAX_SB][MAX_MNO];
-	s16 ulOutputOverLevelTarget[MAX_BAND][MAX_SB][MAX_MNO];
-	s16 ulOutputOverLevelSpec[MAX_BAND][MAX_SB][MAX_MNO];
+    uint16_t ulOutputPwr[MAX_BAND][MAX_SB];
+	uint16_t ulOutputVolt[MAX_BAND][MAX_SB];
+	uint16_t ulRfOutputPower[MAX_BAND][MAX_SB];
+	s16 ulOutputOverLevelTarget[MAX_BAND][MAX_SB];
+	s16 ulOutputOverLevelSpec[MAX_BAND][MAX_SB];
 
     /* No. 41 - UL Gain[4] (8 bytes total) */
-    uint16_t ulGain[MAX_BAND][MAX_SB][MAX_MNO]; //[MAX_MNO];
+    uint16_t ulGain[MAX_BAND][MAX_SB]; //[MAX_SB];
 
     /* No. 42 - UL ATT[4] (8 bytes total) */
-    uint16_t UL_ATT[MAX_BAND][MAX_MNO];
+    uint16_t UL_ATT[MAX_BAND][MAX_SB];
 
     /* No. 43 - UL ALC Level[4] (8 bytes total) */
-    uint16_t UL_ALC_Level[MAX_BAND][MAX_MNO];
+    uint16_t UL_ALC_Level[MAX_BAND][MAX_SB];
 
     /* No. 44 - UL ALC Offset[4] (8 bytes total) */
-    //uint16_t UL_ALC_Offset[MAX_BAND][MAX_MNO];
-	uint16_t ulOutputOffset[MAX_BAND]; //[MAX_MNO];
+    //uint16_t UL_ALC_Offset[MAX_BAND][MAX_SB];
+	uint16_t ulOutputOffset[MAX_BAND][MAX_SB];
 	s16 ulInputOverLevelSpec[MAX_BAND];
 
     /* No. 45 - UL ALC On Off (1 byte total) */
     uint8_t ulAlcOnoff[MAX_BAND];
 
     /* No. 46 - UL Pam On/Off[4] (4 bytes total) */
-    uint8_t UL_Pam_On_Off[MAX_BAND][MAX_MNO];
+    uint8_t UL_Pam_On_Off[MAX_BAND][MAX_SB];
 
     /* No. 47 - UL Amp On Off[4] (4 bytes total) */
-    uint8_t ulAmpOnoff[MAX_BAND][MAX_SB][MAX_MNO];
+    uint8_t ulAmpOnoff[MAX_BAND][MAX_SB];
 
     /* No. 48 - UL Sleep Level (2 bytes total) */
     uint16_t UL_Sleep_Level[MAX_BAND];
@@ -269,9 +273,6 @@ struct repeater_struct
     uint8_t Shutdown_On_Off[MAX_BAND];
 
  
-	
-	
-
     /* No. 136 - Band SCAN On/Off (1 byte total) */
     uint8_t Band_SCAN_On_Off;
 
@@ -282,7 +283,7 @@ struct repeater_struct
     uint16_t tempHighLimit;
 
     /* No. 139 - DL Input Low Level[4] (8 bytes total) */
-    uint16_t dlInputLowLevel[MAX_BAND][MAX_SB][MAX_MNO];
+    uint16_t dlInputLowLevel[MAX_BAND][MAX_SB];
 
     /* No. 140 - DL Input Over Level[4] (8 bytes total) */
     uint16_t DL_Input_Over_Level[4];
@@ -291,10 +292,10 @@ struct repeater_struct
     uint16_t DL_Output_Over_SD[4];
 
     /* No. 142 - Low Isolation Level[4] (8 bytes total) */
-    uint16_t Low_Isolation_Level[4];
+    uint16_t LowIsolationLevel[MAX_BAND];
 
     /* No. 143 - Isolation SD Level[4] (8 bytes total) */
-    uint16_t Isolation_SD_Level[4];
+    uint16_t IsolationSDLevel[MAX_BAND];
 
     /* No. 144 - UL Input Over Level[4] (8 bytes total) */
     uint16_t UL_Input_Over_Level[4];
@@ -530,7 +531,7 @@ struct repeater_struct
 	u8 AFCOnOff[MAX_BAND];
 
 	s16 sys_dl_dnc_tot[MAX_BAND];
-	s32 CenterFrequency[MAX_BAND][MAX_SB][MAX_MNO];
+	s32 CenterFrequency[MAX_BAND][MAX_SB];
 
 	u16 GainAlarmSetting[MAX_BAND];
 
@@ -588,8 +589,6 @@ struct repeater_struct
 	int	RptAlive;
 	s8 AmpOnoff[MAX_BAND];
 	s8 AmpoffReason[MAX_BAND];
-	//u8 dlAmpOnoff[MAX_BAND];
-	//u8 ulAmpOnoff[MAX_BAND];
 
 	/// PLMN
 	s16 AdjPwr[2][MAX_BAND];
@@ -644,9 +643,7 @@ struct repeater_struct
 	s16 DdcPwr[2][MAX_BAND];
 	//u8 Bandwidth[MAX_BAND];
 	s16 ISO[2][MAX_BAND];
-	u8 RealTime[20];
-	s16 LowIsolationLevel[MAX_BAND];
-	s16 IsolationSDLevel[MAX_BAND];
+	u8 RealTime[20];	
 	u8 AmpReset[MAX_BAND];
 	u32 EARFCN[MAX_BAND];
 	s16 dlSetGain[MAX_BAND];
@@ -1050,14 +1047,14 @@ struct repeater_info {
 	/*25. Operating Time (R) */
 	u8 OperatingTime[11];	
 
-	u16 PLMN_TxCount_B700M[MAX_MNO];
-	u16 PLMN_RxCount_B700M[MAX_MNO];
+	u16 PLMN_TxCount_B700M[MAX_SB];
+	u16 PLMN_RxCount_B700M[MAX_SB];
 
-	u16 PLMN_TxCount_B800M[MAX_MNO];
-	u16 PLMN_RxCount_B800M[MAX_MNO];
+	u16 PLMN_TxCount_B800M[MAX_SB];
+	u16 PLMN_RxCount_B800M[MAX_SB];
 
-	u16 PLMN_TxCount_B1900M[MAX_MNO];
-	u16 PLMN_RxCount_B1900M[MAX_MNO];
+	u16 PLMN_TxCount_B1900M[MAX_SB];
+	u16 PLMN_RxCount_B1900M[MAX_SB];
 
 	s16 papr_sts[MAX_BAND];
 	s16 rsrpAlc_Att[MAX_BAND];
@@ -1213,3 +1210,5 @@ extern void saveRvsHpaInfoDef(struct repeater_struct *pdev);
 
 extern void seconds_sleep(unsigned seconds);
 extern void milliseconds_sleep(unsigned long mSec);
+
+extern struct repeater_struct *getRptDev(void);

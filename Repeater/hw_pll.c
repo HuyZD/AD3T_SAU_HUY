@@ -345,16 +345,15 @@ void PLL_Control(struct repeater_struct *pdev)
 	// TBD: check correct PLL index of sb + mnoID
 	for (uint8_t sb = 0; sb < MAX_SB; sb++) 
 	{
-		for (MNO_TYPE mnoId = MNO0; mnoId < MAX_MNO; mnoId++)
-        {
-			pll_val1 = pdev->CenterFrequency[B700M][sb][mnoId];	///800M
+
+			pll_val1 = pdev->CenterFrequency[B700M][sb];	///800M
 			Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
 
-			pll_val1 = pdev->CenterFrequency[B800M][sb][mnoId]; ///800M
+			pll_val1 = pdev->CenterFrequency[B800M][sb]; ///800M
 			Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-			pll_val1 = pdev->CenterFrequency[B1900M][sb][mnoId]; ///800M
+			pll_val1 = pdev->CenterFrequency[B1900M][sb]; ///800M
 			Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-		}
+
 	}
 #endif	
 

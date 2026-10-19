@@ -1,6 +1,8 @@
 #ifndef __DEVICE_H__
 #define __DEVICE_H__   
 
+#include "stddefs.h"
+
 #define SAU_M        0xFFFF0012 
 
 #define SAU_S1       0xFFFF0112 
@@ -21,17 +23,18 @@
 #define LMT             0xFFFFFFB0U
 
 #define DAU_NUM_MAX        3
-#define SAU_S_NUM_MAX      3
+#define SAU_S_NUM_MAX      4
 #define MU_NUM_MAX         4
 #define RU_NUM_MAX         4
 
 typedef enum {
     DEV_TYPE_UNKNOWN = 0,
-    DEV_TYPE_DAU     = 1,
-    DEV_TYPE_SAU_M   = 2,
-    DEV_TYPE_SAU_S   = 3,
-    DEV_TYPE_MU      = 4,
-    DEV_TYPE_RU      = 5
+    DEV_TYPE_LMT     = 0xB0,
+    DEV_TYPE_MODEM   = 0x10,
+    DEV_TYPE_DAU     = 0x11,
+    DEV_TYPE_SAU     = 0x12,
+    DEV_TYPE_MU      = 0x13,
+    DEV_TYPE_RU      = 0x14
 } DEVICE_TYPE;
 
 typedef enum {
@@ -44,18 +47,13 @@ typedef enum {
 typedef struct {
     DEVICE_TYPE type;
     short device_id;         // device ID 1, 2, 3, 4
+    bool active;             // true if active, false if not
 } dev_info;
 
 typedef struct {
     dev_info info;
     short branch_id;         // branch ID 1, 2, 3, 4  
 } ru_info;
-
-typedef struct {    
-    ru_info ru;                      // Info about current RU
-    short children_ru_number;        // number of following RU children in same branch     
-    ru_info children_ru[RU_NUM_MAX]; // RU children info in same  branch 
-} ru_dev_info;
 
 typedef struct {
     // Info about current MU
@@ -67,26 +65,24 @@ typedef struct {
     short br4_ru_number;  // number of RU children in branch 4
 
     // RU children info in each branch 
-    ru_dev_info ru_br1[RU_NUM_MAX];
-    ru_dev_info ru_br2[RU_NUM_MAX];
-    ru_dev_info ru_br3[RU_NUM_MAX];
-    ru_dev_info ru_br4[RU_NUM_MAX];
+    dev_info ru_br1[RU_NUM_MAX];
+    dev_info ru_br2[RU_NUM_MAX];
+    dev_info ru_br3[RU_NUM_MAX];
+    dev_info ru_br4[RU_NUM_MAX];
 } mu_dev_info;
 
-struct _sau_dev_info{
+// SAU SLAVE
+typedef struct  {
     dev_info    sau;                  // Info about current SAU
-    mu_dev_info *p_mu;                   // MU info
+    mu_dev_info mu;                   // MU child info
+} sau_sl_dev_info;
 
-    dev_info *p_dau1;                 // DAU 1
-    dev_info *p_dau2;                 // DAU 2
-    dev_info *p_dau3;                 // DAU 3
-  
-    struct _sau_dev_info *p_sau_s1;           // SAU-S 1 info if available
-    struct _sau_dev_info *p_sau_s2;           // SAU-S 2 info if available
-    struct _sau_dev_info *p_sau_s3;           // SAU-S 3 info if available
-    struct _sau_dev_info *p_sau_s4;           // SAU-S 4 info if available
-};
-
-typedef struct _sau_dev_info sau_dev_info;
+// SAU MASTER
+typedef struct  {
+    dev_info    sau;                  // Info about current SAU
+    mu_dev_info mu;                   // MU child info
+    dev_info        dau[DAU_NUM_MAX];
+    sau_sl_dev_info sau_sl[SAU_S_NUM_MAX];       // 4 SAU SLAVES
+} sau_dev_info;
 
 #endif

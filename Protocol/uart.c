@@ -8,7 +8,7 @@
 #include <string.h>
 #include <termios.h>
 
-typedef char UART_DEV_NAME[16];
+
 
 static UART_DEV_NAME uart_dev_name[UART_DEV_MAX] = {
     "/dev/ttyO1",  // UART_MU_SAU
@@ -26,7 +26,7 @@ static int uart_dev_fd[UART_DEV_MAX];
 // Serveral FDs can be the same uart_dev_fd
 static int uart_fd[UART_NUM];
 
-static UART_DEV_NAME uart_names[UART_NUM] = 
+UART_DEV_NAME uart_names[UART_NUM] = 
 {
     "CLI", "MU", "SAU1", "SAU2", "SAU3", "SAU4", "DAU1", "DAU2", "DAU3", "MOD", "MODAT"
 };
