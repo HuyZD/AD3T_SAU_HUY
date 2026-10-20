@@ -31,6 +31,23 @@ typedef enum
     UART_NUM = 11,     
 } UART_TYPE;
 
+/* UART port used for port selection before read or write*/
+typedef enum
+{
+	UART_UNDEFINED = -1,
+	UART_PORT_MU = 0,
+	UART_PORT_MNO_0 = 1,
+	UART_PORT_MNO_1 = 2,
+	UART_PORT_MNO_2 = 3,
+	UART_PORT_PVT = 4,
+	MAX_UART_PORT = 5
+} UART_PORT;
+
+typedef enum
+{
+	UART_RX = 0,
+	UART_TX = 1,
+} UART_DIRECTION;
 
 
 #define CTLC 0x03
@@ -56,5 +73,10 @@ char uartRead(UART_TYPE uart_index);
     Return name of the UART index
 */
 char* uartName(UART_TYPE uart_index);
+
+/*
+    Select UART port for reading or writing
+*/
+void uartSel(UART_PORT uart_id, UART_DIRECTION dir);
 
 #endif

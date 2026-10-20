@@ -24,32 +24,16 @@
     #define DEBUG_PRINT(...)  ((void)0)
 #endif
 
-typedef enum
-{
-	UART_UNDEFINED = -1,
-	UART_PORT_MU = 0,
-	UART_PORT_MNO_0 = 1,
-	UART_PORT_MNO_1 = 2,
-	UART_PORT_MNO_2 = 3,
-	UART_PORT_PVT = 4,
-	MAX_UART_PORT = 5
-} UART_PORT;
-
-typedef enum
-{
-	UART_RX = 0,
-	UART_TX = 1,
-} UART_DIRECTION;
-
 
 static char *uartPortNames[MAX_UART_PORT] = {"MU", "MNO_0", "MNO_1", "MNO_2", "PVT"};
 static char *uartDir[2] = {"RX", "TX"};
+
 /*	
 	Enable or disable ATT for the MNO and band
 	onoff : true = enable ATT
 	        false = disable ATT
 */
-static void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
+void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
 {
 	struct psa_struct 	*ppsa;
 	uint16_t 			data_val;

@@ -2,6 +2,7 @@
 #define __DEVICE_H__   
 
 #include "stddefs.h"
+#include <stdint.h>
 
 #define SAU_M        0xFFFF0012 
 
@@ -46,7 +47,7 @@ typedef enum {
 
 typedef struct {
     DEVICE_TYPE type;
-    short device_id;         // device ID 1, 2, 3, 4
+    uint8_t device_id;         // device ID 1, 2, 3, 4
     bool active;             // true if active, false if not
 } dev_info;
 
@@ -59,10 +60,10 @@ typedef struct {
     // Info about current MU
     dev_info mu;
 
-    short br1_ru_number;  // number of RU children in branch 1
-    short br2_ru_number;  // number of RU children in branch 2
-    short br3_ru_number;  // number of RU children in branch 3
-    short br4_ru_number;  // number of RU children in branch 4
+    uint8_t br1_ru_number;  // number of RU children in branch 1
+    uint8_t br2_ru_number;  // number of RU children in branch 2
+    uint8_t br3_ru_number;  // number of RU children in branch 3
+    uint8_t br4_ru_number;  // number of RU children in branch 4
 
     // RU children info in each branch 
     dev_info ru_br1[RU_NUM_MAX];

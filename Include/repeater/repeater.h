@@ -333,19 +333,19 @@ struct repeater_struct
     uint8_t BAND_Use_2100M;
 
     /* No. 155 - External-1 Alarm Type (1 byte total) */
-    uint8_t External_1_Alarm_Type;
+    uint8_t ext1Alarm;
 
     /* No. 156 - External-2 Alarm Type (1 byte total) */
-    uint8_t External_2_Alarm_Type;
+    uint8_t ext2Alarm;
 
     /* No. 157 - External-3 Alarm Type (1 byte total) */
-    uint8_t External_3_Alarm_Type;
+    uint8_t ext3Alarm;
 
     /* No. 158 - External-4 Alarm Type (1 byte total) */
-    uint8_t External_4_Alarm_Type;
+    uint8_t ext4Alarm;
 
     /* No. 159 - External-5 Alarm Type (1 byte total) */
-    uint8_t External_5_Alarm_Type;
+    uint8_t ext5Alarm;
 
     /* No. 160 - Site Name (30 bytes total) */
     char Site_Name[30];
@@ -680,16 +680,6 @@ struct repeater_struct
 	u8 pllAlarm[MAX_BAND];
 	/*122.High Temperature Alarm State,(R/A)*/
 	u8 temperatureAlarm;
-	/*123. External-1 Alarm State (R/A) */
-	u8 ext1Alarm;
-	/*124. External-2 Alarm State (R/A) */
-	u8 ext2Alarm;
-	/*125. External-3 Alarm State (R/A) */
-	u8 ext3Alarm;
-	/*126. External-4 Alarm State (R/A) */
-	u8 ext4Alarm;
-	/*127. External-5 Alarm State (R/A) */
-	u8 ext5Alarm;
 	/*128. Power off Alarm State 1byte (R/A) */
 	u8 powerOffAlarm;
 	/*129. PSU Alarm State (R/A) */

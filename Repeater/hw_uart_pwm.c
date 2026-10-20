@@ -23,16 +23,6 @@
     #define DEBUG_PRINT(...)  ((void)0)
 #endif
 
-typedef enum
-{
-	UART_UNDEFINED = -1,
-	UART_PORT_MU = 0,
-	UART_PORT_MNO_0 = 1,
-	UART_PORT_MNO_1 = 2,
-	UART_PORT_MNO_2 = 3,
-	UART_PORT_PVT = 4,
-	MAX_UART_PORT = 5
-} UART_PORT;
 
 // PWM register from PSA register map
 int pwm_regr[MAX_UART_PORT] = { 0x26, 0x1E, 0x20, 0x22, 0x26};

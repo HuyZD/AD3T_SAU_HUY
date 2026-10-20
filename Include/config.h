@@ -103,7 +103,7 @@
 #define DL						0
 #define UL						1
 
-#define MAX_SB					2
+#define MAX_SB					6
 #define SB0						0
 #define SB1						1
 #define SB2						2

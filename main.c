@@ -191,7 +191,7 @@ int main()
 	if (res == 0)
 	{
 		printf("UART init done successfully\r\n");
-		//TopoThread();
+		TopoThread();
 	}
 	else
 	{
