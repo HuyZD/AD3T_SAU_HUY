@@ -46,8 +46,8 @@ typedef enum {
 } TOPOLOGY_STATUS;
 
 typedef struct {
-    DEVICE_TYPE type;
-    uint8_t device_id;         // device ID 1, 2, 3, 4
+    uint8_t type;               // DEVICE_TYPE
+    uint8_t device_id;          // device ID 1, 2, 3, 4
     uint8_t active;             // true if active, false if not
 } dev_info;
 
