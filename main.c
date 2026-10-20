@@ -43,53 +43,6 @@
 
 extern void TopoThread(void);
 
-//timer_t	led_timerID;	
-//timer_t	modem_timerID;
-//
-//static void timerHandler( int sig, siginfo_t *si, void *uc )
-//{
-//    timer_t *tidp;
-//
-//    tidp = (void**)(si->si_value.sival_ptr);
-//	// printf("timerHandler %d\n",*tidp);
-//    if (*tidp == led_timerID )
-//    {
-//        // printf("Process led Timer\n");
-//        // run_led_timer();
-//    }
-//    else if (*tidp == modem_timerID )
-//        run_modem_timer();
-//}
-//
-//static int makeTimer(timer_t *timerID, int sec, int msec )
-//{
-//    struct sigevent	te;
-//    struct itimerspec	its;
-//    struct sigaction	sa;
-//    int sigNo = SIGRTMIN;
-//
-//    /* Set up signal handler. */
-//    sa.sa_flags = SA_SIGINFO;
-//    sa.sa_sigaction = timerHandler;
-//    sigemptyset(&sa.sa_mask);
-//    if (sigaction(sigNo, &sa, NULL) == -1) {
-//        perror("sigaction");
-//    }
-//
-//    /* Set and enable alarm */
-//    te.sigev_notify = SIGEV_SIGNAL;
-//    te.sigev_signo = sigNo;
-//    te.sigev_value.sival_ptr = timerID;
-//	// printf("timer_create\n");
-//    timer_create(CLOCK_REALTIME, &te, timerID);
-//
-//    its.it_interval.tv_sec = sec;
-//    its.it_interval.tv_nsec = msec * 1000000;
-//    its.it_value.tv_sec = sec;
-//    its.it_value.tv_nsec = msec * 1000000;
-//    timer_settime(*timerID, 0, &its, NULL);
-//    return 1;
-//}
 
 void init_fds(void) {
     int fd;
@@ -141,9 +94,6 @@ int main()
 
 	printf("[AD3T SAU] Firmware Ver_[%02x][%02x] \n", CPU_FIRMWARE_VERSION,CPU_ETC_VERSION);  
 
-    /*process command line interface(CLI)*/
-
-// //	/* Memory Map */ 	
 	// Config FPGA shared memory for access and control
 
 	status = init_fpga_config_mem();
@@ -198,7 +148,7 @@ int main()
 
 	
 // 	init_tbl();
-// 	init_repeater();
+	init_repeater();
 
 // 	// init_modem();
 
@@ -218,13 +168,6 @@ int main()
 
 	// snmp_test();	/* Testing SNMP via ethernet*/
 	init_console();
-
-
-
-	// printf("------- Starting UART test --------------\r\n");
-
-	// UART Loopback test
-	//TestLoopback();
 
 //  	/* Web UI */
 // 	init_webUdp();
@@ -282,13 +225,6 @@ int main()
     while(1)
     {       
 		usleep(1000000);
-//		printf(".");  
-//        if (!(timeout % 60))  {
-//			printf("Main Task[%d]\n",timeout);
-//    	}
-//        timeout++;
-
-
 #if 0
 		rpt_task++;
 		if(rpt_task > 10)
