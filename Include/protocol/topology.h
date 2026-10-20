@@ -11,10 +11,6 @@ void InitSauTopology(void);
 /* Parse MU Topology ACK */
 int ReadMuTopology(const unsigned char *buf, mu_dev_info *pmu);
 
-/* Build children_ru[] */
-void BuildChildren(ru_info *ru, int count);
-
-
 /* Clear topology */
 void TopologyReset(void);
 

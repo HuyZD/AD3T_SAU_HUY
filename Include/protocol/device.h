@@ -48,13 +48,8 @@ typedef enum {
 typedef struct {
     DEVICE_TYPE type;
     uint8_t device_id;         // device ID 1, 2, 3, 4
-    bool active;             // true if active, false if not
+    uint8_t active;             // true if active, false if not
 } dev_info;
-
-typedef struct {
-    dev_info info;
-    short branch_id;         // branch ID 1, 2, 3, 4  
-} ru_info;
 
 typedef struct {
     // Info about current MU
