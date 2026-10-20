@@ -1266,8 +1266,8 @@ int afe_spi_init(void)
         goto error;
     }
 
-    printf("AFE SPI: %s mode=%u bits=%u speed=%u Hz\n",
-           AFE_SPI_DEV, mode, bits, speed);
+    // printf("AFE SPI: %s mode=%u bits=%u speed=%u Hz\n",
+    //        AFE_SPI_DEV, mode, bits, speed);
     return AFE_RET_OK;
 
 error:
@@ -1377,8 +1377,8 @@ int afe_read_id(void)
         afe_read_reg(0x0007, &id7) != AFE_RET_OK)
         goto fail;
 
-    printf("AFE ID: REG[0x0004]=0x%02X (expect 0x78), REG[0x0007]=0x%02X (expect 0x51)\n",
-           id4, id7);
+    // printf("AFE ID: REG[0x0004]=0x%02X (expect 0x78), REG[0x0007]=0x%02X (expect 0x51)\n",
+    //        id4, id7);
 
     if (id4 != 0x78 || id7 != 0x51)
         goto fail;
@@ -3776,10 +3776,7 @@ int afeDeviceBringup(const char *filePath,
         return AFE_RET_FAIL;
     }
 
-    printf("\n========================================\n");
     printf("AFE DEVICE BRINGUP\n");
-    printf("FILE: %s\n", filePath);
-    printf("========================================\n");
 
     while (fgets(line, sizeof(line), fp) != NULL) {
         ++fileLineNo;
@@ -4845,7 +4842,7 @@ int AFE7728DBringup(void)
     afe_config_capture_enabled = 1;
 
 
-    printf("AFE7728D firmware Download [%s]...\n\r", filePath);
+    // printf("AFE7728D firmware Download [%s]...\n\r", filePath);
 
     if (afeDeviceBringup(filePath, 0, 0) != AFE_RET_OK)
         return AFE_RET_FAIL;

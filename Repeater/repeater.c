@@ -307,7 +307,7 @@ void run_rpt(struct repeater_struct *pdev)
 	strftime(rpt_ptr->RealTime,20,"%y-%m-%d %T",localtime(&t));
 
 	/* System Temperture,*/
-	pdev->temperature  = getTempSensor() + pdev->TempOffset;
+	// pdev->temperature  = getTempSensor() + pdev->TempOffset;
 
 	for(band=0;band<MAX_BAND;band++) {
 		for (uint8_t sb = 0; sb < MAX_SB; sb++) {			
