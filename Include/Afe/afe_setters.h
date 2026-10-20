@@ -1,0 +1,287 @@
+#ifndef AFE_SETTERS_H
+#define AFE_SETTERS_H
+
+#include <stdint.h>
+#include "afe.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*
+ * Linux-side system parameter structure used by the 129 entries of
+ * wrapperFunctionTable. The fields and array dimensions are taken from
+ * the corresponding TI AFE77D system-parameter setters.
+ */
+typedef struct
+{
+    uint32_t chipId;
+    uint8_t chipVersion;
+    uint16_t fwPatchSize;
+    uint8_t spiInUseForPllAccess;
+    uint32_t X;
+    uint8_t spiMode;
+    uint16_t rxEnable;
+    uint16_t fbEnable;
+    uint16_t txEnable;
+    uint32_t FRef;
+    uint32_t Fs;
+    uint8_t pllMuxModes;
+    uint64_t pllLo[5];
+    uint8_t usePllExternalLoClock[2];
+    uint8_t halfRateModeRx[2];
+    uint8_t halfRateModeFb[2];
+    uint8_t halfRateModeTx[2];
+    uint8_t mode2t2r;
+    uint8_t RRFMode[2];
+    uint8_t useSpiSysref;
+    uint8_t continuousSysref;
+    uint8_t jesdLoopbackEn;
+    uint8_t rxToTxPostDigLoopbackEn;
+    uint8_t rxToTxPostDigLoopbackMux;
+    uint8_t jesdLvdsSync[2];
+    uint8_t syncLoopBack;
+    uint8_t executeLinkUpSequenceSeparately;
+    uint8_t serdesFirmware;
+    uint8_t doSerdesAdaptationSeparately;
+    uint8_t serdesTxLanePolarity[4];
+    uint8_t serdesAcCoupling;
+    uint8_t serdesTxPreCursor[4];
+    uint8_t serdesTxPostCursor[4];
+    uint8_t serdesTxMainCursor[4];
+    uint8_t serdesRxLanePolarity[4];
+    uint8_t serdesManualCTLEEn;
+    uint8_t serdesManualCTLE[4];
+    uint8_t jesdTxSystemMode;
+    uint8_t jesdTxProtocol;
+    uint8_t LMFSHdRx_L[2];
+    uint8_t LMFSHdRx_M[2];
+    uint8_t LMFSHdRx_F[2];
+    uint8_t LMFSHdRx_S[2];
+    uint8_t LMFSHdRx_Hd[2];
+    uint8_t LMFSHdRx_Misc[2];
+    uint8_t LMFSHdFb_L[2];
+    uint8_t LMFSHdFb_M[2];
+    uint8_t LMFSHdFb_F[2];
+    uint8_t LMFSHdFb_S[2];
+    uint8_t LMFSHdFb_Hd[2];
+    uint8_t LMFSHdFb_Misc[2];
+    uint8_t jesdTxLaneMux[4];
+    uint8_t rxJesdTxScr[2];
+    uint8_t fbJesdTxScr[2];
+    uint8_t rxJesdTxK[2];
+    uint8_t fbJesdTxK[2];
+    uint8_t rxJesdTxSyncMux[2];
+    uint8_t fbJesdTxSyncMux[2];
+    uint8_t setIlaParams;
+    uint8_t rxJesdTxIlaM[2];
+    uint8_t fbJesdTxIlaM[2];
+    uint8_t rxJesdTxIlaL[2];
+    uint8_t fbJesdTxIlaL[2];
+    uint8_t jesdTxIlaLid[4];
+    uint16_t rxJesdTxLmfcCounter[2];
+    uint16_t fbJesdTxLmfcCounter[2];
+    uint16_t jesdRxInitLmfcCounter[2];
+    uint8_t fbDataMux[2];
+    uint8_t rxDataMux[4];
+    uint8_t jesdSendZeroesInTddOff;
+    uint8_t jesdRxProtocol;
+    uint8_t LMFSHdTx_L[2];
+    uint8_t LMFSHdTx_M[2];
+    uint8_t LMFSHdTx_F[2];
+    uint8_t LMFSHdTx_S[2];
+    uint8_t LMFSHdTx_Hd[2];
+    uint8_t LMFSHdTx_Misc[2];
+    uint8_t jesdRxLaneMux[4];
+    uint8_t jesdRxRbd[2];
+    uint8_t jesdRxScr[2];
+    uint8_t jesdRxK[2];
+    uint8_t jesdRxSyncMux[2];
+    uint8_t txDataMux[4];
+    uint32_t ddcFactorRx[2];
+    uint32_t ddcFactorFb[2];
+    uint32_t ddcFactorDpdFb[2];
+    uint32_t fbNco[2][2];
+    uint32_t ducFactorTx[2];
+    uint32_t ducFactorDpdTx[2];
+    uint8_t txLowIfModeEn;
+    uint8_t rxLowIfModeEn;
+    uint8_t fbLowIfModeEn;
+    uint32_t txLowIfNco[4][2];
+    uint32_t rxLowIfNco[4][2];
+    uint32_t fbLowIfNco[2][2];
+    uint8_t setTxLoFbNcoFreqForTxCalib;
+    uint8_t txFbMuxConnectionMode;
+    uint8_t txFbMuxControlMode;
+    uint8_t txFbMuxChannelMap[4];
+    uint8_t enableRxDsaFactoryCal;
+    uint8_t enableTxDsaFactoryCal;
+    uint8_t enableTxIqmcLolPowerUpCorr;
+    uint8_t enableRxIqmcLolPowerUpCorr;
+    uint8_t txDsaCalibMode;
+    uint8_t rxDsaCalibMode;
+    uint8_t enableTxIqmcLolTrackingCorr;
+    uint8_t enableRxIqmcLolTrackingCorr;
+    uint8_t enableTxIqmcLolHostUpdateMode;
+    uint16_t txIqmcExternalDelayValue[4];
+    uint8_t txIqmcFullBandEstimation;
+    uint8_t enableTxSigGen;
+    uint8_t enableReliabilityDetector;
+    uint8_t txDsaUpdateMode;
+    uint8_t txDsaGainStepDelay;
+    uint8_t defaultRxDsa[4];
+    uint16_t defaultTxAnaDigDsa[4];
+    uint8_t defaultFbDsa[2];
+    uint8_t fbDsaPerTxEn;
+    uint8_t fbDsaPerTx[4];
+    uint32_t intPinsParams[6];
+    uint8_t enableRxCalibTddMode;
+    uint8_t enableTxCalibTddMode;
+    uint8_t fbNcoSelPerTx[5];
+    uint8_t dacJesdAlarmToPapMuxMode;
+    uint8_t doSteadyStateTriggerSeparately;
+    uint8_t fbToJesdEnable;
+    uint8_t rxGainSwapEn;
+    uint8_t txGainSwapEn;
+    uint8_t reserved[32];
+} afe77DSystemParamsStruct_t;
+
+/* Current system-parameter state used by the setters. */
+extern afe77DSystemParamsStruct_t g_afeSysParams;
+
+/* Setters used by wrapperFunctionTable. */
+int afe_set_chipId(uint32_t val);
+int afe_set_chipVersion(uint8_t val);
+int afe_set_fwPatchSize(uint16_t val);
+int afe_set_spiInUseForPllAccess(uint8_t val);
+int afe_set_X(uint32_t val);
+int afe_set_spiMode(uint8_t val);
+int afe_set_rxEnable(uint16_t val);
+int afe_set_fbEnable(uint16_t val);
+int afe_set_txEnable(uint16_t val);
+int afe_set_FRef(uint32_t val);
+int afe_set_Fs(uint32_t val);
+int afe_set_pllMuxModes(uint8_t val);
+int afe_set_pllLo(uint8_t pllNo, uint64_t val);
+int afe_set_usePllExternalLoClock(uint8_t externalLoNo, uint8_t val);
+int afe_set_halfRateModeRx(uint8_t topNo, uint8_t val);
+int afe_set_halfRateModeFb(uint8_t topNo, uint8_t val);
+int afe_set_halfRateModeTx(uint8_t topNo, uint8_t val);
+int afe_set_mode2t2r(uint8_t val);
+int afe_set_RRFMode(uint8_t topNo, uint8_t val);
+int afe_set_useSpiSysref(uint8_t val);
+int afe_set_continuousSysref(uint8_t val);
+int afe_set_jesdLoopbackEn(uint8_t val);
+int afe_set_rxToTxPostDigLoopbackEn(uint8_t val);
+int afe_set_rxToTxPostDigLoopbackMux(uint8_t val);
+int afe_set_jesdLvdsSync(uint8_t lvdsSyncNo, uint8_t val);
+int afe_set_syncLoopBack(uint8_t val);
+int afe_set_executeLinkUpSequenceSeparately(uint8_t val);
+int afe_set_serdesFirmware(uint8_t val);
+int afe_set_doSerdesAdaptationSeparately(uint8_t val);
+int afe_set_serdesTxLanePolarity(uint8_t serdesLaneNo, uint8_t val);
+int afe_set_serdesAcCoupling(uint8_t val);
+int afe_set_serdesTxPreCursor(uint8_t serdesLaneNo, uint8_t val);
+int afe_set_serdesTxPostCursor(uint8_t serdesLaneNo, uint8_t val);
+int afe_set_serdesTxMainCursor(uint8_t serdesLaneNo, uint8_t val);
+int afe_set_serdesRxLanePolarity(uint8_t serdesLaneNo, uint8_t val);
+int afe_set_serdesManualCTLEEn(uint8_t val);
+int afe_set_serdesManualCTLE(uint8_t serdesLaneNo, uint8_t val);
+int afe_set_jesdTxSystemMode(uint8_t val);
+int afe_set_jesdTxProtocol(uint8_t val);
+int afe_set_LMFSHdRx_L(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdRx_M(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdRx_F(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdRx_S(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdRx_Hd(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdRx_Misc(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdFb_L(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdFb_M(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdFb_F(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdFb_S(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdFb_Hd(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdFb_Misc(uint8_t mapperNo, uint8_t val);
+int afe_set_jesdTxLaneMux(uint8_t jesdLaneNo, uint8_t val);
+int afe_set_rxJesdTxScr(uint8_t linkNo, uint8_t val);
+int afe_set_fbJesdTxScr(uint8_t linkNo, uint8_t val);
+int afe_set_rxJesdTxK(uint8_t linkNo, uint8_t val);
+int afe_set_fbJesdTxK(uint8_t linkNo, uint8_t val);
+int afe_set_rxJesdTxSyncMux(uint8_t linkNo, uint8_t val);
+int afe_set_fbJesdTxSyncMux(uint8_t linkNo, uint8_t val);
+int afe_set_setIlaParams(uint8_t val);
+int afe_set_rxJesdTxIlaM(uint8_t linkNo, uint8_t val);
+int afe_set_fbJesdTxIlaM(uint8_t linkNo, uint8_t val);
+int afe_set_rxJesdTxIlaL(uint8_t linkNo, uint8_t val);
+int afe_set_fbJesdTxIlaL(uint8_t linkNo, uint8_t val);
+int afe_set_jesdTxIlaLid(uint8_t jesdLaneNo, uint8_t val);
+int afe_set_rxJesdTxLmfcCounter(uint8_t linkNo, uint16_t val);
+int afe_set_fbJesdTxLmfcCounter(uint8_t linkNo, uint16_t val);
+int afe_set_jesdRxInitLmfcCounter(uint8_t linkNo, uint16_t val);
+int afe_set_fbDataMux(uint8_t fbChNo, uint8_t val);
+int afe_set_rxDataMux(uint8_t rxChNo, uint8_t val);
+int afe_set_jesdSendZeroesInTddOff(uint8_t val);
+int afe_set_jesdRxProtocol(uint8_t val);
+int afe_set_LMFSHdTx_L(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdTx_M(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdTx_F(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdTx_S(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdTx_Hd(uint8_t mapperNo, uint8_t val);
+int afe_set_LMFSHdTx_Misc(uint8_t mapperNo, uint8_t val);
+int afe_set_jesdRxLaneMux(uint8_t jesdLaneNo, uint8_t val);
+int afe_set_jesdRxRbd(uint8_t linkNo, uint8_t val);
+int afe_set_jesdRxScr(uint8_t linkNo, uint8_t val);
+int afe_set_jesdRxK(uint8_t linkNo, uint8_t val);
+int afe_set_jesdRxSyncMux(uint8_t linkNo, uint8_t val);
+int afe_set_txDataMux(uint8_t txChNo, uint8_t val);
+int afe_set_ddcFactorRx(uint8_t topNo, uint32_t val);
+int afe_set_ddcFactorFb(uint8_t chNo, uint32_t val);
+int afe_set_ddcFactorDpdFb(uint8_t chNo, uint32_t val);
+int afe_set_fbNco(uint8_t chNo, uint8_t ncoNo, uint32_t val);
+int afe_set_ducFactorTx(uint8_t chNo, uint32_t val);
+int afe_set_ducFactorDpdTx(uint8_t chNo, uint32_t val);
+int afe_set_txLowIfModeEn(uint8_t val);
+int afe_set_rxLowIfModeEn(uint8_t val);
+int afe_set_fbLowIfModeEn(uint8_t val);
+int afe_set_txLowIfNco(uint8_t chNo, uint8_t ncoNo, uint32_t val);
+int afe_set_rxLowIfNco(uint8_t chNo, uint8_t ncoNo, uint32_t val);
+int afe_set_fbLowIfNco(uint8_t chNo, uint8_t ncoNo, uint32_t val);
+int afe_set_setTxLoFbNcoFreqForTxCalib(uint8_t val);
+int afe_set_txFbMuxConnectionMode(uint8_t val);
+int afe_set_txFbMuxControlMode(uint8_t val);
+int afe_set_txFbMuxChannelMap(uint8_t pinVal, uint8_t val);
+int afe_set_enableRxDsaFactoryCal(uint8_t val);
+int afe_set_enableTxDsaFactoryCal(uint8_t val);
+int afe_set_enableTxIqmcLolPowerUpCorr(uint8_t val);
+int afe_set_enableRxIqmcLolPowerUpCorr(uint8_t val);
+int afe_set_txDsaCalibMode(uint8_t val);
+int afe_set_rxDsaCalibMode(uint8_t val);
+int afe_set_enableTxIqmcLolTrackingCorr(uint8_t val);
+int afe_set_enableRxIqmcLolTrackingCorr(uint8_t val);
+int afe_set_enableTxIqmcLolHostUpdateMode(uint8_t val);
+int afe_set_txIqmcExternalDelayValue(uint8_t txChNo, uint16_t val);
+int afe_set_txIqmcFullBandEstimation(uint8_t val);
+int afe_set_enableTxSigGen(uint8_t val);
+int afe_set_enableReliabilityDetector(uint8_t val);
+int afe_set_txDsaUpdateMode(uint8_t val);
+int afe_set_txDsaGainStepDelay(uint8_t val);
+int afe_set_defaultRxDsa(uint8_t chNo, uint8_t val);
+int afe_set_defaultTxAnaDigDsa(uint8_t chNo, uint16_t val);
+int afe_set_defaultFbDsa(uint8_t fbChNo, uint8_t val);
+int afe_set_fbDsaPerTxEn(uint8_t val);
+int afe_set_fbDsaPerTx(uint8_t txChNo, uint8_t val);
+int afe_set_intPinsParams(uint8_t pinNo, uint32_t val);
+int afe_set_enableRxCalibTddMode(uint8_t val);
+int afe_set_enableTxCalibTddMode(uint8_t val);
+int afe_set_fbNcoSelPerTx(uint8_t chNo, uint8_t val);
+int afe_set_dacJesdAlarmToPapMuxMode(uint8_t val);
+int afe_set_doSteadyStateTriggerSeparately(uint8_t val);
+int afe_set_fbToJesdEnable(uint8_t val);
+int afe_set_rxGainSwapEn(uint8_t val);
+int afe_set_txGainSwapEn(uint8_t val);
+int afe_set_reserved(uint8_t numNo, uint8_t val);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* AFE_SETTERS_H */

@@ -149,6 +149,24 @@ int main()
 	status = init_fpga_config_mem();
 	status = init_fpga_mem();
 
+	    /*
+     * Initialize LMK04828.
+     *
+     * This will:
+     *
+     *   1. Open /dev/spidev1.0
+     *   2. Configure SPI
+     *   3. Configure LMK SPI readback
+     *   4. Read LMK Device ID
+     */
+    if (lmk_init() < 0)
+        printf("LMK initialization failed\n");
+
+ 
+    if (AFE7728DBringup() != 0)
+        printf("AFE initialization failed\n");
+    printf("AFE initialization Success\n");
+
 // 	init_clk();
 // 	status = init_adc();
 // 	if(status < 0 )

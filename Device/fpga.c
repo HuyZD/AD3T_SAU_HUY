@@ -297,7 +297,7 @@ int init_fpga_mem(void)
 	}
 
 	/* FPGA Config */
-	//init_fpga();
+	init_fpga();
 
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);

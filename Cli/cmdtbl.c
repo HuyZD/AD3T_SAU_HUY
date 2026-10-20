@@ -28,6 +28,7 @@
 #include "config.h"
 #include "genlib.h"
 #include "cli.h"
+#include "lmk.h"
 
 #define ULVLCMD  "ulvl"
 
@@ -124,6 +125,9 @@ extern  int Uart(int argc, char *argv[]);
 extern char *UartPwmHelp[];
 int UartPwm(int argc, char *argv[]);
 
+extern  int AFE();
+extern  char *AFEHelp[];
+
 struct Command cmdlist[80] = {
 	{ "exit",		Exit,		ExitHelp,		0 },
 	{ "help",       Help,       HelpHelp,       0 },
@@ -157,6 +161,8 @@ struct Command cmdlist[80] = {
     { "pam",        Pam,        PamHelp,           0 },
     { "uart",       Uart,       UartHelp,          0 },
     { "uartpwm",	UartPwm,	UartPwmHelp,		0 },
+    { "lmk",        LMK,        LMKHelp,        0 },
+    { "afe",        AFE,        AFEHelp,        0 },
 	{ 0,0,0,0 }
 };
 
