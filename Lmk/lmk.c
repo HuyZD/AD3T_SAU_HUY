@@ -11,10 +11,6 @@
 
 #include "lmk.h"
 
-// extern int 		api_initGpio(unsigned int port_num, unsigned int input);
-// extern int 		api_setGpio(unsigned int port_num, unsigned int val);
-// #define PIN_CN_LMK	6  /*C15, gpio0_6*/
-
 /*
  * ============================================================
  * LMK04828 SPI configuration

@@ -112,45 +112,17 @@ int main()
     if (lmk_init() < 0)
         printf("LMK initialization failed\n");
 
- 
+
     if (AFE7728DBringup() != 0)
         printf("AFE initialization failed\n");
     printf("AFE initialization Success\n");
 
-// 	init_clk();
-// 	status = init_adc();
-// 	if(status < 0 )
-// 	{
-// 		init_cnt = init_cnt + 1;
-
-// //		goto SERVICE;
-// 		printf("1 init_adc [%d]\n",status);
-// 	}
-// 	status = init_dac();
-// 	if(status < 0 )
-// 	{
-// 		printf("1 init_dac [%d]\n",status);
-// 	}
-// INITPLL:
-// 	status = init_pll();
-// 	if(status <= 0 )
-// 	{
-// 		printf("1 init_pll [%d][%d]\n",status,init_cnt);
-// 		init_cnt++;
-// 		if(	init_cnt < Max_Count)
-// 		{
-// 			sleep(1);
-// 			goto INITPLL;
-// 		}
-// 	}	
 // 	init_lte();
 // 	init_LedGpio();
 
 	
 // 	init_tbl();
 	init_repeater();
-
-// 	// init_modem();
 
 // 	init_udp();
 
@@ -166,11 +138,10 @@ int main()
 		printf("UART init failed\r\n");
 	}	
 
-	// snmp_test();	/* Testing SNMP via ethernet*/
 	init_console();
 
-//  	/* Web UI */
-// 	init_webUdp();
+ 	/* Web UI */
+	init_webUdp();
 // 	/*init snmp for ems*/
 // 	init_snmp_ems();
 
