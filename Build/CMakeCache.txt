@@ -15,10 +15,10 @@
 ########################
 
 //Value Computed by CMake
-AD3T_BINARY_DIR:STATIC=/home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build
+AD3T_SAU_BINARY_DIR:STATIC=/home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build
 
 //Value Computed by CMake
-AD3T_SOURCE_DIR:STATIC=/home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau
+AD3T_SAU_SOURCE_DIR:STATIC=/home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=/usr/bin/addr2line
@@ -145,7 +145,7 @@ CMAKE_PROJECT_DESCRIPTION:STATIC=
 CMAKE_PROJECT_HOMEPAGE_URL:STATIC=
 
 //Value Computed by CMake
-CMAKE_PROJECT_NAME:STATIC=AD3T
+CMAKE_PROJECT_NAME:STATIC=AD3T_SAU
 
 //Path to a program.
 CMAKE_RANLIB:FILEPATH=/usr/bin/ranlib

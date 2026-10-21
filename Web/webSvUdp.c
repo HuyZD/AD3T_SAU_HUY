@@ -176,8 +176,8 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
 {
 	unsigned int 			len = 0;
 	unsigned char			index;
-	char name_fw[] = "\"firmware\"";
-	char name_fpga[] = "\"fpga\"";
+	char name_fw[] = "\"AD3T_SAU\"";
+	char name_fpga[] = "\"top_AD3T_DFE_US\"";
 	char name_web[] = "\"webui\"";
 	char location_file[] = "\"path\":\"/firmware/upload/";
 	char name_file[128] = {0};
@@ -2675,7 +2675,7 @@ void messageProc(char *data, unsigned int length)
 			sendPacket(tx_buf, len);		
 			break;
 
-		case FILE_DOWNLOAD_WEB :		/* Download Firmware*/		
+		case FILE_DOWNLOAD_WEB :		/* Download Firmware*/		 
 			saveRepeaterInfo(prpt);	 ///20251009
 			DownloadCtrlReq_Web(data, length);
 			

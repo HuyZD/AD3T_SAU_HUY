@@ -4,12 +4,12 @@ SET(CMAKE_SYSTEM_NAME Linux)
 SET(CMAKE_SYSTEM_VERSION 1)
 SET(CMAKE_SYSTEM_PROCESSOR arm)
 
-PROJECT(AD3T)
+PROJECT(AD3T_SAU)
 cmake_minimum_required(VERSION 2.8.0)
 
 
 SET(SDK_PATH /opt/ti-processor-sdk-linux-am335x-evm-01.00.00.00/linux-devkit)
-SET(TARGET AD3T.bin)
+SET(TARGET AD3T_SAU.bin)
 
 SET(SC_ROOT ${SDK_PATH}/sysroots/cortexa8t2hf-vfp-neon-linux-gnueabi)
 SET(ROOTFS ${SDK_PATH}/../targetNFS_Hau)
