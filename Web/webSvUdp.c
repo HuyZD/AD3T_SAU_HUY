@@ -169,6 +169,21 @@ int extract_filename(char *json, char *key, char *output)
         return 0; 
     } 
 }
+void trimUpdateFilename(char *filename)
+{
+    char *p;
+
+    p = strcasestr(filename, ".bin");
+    if (p != NULL) {
+        p[4] = '\0';
+        return;
+    }
+
+    p = strcasestr(filename, ".tar");
+    if (p != NULL) {
+        p[4] = '\0';
+    }
+}
 
 /* DownloadCtrlReq()
  */
@@ -176,18 +191,18 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
 {
 	unsigned int 			len = 0;
 	unsigned char			index;
-	char name_fw[] = "\"AD3T_SAU\"";
-	char name_fpga[] = "\"top_AD3T_DFE_US\"";
-	char name_web[] = "\"webui\"";
-	char location_file[] = "\"path\":\"/firmware/upload/";
+	char name_fw[] = "AD3T_SAU";
+	char name_fpga[] = "FPGA_AD3T_DFE_US";
+	char name_web[] = "WEBUI";
+	// char location_file[] = "\"path\":\"/firmware/upload/";
 	char name_file[128] = {0};
 	char	tx_buf[32];
 	int len_ack;
 	memset(tx_buf,0,32);
 
 
-	struct repeater_struct	    	*prpt;
-	prpt = getRptDev();
+	// struct repeater_struct	    	*prpt;
+	// prpt = getRptDev();
 
 	/*	1Byte : CMD 	*/
 	len+=1;
@@ -197,69 +212,46 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
 	/*	1Byte : Index	*/
 	index = buf[len];
 	len++;
- 
-	if (strstr(&buf[len], name_fw) != NULL) {
-        printf("Upgrade Firmware\n");
-		if(extract_filename(&buf[len], location_file, name_file))
-		{
-			char path_fw[] = "/data/app/fw_update.sh";
-			printf("Exit app\n");
-			len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
-			sendPacket(tx_buf, len_ack);
+	snprintf(name_file, sizeof(name_file), "%s", &buf[len]);
+	trimUpdateFilename(name_file);
+    printf("data: %s\n", name_file);
 
-			execl("/bin/sh", "sh", path_fw, name_file, (char *)NULL);
-		}
+	if (strcasestr(name_file, name_fw) != NULL) {
+        printf("Upgrade Firmware\n");
+
+		char path_fw[] = "/data/app/fw_update.sh";
+		len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
+		sendPacket(tx_buf, len_ack);
+
+		execl("/bin/sh", "sh", path_fw, name_file, (char *)NULL);
+		
     }
 	
-	if (strstr(&buf[len], name_fpga) != NULL) {
+	else if (strcasestr(name_file, name_fpga) != NULL) {
         printf("Upgrade FPGA\n");
-		if(extract_filename(&buf[len], location_file, name_file))
-		{
-			char path_fpga[] = "/data/app/fpga_update.sh";
-			printf("Exit app\n");
-			len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
-			sendPacket(tx_buf, len_ack);
 
-			execl("/bin/sh", "sh", path_fpga, name_file, (char *)NULL);
-		}
-    }
+		char path_fpga[] = "/data/app/fpga_update.sh";
+		len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
+		sendPacket(tx_buf, len_ack);
 
-	if (strstr(&buf[len], name_web) != NULL) {
-        printf("Upgrade WEB_UI\n");
-		if(extract_filename(&buf[len], location_file, name_file))
-		{
-			char path_webui[] = "/data/app/webui_update.sh";
-			printf("Exit app\n");
-
-			len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
-			sendPacket(tx_buf, len_ack);
-
-			execl("/bin/sh", "sh", path_webui, name_file, (char *)NULL);
-		}
-    }
-
-	switch (index)
-	{
-		case PLMN_Log:
-			// if (buf[len] == 1)
-			// {
-			// 	PLMN_LOG_DEBGUG = 2;
-			// 	prpt->Plmn_log = 1;
-			// }
-			// else
-			// {
-			// 	PLMN_LOG_DEBGUG = 0;
-			// 	prpt->Plmn_log = 0;
-			// }	
-			break;
-			
-		default:
-			break;
+		execl("/bin/sh", "sh", path_fpga, name_file, (char *)NULL);
 		
-	}
+    }
 
-	len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
-	sendPacket(tx_buf, len_ack);
+	else if (strcasestr(name_file, name_web) != NULL) {
+        printf("Upgrade WEB_UI\n");
+		char path_webui[] = "/data/app/webui_update.sh";
+
+		len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
+		sendPacket(tx_buf, len_ack);
+
+		execl("/bin/sh", "sh", path_webui, name_file, (char *)NULL);
+		
+    }
+	else {
+		return;
+
+	}
 	
 }
 
@@ -2675,7 +2667,7 @@ void messageProc(char *data, unsigned int length)
 			sendPacket(tx_buf, len);		
 			break;
 
-		case FILE_DOWNLOAD_WEB :		/* Download Firmware*/		 
+		case FILE_DOWNLOAD_WEB :		/* Download Firmware*/		
 			saveRepeaterInfo(prpt);	 ///20251009
 			DownloadCtrlReq_Web(data, length);
 			

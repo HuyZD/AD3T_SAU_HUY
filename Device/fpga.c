@@ -188,9 +188,7 @@ int	init_fpga(void)
 
 	pFile = fopen(f_name, "rb");
 #else // link
-	// sprintf(f_name,"/firmware/fpga");
-
-	sprintf(f_name,"./top_AD3T_DFE_US.bin");
+	sprintf(f_name,"/firmware/top_AD3T_DFE_US.bin");
 
 	//sprintf(f_name,"./fpga");
 	pFile = fopen(f_name, "rb");

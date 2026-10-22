@@ -99,7 +99,7 @@ int main()
 	status = init_fpga_config_mem();
 	status = init_fpga_mem();
 
-	    /*
+	/*
      * Initialize LMK04828.
      *
      * This will:
@@ -125,7 +125,7 @@ int main()
 
 // 	init_udp();
 
-	// Start Topology thread
+	Start Topology thread
 	int res = init_Uart();
 	if (res == 0)
 	{
