@@ -125,12 +125,12 @@ int main()
 
 // 	init_udp();
 
-	Start Topology thread
+	// Start Topology thread
 	int res = init_Uart();
 	if (res == 0)
 	{
 		printf("UART init done successfully\r\n");
-		TopoThread();
+		//TopoThread();
 	}
 	else
 	{

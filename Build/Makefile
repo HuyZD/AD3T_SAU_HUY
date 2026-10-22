@@ -51,10 +51,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau
+CMAKE_SOURCE_DIR = /mnt/AD3T/tuan/new/ad3t_fw_sau
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build
+CMAKE_BINARY_DIR = /mnt/AD3T/tuan/new/ad3t_fw_sau/Build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -83,9 +83,9 @@ edit_cache/fast: edit_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build/CMakeFiles /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build/CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/AD3T/tuan/new/ad3t_fw_sau/Build/CMakeFiles /mnt/AD3T/tuan/new/ad3t_fw_sau/Build/CMakeFiles/progress.marks
 	$(MAKE) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/AD3T/tuan/new/ad3t_fw_sau/Build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -110,7 +110,7 @@ preinstall/fast:
 
 # clear depends
 depend:
-	$(CMAKE_COMMAND) -P /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build/CMakeFiles/VerifyGlobs.cmake
+	$(CMAKE_COMMAND) -P /mnt/AD3T/tuan/new/ad3t_fw_sau/Build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
@@ -31257,7 +31257,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	$(CMAKE_COMMAND) -P /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build/CMakeFiles/VerifyGlobs.cmake
+	$(CMAKE_COMMAND) -P /mnt/AD3T/tuan/new/ad3t_fw_sau/Build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

@@ -26,9 +26,10 @@ typedef enum
     UART_DAU_1 = 6,           // UART_DAU_1 - UART2
     UART_DAU_2 = 7,           // UART_DAU_1 - UART2
     UART_DAU_3 = 8,           // UART_DAU_1 - UART2
-    UART_MODEM = 9,           // UART_MODEM - UART4
-    UART_MODEM_AT = 10,       // UART_MODEM_AT - UART5
-    UART_NUM = 11,     
+    UART_PVT   = 9,           // UART_PVT - UART2
+    UART_MODEM = 10,           // UART_MODEM - UART4
+    UART_MODEM_AT = 11,       // UART_MODEM_AT - UART5
+    UART_NUM = 12,     
 } UART_TYPE;
 
 /* UART port used for port selection before read or write*/
@@ -47,6 +48,7 @@ typedef enum
 {
 	UART_RX = 0,
 	UART_TX = 1,
+    UART_LOOPBACK = 2,
 } UART_DIRECTION;
 
 

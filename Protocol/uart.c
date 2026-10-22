@@ -28,7 +28,7 @@ static int uart_fd[UART_NUM];
 
 UART_DEV_NAME uart_names[UART_NUM] = 
 {
-    "CLI", "MU", "SAU1", "SAU2", "SAU3", "SAU4", "DAU1", "DAU2", "DAU3", "MOD", "MODAT"
+    "CLI", "MU", "SAU1", "SAU2", "SAU3", "SAU4", "DAU1", "DAU2", "DAU3", "PVT", "MOD", "MODAT"
 };
 
 static UART_PORT type_to_port[UART_NUM] =
@@ -41,9 +41,10 @@ static UART_PORT type_to_port[UART_NUM] =
         UART_UNDEFINED,   // UART_SAU_SL4 = 5,                 
         UART_PORT_MNO_0,  // UART_DAU_1 = 6,           
         UART_PORT_MNO_1,  // UART_DAU_2 = 7,           
-        UART_PORT_MNO_2,  // UART_DAU_3 = 8,          
-        UART_UNDEFINED,   // UART_MODEM = 9,           
-        UART_UNDEFINED,   // UART_MODEM_AT = 10,
+        UART_PORT_MNO_2,  // UART_DAU_3 = 8,       
+        UART_PORT_PVT,    // UART_PVT = 9,      
+        UART_UNDEFINED,   // UART_MODEM = 10,           
+        UART_UNDEFINED,   // UART_MODEM_AT = 11,
    };
 
 static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read);
@@ -180,6 +181,7 @@ int init_Uart(void)
         uart_fd[UART_DAU_1] = uart_dev_fd[UART_DEV_DAU];
         uart_fd[UART_DAU_2] = uart_dev_fd[UART_DEV_DAU];
         uart_fd[UART_DAU_3] = uart_dev_fd[UART_DEV_DAU];
+        uart_fd[UART_PVT] = uart_dev_fd[UART_DEV_DAU];
         uart_fd[UART_MODEM] = uart_dev_fd[UART_DEV_MODEM];
         uart_fd[UART_MODEM_AT] = uart_dev_fd[UART_DEV_MODEM_AT];
     }  

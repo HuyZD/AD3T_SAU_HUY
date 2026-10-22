@@ -1,4 +1,4 @@
-# Install script for directory: /home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau
+# Install script for directory: /mnt/AD3T/tuan/new/ad3t_fw_sau
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -45,5 +45,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/hau/Desktop/AD3T/AD3T/ad3t_fw_sau/Build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/mnt/AD3T/tuan/new/ad3t_fw_sau/Build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
