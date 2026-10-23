@@ -43,7 +43,6 @@
 
 extern void TopoThread(void);
 
-
 void init_fds(void) {
     int fd;
     /*fd 0,1,2�� stdin,out ���� fd*/
@@ -81,6 +80,7 @@ void init_Main(void)
 
 #define Max_Count 			10
 
+
 int main()
 {
 	int	 pid;
@@ -88,18 +88,20 @@ int main()
 	int			status;
 	int tmp = 0;
 	static s16 init_cnt = 0;
+	char  fpgaVer[16];
 
 	init_fds();		
 	printf("\n");  
 
-	printf("[AD3T SAU] Firmware Ver_[%02x][%02x] \n", CPU_FIRMWARE_VERSION,CPU_ETC_VERSION);  
+	printf("[AD3T SAU] xxxx Firmware Ver_[%02x][%02x] \n", CPU_FIRMWARE_VERSION,CPU_ETC_VERSION);  
+	
 
 	// Config FPGA shared memory for access and control
 
 	status = init_fpga_config_mem();
 	status = init_fpga_mem();
 
-	/*
+	    /*
      * Initialize LMK04828.
      *
      * This will:
@@ -112,16 +114,45 @@ int main()
     if (lmk_init() < 0)
         printf("LMK initialization failed\n");
 
-
+ 
     if (AFE7728DBringup() != 0)
         printf("AFE initialization failed\n");
+    printf("AFE initialization Success\n");
 
+// 	init_clk();
+// 	status = init_adc();
+// 	if(status < 0 )
+// 	{
+// 		init_cnt = init_cnt + 1;
+
+// //		goto SERVICE;
+// 		printf("1 init_adc [%d]\n",status);
+// 	}
+// 	status = init_dac();
+// 	if(status < 0 )
+// 	{
+// 		printf("1 init_dac [%d]\n",status);
+// 	}
+// INITPLL:
+// 	status = init_pll();
+// 	if(status <= 0 )
+// 	{
+// 		printf("1 init_pll [%d][%d]\n",status,init_cnt);
+// 		init_cnt++;
+// 		if(	init_cnt < Max_Count)
+// 		{
+// 			sleep(1);
+// 			goto INITPLL;
+// 		}
+// 	}	
 // 	init_lte();
 // 	init_LedGpio();
 
 	
 // 	init_tbl();
 	init_repeater();
+
+// 	// init_modem();
 
 // 	init_udp();
 
@@ -137,10 +168,14 @@ int main()
 		printf("UART init failed\r\n");
 	}	
 
+	// snmp_test();	/* Testing SNMP via ethernet*/
 	init_console();
 
- 	/* Web UI */
-	init_webUdp();
+	
+	
+
+//  	/* Web UI */
+// 	init_webUdp();
 // 	/*init snmp for ems*/
 // 	init_snmp_ems();
 

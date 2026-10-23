@@ -164,7 +164,7 @@ struct repeater_struct
     u8 fwVer[2];
 
     /* No. 18 - FPGA Version (2 bytes total) */
-    u8 fpgaVer[2];
+    u8 fpgaVer[3];
 
     /* No. 21 - MNO Insert[4] (4 bytes total) */
     uint8_t MNO_Insert[MAX_BAND][MAX_SB];

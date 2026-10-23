@@ -49,6 +49,9 @@ FILE *fp_uptime;
 
 
 #define SHMKEY	  2222
+
+//#define SHMKEY	  3333
+
 int shmid;
 int	LICENSE_TYPE;
 
@@ -66,6 +69,8 @@ u16 PLMN_RxCount_B1900M[4]= {0,};
 s16 Init_sys_dl_dnc_alc_attn[3] = {3000,3000,3000};
 s16 Init_sys_ul_dnc_alc_attn[3] = {3000,3000,3000};
 int flagPLMNDecodeAutomatic= 0; //0: manual, 1: automatic
+
+extern getFpgaVerInt(uint8_t buf[3]);
 
 /*
  *	Declaring a repeater structure To get the shared memory address, assign it to a pointer variable.
@@ -2900,15 +2905,10 @@ void init_repeater(void)
 //	rpt_ptr->sys_dl_Alc_Att[B800M] = 3000;
 //	rpt_ptr->sys_dl_Alc_Att[B1900M] = 3000;
 	WebVerInfo();
-
-	{
-		struct lte_struct	*ldev;
-		ldev = getLteDev(B1900M,0);
-
-		rpt_ptr->fpgaVer[0] = (getLteVersion(ldev) >> 8) & 0x0f;
-		rpt_ptr->fpgaVer[1] = (getLteVersion(ldev) >> 0) & 0xff;
-		printf("FPGA ver [%01x.%02x]:Web Ver[%s] Alarm Duration[%d]PwmDac [%x]\n",rpt_ptr->fpgaVer[0],rpt_ptr->fpgaVer[1],rpt_ptr->WebVer,rpt_ptr->alarmDuration,rpt_ptr->PwmDac);
-	}
+	
+	getFpgaVerInt(rpt_ptr->fpgaVer);
+	printf("FPGA ver [%01x.%01x.%01x]  Web Ver[%s] Alarm Duration[%d] PwmDac [%x]\n",
+			rpt_ptr->fpgaVer[0],rpt_ptr->fpgaVer[1], rpt_ptr->fpgaVer[2], rpt_ptr->WebVer,rpt_ptr->alarmDuration,rpt_ptr->PwmDac);
 	
 
 	strcpy((char *)rpt_ptr->repeaterModelName, RPT_TYPE);

@@ -2,6 +2,8 @@
 #ifndef __FPGA_H__
 #define __FPGA_H__
 
+#include "stddefs.h"
+
 #define 		INIT_LATENCY		100 //100 //
 
 #define 		FPGA_BASE_ADDR	0x08000000			//(CS0=>0x08000000), (CS1=>0x09000000), (CS2=>0x0A000000)
@@ -87,8 +89,10 @@ inline static void FPGA_outb(int r, unsigned char d)
 
 
 #if 1
-#define ICS_REG_BASE	0x48000000
+#define ICS_REG_BASE	0x000C0000
 #define ICS_REG_SIZE	0x100000
+
+#define ICS_REG_VER     0x0   // Register for FPGA version 
 
 #define A_REG0			0x00
 #define A_REG1			0x04
@@ -123,6 +127,8 @@ inline static void FPGA_outb(int r, unsigned char d)
 #define OFF				0
 
 extern int FPGA_DONE(void);
+
+void getFpgaVerInt(u8 buf[3]);
 
 
 #endif

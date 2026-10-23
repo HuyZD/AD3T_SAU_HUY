@@ -294,8 +294,9 @@ int init_fpga_mem(void)
 		msync((void *)FPGA_ADDR_V, FPGA_ADDR_SIZE, MS_SYNC);
 	}
 
+
 	/* FPGA Config */
-	init_fpga();
+	//init_fpga();
 
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);
@@ -516,4 +517,34 @@ Fpga(int argc, char *argv[])
 
 
     return(rval);
+}
+
+void getFpgaVerStr(char *buf)
+{
+	uint16_t			data_val;
+
+
+	data_val = FPGA_inw(ICS_REG_BASE + ICS_REG_VER);
+
+	// Version has 3 parts:
+	//      | 4 bytes | 4 bytes | 4 bytes |
+	//  =>      x.x.x
+	sprintf(buf, "%d.%d.%d", (data_val >> 8) & 0x0F, (data_val >> 4) & 0x0F, data_val & 0x0F);
+	//printf("---- log version %s\r\n", buf);
+}
+
+void getFpgaVerInt(u8 buf[3])
+{
+	uint16_t data_val;
+
+	data_val = FPGA_inw(ICS_REG_BASE + ICS_REG_VER);
+
+	// Version has 3 parts:
+	//      | 4 bytes | 4 bytes | 4 bytes |
+	//  =>      x.x.x
+	buf[0] = (data_val >> 8) & 0x0F;
+	buf[1] = (data_val >> 4) & 0x0F;
+	buf[2] = data_val  & 0x0F;
+
+	//printf("-- log 0x%x\r\n", data_val);
 }

@@ -57,16 +57,20 @@ static void setAtt(MNO_TYPE mno, BAND_ID band, uchar att)
 	
     ppsa = getPsaDev();
 	
+	// in ATT, 2 means 1 db 
+	att = att * 2;
+
 	// ATT value is 5 bit so the max value is 63
 	if (att > 63)
 	{
 		att = 63;
+		printf("Warning: Set ATT to maximum as 31.5 db\r\n");
 	}
 
 	// 1) Read the current ATT data value for the MNO
 	regr_data = ATT_REGR_DATA[mno][band/2];
 	data_val = FPGA_inw(ppsa->psa_reg_base + regr_data);
-	printf("att mno=%d band=%d[%s] att=%d, MNO_ATT_DATA register 0x%x=0x%x \r\n", mno, band, bandType[band], att, regr_data, data_val);
+	//printf("att mno=%d band=%d[%s] att=%d, MNO_ATT_DATA register 0x%x=0x%x \r\n", mno, band, bandType[band], att, regr_data, data_val);
 	
 	// 2) Create new ATT data value for the MNO
 	// Due to AD3T SAU register map, band 0 and 2 will use first byte (bit0 - bit7)
@@ -85,16 +89,16 @@ static void setAtt(MNO_TYPE mno, BAND_ID band, uchar att)
 	}
 
 	// 3) Write new data value to ATT data register
-	printf("write new ATT regr=0x%x val=0x%x\r\n", regr_data, data_val);
+	//printf("write new ATT regr=0x%x val=0x%x\r\n", regr_data, data_val);
 	FPGA_outw(ppsa->psa_reg_base + regr_data, data_val);
 
 	data_val = FPGA_inw(ppsa->psa_reg_base + regr_data);
-	printf("read new ATT value regr=0x%x val=0x%x\r\n", regr_data, data_val);
+	//printf("read new ATT value regr=0x%x val=0x%x\r\n", regr_data, data_val);
 	
 	// 4) Read the current value of ATT_SEL register and
 	// set current ATT_SEL register for MNO but keep ATT_SEL for other MNOs
 	orig_sel_val = FPGA_inw(ppsa->psa_reg_base + ATT_REGR_SEL);	
-	printf("read current SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, orig_sel_val);
+	//printf("read current SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, orig_sel_val);
 	if (mno == MNO0)
 	{
 		temp_sel_val = (orig_sel_val & 0xFFF0);
@@ -112,17 +116,17 @@ static void setAtt(MNO_TYPE mno, BAND_ID band, uchar att)
 	temp_sel_val |= (band << 4 * mno);
 
 	// 5) Write ATT_SEL register
-	printf("write new SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, temp_sel_val);
+	//printf("write new SEL regr=0x%x val=0x%x\r\n", ATT_REGR_SEL, temp_sel_val);
 	FPGA_outw(ppsa->psa_reg_base + ATT_REGR_SEL, temp_sel_val);
 
 	// 6) Read current CTRL register and set ATT_CTRL bit for MNO and clear DONE bit
 	temp_val = FPGA_inw(ppsa->psa_reg_base + ATT_REGR_CTL);
-	printf("read current CTRL regr=0x%x val=0x%x\r\n", ATT_REGR_CTL, temp_val);
+	//printf("read current CTRL regr=0x%x val=0x%x\r\n", ATT_REGR_CTL, temp_val);
 	temp_val |= (1 << mno);              // set ATT_CTRL bit for MNO
 	//temp_val &= ~(1 << (mno + 5));       // clear DONE bit for MNO
 
 	// 7) Write ATT_CTRL with INIT = 1 for the MNO
-	printf("write new CTRL regr=0x%x val=0x%x\r\n", ATT_REGR_CTL, temp_val);
+	//printf("write new CTRL regr=0x%x val=0x%x\r\n", ATT_REGR_CTL, temp_val);
 	FPGA_outw(ppsa->psa_reg_base + ATT_REGR_CTL, temp_val);
 
 	// 8) Wait until done
@@ -141,7 +145,7 @@ static void setAtt(MNO_TYPE mno, BAND_ID band, uchar att)
 	// 10) Reset to original CTRL by clear INIT bit
 	orig_ctrl_val &= (0 << mno);
 	FPGA_outw(ppsa->psa_reg_base + ATT_REGR_CTL, orig_ctrl_val);
-	printf("done !\r\n");
+	printf("done (mno=%d band=%d[%s] MNO_ATT_DATA register 0x%x, val=%d)\r\n", mno, band, bandType[band], regr_data, (int) (att/2)); 
 }
 
 /*	
@@ -172,7 +176,9 @@ static void getAtt(MNO_TYPE mno, BAND_ID band)
 		data_val = (data_val & 0x3F00) >> 8;
 	}
 
-	printf("===> %d (0x%x)\r\n", data_val, data_val);
+	// 2 means 1 db, so we need to divide the value
+	data_val = (int) (data_val/2);
+	printf("===> %d db (0x%x)\r\n", data_val, data_val);
 
 	printf("(mno=%d band=%d[%s] MNO_ATT_DATA register 0x%x)\r\n", mno, band, bandType[band], regr_data);
 }
@@ -180,7 +186,7 @@ static void getAtt(MNO_TYPE mno, BAND_ID band)
 ///////////////////////////////////////////////////////////////////////////////////////////
 char *AttHelp[] = {
     "Att",	
-    "[get/set] -m <mno> -b <band> -v <value>",
+    "[get/set] -m <mno> -b <band> -v <value in db>",
 	"",
     "Example:",
 	"att get -m 0 -b 0         => get att of MNO 0 band 0",

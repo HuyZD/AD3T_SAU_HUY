@@ -42,7 +42,7 @@ void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
 
 	// 1) Read the current UART register	
 	data_val = FPGA_inw(ppsa->psa_reg_base + UART_REGR_SEL);
-	DEBUG_PRINT("current uart regr 0x%x=0x%x \r\n", UART_REGR_SEL, data_val);
+	DEBUG_PRINT("\r\n[SEL] current uart regr 0x%x=0x%x \r\n", UART_REGR_SEL, data_val);
 	
 	if (uart_id == UART_PORT_MU)
 	{
@@ -56,7 +56,7 @@ void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
 			data_val |= (1 << 8);   // enable TX
 		}
 
-		DEBUG_PRINT("%s[%s] => regr 0x%x=0x%x \r\n", uartPortNames[uart_id], uartDir[dir], UART_REGR_SEL, data_val);
+		DEBUG_PRINT("[SEL] %s[%s] => regr 0x%x=0x%x \r\n", uartPortNames[uart_id], uartDir[dir], UART_REGR_SEL, data_val);
 		FPGA_outw(ppsa->psa_reg_base + UART_REGR_SEL, data_val);
 	}	
 	else
@@ -75,7 +75,7 @@ void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
 			data_val |= (1 << (uart_id + 3));   // enable TX
 		}
 
-		DEBUG_PRINT("%s[%s] => regr 0x%x=0x%x \r\n", uartPortNames[uart_id], uartDir[dir], UART_REGR_SEL, data_val);
+		DEBUG_PRINT("[SEL] %s[%s] => regr 0x%x=0x%x \r\n", uartPortNames[uart_id], uartDir[dir], UART_REGR_SEL, data_val);
 		FPGA_outw(ppsa->psa_reg_base + UART_REGR_SEL, data_val);
 	}
 }
@@ -84,15 +84,16 @@ void uartSel(UART_PORT uart_id, UART_DIRECTION dir)
 ///////////////////////////////////////////////////////////////////////////////////////////
 char *UartHelp[] = {
     "Uart",	
-    "-p <uart_port> -d <direction> [-t <test_option>]",
+    "-p <uart_port> -d <direction> [-t <test_option>] [-x]",
 	"",
 	"Options:",
 	"-p <uart_port>   => select UART port (0:MU, 1:MNO_0, 2:MNO_1, 3:MNO_2, 4:PVT)",
-	"-d <direction>   => select direction (0:RX, 1:TX)",
+	"-d <direction>   => select direction (0:RX, 1:TX, 2: loopback)",
 	"-t <test_option> => specify test option ",
 	"                      1: send 0x55 once,",
 	"                      2: send 0x55 continously for 10000 times",
 	"                      3: send 0x55 endless",
+	"-x               => send topology message"
 	"",
     "Example:",	
 	"uart -p 0 -d 1        => enable TX of MU UART",  
@@ -105,6 +106,8 @@ extern int init_Uart(void);
 extern int uartWriteStr(UART_TYPE uart_index, u8 *buf, int len);
 extern int uartWrites(UART_TYPE uart_index, u8 *buf, int len);
 
+#define TOPO_REQ 0xBA
+
 int Uart(int argc, char *argv[])
 {
     int 		    opt;	
@@ -112,6 +115,7 @@ int Uart(int argc, char *argv[])
 	UART_DIRECTION  direction = UART_TX;
 	int 	        test_option = 0;
 	int             len = 0;
+	bool			topoMsg = false;
 	
 	if (argc < 5) {
 		printf("Missing arguments, exiting... use help\n");
@@ -124,7 +128,7 @@ int Uart(int argc, char *argv[])
 		return (0);
 	}
 
-	while ((opt=getopt(argc,argv,"p:d:t:")) != -1) 
+	while ((opt=getopt(argc,argv,"p:d:t:x")) != -1) 
 	{
         switch (opt) {
             case 'p':					/* UART port */
@@ -139,7 +143,12 @@ int Uart(int argc, char *argv[])
 				test_option = atoi(optarg);
                 break;
 
+			case 'x':
+				topoMsg = true;
+				break;
+
             default:
+				printf("Invalid option '%s'\r\n", opt);
                 return(0);
         }
     }
@@ -149,9 +158,9 @@ int Uart(int argc, char *argv[])
 		printf("Invalid UART port value %d, must be 0, 1, 2, 3, or 4\n", uart_port);
 		return (0);
 	}
-	if (direction >= 2)
+	if (direction > UART_LOOPBACK)
 	{
-		printf("Invalid direction value %d, must be 0 or 1\n", direction);
+		printf("Invalid direction value %d, must be >0 and <%d\n", direction, UART_LOOPBACK);
 		return (0);
 	}	
 
@@ -168,12 +177,13 @@ int Uart(int argc, char *argv[])
 	}
 
 	// Select UARt port and direction
-	uartSel(uart_port, direction);
+	// uartSel(uart_port, direction);
 
 	
 	if (test_option > 0)
 	{
 		char test_str[64];
+		char rev_str[64];
 		UART_TYPE uartType = UART_UNDEFINED;
 
 		// Init UART
@@ -199,7 +209,7 @@ int Uart(int argc, char *argv[])
 				break;
 
 			case UART_PORT_PVT:
-				uartType = UART_DAU_1;  // to be checked
+				uartType = UART_PVT;  
 				break;
 
 			default:
@@ -209,14 +219,21 @@ int Uart(int argc, char *argv[])
 
 		test_str[0] = 0x55;
 		int i = 0;
+		int len = 1;
 		// test_str[0] = 'a';
+
+		if (topoMsg)
+		{
+			// Fill the test string with topology message
+			len = TopoReq(test_str, DEV_TYPE_SAU, DEV_TYPE_MU, TOPO_REQ);      
+		}
 
 		// In case of TX test, 
 		if (direction == UART_TX)
 		{
 			while (true)
 			{
-				uartWrites(uartType, (u8 *)test_str, 1);
+				uartWrites(uartType, (u8 *)test_str, len);
 				if (test_option == 1)
 				{
 					break;
@@ -229,9 +246,9 @@ int Uart(int argc, char *argv[])
 				}
 			}
 		}
-		else
+		else if (direction == UART_RX)
 		{
-			// TX test
+			// RX test
 			while (true)
 			{
 				len = uartReads(uartType, (u8 *)test_str, 64);
@@ -247,6 +264,29 @@ int Uart(int argc, char *argv[])
 					break;
 				}
 			}
+		}
+		else
+		{
+			// Loopback test
+
+			while (true)
+			{
+				uartWrites(uartType, (u8 *)test_str, len);
+				uartReads(uartType, (u8 *)rev_str, 64);
+				if (test_option == 1)
+				{
+					break;
+				}
+
+				printf("\r\n");
+
+				sleep(2);  // sleep for 2s
+				if (test_option == 2 && i++ == 10000)
+				{
+					break;
+				}
+			}
+
 		}
 	}
 
