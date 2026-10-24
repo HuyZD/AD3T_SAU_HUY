@@ -49,6 +49,7 @@ FILE *fp_uptime;
 
 
 #define SHMKEY	  2222
+#define FW_SAU_VERSION	  "0.02"
 
 //#define SHMKEY	  3333
 
@@ -2853,6 +2854,9 @@ extern void PLL_Control(struct repeater_struct *pdev);
 void initGpio(struct repeater_struct *pdev);
 extern void DefaultBackup(struct repeater_struct *pdev);
 extern int WebVerInfo(void);
+extern void getFpgaVerStr(char *buf);
+
+
 
 void init_repeater(void)
 {
@@ -2878,6 +2882,98 @@ void init_repeater(void)
 		printf("create a new ApnID file..\n");
 	}
 #endif
+/* Initialize SAU Master hardcode*/
+	rpt_ptr->sau_info.sau.type      = DEV_TYPE_SAU;
+	rpt_ptr->sau_info.sau.device_id = 0;
+	rpt_ptr->sau_info.sau.active    = 1;
+	
+	printf("SAU Master: type=%u, id=%u, active=%u\n",
+       rpt_ptr->sau_info.sau.type,
+       rpt_ptr->sau_info.sau.device_id,
+       rpt_ptr->sau_info.sau.active);
+
+	/* Initialize MU of SAU Master */
+	rpt_ptr->sau_info.mu.mu.type      = DEV_TYPE_MU;
+	rpt_ptr->sau_info.mu.mu.device_id = 1;
+	rpt_ptr->sau_info.mu.mu.active    = 1;
+
+	/* Number of RU children in each branch */
+	rpt_ptr->sau_info.mu.br1_ru_number = 2;
+	rpt_ptr->sau_info.mu.br2_ru_number = 1;
+	rpt_ptr->sau_info.mu.br3_ru_number = 1;
+	rpt_ptr->sau_info.mu.br4_ru_number = 0;
+
+	/* RU children - Branch 1 */
+	rpt_ptr->sau_info.mu.ru_br1[0].type      = DEV_TYPE_RU;
+	rpt_ptr->sau_info.mu.ru_br1[0].device_id = 1;
+	rpt_ptr->sau_info.mu.ru_br1[0].active    = 1;
+
+	rpt_ptr->sau_info.mu.ru_br1[1].type      = DEV_TYPE_RU;
+	rpt_ptr->sau_info.mu.ru_br1[1].device_id = 2;
+	rpt_ptr->sau_info.mu.ru_br1[1].active    = 1;
+
+	/* RU children - Branch 2 */
+	rpt_ptr->sau_info.mu.ru_br2[0].type      = DEV_TYPE_RU;
+	rpt_ptr->sau_info.mu.ru_br2[0].device_id = 1;
+	rpt_ptr->sau_info.mu.ru_br2[0].active    = 1;
+
+	/* RU children - Branch 3 */
+	rpt_ptr->sau_info.mu.ru_br3[0].type      = DEV_TYPE_RU;
+	rpt_ptr->sau_info.mu.ru_br3[0].device_id = 1;
+	rpt_ptr->sau_info.mu.ru_br3[0].active    = 1;
+
+	/* Initialize DAU devices */
+	rpt_ptr->sau_info.dau[0].type      = DEV_TYPE_DAU;
+	rpt_ptr->sau_info.dau[0].device_id = 1;
+	rpt_ptr->sau_info.dau[0].active    = 1;
+
+	rpt_ptr->sau_info.dau[1].type      = DEV_TYPE_DAU;
+	rpt_ptr->sau_info.dau[1].device_id = 2;
+	rpt_ptr->sau_info.dau[1].active    = 1;
+
+	rpt_ptr->sau_info.dau[2].type      = DEV_TYPE_DAU;
+	rpt_ptr->sau_info.dau[2].device_id = 3;
+	rpt_ptr->sau_info.dau[2].active    = 1;
+
+	/* Initialize SAU Slave 1 */
+	rpt_ptr->sau_info.sau_sl[0].sau.type      = DEV_TYPE_SAU;
+	rpt_ptr->sau_info.sau_sl[0].sau.device_id = 1;
+	rpt_ptr->sau_info.sau_sl[0].sau.active    = 1;
+
+	rpt_ptr->sau_info.sau_sl[0].mu.mu.type      = DEV_TYPE_MU;
+	rpt_ptr->sau_info.sau_sl[0].mu.mu.device_id = 1;
+	rpt_ptr->sau_info.sau_sl[0].mu.mu.active    = 1;
+
+	/* Initialize SAU Slave 2 */
+	rpt_ptr->sau_info.sau_sl[1].sau.type      = DEV_TYPE_SAU;
+	rpt_ptr->sau_info.sau_sl[1].sau.device_id = 2;
+	rpt_ptr->sau_info.sau_sl[1].sau.active    = 1;
+
+	/* Initialize SAU Slave 3 */
+	rpt_ptr->sau_info.sau_sl[2].sau.type      = DEV_TYPE_SAU;
+	rpt_ptr->sau_info.sau_sl[2].sau.device_id = 3;
+	rpt_ptr->sau_info.sau_sl[2].sau.active    = 0;
+
+	/* Initialize SAU Slave 4 */
+	rpt_ptr->sau_info.sau_sl[3].sau.type      = DEV_TYPE_SAU;
+	rpt_ptr->sau_info.sau_sl[3].sau.device_id = 4;
+	rpt_ptr->sau_info.sau_sl[3].sau.active    = 0;
+	rpt_ptr->sau_info.sau_sl[3].sau.active    = 0;
+
+	snprintf(rpt_ptr->fwVer, sizeof(rpt_ptr->fwVer), "%s", FW_SAU_VERSION);
+	snprintf(rpt_ptr->fpgaVer, sizeof(rpt_ptr->fpgaVer), "%s", "1.023333");
+
+	printf("data: %s\n", rpt_ptr->fpgaVer);
+
+	printf("FPGA HEX: %02X %02X %02X %02X\n",
+       rpt_ptr->fpgaVer[0],
+       rpt_ptr->fpgaVer[1],
+       rpt_ptr->fpgaVer[2],
+       rpt_ptr->fpgaVer[3]);
+
+
+	// getFpgaVerStr((char *)rpt_ptr->fpgaVer);
+	/* Initialize SAU Master hardcode*/
 
 	// rpt_ptr->cpuVer[0]	= CPU_FIRMWARE_VERSION;
 	// rpt_ptr->cpuVer[1]	= CPU_ETC_VERSION;

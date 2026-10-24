@@ -175,7 +175,7 @@ int main()
 	
 
 //  	/* Web UI */
-// 	init_webUdp();
+	init_webUdp();
 // 	/*init snmp for ems*/
 // 	init_snmp_ems();
 

@@ -182,6 +182,8 @@ struct lte_struct {
 ////////20250926
 	short				AdjPwr[2];
     short				ilc_gain[2];
+
+	unsigned int    	ics_reg_base;
 };
 
 

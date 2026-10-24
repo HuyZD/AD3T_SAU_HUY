@@ -296,7 +296,7 @@ int init_fpga_mem(void)
 
 
 	/* FPGA Config */
-	//init_fpga();
+	init_fpga();
 
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);
@@ -335,8 +335,8 @@ int init_fpga_mem(void)
 	plte->coe_reg_base[DL] = (uint)FPGA_ADDR_V + 0x088060;
 	plte->coe_reg_base[UL] = (uint)FPGA_ADDR_V + 0x088160;
 
-	//plte = getLteDev(BAND3,DL);
- 	//plte->lte_reg_base[DL] = (uint)FPGA_ADDR_V + 0x0C0000;
+	plte = getLteDev(BAND0, SB0);
+ 	plte->ics_reg_base = (uint)FPGA_ADDR_V + ICS_REG_BASE;
  	//plte->lte_reg_size = 64;
 
 	pplmn = getPlmnDev();
@@ -350,6 +350,8 @@ int init_fpga_mem(void)
 	pdev->psa_reg_size = 32;
 	pdev->psa_ram_base = pdev->psa_reg_base + 0x8000;
 	pdev->psa_ram_size = 1024;
+
+
 
 }
 
@@ -522,9 +524,11 @@ Fpga(int argc, char *argv[])
 void getFpgaVerStr(char *buf)
 {
 	uint16_t			data_val;
+	struct lte_struct 	*plte;
 
+	plte = getLteDev(BAND0, SB0); 
 
-	data_val = FPGA_inw(ICS_REG_BASE + ICS_REG_VER);
+	data_val = FPGA_inw(plte->ics_reg_base  + ICS_REG_VER);
 
 	// Version has 3 parts:
 	//      | 4 bytes | 4 bytes | 4 bytes |
@@ -536,8 +540,11 @@ void getFpgaVerStr(char *buf)
 void getFpgaVerInt(u8 buf[3])
 {
 	uint16_t data_val;
+	struct lte_struct 	*plte;
 
-	data_val = FPGA_inw(ICS_REG_BASE + ICS_REG_VER);
+	plte = getLteDev(BAND0, SB0);
+
+	data_val = FPGA_inw(plte->ics_reg_base + ICS_REG_VER);
 
 	// Version has 3 parts:
 	//      | 4 bytes | 4 bytes | 4 bytes |

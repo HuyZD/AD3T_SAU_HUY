@@ -111,9 +111,13 @@ struct repeater_struct
 {
 	// Topology information on SAU MASTER
 	sau_dev_info sau_info;
+    /* No. 17 - Firmware Version (2 bytes total) */
+    u8 fwVer[16];
 
+    /* No. 18 - FPGA Version (2 bytes total) */
+    u8 fpgaVer[16];
     /* No. 1 - Repeater Model Name (10 bytes total) */
-    u8 repeaterModelName[10];
+    u8 repeaterModelName[16];
 
     /* No. 2 - Repeater Type (10 bytes total) */
     u8 repeaterType[10];
@@ -159,12 +163,6 @@ struct repeater_struct
 
     /* No. 16 - Serial Number(S/N) (20 bytes total) */
     u8 serialNumber[20];
-
-    /* No. 17 - Firmware Version (2 bytes total) */
-    u8 fwVer[2];
-
-    /* No. 18 - FPGA Version (2 bytes total) */
-    u8 fpgaVer[3];
 
     /* No. 21 - MNO Insert[4] (4 bytes total) */
     uint8_t MNO_Insert[MAX_BAND][MAX_SB];
