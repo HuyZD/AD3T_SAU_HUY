@@ -49,7 +49,7 @@ FILE *fp_uptime;
 
 
 #define SHMKEY	  2222
-#define FW_SAU_VERSION	  "0.02"
+#define FW_SAU_VERSION	  "0.0.1"
 
 //#define SHMKEY	  3333
 
@@ -2961,18 +2961,8 @@ void init_repeater(void)
 	rpt_ptr->sau_info.sau_sl[3].sau.active    = 0;
 
 	snprintf(rpt_ptr->fwVer, sizeof(rpt_ptr->fwVer), "%s", FW_SAU_VERSION);
-	snprintf(rpt_ptr->fpgaVer, sizeof(rpt_ptr->fpgaVer), "%s", "1.023333");
 
-	printf("data: %s\n", rpt_ptr->fpgaVer);
-
-	printf("FPGA HEX: %02X %02X %02X %02X\n",
-       rpt_ptr->fpgaVer[0],
-       rpt_ptr->fpgaVer[1],
-       rpt_ptr->fpgaVer[2],
-       rpt_ptr->fpgaVer[3]);
-
-
-	// getFpgaVerStr((char *)rpt_ptr->fpgaVer);
+	getFpgaVerStr((char *)rpt_ptr->fpgaVer);
 	/* Initialize SAU Master hardcode*/
 
 	// rpt_ptr->cpuVer[0]	= CPU_FIRMWARE_VERSION;
@@ -3002,11 +2992,6 @@ void init_repeater(void)
 //	rpt_ptr->sys_dl_Alc_Att[B1900M] = 3000;
 	WebVerInfo();
 	
-	getFpgaVerInt(rpt_ptr->fpgaVer);
-	printf("FPGA ver [%01x.%01x.%01x]  Web Ver[%s] Alarm Duration[%d] PwmDac [%x]\n",
-			rpt_ptr->fpgaVer[0],rpt_ptr->fpgaVer[1], rpt_ptr->fpgaVer[2], rpt_ptr->WebVer,rpt_ptr->alarmDuration,rpt_ptr->PwmDac);
-	
-
 	strcpy((char *)rpt_ptr->repeaterModelName, RPT_TYPE);
 	strcpy((char *)rpt_ptr->repeaterType, RPT_TYPE);
 	strcpy((char *)rpt_ptr->repeaterMaker, RPT_MAKER);

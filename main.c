@@ -117,7 +117,6 @@ int main()
  
     if (AFE7728DBringup() != 0)
         printf("AFE initialization failed\n");
-    printf("AFE initialization Success\n");
 
 // 	init_clk();
 // 	status = init_adc();
