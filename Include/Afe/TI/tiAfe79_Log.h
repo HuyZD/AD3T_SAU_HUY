@@ -65,9 +65,24 @@
 #define AFE_LOG_LEVEL_SPILOG 3  /*SPI-level messages */
 #define AFE_LOG_LEVEL_DEBUG 4   /*debug-level messages */
 
-#define afeLogErr(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_ERROR, "[%s][%s][%d]ERROR:" fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
-#define afeLogDbg(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_DEBUG, "[%s][%s][%d]DEBUG:" fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
-#define afeLogSpiLog(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_SPILOG, "[%s][%s][%d]SPI " fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
-#define afeLogInfo(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_INFO, "[%s][%s][%d]INFO:" fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
+// #define afeLogErr(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_ERROR, "[%s][%s][%d]ERROR:" fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
+// #define afeLogDbg(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_DEBUG, "[%s][%s][%d]DEBUG:" fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
+// #define afeLogSpiLog(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_SPILOG, "[%s][%s][%d]SPI " fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
+// #define afeLogInfo(fmt, ...) AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_INFO, "[%s][%s][%d]INFO:" fmt "\r\n", __FILE__, __func__, __LINE__, __VA_ARGS__)
 
+#define afeLogErr(fmt, ...) \
+    AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_ERROR, \
+    "[%s][%d]ERROR:" fmt "\r\n", __func__, __LINE__, ##__VA_ARGS__)
+
+#define afeLogDbg(fmt, ...) \
+    AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_DEBUG, \
+    "[%s][%d]DEBUG:" fmt "\r\n", __func__, __LINE__, ##__VA_ARGS__)
+
+#define afeLogSpiLog(fmt, ...) \
+    AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_SPILOG, \
+    "[%s][%d]SPI " fmt "\r\n", __func__, __LINE__, ##__VA_ARGS__)
+
+#define afeLogInfo(fmt, ...) \
+    AFE79FNP(afeLogmsg)(afeInst, AFE_LOG_LEVEL_INFO, \
+    "[%s][%d]INFO:" fmt "\r\n", __func__, __LINE__, ##__VA_ARGS__)
 #endif

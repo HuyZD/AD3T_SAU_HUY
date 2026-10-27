@@ -285,7 +285,7 @@ TI_AFE_API_COMP uint8_t AFE79FNP(afeLogmsg)(AFE79_INST_TYPE afeInst, uint32_t le
     va_start(arg, pcLogFmt);
     if (level <= AFE_CURRENT_LOG_LEVEL)
     {
-        printf("\r\nAFE ID: %d", AFE79_CURR_ID);
+        // printf("\r\nAFE ID: %d", AFE79_CURR_ID);
         vprintf(pcLogFmt, arg);
     }
     va_end(arg);

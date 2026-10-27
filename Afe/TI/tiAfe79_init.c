@@ -270,7 +270,7 @@ TI_AFE_API_COMP uint8_t AFE79FNP(configAfeFromFileFormat0)(AFE79_INST_TYPE afeIn
         {
             AFE79FNP(afeWaitMs)
             (afeInst, (uint32_t)(delay * 1000));
-            afeLogDbg("AFE FROM FILE WAIT: %d ms", delay);
+            afeLogDbg("AFE FROM FILE WAIT: %u ms", delay);
             continue;
         }
 
@@ -378,7 +378,7 @@ TI_AFE_API_COMP uint8_t AFE79FNP(configAfeFromFileFormat5)(AFE79_INST_TYPE afeIn
             {
                 AFE79FNP(afeWaitMs)
                 (afeInst, (uint32_t)(temp2));
-                afeLogDbg("AFE FROM FILE WAIT: %d ms", temp2);
+                afeLogDbg("AFE FROM FILE WAIT: %u ms", temp2);
                 continue;
             }
         }
@@ -657,7 +657,7 @@ TI_AFE_API_COMP uint8_t AFE79FNP(afeDeviceBringup)(AFE79_INST_TYPE afeInst, cons
             {
                 delay = val & 0xffff;
                 AFE79_FUNC_EXEC(AFE79FNP(afeWaitMs)(afeInst, (uint32_t)(delay)));
-                afeLogDbg("AFE FROM FILE WAIT: %d ms", delay);
+                afeLogDbg("AFE FROM FILE WAIT: %u ms", delay);
             }
             inFunction = 0;
         }
@@ -1078,7 +1078,7 @@ TI_AFE_API_COMP uint8_t AFE79FNP(runSingleStepFromHex)(AFE79_INST_TYPE afeInst, 
             {
                 delay = val & 0xffff;
                 AFE79_FUNC_EXEC(AFE79FNP(afeWaitMs)(afeInst, (uint32_t)(delay)));
-                afeLogDbg("AFE FROM FILE WAIT: %d ms", delay);
+                afeLogDbg("AFE FROM FILE WAIT: %u ms", delay);
             }
             inFunction = 0;
         }
@@ -1491,7 +1491,7 @@ TI_AFE_API_COMP uint8_t AFE79FNP(afeDeviceBringupFromMem)(AFE79_INST_TYPE afeIns
             {
                 delay = val & 0xffff;
                 AFE79_FUNC_EXEC(AFE79FNP(afeWaitMs)(afeInst, (uint32_t)(delay)));
-                afeLogDbg("AFE FROM FILE WAIT: %d ms", delay);
+                afeLogDbg("AFE FROM FILE WAIT: %u ms", delay);
             }
             inFunction = 0;
         }
