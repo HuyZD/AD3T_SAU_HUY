@@ -240,7 +240,7 @@ int bringup_affe7920(void)
     /* Enable AFE debug logging */
     ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_ERROR);    // AFE_LOG_LEVEL_DEBUG
 
-    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], "./AFE.txt", 0, 0);
+    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], "./AD3T_SAU_AFE7920.txt", 0, 0);
 
     if (ti_status != TI_AFE_RET_EXEC_PASS)
     {
