@@ -127,6 +127,519 @@ AD3T_SAU.bin/fast:
 	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/build
 .PHONY : AD3T_SAU.bin/fast
 
+Afe/TI/tiAfe79_afeParameters.o: Afe/TI/tiAfe79_afeParameters.c.o
+
+.PHONY : Afe/TI/tiAfe79_afeParameters.o
+
+# target to build an object file
+Afe/TI/tiAfe79_afeParameters.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_afeParameters.c.o
+.PHONY : Afe/TI/tiAfe79_afeParameters.c.o
+
+Afe/TI/tiAfe79_afeParameters.i: Afe/TI/tiAfe79_afeParameters.c.i
+
+.PHONY : Afe/TI/tiAfe79_afeParameters.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_afeParameters.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_afeParameters.c.i
+.PHONY : Afe/TI/tiAfe79_afeParameters.c.i
+
+Afe/TI/tiAfe79_afeParameters.s: Afe/TI/tiAfe79_afeParameters.c.s
+
+.PHONY : Afe/TI/tiAfe79_afeParameters.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_afeParameters.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_afeParameters.c.s
+.PHONY : Afe/TI/tiAfe79_afeParameters.c.s
+
+Afe/TI/tiAfe79_agc.o: Afe/TI/tiAfe79_agc.c.o
+
+.PHONY : Afe/TI/tiAfe79_agc.o
+
+# target to build an object file
+Afe/TI/tiAfe79_agc.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_agc.c.o
+.PHONY : Afe/TI/tiAfe79_agc.c.o
+
+Afe/TI/tiAfe79_agc.i: Afe/TI/tiAfe79_agc.c.i
+
+.PHONY : Afe/TI/tiAfe79_agc.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_agc.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_agc.c.i
+.PHONY : Afe/TI/tiAfe79_agc.c.i
+
+Afe/TI/tiAfe79_agc.s: Afe/TI/tiAfe79_agc.c.s
+
+.PHONY : Afe/TI/tiAfe79_agc.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_agc.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_agc.c.s
+.PHONY : Afe/TI/tiAfe79_agc.c.s
+
+Afe/TI/tiAfe79_agcParamsSetterGetter.o: Afe/TI/tiAfe79_agcParamsSetterGetter.c.o
+
+.PHONY : Afe/TI/tiAfe79_agcParamsSetterGetter.o
+
+# target to build an object file
+Afe/TI/tiAfe79_agcParamsSetterGetter.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_agcParamsSetterGetter.c.o
+.PHONY : Afe/TI/tiAfe79_agcParamsSetterGetter.c.o
+
+Afe/TI/tiAfe79_agcParamsSetterGetter.i: Afe/TI/tiAfe79_agcParamsSetterGetter.c.i
+
+.PHONY : Afe/TI/tiAfe79_agcParamsSetterGetter.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_agcParamsSetterGetter.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_agcParamsSetterGetter.c.i
+.PHONY : Afe/TI/tiAfe79_agcParamsSetterGetter.c.i
+
+Afe/TI/tiAfe79_agcParamsSetterGetter.s: Afe/TI/tiAfe79_agcParamsSetterGetter.c.s
+
+.PHONY : Afe/TI/tiAfe79_agcParamsSetterGetter.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_agcParamsSetterGetter.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_agcParamsSetterGetter.c.s
+.PHONY : Afe/TI/tiAfe79_agcParamsSetterGetter.c.s
+
+Afe/TI/tiAfe79_baseFunc.o: Afe/TI/tiAfe79_baseFunc.c.o
+
+.PHONY : Afe/TI/tiAfe79_baseFunc.o
+
+# target to build an object file
+Afe/TI/tiAfe79_baseFunc.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_baseFunc.c.o
+.PHONY : Afe/TI/tiAfe79_baseFunc.c.o
+
+Afe/TI/tiAfe79_baseFunc.i: Afe/TI/tiAfe79_baseFunc.c.i
+
+.PHONY : Afe/TI/tiAfe79_baseFunc.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_baseFunc.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_baseFunc.c.i
+.PHONY : Afe/TI/tiAfe79_baseFunc.c.i
+
+Afe/TI/tiAfe79_baseFunc.s: Afe/TI/tiAfe79_baseFunc.c.s
+
+.PHONY : Afe/TI/tiAfe79_baseFunc.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_baseFunc.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_baseFunc.c.s
+.PHONY : Afe/TI/tiAfe79_baseFunc.c.s
+
+Afe/TI/tiAfe79_basicFunctions.o: Afe/TI/tiAfe79_basicFunctions.c.o
+
+.PHONY : Afe/TI/tiAfe79_basicFunctions.o
+
+# target to build an object file
+Afe/TI/tiAfe79_basicFunctions.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_basicFunctions.c.o
+.PHONY : Afe/TI/tiAfe79_basicFunctions.c.o
+
+Afe/TI/tiAfe79_basicFunctions.i: Afe/TI/tiAfe79_basicFunctions.c.i
+
+.PHONY : Afe/TI/tiAfe79_basicFunctions.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_basicFunctions.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_basicFunctions.c.i
+.PHONY : Afe/TI/tiAfe79_basicFunctions.c.i
+
+Afe/TI/tiAfe79_basicFunctions.s: Afe/TI/tiAfe79_basicFunctions.c.s
+
+.PHONY : Afe/TI/tiAfe79_basicFunctions.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_basicFunctions.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_basicFunctions.c.s
+.PHONY : Afe/TI/tiAfe79_basicFunctions.c.s
+
+Afe/TI/tiAfe79_calibrations.o: Afe/TI/tiAfe79_calibrations.c.o
+
+.PHONY : Afe/TI/tiAfe79_calibrations.o
+
+# target to build an object file
+Afe/TI/tiAfe79_calibrations.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_calibrations.c.o
+.PHONY : Afe/TI/tiAfe79_calibrations.c.o
+
+Afe/TI/tiAfe79_calibrations.i: Afe/TI/tiAfe79_calibrations.c.i
+
+.PHONY : Afe/TI/tiAfe79_calibrations.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_calibrations.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_calibrations.c.i
+.PHONY : Afe/TI/tiAfe79_calibrations.c.i
+
+Afe/TI/tiAfe79_calibrations.s: Afe/TI/tiAfe79_calibrations.c.s
+
+.PHONY : Afe/TI/tiAfe79_calibrations.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_calibrations.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_calibrations.c.s
+.PHONY : Afe/TI/tiAfe79_calibrations.c.s
+
+Afe/TI/tiAfe79_controls.o: Afe/TI/tiAfe79_controls.c.o
+
+.PHONY : Afe/TI/tiAfe79_controls.o
+
+# target to build an object file
+Afe/TI/tiAfe79_controls.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_controls.c.o
+.PHONY : Afe/TI/tiAfe79_controls.c.o
+
+Afe/TI/tiAfe79_controls.i: Afe/TI/tiAfe79_controls.c.i
+
+.PHONY : Afe/TI/tiAfe79_controls.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_controls.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_controls.c.i
+.PHONY : Afe/TI/tiAfe79_controls.c.i
+
+Afe/TI/tiAfe79_controls.s: Afe/TI/tiAfe79_controls.c.s
+
+.PHONY : Afe/TI/tiAfe79_controls.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_controls.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_controls.c.s
+.PHONY : Afe/TI/tiAfe79_controls.c.s
+
+Afe/TI/tiAfe79_dsaAndNco.o: Afe/TI/tiAfe79_dsaAndNco.c.o
+
+.PHONY : Afe/TI/tiAfe79_dsaAndNco.o
+
+# target to build an object file
+Afe/TI/tiAfe79_dsaAndNco.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_dsaAndNco.c.o
+.PHONY : Afe/TI/tiAfe79_dsaAndNco.c.o
+
+Afe/TI/tiAfe79_dsaAndNco.i: Afe/TI/tiAfe79_dsaAndNco.c.i
+
+.PHONY : Afe/TI/tiAfe79_dsaAndNco.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_dsaAndNco.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_dsaAndNco.c.i
+.PHONY : Afe/TI/tiAfe79_dsaAndNco.c.i
+
+Afe/TI/tiAfe79_dsaAndNco.s: Afe/TI/tiAfe79_dsaAndNco.c.s
+
+.PHONY : Afe/TI/tiAfe79_dsaAndNco.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_dsaAndNco.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_dsaAndNco.c.s
+.PHONY : Afe/TI/tiAfe79_dsaAndNco.c.s
+
+Afe/TI/tiAfe79_genLibFunc.o: Afe/TI/tiAfe79_genLibFunc.c.o
+
+.PHONY : Afe/TI/tiAfe79_genLibFunc.o
+
+# target to build an object file
+Afe/TI/tiAfe79_genLibFunc.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_genLibFunc.c.o
+.PHONY : Afe/TI/tiAfe79_genLibFunc.c.o
+
+Afe/TI/tiAfe79_genLibFunc.i: Afe/TI/tiAfe79_genLibFunc.c.i
+
+.PHONY : Afe/TI/tiAfe79_genLibFunc.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_genLibFunc.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_genLibFunc.c.i
+.PHONY : Afe/TI/tiAfe79_genLibFunc.c.i
+
+Afe/TI/tiAfe79_genLibFunc.s: Afe/TI/tiAfe79_genLibFunc.c.s
+
+.PHONY : Afe/TI/tiAfe79_genLibFunc.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_genLibFunc.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_genLibFunc.c.s
+.PHONY : Afe/TI/tiAfe79_genLibFunc.c.s
+
+Afe/TI/tiAfe79_init.o: Afe/TI/tiAfe79_init.c.o
+
+.PHONY : Afe/TI/tiAfe79_init.o
+
+# target to build an object file
+Afe/TI/tiAfe79_init.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_init.c.o
+.PHONY : Afe/TI/tiAfe79_init.c.o
+
+Afe/TI/tiAfe79_init.i: Afe/TI/tiAfe79_init.c.i
+
+.PHONY : Afe/TI/tiAfe79_init.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_init.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_init.c.i
+.PHONY : Afe/TI/tiAfe79_init.c.i
+
+Afe/TI/tiAfe79_init.s: Afe/TI/tiAfe79_init.c.s
+
+.PHONY : Afe/TI/tiAfe79_init.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_init.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_init.c.s
+.PHONY : Afe/TI/tiAfe79_init.c.s
+
+Afe/TI/tiAfe79_jesd.o: Afe/TI/tiAfe79_jesd.c.o
+
+.PHONY : Afe/TI/tiAfe79_jesd.o
+
+# target to build an object file
+Afe/TI/tiAfe79_jesd.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_jesd.c.o
+.PHONY : Afe/TI/tiAfe79_jesd.c.o
+
+Afe/TI/tiAfe79_jesd.i: Afe/TI/tiAfe79_jesd.c.i
+
+.PHONY : Afe/TI/tiAfe79_jesd.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_jesd.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_jesd.c.i
+.PHONY : Afe/TI/tiAfe79_jesd.c.i
+
+Afe/TI/tiAfe79_jesd.s: Afe/TI/tiAfe79_jesd.c.s
+
+.PHONY : Afe/TI/tiAfe79_jesd.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_jesd.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_jesd.c.s
+.PHONY : Afe/TI/tiAfe79_jesd.c.s
+
+Afe/TI/tiAfe79_macro.o: Afe/TI/tiAfe79_macro.c.o
+
+.PHONY : Afe/TI/tiAfe79_macro.o
+
+# target to build an object file
+Afe/TI/tiAfe79_macro.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_macro.c.o
+.PHONY : Afe/TI/tiAfe79_macro.c.o
+
+Afe/TI/tiAfe79_macro.i: Afe/TI/tiAfe79_macro.c.i
+
+.PHONY : Afe/TI/tiAfe79_macro.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_macro.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_macro.c.i
+.PHONY : Afe/TI/tiAfe79_macro.c.i
+
+Afe/TI/tiAfe79_macro.s: Afe/TI/tiAfe79_macro.c.s
+
+.PHONY : Afe/TI/tiAfe79_macro.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_macro.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_macro.c.s
+.PHONY : Afe/TI/tiAfe79_macro.c.s
+
+Afe/TI/tiAfe79_pap.o: Afe/TI/tiAfe79_pap.c.o
+
+.PHONY : Afe/TI/tiAfe79_pap.o
+
+# target to build an object file
+Afe/TI/tiAfe79_pap.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_pap.c.o
+.PHONY : Afe/TI/tiAfe79_pap.c.o
+
+Afe/TI/tiAfe79_pap.i: Afe/TI/tiAfe79_pap.c.i
+
+.PHONY : Afe/TI/tiAfe79_pap.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_pap.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_pap.c.i
+.PHONY : Afe/TI/tiAfe79_pap.c.i
+
+Afe/TI/tiAfe79_pap.s: Afe/TI/tiAfe79_pap.c.s
+
+.PHONY : Afe/TI/tiAfe79_pap.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_pap.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_pap.c.s
+.PHONY : Afe/TI/tiAfe79_pap.c.s
+
+Afe/TI/tiAfe79_papParamsSetterGetter.o: Afe/TI/tiAfe79_papParamsSetterGetter.c.o
+
+.PHONY : Afe/TI/tiAfe79_papParamsSetterGetter.o
+
+# target to build an object file
+Afe/TI/tiAfe79_papParamsSetterGetter.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_papParamsSetterGetter.c.o
+.PHONY : Afe/TI/tiAfe79_papParamsSetterGetter.c.o
+
+Afe/TI/tiAfe79_papParamsSetterGetter.i: Afe/TI/tiAfe79_papParamsSetterGetter.c.i
+
+.PHONY : Afe/TI/tiAfe79_papParamsSetterGetter.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_papParamsSetterGetter.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_papParamsSetterGetter.c.i
+.PHONY : Afe/TI/tiAfe79_papParamsSetterGetter.c.i
+
+Afe/TI/tiAfe79_papParamsSetterGetter.s: Afe/TI/tiAfe79_papParamsSetterGetter.c.s
+
+.PHONY : Afe/TI/tiAfe79_papParamsSetterGetter.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_papParamsSetterGetter.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_papParamsSetterGetter.c.s
+.PHONY : Afe/TI/tiAfe79_papParamsSetterGetter.c.s
+
+Afe/TI/tiAfe79_paramsSetterGetter.o: Afe/TI/tiAfe79_paramsSetterGetter.c.o
+
+.PHONY : Afe/TI/tiAfe79_paramsSetterGetter.o
+
+# target to build an object file
+Afe/TI/tiAfe79_paramsSetterGetter.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_paramsSetterGetter.c.o
+.PHONY : Afe/TI/tiAfe79_paramsSetterGetter.c.o
+
+Afe/TI/tiAfe79_paramsSetterGetter.i: Afe/TI/tiAfe79_paramsSetterGetter.c.i
+
+.PHONY : Afe/TI/tiAfe79_paramsSetterGetter.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_paramsSetterGetter.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_paramsSetterGetter.c.i
+.PHONY : Afe/TI/tiAfe79_paramsSetterGetter.c.i
+
+Afe/TI/tiAfe79_paramsSetterGetter.s: Afe/TI/tiAfe79_paramsSetterGetter.c.s
+
+.PHONY : Afe/TI/tiAfe79_paramsSetterGetter.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_paramsSetterGetter.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_paramsSetterGetter.c.s
+.PHONY : Afe/TI/tiAfe79_paramsSetterGetter.c.s
+
+Afe/TI/tiAfe79_serDes.o: Afe/TI/tiAfe79_serDes.c.o
+
+.PHONY : Afe/TI/tiAfe79_serDes.o
+
+# target to build an object file
+Afe/TI/tiAfe79_serDes.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_serDes.c.o
+.PHONY : Afe/TI/tiAfe79_serDes.c.o
+
+Afe/TI/tiAfe79_serDes.i: Afe/TI/tiAfe79_serDes.c.i
+
+.PHONY : Afe/TI/tiAfe79_serDes.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_serDes.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_serDes.c.i
+.PHONY : Afe/TI/tiAfe79_serDes.c.i
+
+Afe/TI/tiAfe79_serDes.s: Afe/TI/tiAfe79_serDes.c.s
+
+.PHONY : Afe/TI/tiAfe79_serDes.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_serDes.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_serDes.c.s
+.PHONY : Afe/TI/tiAfe79_serDes.c.s
+
+Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.o: Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.o
+
+.PHONY : Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.o
+
+# target to build an object file
+Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.o
+.PHONY : Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.o
+
+Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.i: Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.i
+
+.PHONY : Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.i
+.PHONY : Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.i
+
+Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.s: Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.s
+
+.PHONY : Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.s
+.PHONY : Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.c.s
+
+Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.o: Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.o
+
+.PHONY : Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.o
+
+# target to build an object file
+Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.o
+.PHONY : Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.o
+
+Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.i: Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.i
+
+.PHONY : Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.i
+.PHONY : Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.i
+
+Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.s: Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.s
+
+.PHONY : Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.s
+.PHONY : Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.c.s
+
+Afe/TI/tiAfe79_wrapper_paramsSetterGetter.o: Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.o
+
+.PHONY : Afe/TI/tiAfe79_wrapper_paramsSetterGetter.o
+
+# target to build an object file
+Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.o:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.o
+.PHONY : Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.o
+
+Afe/TI/tiAfe79_wrapper_paramsSetterGetter.i: Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.i
+
+.PHONY : Afe/TI/tiAfe79_wrapper_paramsSetterGetter.i
+
+# target to preprocess a source file
+Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.i:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.i
+.PHONY : Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.i
+
+Afe/TI/tiAfe79_wrapper_paramsSetterGetter.s: Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.s
+
+.PHONY : Afe/TI/tiAfe79_wrapper_paramsSetterGetter.s
+
+# target to generate assembly for a file
+Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.s:
+	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.s
+.PHONY : Afe/TI/tiAfe79_wrapper_paramsSetterGetter.c.s
+
 Afe/afe.o: Afe/afe.c.o
 
 .PHONY : Afe/afe.o
@@ -153,168 +666,6 @@ Afe/afe.s: Afe/afe.c.s
 Afe/afe.c.s:
 	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe.c.s
 .PHONY : Afe/afe.c.s
-
-Afe/afe_agc.o: Afe/afe_agc.c.o
-
-.PHONY : Afe/afe_agc.o
-
-# target to build an object file
-Afe/afe_agc.c.o:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_agc.c.o
-.PHONY : Afe/afe_agc.c.o
-
-Afe/afe_agc.i: Afe/afe_agc.c.i
-
-.PHONY : Afe/afe_agc.i
-
-# target to preprocess a source file
-Afe/afe_agc.c.i:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_agc.c.i
-.PHONY : Afe/afe_agc.c.i
-
-Afe/afe_agc.s: Afe/afe_agc.c.s
-
-.PHONY : Afe/afe_agc.s
-
-# target to generate assembly for a file
-Afe/afe_agc.c.s:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_agc.c.s
-.PHONY : Afe/afe_agc.c.s
-
-Afe/afe_dpd.o: Afe/afe_dpd.c.o
-
-.PHONY : Afe/afe_dpd.o
-
-# target to build an object file
-Afe/afe_dpd.c.o:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_dpd.c.o
-.PHONY : Afe/afe_dpd.c.o
-
-Afe/afe_dpd.i: Afe/afe_dpd.c.i
-
-.PHONY : Afe/afe_dpd.i
-
-# target to preprocess a source file
-Afe/afe_dpd.c.i:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_dpd.c.i
-.PHONY : Afe/afe_dpd.c.i
-
-Afe/afe_dpd.s: Afe/afe_dpd.c.s
-
-.PHONY : Afe/afe_dpd.s
-
-# target to generate assembly for a file
-Afe/afe_dpd.c.s:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_dpd.c.s
-.PHONY : Afe/afe_dpd.c.s
-
-Afe/afe_pap.o: Afe/afe_pap.c.o
-
-.PHONY : Afe/afe_pap.o
-
-# target to build an object file
-Afe/afe_pap.c.o:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_pap.c.o
-.PHONY : Afe/afe_pap.c.o
-
-Afe/afe_pap.i: Afe/afe_pap.c.i
-
-.PHONY : Afe/afe_pap.i
-
-# target to preprocess a source file
-Afe/afe_pap.c.i:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_pap.c.i
-.PHONY : Afe/afe_pap.c.i
-
-Afe/afe_pap.s: Afe/afe_pap.c.s
-
-.PHONY : Afe/afe_pap.s
-
-# target to generate assembly for a file
-Afe/afe_pap.c.s:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_pap.c.s
-.PHONY : Afe/afe_pap.c.s
-
-Afe/afe_serDes.o: Afe/afe_serDes.c.o
-
-.PHONY : Afe/afe_serDes.o
-
-# target to build an object file
-Afe/afe_serDes.c.o:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_serDes.c.o
-.PHONY : Afe/afe_serDes.c.o
-
-Afe/afe_serDes.i: Afe/afe_serDes.c.i
-
-.PHONY : Afe/afe_serDes.i
-
-# target to preprocess a source file
-Afe/afe_serDes.c.i:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_serDes.c.i
-.PHONY : Afe/afe_serDes.c.i
-
-Afe/afe_serDes.s: Afe/afe_serDes.c.s
-
-.PHONY : Afe/afe_serDes.s
-
-# target to generate assembly for a file
-Afe/afe_serDes.c.s:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_serDes.c.s
-.PHONY : Afe/afe_serDes.c.s
-
-Afe/afe_setters.o: Afe/afe_setters.c.o
-
-.PHONY : Afe/afe_setters.o
-
-# target to build an object file
-Afe/afe_setters.c.o:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_setters.c.o
-.PHONY : Afe/afe_setters.c.o
-
-Afe/afe_setters.i: Afe/afe_setters.c.i
-
-.PHONY : Afe/afe_setters.i
-
-# target to preprocess a source file
-Afe/afe_setters.c.i:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_setters.c.i
-.PHONY : Afe/afe_setters.c.i
-
-Afe/afe_setters.s: Afe/afe_setters.c.s
-
-.PHONY : Afe/afe_setters.s
-
-# target to generate assembly for a file
-Afe/afe_setters.c.s:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_setters.c.s
-.PHONY : Afe/afe_setters.c.s
-
-Afe/afe_wrapper.o: Afe/afe_wrapper.c.o
-
-.PHONY : Afe/afe_wrapper.o
-
-# target to build an object file
-Afe/afe_wrapper.c.o:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_wrapper.c.o
-.PHONY : Afe/afe_wrapper.c.o
-
-Afe/afe_wrapper.i: Afe/afe_wrapper.c.i
-
-.PHONY : Afe/afe_wrapper.i
-
-# target to preprocess a source file
-Afe/afe_wrapper.c.i:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_wrapper.c.i
-.PHONY : Afe/afe_wrapper.c.i
-
-Afe/afe_wrapper.s: Afe/afe_wrapper.c.s
-
-.PHONY : Afe/afe_wrapper.s
-
-# target to generate assembly for a file
-Afe/afe_wrapper.c.s:
-	$(MAKE) -f CMakeFiles/AD3T_SAU.bin.dir/build.make CMakeFiles/AD3T_SAU.bin.dir/Afe/afe_wrapper.c.s
-.PHONY : Afe/afe_wrapper.c.s
 
 Cli/cmd.o: Cli/cmd.c.o
 
@@ -28135,27 +28486,66 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... edit_cache"
 	@echo "... AD3T_SAU.bin"
+	@echo "... Afe/TI/tiAfe79_afeParameters.o"
+	@echo "... Afe/TI/tiAfe79_afeParameters.i"
+	@echo "... Afe/TI/tiAfe79_afeParameters.s"
+	@echo "... Afe/TI/tiAfe79_agc.o"
+	@echo "... Afe/TI/tiAfe79_agc.i"
+	@echo "... Afe/TI/tiAfe79_agc.s"
+	@echo "... Afe/TI/tiAfe79_agcParamsSetterGetter.o"
+	@echo "... Afe/TI/tiAfe79_agcParamsSetterGetter.i"
+	@echo "... Afe/TI/tiAfe79_agcParamsSetterGetter.s"
+	@echo "... Afe/TI/tiAfe79_baseFunc.o"
+	@echo "... Afe/TI/tiAfe79_baseFunc.i"
+	@echo "... Afe/TI/tiAfe79_baseFunc.s"
+	@echo "... Afe/TI/tiAfe79_basicFunctions.o"
+	@echo "... Afe/TI/tiAfe79_basicFunctions.i"
+	@echo "... Afe/TI/tiAfe79_basicFunctions.s"
+	@echo "... Afe/TI/tiAfe79_calibrations.o"
+	@echo "... Afe/TI/tiAfe79_calibrations.i"
+	@echo "... Afe/TI/tiAfe79_calibrations.s"
+	@echo "... Afe/TI/tiAfe79_controls.o"
+	@echo "... Afe/TI/tiAfe79_controls.i"
+	@echo "... Afe/TI/tiAfe79_controls.s"
+	@echo "... Afe/TI/tiAfe79_dsaAndNco.o"
+	@echo "... Afe/TI/tiAfe79_dsaAndNco.i"
+	@echo "... Afe/TI/tiAfe79_dsaAndNco.s"
+	@echo "... Afe/TI/tiAfe79_genLibFunc.o"
+	@echo "... Afe/TI/tiAfe79_genLibFunc.i"
+	@echo "... Afe/TI/tiAfe79_genLibFunc.s"
+	@echo "... Afe/TI/tiAfe79_init.o"
+	@echo "... Afe/TI/tiAfe79_init.i"
+	@echo "... Afe/TI/tiAfe79_init.s"
+	@echo "... Afe/TI/tiAfe79_jesd.o"
+	@echo "... Afe/TI/tiAfe79_jesd.i"
+	@echo "... Afe/TI/tiAfe79_jesd.s"
+	@echo "... Afe/TI/tiAfe79_macro.o"
+	@echo "... Afe/TI/tiAfe79_macro.i"
+	@echo "... Afe/TI/tiAfe79_macro.s"
+	@echo "... Afe/TI/tiAfe79_pap.o"
+	@echo "... Afe/TI/tiAfe79_pap.i"
+	@echo "... Afe/TI/tiAfe79_pap.s"
+	@echo "... Afe/TI/tiAfe79_papParamsSetterGetter.o"
+	@echo "... Afe/TI/tiAfe79_papParamsSetterGetter.i"
+	@echo "... Afe/TI/tiAfe79_papParamsSetterGetter.s"
+	@echo "... Afe/TI/tiAfe79_paramsSetterGetter.o"
+	@echo "... Afe/TI/tiAfe79_paramsSetterGetter.i"
+	@echo "... Afe/TI/tiAfe79_paramsSetterGetter.s"
+	@echo "... Afe/TI/tiAfe79_serDes.o"
+	@echo "... Afe/TI/tiAfe79_serDes.i"
+	@echo "... Afe/TI/tiAfe79_serDes.s"
+	@echo "... Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.o"
+	@echo "... Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.i"
+	@echo "... Afe/TI/tiAfe79_wrapper_agcParamsSetterGetter.s"
+	@echo "... Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.o"
+	@echo "... Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.i"
+	@echo "... Afe/TI/tiAfe79_wrapper_papParamsSetterGetter.s"
+	@echo "... Afe/TI/tiAfe79_wrapper_paramsSetterGetter.o"
+	@echo "... Afe/TI/tiAfe79_wrapper_paramsSetterGetter.i"
+	@echo "... Afe/TI/tiAfe79_wrapper_paramsSetterGetter.s"
 	@echo "... Afe/afe.o"
 	@echo "... Afe/afe.i"
 	@echo "... Afe/afe.s"
-	@echo "... Afe/afe_agc.o"
-	@echo "... Afe/afe_agc.i"
-	@echo "... Afe/afe_agc.s"
-	@echo "... Afe/afe_dpd.o"
-	@echo "... Afe/afe_dpd.i"
-	@echo "... Afe/afe_dpd.s"
-	@echo "... Afe/afe_pap.o"
-	@echo "... Afe/afe_pap.i"
-	@echo "... Afe/afe_pap.s"
-	@echo "... Afe/afe_serDes.o"
-	@echo "... Afe/afe_serDes.i"
-	@echo "... Afe/afe_serDes.s"
-	@echo "... Afe/afe_setters.o"
-	@echo "... Afe/afe_setters.i"
-	@echo "... Afe/afe_setters.s"
-	@echo "... Afe/afe_wrapper.o"
-	@echo "... Afe/afe_wrapper.i"
-	@echo "... Afe/afe_wrapper.s"
 	@echo "... Cli/cmd.o"
 	@echo "... Cli/cmd.i"
 	@echo "... Cli/cmd.s"

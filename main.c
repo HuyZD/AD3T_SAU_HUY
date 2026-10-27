@@ -115,8 +115,8 @@ int main()
         printf("LMK initialization failed\n");
 
  
-    if (AFE7728DBringup() != 0)
-        printf("AFE initialization failed\n");
+    bringup_affe7920();
+
 
 // 	init_clk();
 // 	status = init_adc();
