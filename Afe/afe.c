@@ -238,7 +238,7 @@ int bringup_affe7920(void)
 
 
     /* Enable AFE debug logging */
-    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], 0);    // AFE_LOG_LEVEL_DEBUG AFE_LOG_LEVEL_ERROR
+    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_ERROR);    // AFE_LOG_LEVEL_DEBUG 
 
     ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], "./AFE.txt", 0, 0);
 
@@ -251,20 +251,6 @@ int bringup_affe7920(void)
 
     printf("AFE: TI AFE79xx bring-up completed successfully\n");
     return AFE_RET_OK;
-}
-
-/* =========================================================
- * FUNCTION: afe_dump_config_registers
- *
- * DESCRIPTION:
- *     Read back all register addresses recorded during
- *     afeDeviceBringup().
- *
- *     The current register values are read from AFE via SPI.
- * ========================================================= */
-static int afe_dump_config_registers(void)
-{
-   
 }
 
 char *AFEHelp[] = {
@@ -330,8 +316,6 @@ int AFE(int argc, char *argv[])
         printf("       afe -w <addr> -v <val>     (Write register)\r\n");
         printf("       afe read <addr> [len]\r\n");
         printf("       afe write <addr> <val>\r\n");
-        printf("       afe dump\r\n");
-        printf("       afe loopback jesd on|off\r\n");
         printf("        Type 'help afe' for more details.\r\n");
 
         return 0;
@@ -380,8 +364,6 @@ int AFE(int argc, char *argv[])
             printf("       afe -w <addr> -v <val>\r\n");
             printf("       afe read <addr> [len]\r\n");
             printf("       afe write <addr> <val>\r\n");
-            printf("       afe dump\r\n");
-            printf("       afe loopback jesd on|off\r\n");
             return 0;
 
         default:
@@ -409,13 +391,9 @@ int AFE(int argc, char *argv[])
             if (arg2 == NULL || arg3 == NULL ||
                 strcmp(arg2, "jesd") != 0)
             {
-                printf("Usage: afe loopback jesd on|off\r\n");
                 return -1;
             }
 
-
-            printf("Invalid loopback option: %s\r\n", arg3);
-            printf("Usage: afe loopback jesd on|off\r\n");
             return -1;
         }
         /*
@@ -456,16 +434,6 @@ int AFE(int argc, char *argv[])
             is_write = 1;
             is_read = 0;
         }
-        /*
-         * afe dump
-         */
-        else if (strcmp(arg1, "dump") == 0)
-        {
-            if (afe_dump_config_registers() != AFE_RET_OK)
-                return -1;
-
-            return 0;
-        }
         else
         {
             printf("Unknown command: %s\r\n", arg1);
@@ -474,8 +442,6 @@ int AFE(int argc, char *argv[])
             printf("       afe -w <addr> -v <val>\r\n");
             printf("       afe read <addr> [len]\r\n");
             printf("       afe write <addr> <val>\r\n");
-            printf("       afe dump\r\n");
-            printf("       afe loopback jesd on|off\r\n");
             return -1;
         }
     }
@@ -557,8 +523,6 @@ int AFE(int argc, char *argv[])
     printf("       afe -w <addr> -v <val>\r\n");
     printf("       afe read <addr> [len]\r\n");
     printf("       afe write <addr> <val>\r\n");
-    printf("       afe dump\r\n");
-    printf("       afe loopback jesd on|off\r\n");
 
     return -1;
 }
