@@ -1151,7 +1151,7 @@ static void *repeater(void *p_arg)
 		run_lte(2000);
 		if( init_Led == 0)
 		{
-			run_rpt(rpt_ptr);
+			// run_rpt(rpt_ptr);
 			papr_rpt(rpt_ptr);
 		}
 		/* System Temperture,*/

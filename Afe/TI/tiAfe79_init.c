@@ -95,8 +95,8 @@ TI_AFE_API_COMP uint8_t AFE79FNP(configAfeFromFileFormat0)(AFE79_INST_TYPE afeIn
     FILE *fp = fopen(filePath, "r");
     if (NULL == fp)
     {
-        afeLogErr("%s", "File open error.");
-        return TI_AFE_RET_EXEC_PASS;
+        afeLogErr("%s", "File open error");
+        return TI_AFE_RET_EXEC_FAIL;
     }
     uint8_t returnVal = 0;
 
