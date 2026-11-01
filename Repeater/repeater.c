@@ -74,24 +74,43 @@ struct repeater_struct *getRptDev(void)
  */
 void openSharedDeviceMem(void)
 {
-	void *shmaddr = (void *)0;
+    void *shmaddr = (void *)0;
+    size_t shm_size = sizeof(struct repeater_struct);
 
-	printf("repeater_struct Size : %d \n", sizeof(struct repeater_struct));
-	shmid = shmget((key_t)SHMKEY, sizeof(struct repeater_struct), 0666 | IPC_CREAT);
-//	shmid = shmget((key_t)SHMKEY, sizeof(struct repeater_struct), 0666 | IPC_CREAT | IPC_EXCL);
-	if (shmid < 0) {
-		printf("shmget failed[%d]\n",shmid);
-		//shmctl(shmid, IPC_RMID, NULL);  // 기존 메모�? ??�거
-		exit(1);
-	}
-	
-	shmaddr = shmat(shmid, (void *)0, 0);
-	if (shmaddr == (void *)-1) {
-		printf("shmat failed : -1");
-		exit(-1);
-	}
-	
-	rpt_ptr = (struct repeater_struct *)shmaddr;
+    printf("repeater_struct Size : %d \n", (int)shm_size);
+
+    // 1. 먼저 공유 메모리 접근을 시도
+    shmid = shmget((key_t)SHMKEY, shm_size, 0666 | IPC_CREAT);
+
+    // 2. 만약 에러가 발생했고, 원인이 사이즈 불일치(EINVAL)라면 기존 메모리 삭제
+    if (shmid < 0) {
+        if (errno == EINVAL) {
+            printf("Size mismatch! Removing existing shared memory...\n");
+            
+            // 기존 메모리 ID를 가져오기 위해 사이즈 0으로 접근
+            int old_shmid = shmget((key_t)SHMKEY, 0, 0);
+            if (old_shmid != -1) {
+                shmctl(old_shmid, IPC_RMID, NULL); // 기존 메모리 파괴
+                // 파괴 후 다시 생성 시도
+                shmid = shmget((key_t)SHMKEY, shm_size, 0666 | IPC_CREAT);
+            }
+        }
+    }
+
+    // 3. 최종 체크
+    if (shmid < 0) {
+        perror("shmget failed");
+        exit(1);
+    }
+    
+    shmaddr = shmat(shmid, (void *)0, 0);
+    if (shmaddr == (void *)-1) {
+        perror("shmat failed");
+        exit(-1);
+    }
+    
+    rpt_ptr = (struct repeater_struct *)shmaddr;
+    printf("Shared memory attached successfully.\n");
 }
 
 extern int getDLOutPwr_B700M(void);
