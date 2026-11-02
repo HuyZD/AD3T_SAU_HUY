@@ -258,7 +258,6 @@ extern void runLteUlInAgc(struct repeater_struct *prpt);
 extern void runOtherDLInputPaprAlc(struct repeater_struct *prpt);
 
 
-extern u8 plmnbw;
 extern int getPsaBW(void);
 
 int 
@@ -600,7 +599,6 @@ Rpt(int argc, char *argv[])
 
 //		bandwidthIdx = 4; //1: 5Mhz, 2: 10Mhz, 3: 15Mhz, 4: 20Mhz
 //		finalCellInfo.rb[0] = 20;
-		plmnbw  = val;
 
 //		prpt->MainRB[B700M] = val;
 //		prpt->MainRB[B800M] = val;

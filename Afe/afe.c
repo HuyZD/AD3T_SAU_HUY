@@ -98,8 +98,8 @@ int afe_spi_init(void)
         goto error;
     }
 
-    printf("AFE SPI: %s mode=%u bits=%u speed=%u Hz\n",
-           AFE_SPI_DEV, mode, bits, speed);
+    // printf("AFE SPI: %s mode=%u bits=%u speed=%u Hz\n",
+    //        AFE_SPI_DEV, mode, bits, speed);
     return AFE_RET_OK;
 
 error:
@@ -220,7 +220,6 @@ fail:
     return AFE_RET_FAIL;
 }
 
-
 int bringup_affe7920(void)
 {
     uint8_t ti_status;
@@ -238,14 +237,13 @@ int bringup_affe7920(void)
 
 
     /* Enable AFE debug logging */
-    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_ERROR);    // AFE_LOG_LEVEL_DEBUG 
+    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_DEBUG);    // AFE_LOG_LEVEL_DEBUG  AFE_LOG_LEVEL_ERROR
 
     ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], "./AFE.txt", 0, 0);
 
     if (ti_status != TI_AFE_RET_EXEC_PASS)
     {
-        fprintf(stderr, "AFE: TI AFE79xx bring-up failed, status=%u\n",
-                (unsigned int)ti_status);
+        fprintf(stderr, "AFE79xx bring-up failed\n");
         return AFE_RET_FAIL;
     }
 

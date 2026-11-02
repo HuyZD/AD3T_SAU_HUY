@@ -37,19 +37,6 @@ foreach(src ${source_files})
     if(src MATCHES "/Build/")
         list(REMOVE_ITEM source_files ${src})
     endif()
-
-    # Remove all .c files under Plmn except:
-    #   - Plmn/plmn.c
-    #   - Plmn/plmn_api.c
-    #   - Plmn/plmn_cli.c
-    #   - Everything under Plmn/5gSib1Tdd
-    if(src MATCHES "/Plmn/"
-        AND NOT src MATCHES "/Plmn/5gSib1Tdd/"
-        AND NOT src MATCHES "/Plmn/plmn\\.c$"
-        AND NOT src MATCHES "/Plmn/plmn_api\\.c$"
-        AND NOT src MATCHES "/Plmn/plmn_cli\\.c$")
-        list(REMOVE_ITEM source_files ${src})
-    endif()
 endforeach()
 
 ############################################################
@@ -59,8 +46,9 @@ endforeach()
 file(GLOB_RECURSE HEADER_FILES
     CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/Include/*.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/Plmn/5gSib1Tdd/Asn1cRuntime/*.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/Plmn/5gSib1Tdd/Asn1cSib1/*.h
+    # PLMN headers
+    ${CMAKE_CURRENT_SOURCE_DIR}/Plmn/asn1c_runtime/*.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/Plmn/asn1c_sib1/*.h
 )
 
 set(PROJECT_INCLUDE_DIRS)

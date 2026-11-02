@@ -22,7 +22,6 @@
 #include "stddefs.h"	
 #include "config.h"
 #include "plmn.h"
-#include "ldpc.h"
 
 static struct plmn_struct plmn_dev;
 

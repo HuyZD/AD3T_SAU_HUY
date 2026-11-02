@@ -24,7 +24,7 @@
 ////RBLN
 #define PROGRAM_B_PIN	64  /*T13, gpio2_0*/
 #define INIT_B_PIN		60  /*U18, gpio1_28, KDDI */
-#define DONE_PIN		65  /*V12, gpio2_1, AD3T */ // KDDI 48
+#define DONE_PIN		65  /*V12, gpio2_1, AD3T */
 #define FPGA_RESET_PIN	61  /*V6, gpio1_29, KDDI*/
 
 uint    *FPGA_ADDR_V;
