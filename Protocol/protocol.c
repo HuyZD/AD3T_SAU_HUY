@@ -130,103 +130,6 @@ unsigned int swap4(unsigned int sval_in) {
 }
 
 
-void putbyte5(char *buf, int len) {}
-int getGUIbytes(char *buf, int cnt) {
-  int i;
-
-  for (i = 0; i < cnt; i++) {
-    buf[i] = (char)getchar();
-  }
-  return (i);
-}
-
-#define CTLC 0x03
-
-static int getsync_uart(int uart_idx) {
-
-  char sync[4];
-  int i;
-
-  for (i = 0; i < 4; i++)
-    sync[i] = 0;
-
-  while (1) {
-    sync[3] = sync[2];
-    sync[2] = sync[1];
-    sync[1] = sync[0];
-    sync[0] = (char)uartRead(uart_idx);
-
-    if (sync[0] == CTLC && sync[1] == CTLC && sync[2] == CTLC &&
-        sync[3] == CTLC)
-      return -1;
-    if (sync[0] == SYNC && sync[1] == SYNC && sync[2] == SYNC &&
-        sync[3] == SYNC) {
-      return 1;
-    }
-  }
-}
-
-int getPacketFromUART(int uart_idx, char *tmppkt) {
-  int i;
-  int ch;
-  int len = 0;
-  unsigned char sync_count = 0;
-  unsigned short pkt_len = 0;
-  unsigned short pkt_crc = 0;
-  unsigned short calc_crc = 0;
-
-  if (getsync_uart(uart_idx) < 0) {
-//      sprintf(err, "getsync failed");
-      return (-1);
-    }
-
-  for (i = 0; i < 4; i++)
-    tmppkt[len++] = SYNC;
-
-  // 2. Read Source ID (3 bytes) and Destination ID (3 bytes)
-  for (i = 0; i < 8; i++) {
-    tmppkt[len++] = (char)uartRead(uart_idx);
-  }
-
-  // 3. Read Command (1 byte)
-  tmppkt[len++] = (char)uartRead(uart_idx);
-
-  // 4. Read Length (2 bytes)
-  tmppkt[len++] = (char)uartRead(uart_idx); // Length High
-  tmppkt[len++] = (char)uartRead(uart_idx); // Length Low
-
-  pkt_len = (unsigned char)tmppkt[len - 2];
-  pkt_len <<= 8;
-  pkt_len |= (unsigned char)tmppkt[len - 1];
-
-  if (pkt_len > 1500) {
-    return -2; // Length error
-  }
-
-  // 5. Read Payload
-  for (i = 0; i < pkt_len; i++) {
-    tmppkt[len++] = (char)uartRead(uart_idx);
-  }
-
-  // 6. Read CRC (2 bytes)
-  pkt_crc = (unsigned char)uartRead(uart_idx);
-  pkt_crc <<= 8;
-  pkt_crc |= (unsigned char)uartRead(uart_idx);
-
-  calc_crc = Generate_CRC(&tmppkt[4], len - 4);
-
-  if (calc_crc != pkt_crc) {
-	  printf("crc error, calculated 0x%04X, current read 0x%04X, msg len %d\n\r",
-	             calc_crc, pkt_crc, len);
-    return -3; // CRC Error
-  }
-
-  // Put CRC at the end of buffer for forwarding
-  tmppkt[len++] = (pkt_crc >> 8) & 0xFF;
-  tmppkt[len++] = pkt_crc & 0xFF;
-
-  return len; // Returns total length including SYNC and CRC
-}
 
 static short Chan = 0;
 static short PSA_Chan = 0;
@@ -272,10 +175,10 @@ void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
 		// uartWrites(uart_idx, (u8 *)tx_buf, len);
 		break;
 
-	case DEVICE_ID_LOOKUP_REQ:	
-		len = DeviceIDLookupAck(tx_buf, fr_info);
-		uartWrites(uart_idx, (u8 *)tx_buf, len);
-		break;
+	// case DEVICE_ID_LOOKUP_REQ:	
+	// 	len = DeviceIDLookupAck(tx_buf, fr_info);
+	// 	uartWrites(uart_idx, (u8 *)tx_buf, len);
+	// 	break;
 
   case MAIN_STAT_REQ:
     MainStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
@@ -405,60 +308,67 @@ void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
 
 
 void protocol(void) {
-  int total_len;
-  int source_id, dest_id;
-  frame_info 				fr_info;
-  char 					    errMsg[128] = "";
-  UART_TYPE                 uartType;
-  unsigned char 			cmd;
+    int total_len;
+    int source_id, dest_id;
+    frame_info 				fr_info;
+    char 					errMsg[128] = "";
+    UART_TYPE               uartType;
+    unsigned char 			cmd;
 
-  while (1) {
-	total_len = getPacket(UART_CLI, &cmd, rx_buf, errMsg, &fr_info); // 0 is Debug Console UART
+  	while (1) {
+		total_len = getPacket(UART_CLI, &cmd, rx_buf, errMsg, &fr_info); // 0 is Debug Console UART
 
-    if (total_len == -1) {
-      return;
-    }
-
-    if (total_len < 0) {  
-      continue;
-    }
-
-    /* Routing Logic based on Destination ID */
-    if (fr_info.srcID_type == DEV_TYPE_LMT)          
-    {
-    	protocolHandleCmd(cmd, rx_buf, &fr_info); 
-    }	
-	else
-	{
-		switch (fr_info.destID_type)
-		{
-			case DEV_TYPE_DAU:
-				uartType = UART_DAU_1 + fr_info.destID_id;
-				break;
-
-			case DEV_TYPE_MU:
-				uartType = UART_MU;
-				break;
-
-			case DEV_TYPE_SAU:
-				uartType = UART_SAU_SL1 + fr_info.destID_id;
-				break;
-
-			case DEV_TYPE_RU:
-				if (fr_info.destID_branch == 0x00)
-				{
-					// Forward to MU
-					uartType = UART_MU;
-				}
-				else 
-				{
-					// Forward to SAU SL
-					uartType = UART_SAU_SL1 + fr_info.destID_branch - 1;
-				}
-				break;
+		if (total_len == -5) {
+			// This is device detection message in old protocol format.
+			total_len = DeviceIDLookupAck(tx_buf); 
+			uartWrites(uartType, (u8 *)tx_buf, total_len);
+			continue;
 		}
 
-		uartWrites(uartType, (u8 *)rx_buf, total_len);
+		if (total_len == -1) {
+			return;
+		}
+
+		if (total_len < 0) {  
+			continue;
+		}
+
+		/* Routing Logic based on Destination ID */
+		if (fr_info.srcID_type == DEV_TYPE_LMT)          
+		{
+			protocolHandleCmd(cmd, rx_buf, &fr_info); 
+		}	
+		else
+		{
+			switch (fr_info.destID_type)
+			{
+				case DEV_TYPE_DAU:
+					uartType = UART_DAU_1 + fr_info.destID_id;
+					break;
+
+				case DEV_TYPE_MU:
+					uartType = UART_MU;
+					break;
+
+				case DEV_TYPE_SAU:
+					uartType = UART_SAU_SL1 + fr_info.destID_id;
+					break;
+
+				case DEV_TYPE_RU:
+					if (fr_info.destID_branch == 0x00)
+					{
+						// Forward to MU
+						uartType = UART_MU;
+					}
+					else 
+					{
+						// Forward to SAU SL
+						uartType = UART_SAU_SL1 + fr_info.destID_branch - 1;
+					}
+					break;
+			}
+
+			uartWrites(uartType, (u8 *)rx_buf, total_len);
+		}
 	}
-  }
 }

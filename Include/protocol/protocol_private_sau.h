@@ -36,6 +36,8 @@ typedef struct  {
 #define FA2 2
 #define FA3 3
 
+#define SAU_ID						 0x0202
+
 /* Protocol ëª…ë ¹́–´ ́ •́�˜ */
 #define PSA_STAT_REQ 0x09
 #define PSA_STAT_ACK 0x89
@@ -302,7 +304,7 @@ extern void AdcStatReq(char *buf, int *source_id, int *dest_id, short *band);
 extern int AdcStatAck(char *buf, int source_id, int dest_id, short band,
                       unsigned char cmd);
 
-extern int DeviceIDLookupAck(char *buf, const frame_info *fr_info);
+extern int DeviceIDLookupAck(char *buf);
 
 // extern void ModemStatAck(char *buf, short band, unsigned cmd);
 // extern void ModemCtrlReq(char *buf, short *band);

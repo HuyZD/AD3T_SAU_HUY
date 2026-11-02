@@ -21,7 +21,7 @@
 #include "uart.h"
 #include "protocol.h"
 
-#define DAU_ID						 257
+
 
 // extern struct tbl_temp_info_struct			tinfo;
 
@@ -82,67 +82,6 @@ int TreeAck(char *buf, const frame_info* fr_info)
 
 
     return len;
-}
-
-
-int DeviceIDLookupAck(char *buf, const frame_info *fr_info)
-{
-	unsigned short len = 0;
-	unsigned short dlen;
-	unsigned short crc, swap16;
-
-	len = MsgHeaderCommon2(buf, fr_info, DEVICE_ID_LOOKUP_ACK);
-
-
-	/* Repeater Id*/
-	swap16 =swap2(DAU_ID);
-	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-	/* Band Type */
-//	buf[len++] = 2;	// 1: CDMA  2: PCS
-
-	/*
-	  1st Band
-	*/
-	//Sevice Type
-	buf[len++] = 0;
-
-	//first FA index
-	buf[len++] = 0;
-	//second FA index
-	buf[len++] = 0;
-	/*
-	  2st Band
-	*/
-	//Sevice Type
-	buf[len++] = 0;
-	//first FA index
-	buf[len++] = 0;
-	//second FA index
-	buf[len++] = 0;
-	/*
-	  3st Band
-	*/
-	//Sevice Type
-	buf[len++] = 0;
-	//first FA index
-	buf[len++] = 0;
-	//second FA index
-	buf[len++] = 0;
-
-	/* Modem Type */
-	buf[len++] = 0;
-
-	/* length */
-	dlen = len-8-5;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[11], (void *)&dlen, 2);
-
-	crc=Generate_CRC((char *)&buf[4],len-4);
-	crc = swap2(crc);
-	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;		// CRC
-
-	return (len);
 }
 
 void PsaStatReq(char *buf, int *source_id, int *dest_id, short *band, short *Chan)
@@ -4832,6 +4771,49 @@ int errorStatus(char *buf, char *errMsg)
 	return(len);
 }
 
+
+
+int DeviceIDLookupAck(char *buf)
+{
+	unsigned int 	len = 0;
+	unsigned short 	dlen;
+	unsigned char 	sync = 0x16;
+	unsigned short	swap16;
+	unsigned int 	crc;
+	unsigned long 	swap32;
+
+	/* SYNC */
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+
+	/* reserved */
+	buf[len] = 0x08; len+=1;
+
+	/* CMD */
+	buf[len++] = DEVICE_ID_LOOKUP_ACK;
+
+	/* Length */
+	len+=2;
+
+	/* Device ID Message */
+	swap16 =swap2(SAU_ID);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
+
+	// Msg data length calculation
+	dlen = len-8;
+	dlen = swap2(dlen);
+	memcpy((void *)&buf[6], (void *)&dlen, 2);
+
+	/* CRC Insertion */
+	crc=Generate_CRC((char *)&buf[4],len-4);
+	crc = swap2(crc);
+	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
+
+	return(len);
+}
+
 int MsgHeaderCommon(char *buf, frame_info *fr_info, int cmd)
 {
 	unsigned short 	len = 0;
@@ -4924,6 +4906,8 @@ int getPacket(int idx, char *cmd, char *tmppkt, char *err, frame_info *fr_info)
 	unsigned short 	len;
 	unsigned short 	crc, pkt_crc=0;
 	char 			crc_h, crc_l;
+	char            check_1;
+	char            check_2;
 
 	/*	4Byte : SYNC (0x16,0x16,0x16,0x16) */
 	int rc = getsync(idx);
@@ -4935,9 +4919,24 @@ int getPacket(int idx, char *cmd, char *tmppkt, char *err, frame_info *fr_info)
     pkt = tmppkt;
 	len = 0;
 
+	/* After Sync, it can be 2 cases:
+		1) 0x8 0x0A  => this message is device detection in old protocol format.
+		2) 4 bytes source id and so on: New protocol format.
+	*/
+	check_1 = uartRead(idx);
+	check_2 = uartRead(idx);
+
+	if (check_1 == 0x08
+	    && check_2 == 0x0A)
+	{
+		// Case 1
+		return -5;
+	}
+
+	// Continue to with case 2
 	/* 4 bytes Source ID */
-	fr_info->srcID_type = *(pkt + len++) = (char)uartRead(idx);
-	fr_info->srcID_branch = *(pkt + len++) = (char)uartRead(idx);
+	fr_info->srcID_type = *(pkt + len++) = check_1;     // (char)uartRead(idx);
+	fr_info->srcID_branch = *(pkt + len++) = check_2;   // (char)uartRead(idx);
 	fr_info->srcID_port = *(pkt + len++) = (char)uartRead(idx);
 	fr_info->srcID_id = *(pkt + len++) = (char)uartRead(idx);
 
