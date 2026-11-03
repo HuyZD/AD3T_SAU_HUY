@@ -266,7 +266,7 @@ void *CommandLoop(void *arg)
 
     while (1)
     {
-		protocol(); 
+//		protocol(); 
 		if(boot_mode == 1)
 		{
 			exit(0);
