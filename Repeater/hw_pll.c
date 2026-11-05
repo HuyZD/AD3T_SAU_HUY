@@ -319,9 +319,9 @@ void Pll4106_Output(unsigned band, unsigned int fvco, unsigned int ref, unsigned
 	}
 }
 
-void PLL_Control(struct repeater_struct *pdev)
-{
-	u32 				pll_val1;			//
+// void PLL_Control(struct repeater_struct *pdev)
+// {
+// 	u32 				pll_val1;			//
 
 
 //	pll_val1 = 784100+ pdev->pllOffset[B80]*50;
@@ -331,60 +331,60 @@ void PLL_Control(struct repeater_struct *pdev)
 
 //	pdev->pll_val1 = 2196800+ pdev->band_Offset_2100M*50;
 //	Pll4153_Output(pdev->pll_val1,RefFreq_153M, FreqStep_50K, __ICP5_1K_2_50_1mA,__RFRVAL_12,2);
-#if 0
-	pll_val1 = 784100;	///800M
-	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// #if 0
+// 	pll_val1 = 784100;	///800M
+// 	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
 
-	pll_val1 = 1545400; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
-	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	pll_val1 = 2198600; ///800M
-	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-#endif	
-#if 1
+// 	pll_val1 = 1545400; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
+// 	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	pll_val1 = 2198600; ///800M
+// 	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// #endif	
+// #if 1
 
-	// TBD: check correct PLL index of sb + mnoID
-	for (uint8_t sb = 0; sb < MAX_SB; sb++) 
-	{
+	// // TBD: check correct PLL index of sb + mnoID
+	// for (uint8_t sb = 0; sb < MAX_SB; sb++) 
+	// {
 
-			pll_val1 = pdev->CenterFrequency[B700M][sb];	///800M
-			Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+			// pll_val1 = pdev->CenterFrequency[B700M][sb];	///800M
+			// Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
 
-			pll_val1 = pdev->CenterFrequency[B800M][sb]; ///800M
-			Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-			pll_val1 = pdev->CenterFrequency[B1900M][sb]; ///800M
-			Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+			// pll_val1 = pdev->CenterFrequency[B800M][sb]; ///800M
+			// Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+			// pll_val1 = pdev->CenterFrequency[B1900M][sb]; ///800M
+			// Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
 
-	}
-#endif	
+// 	}
+// #endif	
 
-}
+// }
 
 
-void PLL_Control_Test(struct repeater_struct *pdev,int CurrBand,u32 CurrFreg)
-{
-	u32 				pll_val1;			//
+// void PLL_Control_Test(struct repeater_struct *pdev,int CurrBand,u32 CurrFreg)
+// {
+// 	u32 				pll_val1;			//
 
-	if( CurrBand == 0)
-	{
-		pll_val1 = CurrFreg - 83400;
-		Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
-	}
+// 	if( CurrBand == 0)
+// 	{
+// 		pll_val1 = CurrFreg - 83400;
+// 		Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// 	}
 
-	else if( CurrBand == 1)
-	{
-		pll_val1 = CurrFreg - 269700;
-		Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	}
+// 	else if( CurrBand == 1)
+// 	{
+// 		pll_val1 = CurrFreg - 269700;
+// 		Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	}
 
-	else if( CurrBand == 2)
-	{
-		pll_val1 = CurrFreg + 78600;
-		Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	}
+// 	else if( CurrBand == 2)
+// 	{
+// 		pll_val1 = CurrFreg + 78600;
+// 		Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	}
 
-	printf("PLL_Control_Test[%d][%d][%d]\n",CurrBand,CurrFreg,pll_val1);
+// 	printf("PLL_Control_Test[%d][%d][%d]\n",CurrBand,CurrFreg,pll_val1);
 
-}
+// }
 
 void init_pll_unlock(void)
 {
@@ -425,84 +425,84 @@ Pll(int argc, char *argv[])
     int 				opt;
 	unsigned int 		val;
  	unsigned char 		path=DL;
- 	struct repeater_struct 	*prpt;
-    int 				i;
+ 	// struct repeater_struct 	*prpt;
+//     int 				i;
     
-    if (argc < 2) {
-        printf("No arguments, exiting... use help\n");
-        return(0);
-    }
+//     if (argc < 2) {
+//         printf("No arguments, exiting... use help\n");
+//         return(0);
+//     }
     
-    while((opt=getopt(argc,argv,"v:du")) != -1) {
-        switch (opt) {
-            case 'v':
-            	val = (unsigned int)strtoul(optarg,0,0);
-                break;
-            case 'd':
-            	path = DL;	
-                break;
-            case 'u':
-            	path = UL;	
-                break;
-            default:
-                return(0);
-        }
-    }
-    prpt = getRptDev();
+//     while((opt=getopt(argc,argv,"v:du")) != -1) {
+//         switch (opt) {
+//             case 'v':
+//             	val = (unsigned int)strtoul(optarg,0,0);
+//                 break;
+//             case 'd':
+//             	path = DL;	
+//                 break;
+//             case 'u':
+//             	path = UL;	
+//                 break;
+//             default:
+//                 return(0);
+//         }
+//     }
+//     // prpt = getRptDev();
     
-    arg1 = argv[optind];
-    arg2 = argv[optind+1];
+//     arg1 = argv[optind];
+//     arg2 = argv[optind+1];
     
-	if (strcmp(arg1, "band") == 0) {
-        int tmpdev;
-        if (argc == 3) {
-            tmpdev = atoi(argv[2]);
-            if (tmpdev < MAX_BAND) {
-                CurrentBand = tmpdev;
-			}
-            printf("Subsequent Ops apply to dev %d\n",CurrentBand);
-        }
-        else 
-            printf("Current Band dev: %d\n",CurrentBand);
-	}
-	else if (strcmp(arg1, "info") == 0) {
-		if (strcmp(arg2, "all") == 0) {
-			for (i=0;i<MAX_BAND;i++) {
-				printf("Band[%d] : %s\n", i, isPllLocked(i) ? "Locked":"Unlock");
-			}
-		}
-		else {
-			printf("Band[%d] : %s\n", CurrentBand, isPllLocked(CurrentBand) ? "Locked":"Unlock");
-		}
-	}
-	else if (strcmp(arg1, "set") == 0) {
-		u32 				pll_val1;			//
+// 	if (strcmp(arg1, "band") == 0) {
+//         int tmpdev;
+//         if (argc == 3) {
+//             tmpdev = atoi(argv[2]);
+//             if (tmpdev < MAX_BAND) {
+//                 CurrentBand = tmpdev;
+// 			}
+//             printf("Subsequent Ops apply to dev %d\n",CurrentBand);
+//         }
+//         else 
+//             printf("Current Band dev: %d\n",CurrentBand);
+// 	}
+// 	else if (strcmp(arg1, "info") == 0) {
+// 		if (strcmp(arg2, "all") == 0) {
+// 			for (i=0;i<MAX_BAND;i++) {
+// 				printf("Band[%d] : %s\n", i, isPllLocked(i) ? "Locked":"Unlock");
+// 			}
+// 		}
+// 		else {
+// 			printf("Band[%d] : %s\n", CurrentBand, isPllLocked(CurrentBand) ? "Locked":"Unlock");
+// 		}
+// 	}
+// 	else if (strcmp(arg1, "set") == 0) {
+// 		u32 				pll_val1;			//
 
-		//prpt->sys_dl_local = val;
-		//spiWritePllDev(0, 0x123456);
+// 		//prpt->sys_dl_local = val;
+// 		//spiWritePllDev(0, 0x123456);
 
-		pll_val1 = val;
+// 		pll_val1 = val;
 		
-		if(CurrentBand == 0)
-		{
-//			pll_val1 = 784100;	///800M
-			Pll4106_Output(CurrentBand,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
-		}
-		else if(CurrentBand == 1)
-		{
-//			pll_val1 = 1545300;	///1.7G
-			Pll4106_Output(CurrentBand,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-		}
-		else if(CurrentBand == 2)
-		{
-//			pll_val1 = 2198600+val*100;	///2.1G
-			Pll4106_Output(CurrentBand,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-		}
-		sleep(1);
+// 		if(CurrentBand == 0)
+// 		{
+// //			pll_val1 = 784100;	///800M
+// 			Pll4106_Output(CurrentBand,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// 		}
+// 		else if(CurrentBand == 1)
+// 		{
+// //			pll_val1 = 1545300;	///1.7G
+// 			Pll4106_Output(CurrentBand,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 		}
+// 		else if(CurrentBand == 2)
+// 		{
+// //			pll_val1 = 2198600+val*100;	///2.1G
+// 			Pll4106_Output(CurrentBand,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 		}
+// 		sleep(1);
 
-		printf("Band[%d] : %s\n", CurrentBand, isPllLocked(CurrentBand) ? "Locked":"Unlock");
+// 		printf("Band[%d] : %s\n", CurrentBand, isPllLocked(CurrentBand) ? "Locked":"Unlock");
 		
-	}
+// 	}
 
 	return 0;
 }

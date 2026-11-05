@@ -109,60 +109,60 @@ void confPsaChpwr(unsigned char Channel, short Xstart, short Xend)
 
 int getPsa(char *buf)
 {
-	int				band;
-	int				len=0;
-	int				sa;
-	int				i;
-//	unsigned short	swap;
-	signed short	swap;
-	unsigned int 	ioaddr,iodata;
+// 	int				band;
+// 	int				len=0;
+// 	int				sa;
+// 	int				i;
+// //	unsigned short	swap;
+// 	signed short	swap;
+// 	unsigned int 	ioaddr,iodata;
 
-	struct repeater_struct	    	*prpt;
-	prpt = getRptDev();  
+// 	struct repeater_struct	    	*prpt;
+// 	prpt = getRptDev();  
 
-	memcpy((void *)&buf[len], &Ch, 1); len+=1;					/* Channel             	*/
-//	printf("Channel [%02x]\n", Ch);
+// 	memcpy((void *)&buf[len], &Ch, 1); len+=1;					/* Channel             	*/
+// //	printf("Channel [%02x]\n", Ch);
 
-	//swap = swap2(Fs);
-	//memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Fs : Sampling Rate	*/
+// 	//swap = swap2(Fs);
+// 	//memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Fs : Sampling Rate	*/
 
-	//swap = swap2(Xs);
-	//memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Xs					*/
-    //
-	//swap = swap2(Xe);
-	//memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Xe					*/
+// 	//swap = swap2(Xs);
+// 	//memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Xs					*/
+//     //
+// 	//swap = swap2(Xe);
+// 	//memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Xe					*/
 	
-	swap = swap2(psa_dev.offset[Ch]);
-//	swap = 0x0102;
-//	printf("offset [%d][%02x]\n", swap,swap);
+// 	swap = swap2(psa_dev.offset[Ch]);
+// //	swap = 0x0102;
+// //	printf("offset [%d][%02x]\n", swap,swap);
 
-	memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Offset				*/
+// 	memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Offset				*/
     
-//	swap = swap2(psaPapr());
-	swap = prpt->papr_sts[Ch];;
-//	swap = 0x0304;
-	memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Papr					*/
-//	printf("papr_sts : %0d \n", swap);
-//	printf("papr_sts [%d][%02x]\n", swap,swap);
+// //	swap = swap2(psaPapr());
+// 	swap = prpt->papr_sts[Ch];;
+// //	swap = 0x0304;
+// 	memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Papr					*/
+// //	printf("papr_sts : %0d \n", swap);
+// //	printf("papr_sts [%d][%02x]\n", swap,swap);
 
-//	swap = swap2(psaChpwr(Xs,Xe));
-	swap = prpt->LmsPwr[0][Ch];;
-//	swap = 0x0506;
-	memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Channel Power		*/
-//	printf("LmsPwr : [%02x] \n", swap);
-//	printf("LmsPwr : %0d \n", swap);
-//	printf("LmsPwr [%d][%02x]\n", swap,swap);
+// //	swap = swap2(psaChpwr(Xs,Xe));
+// 	swap = prpt->LmsPwr[0][Ch];;
+// //	swap = 0x0506;
+// 	memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;		/* Channel Power		*/
+// //	printf("LmsPwr : [%02x] \n", swap);
+// //	printf("LmsPwr : %0d \n", swap);
+// //	printf("LmsPwr [%d][%02x]\n", swap,swap);
 
 	
-	ioaddr = psa_dev.psa_ram_base;
-	for (i=0;i<1024;i++) {
-		iodata = FPGA_inl(ioaddr + i*4);		
-		sa = cal_power(iodata);
-//		sa += psa_dev.offset[Ch];
-		swap = swap2(sa);
-		memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;	/* SA Data				*/
-	}
-	return len;
+// 	ioaddr = psa_dev.psa_ram_base;
+// 	for (i=0;i<1024;i++) {
+// 		iodata = FPGA_inl(ioaddr + i*4);		
+// 		sa = cal_power(iodata);
+// //		sa += psa_dev.offset[Ch];
+// 		swap = swap2(sa);
+// 		memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;	/* SA Data				*/
+// 	}
+// 	return len;
 }
 
 #if 0
@@ -213,134 +213,134 @@ static void showPsaRam(unsigned int ram_base, unsigned int ram_size)
 
 int getPsaBW_Test(int _Band)
 {
-	float			psa[1024], psa_span;  
-	float			Curr_LmsPwr;
-	int 			Count = 0;
-	float			BW = 0;
-	float			BW_Cal = 0;
-	float			Start_Freg = 0;
-	float			Stop_Freg = 0;
+// 	float			psa[1024], psa_span;  
+// 	float			Curr_LmsPwr;
+// 	int 			Count = 0;
+// 	float			BW = 0;
+// 	float			BW_Cal = 0;
+// 	float			Start_Freg = 0;
+// 	float			Stop_Freg = 0;
 	
-	int 		lowCount = 0,midCount = 0,HighCount = 0;
-	int 		Start_Val = 0;
-	int 		Stop_Val = 0;
-	int 		_10M_Val = 0;
-	int 		_15M_Val = 0;
-	int ival,fval;
-    int i;
-	unsigned int ioaddr,iodata;
+// 	int 		lowCount = 0,midCount = 0,HighCount = 0;
+// 	int 		Start_Val = 0;
+// 	int 		Stop_Val = 0;
+// 	int 		_10M_Val = 0;
+// 	int 		_15M_Val = 0;
+// 	int ival,fval;
+//     int i;
+// 	unsigned int ioaddr,iodata;
 
-	struct psa_struct *pdev;
-	struct repeater_struct	    	*prpt;
+// 	struct psa_struct *pdev;
+// 	struct repeater_struct	    	*prpt;
 	
-	prpt = getRptDev();  
-	printf("0 tp\n");
+// 	prpt = getRptDev();  
+// 	printf("0 tp\n");
 
-	ioaddr = pdev->psa_ram_base;
-	for (i=0;i<1024;i++) {
-		iodata = FPGA_inl(ioaddr + i*4);
-		ival = cal_power(iodata);// - 5419 + offset;		/*20log(2^9)=54.185*/
-		fval = abs(ival)%100;
-		ival = ival/100;
-		psa[i] = ival;
-		printf("%4d.%02d ",ival,fval);
-	}
-	printf("\n");
-	printf("1 tp\n");
+// 	ioaddr = pdev->psa_ram_base;
+// 	for (i=0;i<1024;i++) {
+// 		iodata = FPGA_inl(ioaddr + i*4);
+// 		ival = cal_power(iodata);// - 5419 + offset;		/*20log(2^9)=54.185*/
+// 		fval = abs(ival)%100;
+// 		ival = ival/100;
+// 		psa[i] = ival;
+// 		printf("%4d.%02d ",ival,fval);
+// 	}
+// 	printf("\n");
+// 	printf("1 tp\n");
 
-	Curr_LmsPwr = (float)(prpt->LmsPwr[0][0])/100.0;
+// 	Curr_LmsPwr = (float)(prpt->LmsPwr[0][0])/100.0;
 
-	for(i=0; i<1024; i++) {
-		if(psa[i] >  Curr_LmsPwr)
-		{
-			Count++;
-//			printf("[%d][%.01f]\n",i,psa[i]) ;
-		}
-	}
+// 	for(i=0; i<1024; i++) {
+// 		if(psa[i] >  Curr_LmsPwr)
+// 		{
+// 			Count++;
+// //			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 		}
+// 	}
 	
-	Start_Val = 35*(1024/85);
-	Stop_Val = 45*(1024/85);
-	_10M_Val = 45*(1024/85);
-	_15M_Val = 50*(1024/85);
+// 	Start_Val = 35*(1024/85);
+// 	Stop_Val = 45*(1024/85);
+// 	_10M_Val = 45*(1024/85);
+// 	_15M_Val = 50*(1024/85);
 
-	for(i=Start_Val; i<(Start_Val+20); i++) {
-		if(psa[i] >  Curr_LmsPwr)
-		{
-			lowCount++;
-//			printf("[%d][%.01f]\n",i,psa[i]) ;
-		}
-	}
-	for(i=(_10M_Val-20); i<_10M_Val; i++) {
-		if(psa[i] >  Curr_LmsPwr)
-		{
-			midCount++;
-//			printf("[%d][%.01f]\n",i,psa[i]) ;
-		}
-	}
+// 	for(i=Start_Val; i<(Start_Val+20); i++) {
+// 		if(psa[i] >  Curr_LmsPwr)
+// 		{
+// 			lowCount++;
+// //			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 		}
+// 	}
+// 	for(i=(_10M_Val-20); i<_10M_Val; i++) {
+// 		if(psa[i] >  Curr_LmsPwr)
+// 		{
+// 			midCount++;
+// //			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 		}
+// 	}
 
-	for(i=(_15M_Val-20); i<_15M_Val; i++) {
-		if(psa[i] >  Curr_LmsPwr)
-		{
-			HighCount++;
-//			printf("[%d][%.01f]\n",i,psa[i]) ;
-		}
-	}
+// 	for(i=(_15M_Val-20); i<_15M_Val; i++) {
+// 		if(psa[i] >  Curr_LmsPwr)
+// 		{
+// 			HighCount++;
+// //			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 		}
+// 	}
 
-	BW = ((85000000/1024)*Count)/1000000;
-	BW_Cal = ((85000000/1024)*(Stop_Val - Start_Val))/1000000;
-	Start_Freg = ((85000000/1024)*385)/1000000;
-	Stop_Freg = ((85000000/1024)*572)/1000000;
+// 	BW = ((85000000/1024)*Count)/1000000;
+// 	BW_Cal = ((85000000/1024)*(Stop_Val - Start_Val))/1000000;
+// 	Start_Freg = ((85000000/1024)*385)/1000000;
+// 	Stop_Freg = ((85000000/1024)*572)/1000000;
 
-	printf("LmsPwr [%.01f]: [%d][%d][%d][%d]> [%.01f][%.01f]:[%.01f][%.01f] \n", Curr_LmsPwr,Count,lowCount,midCount,HighCount,BW,BW_Cal,Start_Freg,Stop_Freg) ;
+// 	printf("LmsPwr [%.01f]: [%d][%d][%d][%d]> [%.01f][%.01f]:[%.01f][%.01f] \n", Curr_LmsPwr,Count,lowCount,midCount,HighCount,BW,BW_Cal,Start_Freg,Stop_Freg) ;
 }
 
 
 int getPsaBW(void)
 {
-	int 			band;
-	int 			len=0;
-	int 			sa;
-	int 			i;
-	signed short	swap;
-	unsigned int	ioaddr,iodata;
-	char buf[2048];  ///1500 
-	float 					psa[1024], psa_span;  
-	float			Curr_LmsPwr;
-	int				Count = 0;
-	float			BW = 0;
+// 	int 			band;
+// 	int 			len=0;
+// 	int 			sa;
+// 	int 			i;
+// 	signed short	swap;
+// 	unsigned int	ioaddr,iodata;
+// 	char buf[2048];  ///1500 
+// 	float 					psa[1024], psa_span;  
+// 	float			Curr_LmsPwr;
+// 	int				Count = 0;
+// 	float			BW = 0;
 
-	struct repeater_struct			*prpt;
-	prpt = getRptDev();  
+// 	struct repeater_struct			*prpt;
+// 	prpt = getRptDev();  
 	
-	ioaddr = psa_dev.psa_ram_base;
-	for (i=0;i<1024;i++) {
-		iodata = FPGA_inl(ioaddr + i*4);		
-		sa = cal_power(iodata);
-		swap = swap2(sa);
-		psa[i] = swap;
-		len+=2;	/* SA Data				*/	
-//		memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;	/* SA Data				*/
+// 	ioaddr = psa_dev.psa_ram_base;
+// 	for (i=0;i<1024;i++) {
+// 		iodata = FPGA_inl(ioaddr + i*4);		
+// 		sa = cal_power(iodata);
+// 		swap = swap2(sa);
+// 		psa[i] = swap;
+// 		len+=2;	/* SA Data				*/	
+// //		memcpy((void *)&buf[len], (void *)&swap, 2); len+=2;	/* SA Data				*/
 
-//		printf("%x ",psa[i]);
+// //		printf("%x ",psa[i]);
 
-	}
+	// }
 
 #if 1
 //	Curr_LmsPwr = (float)(prpt->LmsPwr[0][2])/100.0;
 //	Curr_LmsPwr = (float)(psa_ch_pwr)/100.0;
-	Curr_LmsPwr = (float)(-6000)/100.0;
+// 	// Curr_LmsPwr = (float)(-6000)/100.0;
 
-//	printf("LmsPwr [%.01f] \n", Curr_LmsPwr) ;
+// //	printf("LmsPwr [%.01f] \n", Curr_LmsPwr) ;
 
-	for(i=0; i<1024; i++) {
-		if(psa[i] >  Curr_LmsPwr)
-			Count++;
-//		printf("[%d][%.01f], ",i,psa[i]) ;
-	}
-//	printf("\n") ;
+// 	for(i=0; i<1024; i++) {
+// 		if(psa[i] >  Curr_LmsPwr)
+// 			Count++;
+// //		printf("[%d][%.01f], ",i,psa[i]) ;
+// 	}
+// //	printf("\n") ;
 
-	BW = ((100000000/1024)*Count)/1000000;
-	printf("LmsPwr [%.01f] [%d]> [%.01f]\n", Curr_LmsPwr,Count,BW) ;
+// 	BW = ((100000000/1024)*Count)/1000000;
+// 	printf("LmsPwr [%.01f] [%d]> [%.01f]\n", Curr_LmsPwr,Count,BW) ;
 #endif
 }
 
@@ -363,182 +363,182 @@ char *PsaHelp[] = {
 int 
 Psa(int argc, char *argv[])
 {
-    char *arg1,*arg2;
-    int opt;
-    int rval=0;
-	int ival,fval;
-    int i;
-	unsigned int ioaddr,iodata;
-	struct psa_struct *pdev;
-	struct repeater_struct	    	*prpt;
-	prpt = getRptDev();  
+//     char *arg1,*arg2;
+//     int opt;
+//     int rval=0;
+// 	int ival,fval;
+//     int i;
+// 	unsigned int ioaddr,iodata;
+// 	struct psa_struct *pdev;
+// 	struct repeater_struct	    	*prpt;
+// 	prpt = getRptDev();  
 	
-	int val=0;
+// 	int val=0;
 
-    while((opt=getopt(argc,argv,"a:c:v:p:")) != -1) {
-        switch (opt) {
-            case 'a':
-                ioaddr = (int)strtoul(optarg,0,0);
-                break;
-            case 'v':
-                val = (int)strtoul(optarg,0,0);
-                break;
-            default:
-                return(0);
-        }
-    }
+//     while((opt=getopt(argc,argv,"a:c:v:p:")) != -1) {
+//         switch (opt) {
+//             case 'a':
+//                 ioaddr = (int)strtoul(optarg,0,0);
+//                 break;
+//             case 'v':
+//                 val = (int)strtoul(optarg,0,0);
+//                 break;
+//             default:
+//                 return(0);
+//         }
+//     }
     
-    arg1 = argv[optind];
-    arg2 = argv[optind+1];
+//     arg1 = argv[optind];
+//     arg2 = argv[optind+1];
 
-	pdev = getPsaDev();
+// 	pdev = getPsaDev();
     
-	if (strcmp(arg1, "init") == 0) {
-	}
-    else if (strcmp(arg1, "reg") == 0) {
-		showPsaReg(pdev->psa_reg_base,pdev->psa_reg_size);
-	}
-    else if (strcmp(arg1, "get") == 0) {
-		printf("getPsaBW_Test\n");
+// 	if (strcmp(arg1, "init") == 0) {
+// 	}
+//     else if (strcmp(arg1, "reg") == 0) {
+// 		showPsaReg(pdev->psa_reg_base,pdev->psa_reg_size);
+// 	}
+//     else if (strcmp(arg1, "get") == 0) {
+// 		printf("getPsaBW_Test\n");
 		
-//		confPsaChpwr(0, 0, 1023);
-//		getPsaBW_Test(0);
-	}
-    else if (strcmp(arg1, "set") == 0) {
-		FPGA_outw(pdev->psa_reg_base+ioaddr,val);
-	}
-    else if (strcmp(arg1, "ram") == 0) {
-		showPsaRam(pdev->psa_ram_base,pdev->psa_ram_size);
-	}
-    else if (strcmp(arg1, "chan") == 0) {
-        int tmpchan;
-        if (argc == 3) {
-            tmpchan = atoi(arg2);
-            if (tmpchan < 16) {
-                Ch = tmpchan;
-				ioaddr = pdev->psa_reg_base + PSA_CFG0;
-				iodata = FPGA_inw(ioaddr);
-				iodata &= ~0xf;
-				iodata |= Ch;
-				FPGA_outw(ioaddr,iodata);
-			}
-            printf("Subsequent psa ops apply to channel #%d\n",Ch);
-        }
-        else {
-            printf("Current psa channel: %d\n",Ch);
-        }
-	}
-    else if (strcmp(arg1, "plot") == 0) {
-		float					psa[1024], psa_span;  
-		float			Curr_LmsPwr;
-		int 			Count = 0;
-		float			BW = 0;
-		float			BW_Cal = 0;
-		float			Start_Freg = 0;
-		float			Stop_Freg = 0;
+// //		confPsaChpwr(0, 0, 1023);
+// //		getPsaBW_Test(0);
+// 	}
+//     else if (strcmp(arg1, "set") == 0) {
+// 		FPGA_outw(pdev->psa_reg_base+ioaddr,val);
+// 	}
+//     else if (strcmp(arg1, "ram") == 0) {
+// 		showPsaRam(pdev->psa_ram_base,pdev->psa_ram_size);
+// 	}
+//     else if (strcmp(arg1, "chan") == 0) {
+//         int tmpchan;
+//         if (argc == 3) {
+//             tmpchan = atoi(arg2);
+//             if (tmpchan < 16) {
+//                 Ch = tmpchan;
+// 				ioaddr = pdev->psa_reg_base + PSA_CFG0;
+// 				iodata = FPGA_inw(ioaddr);
+// 				iodata &= ~0xf;
+// 				iodata |= Ch;
+// 				FPGA_outw(ioaddr,iodata);
+// 			}
+//             printf("Subsequent psa ops apply to channel #%d\n",Ch);
+//         }
+//         else {
+//             printf("Current psa channel: %d\n",Ch);
+//         }
+// 	}
+//     else if (strcmp(arg1, "plot") == 0) {
+// 		float					psa[1024], psa_span;  
+// 		float			Curr_LmsPwr;
+// 		int 			Count = 0;
+// 		float			BW = 0;
+// 		float			BW_Cal = 0;
+// 		float			Start_Freg = 0;
+// 		float			Stop_Freg = 0;
 		
-		int 			lowCount = 0,midCount = 0,HighCount = 0;
-		int 		Start_Val = 0;
-		int 		Stop_Val = 0;
-		int 		_10M_Val = 0;
-		int 		_15M_Val = 0;
+// 		int 			lowCount = 0,midCount = 0,HighCount = 0;
+// 		int 		Start_Val = 0;
+// 		int 		Stop_Val = 0;
+// 		int 		_10M_Val = 0;
+// 		int 		_15M_Val = 0;
 
-		ioaddr = pdev->psa_ram_base;
-		for (i=0;i<1024;i++) {
-			iodata = FPGA_inl(ioaddr + i*4);
-			ival = cal_power(iodata);// - 5419 + offset;		/*20log(2^9)=54.185*/
-			fval = abs(ival)%100;
-			ival = ival/100;
-		    psa[i] = ival;
-			printf("%4d.%02d ",ival,fval);
-		}
-		printf("\n");
+// 		ioaddr = pdev->psa_ram_base;
+// 		for (i=0;i<1024;i++) {
+// 			iodata = FPGA_inl(ioaddr + i*4);
+// 			ival = cal_power(iodata);// - 5419 + offset;		/*20log(2^9)=54.185*/
+// 			fval = abs(ival)%100;
+// 			ival = ival/100;
+// 		    psa[i] = ival;
+// 			printf("%4d.%02d ",ival,fval);
+// 		}
+// 		printf("\n");
 
-		Curr_LmsPwr = (float)(prpt->LmsPwr[0][0])/100.0;
+// 		Curr_LmsPwr = (float)(prpt->LmsPwr[0][0])/100.0;
 
-		for(i=0; i<1024; i++) {
-			if(psa[i] >  Curr_LmsPwr)
-			{
-				Count++;
-	//			printf("[%d][%.01f]\n",i,psa[i]) ;
-			}
-		}
+// 		for(i=0; i<1024; i++) {
+// 			if(psa[i] >  Curr_LmsPwr)
+// 			{
+// 				Count++;
+// 	//			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 			}
+// 		}
 		
-		Start_Val = 35*(1024/85);
-		Stop_Val = 45*(1024/85);
-		_10M_Val = 45*(1024/85);
-		_15M_Val = 50*(1024/85);
+// 		Start_Val = 35*(1024/85);
+// 		Stop_Val = 45*(1024/85);
+// 		_10M_Val = 45*(1024/85);
+// 		_15M_Val = 50*(1024/85);
 
-		for(i=Start_Val; i<(Start_Val+20); i++) {
-			if(psa[i] >  Curr_LmsPwr)
-			{
-				lowCount++;
-	//			printf("[%d][%.01f]\n",i,psa[i]) ;
-			}
-		}
-		for(i=(_10M_Val-20); i<_10M_Val; i++) {
-			if(psa[i] >  Curr_LmsPwr)
-			{
-				midCount++;
-	//			printf("[%d][%.01f]\n",i,psa[i]) ;
-			}
-		}
+// 		for(i=Start_Val; i<(Start_Val+20); i++) {
+// 			if(psa[i] >  Curr_LmsPwr)
+// 			{
+// 				lowCount++;
+// 	//			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 			}
+// 		}
+// 		for(i=(_10M_Val-20); i<_10M_Val; i++) {
+// 			if(psa[i] >  Curr_LmsPwr)
+// 			{
+// 				midCount++;
+// 	//			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 			}
+// 		}
 
-		for(i=(_15M_Val-20); i<_15M_Val; i++) {
-			if(psa[i] >  Curr_LmsPwr)
-			{
-				HighCount++;
-	//			printf("[%d][%.01f]\n",i,psa[i]) ;
-			}
-		}
+// 		for(i=(_15M_Val-20); i<_15M_Val; i++) {
+// 			if(psa[i] >  Curr_LmsPwr)
+// 			{
+// 				HighCount++;
+// 	//			printf("[%d][%.01f]\n",i,psa[i]) ;
+// 			}
+// 		}
 
-		BW = ((85000000/1024)*Count)/1000000;
-		BW_Cal = ((85000000/1024)*(Stop_Val - Start_Val))/1000000;
-		Start_Freg = ((85000000/1024)*385)/1000000;
-		Stop_Freg = ((85000000/1024)*572)/1000000;
+// 		BW = ((85000000/1024)*Count)/1000000;
+// 		BW_Cal = ((85000000/1024)*(Stop_Val - Start_Val))/1000000;
+// 		Start_Freg = ((85000000/1024)*385)/1000000;
+// 		Stop_Freg = ((85000000/1024)*572)/1000000;
 
-		printf("LmsPwr [%.01f]: [%d][%d][%d][%d]> [%.01f][%.01f]:[%.01f][%.01f] \n", Curr_LmsPwr,Count,lowCount,midCount,HighCount,BW,BW_Cal,Start_Freg,Stop_Freg) ;
-#if 0
-	Curr_LmsPwr = (float)(-6000)/100.0;
-	for(i=0; i<1024; i++) {
-		if(psa[i] >  Curr_LmsPwr)
-			Count++;
-	}
+// 		printf("LmsPwr [%.01f]: [%d][%d][%d][%d]> [%.01f][%.01f]:[%.01f][%.01f] \n", Curr_LmsPwr,Count,lowCount,midCount,HighCount,BW,BW_Cal,Start_Freg,Stop_Freg) ;
+// #if 0
+// 	Curr_LmsPwr = (float)(-6000)/100.0;
+// 	for(i=0; i<1024; i++) {
+// 		if(psa[i] >  Curr_LmsPwr)
+// 			Count++;
+// 	}
 
-	BW = ((85000000/1024)*Count)/1000000;
-	printf("LmsPwr [%.01f] [%d]> [%.01f]\n", Curr_LmsPwr,Count,BW) ;
-#endif
+// 	BW = ((85000000/1024)*Count)/1000000;
+// 	printf("LmsPwr [%.01f] [%d]> [%.01f]\n", Curr_LmsPwr,Count,BW) ;
+// #endif
 
-//	375    380 
-//  570    590
+// //	375    380 
+// //  570    590
 
-	}
-    else if (strcmp(arg1, "start") == 0) {
-    	FPGA_outw(pdev->psa_reg_base + 0x0a, val);
-    }
-    else if (strcmp(arg1, "step") == 0) {
-		ioaddr = pdev->psa_reg_base + 0x08;
-		iodata = FPGA_inw(ioaddr);
-		iodata &= ~0xFF00;
-		iodata |= (val << 8);
-    	FPGA_outw(pdev->psa_reg_base + 0x08, iodata);
-    }
-    else if (strcmp(arg1, "info") == 0) {
-		char buf[32];
+// 	}
+//     else if (strcmp(arg1, "start") == 0) {
+//     	FPGA_outw(pdev->psa_reg_base + 0x0a, val);
+//     }
+//     else if (strcmp(arg1, "step") == 0) {
+// 		ioaddr = pdev->psa_reg_base + 0x08;
+// 		iodata = FPGA_inw(ioaddr);
+// 		iodata &= ~0xFF00;
+// 		iodata |= (val << 8);
+//     	FPGA_outw(pdev->psa_reg_base + 0x08, iodata);
+//     }
+//     else if (strcmp(arg1, "info") == 0) {
+// 		char buf[32];
     
-    	printf("Channel     : %d\n",    ((FPGA_inw(pdev->psa_reg_base+0x00) & 0x000f) >> 0));
-    	printf("Sweep Start : 0x%04x\n",((FPGA_inw(pdev->psa_reg_base+0x0a) & 0xffff) >> 0));
-    	printf("Sweep Step  : 0x%04x\n",((FPGA_inw(pdev->psa_reg_base+0x08) & 0xff00) >> 8));
-    	//printf("PSA Xs      : %d\n",Xs);
-    	//printf("PSA Xe      : %d\n",Xe);
-    	//printf("PSA Chpwr   : %sdBm\n",showfloat(buf, psaChpwr(Xs,Xe)));
-    	//printf("Ch0 Offset  : %sdBm\n",showfloat(buf, pdev->offset[0]));
-    	//printf("Ch1 Offset  : %sdBm\n",showfloat(buf, pdev->offset[1]));
-    	//printf("Ch2 Offset  : %sdBm\n",showfloat(buf, pdev->offset[2]));
-    	//printf("Ch3 Offset  : %sdBm\n",showfloat(buf, pdev->offset[3]));
-    }
+//     	printf("Channel     : %d\n",    ((FPGA_inw(pdev->psa_reg_base+0x00) & 0x000f) >> 0));
+//     	printf("Sweep Start : 0x%04x\n",((FPGA_inw(pdev->psa_reg_base+0x0a) & 0xffff) >> 0));
+//     	printf("Sweep Step  : 0x%04x\n",((FPGA_inw(pdev->psa_reg_base+0x08) & 0xff00) >> 8));
+//     	//printf("PSA Xs      : %d\n",Xs);
+//     	//printf("PSA Xe      : %d\n",Xe);
+//     	//printf("PSA Chpwr   : %sdBm\n",showfloat(buf, psaChpwr(Xs,Xe)));
+//     	//printf("Ch0 Offset  : %sdBm\n",showfloat(buf, pdev->offset[0]));
+//     	//printf("Ch1 Offset  : %sdBm\n",showfloat(buf, pdev->offset[1]));
+//     	//printf("Ch2 Offset  : %sdBm\n",showfloat(buf, pdev->offset[2]));
+//     	//printf("Ch3 Offset  : %sdBm\n",showfloat(buf, pdev->offset[3]));
+//     }
     
-    return (rval);
+//     return (rval);
 }
 
 

@@ -1,7 +1,8 @@
 
 #ifndef __PROTOCOL_PRIVATE_SAU__
 #define __PROTOCOL_PRIVATE_SAU__
-
+#include <stdint.h>
+#include "stddefs.h"
 
 /*	
  *	Frame info

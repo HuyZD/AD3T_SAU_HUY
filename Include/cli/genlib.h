@@ -13,7 +13,7 @@ extern char *optarg;
 
 extern int abs(int);
 //extern int atoi(char *);
-extern int getopt(int,char **,char *);
+// extern int getopt(int,char **,char *);
 
 
 extern unsigned short swap2(unsigned short);

@@ -10,10 +10,10 @@ extern struct repeater_struct *getRptDev(void);
 
 void InitSauTopology(void)
 {
-    struct repeater_struct	*prpt;
-	prpt = getRptDev();  
+    // struct repeater_struct	*prpt;
+	// prpt = getRptDev();  
 
-    p_sau_info = &prpt->sau_info;
+    // p_sau_info = &prpt->sau_info;
     memset(p_sau_info, 0, sizeof(sau_dev_info));
     memset(&mu_info, 0, sizeof(mu_info));
     memset(&dau_info, 0, sizeof(dau_info));

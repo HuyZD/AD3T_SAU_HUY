@@ -33,7 +33,6 @@
 #include "lte.h"
 #include "tbl.h"
 
-#include "kSnmpMain.h"
 #include "protocol_private.h"
 #include "plmn.h"
 
@@ -1358,8 +1357,6 @@ int WebVerInfo(void)
 // extern void DefaultBackup(struct repeater_struct *pdev);
 // extern int WebVerInfo(void);
 // extern void getFpgaVerStr(char *buf);
-
-
 
 // void init_repeater(void)
 // {

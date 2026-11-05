@@ -65,8 +65,8 @@ extern 	char *HpaHelp[];
 extern 	int Lna();
 extern 	char *LnaHelp[];
 
-extern 	int Rpt();
-extern 	char *RptHelp[];
+// extern 	int Rpt();
+// extern 	char *RptHelp[];
 
 extern 	int Tbl();
 extern 	char *TblHelp[];
@@ -144,7 +144,7 @@ struct Command cmdlist[80] = {
 	{ "pwm",		Pwm,		PwmHelp,		0 },
 	{ "fir",		Fir,		FirHelp,		0 },
 	{ "eq", 		Eq, 		EqHelp, 		0 },	
-	{ "rf", 		Rpt, 		RptHelp, 		0 },	
+	// { "rf", 		Rpt, 		RptHelp, 		0 },	
 	{ "psa", 		Psa, 		PsaHelp, 		0 },	
 	{ "clk", 		Clk, 		ClkHelp, 		0 },	
 	{ "dac", 		Dac, 		DacHelp, 		0 },	
@@ -152,7 +152,7 @@ struct Command cmdlist[80] = {
 	{ "led",		Led,		LedHelp,		0 },	
 	{ "lte",		Lte,		LteHelp,		0 },	
 //	{ "at",			AtCmd,		AtCmdHelp,		0 },	
-	{ "rpt",		Rpt,		RptHelp,		0 },	
+	// { "rpt",		Rpt,		RptHelp,		0 },	
 	{ "plmn",       Plmn,       PlmnHelp,       0 }, //TODO: adding for PLMN
 	{ "tbl",		Tbl,		TblHelp,		0 },
 	{ "ics",		Ics,		IcsHelp,		0 },//TODO: adding for ICS

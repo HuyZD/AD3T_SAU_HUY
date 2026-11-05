@@ -1,1202 +1,742 @@
+/*
+ * AD3T Repeater structures - base header generated from
+ * eng_AD3T Protocol_v0_0_1_261007.docx, Version 0.0.1.
+ *
+ * LMT response payload fields are represented as byte arrays/scalars
+ * to preserve the exact byte sizes and field order in the protocol.
+ * Parse multi-byte values with explicit endian/sign handling; do not
+ * assume these C structs can be memcpy-cast directly from a UART frame.
+ *
+ * The protocol-defined Reserved fields are included. Additional 2^N
+ * region padding is intentionally not added because the shared-memory
+ * region sizes are to be determined separately.
+ */
+#ifndef AD3T_REPEATER_STRUCT_H
+#define AD3T_REPEATER_STRUCT_H
+
 #include <stdint.h>
 #include "stddefs.h"  
 #include "config.h"
 #include "device.h"
 
-//#define MAX_BAND 3 ///// Reserver, 800, 2.1, 1.7
-
-#define DL						0
-#define UL						1
-
-#define MAX_GAIN_60dB			6000
-#define MAX_GAIN_70dB			7000
-
-//#define	MAX_GAIN_B18			6000
-//#define	MAX_GAIN_B3				7000
-//#define	MAX_GAIN_B1				7000
-
-
-// #define B18     0
-// #define B3 	    1
-// #define B1 	    2
-
-#define B700M     0
-#define B800M     1
-#define B1900M 	  2
-#define B2100M 	  3
-
-#define MODEM_TIMER_PERIOD			5		// 5 second
-
-#define CPU_FIRMWARE_VERSION		0x00	// 
-//#define CPU_ETC_VERSION				0x05	/// 20250704
-//#define CPU_ETC_VERSION				0x24	/// 20250924
-//#define CPU_ETC_VERSION				0x29	/// 20250925
-//#define CPU_ETC_VERSION				0x30	/// 20251015
-//#define CPU_ETC_VERSION				0x31	/// 20251016 SINR Offset
-//#define CPU_ETC_VERSION				0x32	/// 20251020 PLMN Debug
-//#define CPU_ETC_VERSION				0x37 	/// 20251020 PLMN Debug
-#define CPU_ETC_VERSION					0x38 	/// 20260107 External Alarm Mask 2 correction
-												/// AmpOnoff Off Alc Offset 4dB Set
-////20260107 correction
-
-
-#define FPGA_FIRMWARE_VERSION		0x02	// 
-#define FPGA_ETC_VERSION			3  		///0 ~7
-
-#define MAX_PATH					3
-#define MAX_ALARM_IDX				24
-
-#define Min_Input_B18			-4720
-#define Min_Input_B3			-4600
-#define Min_Input_B1			-4600
-
-
-
-#pragma pack(1) // 1byte�� ����
-#define	MAX(att1, att2) (att1 > att2) ? att1:att2
-
-typedef struct _alarm_sync {
-	unsigned short idx;
-    unsigned char  band;
-    unsigned char  sts;    
-    unsigned char  pre_alarm;
-    unsigned char  cur_alarm;    
-    char 		   alarmid[20];
-    unsigned int   referTime;
-    unsigned char  timeMeasure;
-    unsigned char  rmm_idx;    
-} alarmsync;
-
-extern alarmsync alarmsyncs[MAX_ALARM_IDX];
-
-struct repeater_desc
-{
-	char rname[16];			/* Rpt Name */
-	char bname[16];			/* Band  Name */
-	char sname[MAX_SB][16]; /* SB0,1 Name */
-	char type[MAX_SB];		/* 'l'->LTE, 'w'->WCDMA, 'c'->CDMA, 'p'->PCS    */
-	char alive;				/* 0x00->Dead, 0x01->SB0 Alive, 0x02->SB1 Alive */
-	char rsvd0;				/* 0x00->Dead, 0x01->SB0 Alive, 0x02->SB1 Alive */
-	char fa_sel[MAX_SB];	/* 0x01->5M, 0x03->10M, 0x07->15M, 0x0F->20M    */
-	int (*confDlDncAttn)(short att);
-	int (*confDlUpcAttn)(short att);
-	int (*confUlDncAttn)(short att);
-	int (*confUlUpcAttn)(short att);
-};
-
-
-typedef struct  {
-	union {
-			u8 Data[2];
-			struct {
-
-				u8 dlHpaOnoff_B18		:1; // 2.1G System 3
-				u8 ulHpaOnoff_B18		:1; 
-				u8 dlHpaOnoff_B3		:1;
-				u8 ulHpaOnoff_B3		:1;
-				u8 dlHpaOnoff_B1		:1;
-				u8 ulHpaOnoff_B1		:1;
-				u8 						:1;   //32
-				u8 						:1;
-
-				u8 						:8; // 2.1G System 3
-
-				
-			} Bit;
-		};
-} _Mask;
-
-
-struct repeater_struct
-{
-	// Topology information on SAU MASTER
-	sau_dev_info sau_info;
-    /* No. 17 - Firmware Version (2 bytes total) */
-    u8 fwVer[16];
-
-    /* No. 18 - FPGA Version (2 bytes total) */
-    u8 fpgaVer[16];
-    /* No. 1 - Repeater Model Name (10 bytes total) */
-    u8 repeaterModelName[16];
-
-    /* No. 2 - Repeater Type (10 bytes total) */
-    u8 repeaterType[10];
-
-    /* No. 3 - Repeater Maker (10 bytes total) */
-    char repeaterMaker[10];
-
-    /* No. 4 - Repeater ID (2 bytes total) */
-    uint8_t repeaterID[2];
-
-    /* No. 5 - MU ID (1 byte total) */
-    uint8_t MU_ID;
-
-    /* No. 6 - Boot Initialization (1 byte total) */
-    uint8_t Boot_Initialization;
-
-    /* No. 7 - Is Booted (1 byte total) */
-    uint8_t Is_Booted;
-
-    /* No. 8 - Topology Set (1 byte total) */
-    uint8_t Topology_Set;
-
-    /* No. 9 - AGS OnOFF (1 byte total) */
-    uint8_t AGS_OnOFF;
-
-    /* No. 10 - ISO OnOFF (1 byte total) */
-    uint8_t ISO_OnOFF;
-
-    /* No. 11 - Topology 진행율 (1 byte total) */
-    uint8_t Topology_Progress;
-
-    /* No. 12 - AGS 진행율 (1 byte total) */
-    uint8_t AGS_Progress;
-
-    /* No. 13 - ISO 진행율 (1 byte total) */
-    uint8_t ISO_Progress;
-
-    /* No. 14 - RU Install (1 byte total) */
-    uint8_t RU_Install;
-
-    /* No. 15 - PVT_OnOff (1 byte total) */
-    uint8_t PVT_OnOff;
-
-    /* No. 16 - Serial Number(S/N) (20 bytes total) */
-    u8 serialNumber[20];
-
-    /* No. 21 - MNO Insert[4] (4 bytes total) */
-    uint8_t MNO_Insert[MAX_BAND][MAX_SB];
-
-    /* No. 22 - MNO Type[4] (4 bytes total) */
-    uint8_t MNO_Type[MAX_BAND][MAX_SB];
-
-    /* No. 23 - MNO_EN[4] (table says 1 byte; conflicts with [4]) */
-    uint8_t MNO_EN[MAX_BAND][MAX_SB];
-
-    /* No. 24 - Type[4] (4 bytes total) */
-    uint8_t Type[MAX_BAND][MAX_SB];
-
-    /* No. 25 - BW[4] (4 bytes total) */
-    uint8_t Bandwidth[MAX_BAND][MAX_SB];
-
-    /* No. 26 - DL Input power[4] (8 bytes total) */
-    uint16_t dlInputPwr[MAX_BAND][MAX_SB]; //[MAX_SB];
-	s16 dlInputOverLevelSpec[MAX_BAND][MAX_SB];
-	
-
-    /* No. 27 - DL Output power[4] (8 bytes total) */
-    uint16_t dlOutputPwr[MAX_BAND][MAX_SB];
-	uint16_t dlOutputVolt[MAX_BAND][MAX_SB]; 
-	uint16_t dlRfOutputPower[MAX_BAND][MAX_SB];
-	s16 dlOutputOverLevelSpec[MAX_BAND][MAX_SB];
-	s16 dlOutputOverLevelTarget[MAX_BAND][MAX_SB];
-
-    /* No. 28 - DL Gain[4] (8 bytes total) */
-    uint16_t dlGain[MAX_BAND][MAX_SB]; 
-
-    /* No. 29 - DL ATT1[4] (8 bytes total) */
-    uint16_t DL_ATT1[MAX_BAND][MAX_SB];
-
-    /* No. 30 - DL ATT2[4] (8 bytes total) */
-    uint16_t DL_ATT2[MAX_BAND][MAX_SB];
-
-    /* No. 31 - DL ALC Level[4] (8 bytes total) */
-    uint16_t DL_ALC_Level[MAX_BAND][MAX_SB];
-
-    /* No. 32 - DL ALC Offset[4] (8 bytes total) */
-    //uint16_t DL_ALC_Offset[MAX_BAND][MAX_SB];
-	uint16_t dlOutputOffset[MAX_BAND][MAX_SB];
-
-    /* No. 33 - DL ALC On Off (1 byte total) */
-    uint8_t dlAlcOnoff[MAX_BAND][MAX_SB];
-
-    /* No. 34 - DL Path On Off[4] (4 bytes total) */
-    uint8_t DL_Path_On_Off[MAX_BAND][MAX_SB];
-
-    /* No. 35 - DL Amp On Off[4] (4 bytes total) */
-    uint8_t dlAmpOnoff[MAX_BAND][MAX_SB];
-
-    /* No. 36 - DL Isolation[4] (8 bytes total) */
-    uint16_t DL_Isolation[MAX_BAND][MAX_SB];
-
-    /* No. 37 - UL AGC On/Off (4 bytes total) */
-    uint8_t UL_AGC_On_Off[MAX_BAND][MAX_SB];
-
-    /* No. 38 - UL AGC Offset (8 bytes total) */
-    uint16_t UL_AGC_Offset[MAX_BAND][MAX_SB];
-
-    /* No. 39 - UL Input power[4] (8 bytes total) */
-    uint16_t ulInputPwr[MAX_BAND]; //[MAX_SB];
-
-    /* No. 40 - UL Output power[4] (8 bytes total) */
-    uint16_t ulOutputPwr[MAX_BAND][MAX_SB];
-	uint16_t ulOutputVolt[MAX_BAND][MAX_SB];
-	uint16_t ulRfOutputPower[MAX_BAND][MAX_SB];
-	s16 ulOutputOverLevelTarget[MAX_BAND][MAX_SB];
-	s16 ulOutputOverLevelSpec[MAX_BAND][MAX_SB];
-
-    /* No. 41 - UL Gain[4] (8 bytes total) */
-    uint16_t ulGain[MAX_BAND][MAX_SB]; //[MAX_SB];
-
-    /* No. 42 - UL ATT[4] (8 bytes total) */
-    uint16_t UL_ATT[MAX_BAND][MAX_SB];
-
-    /* No. 43 - UL ALC Level[4] (8 bytes total) */
-    uint16_t UL_ALC_Level[MAX_BAND][MAX_SB];
-
-    /* No. 44 - UL ALC Offset[4] (8 bytes total) */
-    //uint16_t UL_ALC_Offset[MAX_BAND][MAX_SB];
-	uint16_t ulOutputOffset[MAX_BAND][MAX_SB];
-	s16 ulInputOverLevelSpec[MAX_BAND];
-
-    /* No. 45 - UL ALC On Off (1 byte total) */
-    uint8_t ulAlcOnoff[MAX_BAND];
-
-    /* No. 46 - UL Pam On/Off[4] (4 bytes total) */
-    uint8_t UL_Pam_On_Off[MAX_BAND][MAX_SB];
-
-    /* No. 47 - UL Amp On Off[4] (4 bytes total) */
-    uint8_t ulAmpOnoff[MAX_BAND][MAX_SB];
-
-    /* No. 48 - UL Sleep Level (2 bytes total) */
-    uint16_t UL_Sleep_Level[MAX_BAND];
-
-    /* No. 49 - UL Sleep OnOff (1 byte total) */
-    uint8_t UL_Sleep_OnOff[MAX_BAND];
-
-    /* No. 50 - Sleep Mode Staus (1 byte total) */
-    uint8_t Sleep_Mode_Staus[MAX_BAND];
-
-    /* No. 51 - Shutdown On/Off (1 byte total) */
-    uint8_t Shutdown_On_Off[MAX_BAND];
-
- 
-    /* No. 136 - Band SCAN On/Off (1 byte total) */
-    uint8_t Band_SCAN_On_Off;
-
-    /* No. 137 - CW_OnOff (1 byte total) */
-    uint8_t CW_OnOff;
-
-    /* No. 138 - Temp High (2 bytes total) */
-    uint16_t tempHighLimit;
-
-    /* No. 139 - DL Input Low Level[4] (8 bytes total) */
-    uint16_t dlInputLowLevel[MAX_BAND][MAX_SB];
-
-    /* No. 140 - DL Input Over Level[4] (8 bytes total) */
-    uint16_t DL_Input_Over_Level[4];
-
-    /* No. 141 - DL Output Over SD[4] (8 bytes total) */
-    uint16_t DL_Output_Over_SD[4];
-
-    /* No. 142 - Low Isolation Level[4] (8 bytes total) */
-    uint16_t LowIsolationLevel[MAX_BAND];
-
-    /* No. 143 - Isolation SD Level[4] (8 bytes total) */
-    uint16_t IsolationSDLevel[MAX_BAND];
-
-    /* No. 144 - UL Input Over Level[4] (8 bytes total) */
-    uint16_t UL_Input_Over_Level[4];
-
-    /* No. 145 - UL Output Over SD Level[4] (8 bytes total) */
-    uint16_t UL_Output_Over_SD_Level[4];
-
-    /* No. 146 - RU Isolation Value[16] (32 bytes total) */
-    uint16_t RU_Isolation_Value[16];
-
-    /* No. 147 - SFP Insert[4] (4 bytes total) */
-    uint8_t SFP_Insert[4];
-
-    /* No. 148 - PD Power[4] (8 bytes total) */
-    uint16_t PD_Power[4];
-
-    /* No. 149 - LD Power[4] (8 bytes total) */
-    uint16_t LD_Power[4];
-
-    /* No. 150 - Total Alarm (1 byte total) */
-    uint8_t Total_Alarm;
-
-    /* No. 151 - BAND Use 700M (1 byte total) */
-    uint8_t BAND_Use_700M;
-
-    /* No. 152 - BAND Use 800M (1 byte total) */
-    uint8_t BAND_Use_800M;
-	
-	
-
-    /* No. 153 - BAND Use 1700M (1 byte total) */
-    uint8_t BAND_Use_1700M;
-
-    /* No. 154 - BAND Use 2100M (1 byte total) */
-    uint8_t BAND_Use_2100M;
-
-    /* No. 155 - External-1 Alarm Type (1 byte total) */
-    uint8_t ext1Alarm;
-
-    /* No. 156 - External-2 Alarm Type (1 byte total) */
-    uint8_t ext2Alarm;
-
-    /* No. 157 - External-3 Alarm Type (1 byte total) */
-    uint8_t ext3Alarm;
-
-    /* No. 158 - External-4 Alarm Type (1 byte total) */
-    uint8_t ext4Alarm;
-
-    /* No. 159 - External-5 Alarm Type (1 byte total) */
-    uint8_t ext5Alarm;
-
-    /* No. 160 - Site Name (30 bytes total) */
-    char Site_Name[30];
-
-    /* No. 161 - Address (30 bytes total) */
-    char Address[30];
-
-    /* No. 162 - Latitude (30 bytes total) */
-    char Latitude[30];
-
-    /* No. 163 - Longitude (30 bytes total) */
-    char Longitude[30];
-
-    /* No. 164 - Install Company (30 bytes total) */
-    char Install_Company[30];
-
-    /* No. 165 - Installer Name (30 bytes total) */
-    char Installer_Name[30];
-
-    /* No. 166 - Phone (30 bytes total) */
-    char Phone[30];
-
-    /* No. 167 - Email (30 bytes total) */
-    char Email[30];
-
-    /* No. 168 - Reserved (10 bytes total) */
-    //char Reserved[10];
-
-    /* No. 19 - Alarm Duration (2 bytes total) */
-    uint16_t Alarm_Duration;
-
-    /* No. 169 - Temp Offset (2 bytes total) */
-    uint16_t Temp_Offset;
-
-    /* No. 170 - VC_PWM (2 bytes total) */
-    uint16_t VC_PWM;
-
-    /* No. 171 - MNO0_PWM (2 bytes total) */
-    uint16_t MNO0_PWM;
-
-    /* No. 172 - MNO0_SEL (1 byte total) */
-    uint8_t MNO0_SEL;
-
-    /* No. 173 - MNO1_PWM (2 bytes total) */
-    uint16_t MNO1_PWM;
-
-    /* No. 174 - MNO1_SEL (1 byte total) */
-    uint8_t MNO1_SEL;
-
-    /* No. 175 - MNO2_PWM (2 bytes total) */
-    uint16_t MNO2_PWM;
-
-    /* No. 176 - MNO2_SEL (1 byte total) */
-    uint8_t MNO2_SEL;
-
-    /* No. 177 - IR_PWM (2 bytes total) */
-    uint16_t IR_PWM;
-
-    /* No. 178 - IR_SEL (1 byte total) */
-    uint8_t IR_SEL[1];
-
-    /* No. 179 - LED Status (7 bytes total) */
-    uint8_t LED_Status[7];
-
-    /* No. 180 - LED_Test (1 byte total) */
-    uint8_t LED_Test;
-
-   	s16 papr_sts[MAX_BAND];
-	s16 LmsPwr[2][MAX_BAND];
-
-	/* 1 */
-	s16 dlDncGain[MAX_BAND];
-	/* 2 */
-	s16 sys_dl_dnc_gain_offset[MAX_BAND];
-	/* 3 */
-	s16 dlUpcGain[MAX_BAND];
-	/* 4 */
-	s16 sys_dl_upc_gain_offset[MAX_BAND];
-	/* 5 */
-	s16 ulDncGain[MAX_BAND];
-	/* 6 */
-	s16 sys_ul_dnc_gain_offset[MAX_BAND];
-	/* 7 */
-	s16 ulUpcGain[MAX_BAND];
-	/* 8 */
-	s16 sys_ul_upc_gain_offset[MAX_BAND];
-	/* 9 */
-	s16 dl_dnc_offset[MAX_BAND];
-
-	/* 10 */
-	s16 dlDncAttn[MAX_BAND];
-
-	/* 11 */
-	s16 dlDncAlc[MAX_BAND];
-
-	/* 12*/
-	s16 sys_dl_dsp_alc_attn[MAX_BAND];
-
-	/* 13 */
-	s16 sys_dl_dsp_ilc_attn[MAX_BAND];
-
-	/* 14 */
-	s16 dl_dsp_sys[MAX_BAND];
-
-	/* 15 */
-	s16 dl_dsp_ssaw[MAX_BAND];
-
-	/* 16 */
-	s16 dl_upc_sys[MAX_BAND];
-
-	/* 17 */
-	s16 dl_upc_att[MAX_BAND];
-
-	/* 18 */
-	s16 dl_upc_offset[MAX_BAND];
-
-	/* 19 */
-	s16 dlTempAttn[MAX_BAND]; 
-
-	/* 20 */
-	s16 ul_dnc_offset[MAX_BAND];
-
-	/* 21 */
-	s16 ulDncAttn[MAX_BAND];
-
-	/* 22 */
-	s16 ulDncAlc[MAX_BAND];
-
-	/* 23*/
-	s16 sys_ul_dsp_alc_attn[MAX_BAND];
-
-	/* 24 */
-	s16 sys_ul_dsp_ilc_attn[MAX_BAND];
-
-	/* 25 */
-	s16 ul_dsp_sys[MAX_BAND];
-
-	/* 26 */
-	s16 ul_dsp_ssaw[MAX_BAND];
-
-	/* 27 */
-	s16 ul_upc_sys[MAX_BAND];
-
-	/* 28 */
-	s16 ul_upc_att[MAX_BAND];
-
-	/* 29 */
-	s16 ulTempAttn[MAX_BAND]; 
-
-	/* 30 */
-	s16 ul_upc_offset[MAX_BAND]; 
-
-	/* 31*/
-	s16 sys_dl_alc_papr[MAX_BAND];
-
-	/* 32 */
-	s16 sys_ul_alc_papr[MAX_BAND];
-
-	/* 33 */
-	s16 Xth[MAX_BAND];
-
-	/* 34 */
-	u8 icsOnoff;
-
-	/* 35*/
-	u8 ilcOnoff;
-
-	/* 36 */
-	u8 defaultOnoff;
-
-	/* 37 */
-	u8 shipmentOnoff;
-
-	/* 38 */
-	u8 appVerChange;
-
-	/* 39 */
-	u8 plVerchange;
-
-	u32 SubPlmn[MAX_BAND][3];
-	s32 FreqOffset[MAX_BAND];
-	u32 PwmDac;
-	u8 AFCOnOff[MAX_BAND];
-
-	s16 sys_dl_dnc_tot[MAX_BAND];
-	s32 CenterFrequency[MAX_BAND][MAX_SB];
-
-	u16 GainAlarmSetting[MAX_BAND];
-
-	s16 Isolation[MAX_BAND];
-
-
-	u32 MainPlmn[MAX_BAND];
-	/*93. Main MEID[3] (eNBID(CELL_ID))  (R)*/
-	u32 MainNeid[MAX_BAND];
-	/*94. Main RB   (R)*/
-	u8 MainRB[MAX_BAND];
-	/*95. Main PCI   (R)*/
-	s16 MainPCI[MAX_BAND];
-	/*96. Main RSRP   (R)*/
-	s16 MainRSRP[MAX_BAND];
-	/*97. Main RSRQ   (R)*/
-	s16 MainRSRQ[MAX_BAND];
-	/*98. Main SINR   (R)*/
-	s16 MainSINR[MAX_BAND];
-	/*99. Sub1 RB   (R)*/
-	u8 Sub1RB[MAX_BAND];
-	/*100. Sub1 PCI   (R)*/
-	s16 Sub1PCI[MAX_BAND];
-	/*101. Sub1 RSRP   (R)*/
-	s16 Sub1RSRP[MAX_BAND];
-	/*102. Sub1 RSRQ   (R)*/
-	s16 Sub1RSRQ[MAX_BAND];
-	/*103. Sub1 SINR   (R)*/
-	s16 Sub1SINR[MAX_BAND];
-	/*104. Sub2 RB   (R)*/
-	u8 Sub2RB[MAX_BAND];
-	/*105. Sub2 PCI   (R)*/
-	s16 Sub2PCI[MAX_BAND];
-	/*106. Sub2 RSRP   (R)*/
-	s16 Sub2RSRP[MAX_BAND];
-	/*107. Sub2 RSRQ   (R)*/
-	s16 Sub2RSRQ[MAX_BAND];
-	/*108. Sub2 SINR   (R)*/
-	s16 Sub2SINR[MAX_BAND];
-
-	
-	//s8 ulAlcOnoff[MAX_BAND];
-	s16 rsrpAlc_Att[MAX_BAND];
-	s16 sys_dl_alc_level_pk[MAX_BAND];
-	s16 sys_ul_alc_level[MAX_BAND];
-	s16 sys_dl_alc_offset[MAX_BAND];
-	s16 sys_ul_alc_offset[MAX_BAND];
-
-	u32 CurrMainPlmn[MAX_BAND];
- 	u32 CurrMainNeid[MAX_BAND];
-
-	s32 PLMNFrequency[MAX_BAND];
-	u8 WebVer[6];
-
-	int	RptAlive;
-	s8 AmpOnoff[MAX_BAND];
-	s8 AmpoffReason[MAX_BAND];
-
-	/// PLMN
-	s16 AdjPwr[2][MAX_BAND];
-	s16 AdjAtt[2][MAX_BAND];
-	s16 SuperCapVolt;
-	s16 SuperCapTime;
-	u8 isoOnOff;
-	u8 InAlcOnoff;
-	u8 PllTest;
-
-	s16 ulpapr_sts[MAX_BAND];
-	s16 papriso[MAX_BAND];
-	u8 OperatingTime[11];
-	u32 OperatingTime_clean;
-
-	u8 Reserved_109[3];
-
-	u16 PLMN_TxCount_B700M[4];
-	u16 PLMN_RxCount_B700M[4];
-
-	u16 PLMN_TxCount_B800M[4];
-	u16 PLMN_RxCount_B800M[4];
-
-	u16 PLMN_TxCount_B1900M[4];
-	u16 PLMN_RxCount_B1900M[4];
-
-	s16 sys_dl_Alc_Att[MAX_BAND];
-	s16 sys_ul_Alc_Att[MAX_BAND];
-	s16 sys_dl_sys_att1[MAX_BAND];
-	s16 sys_ul_sys_att1[MAX_BAND];
-	s16 sys_dl_alc_pwr[MAX_BAND];
-	s16 sys_ul_alc_pwr[MAX_BAND];
-
-	s16 temperature;
-	s16 TempOffset;
-	s16 AlcSetp[2][MAX_BAND];
-	u8	bandAlive[MAX_BAND];
-
-	s16 dl_dsp_att_user_init[MAX_BAND];
-	s16 ul_dsp_att_user_init[MAX_BAND];
-	s16 sys_dl_dsp_alc_gain[MAX_BAND];	
-	s16 sys_ul_dsp_alc_gain[MAX_BAND];
-	s16 sys_dl_alc_pk_pwr[MAX_BAND];
-	s16 sys_ul_alc_pk_pwr[MAX_BAND];
-	s16 sys_dl_dnc_alc_attn[MAX_BAND];
-	s16 sys_ul_dnc_alc_attn[MAX_BAND];
-	s16 sys_dl_dnc_attn_offset[MAX_BAND];
-	s16 sys_ul_dnc_attn_offset[MAX_BAND];
-	s16 sys_ul_dnc_tot[MAX_BAND];
-	u8 AutoFilterOnOff[MAX_BAND];
-
-	s16 DdcPwr[2][MAX_BAND];
-	//u8 Bandwidth[MAX_BAND];
-	s16 ISO[2][MAX_BAND];
-	u8 RealTime[20];	
-	u8 AmpReset[MAX_BAND];
-	u32 EARFCN[MAX_BAND];
-	s16 dlSetGain[MAX_BAND];
-	s16 ulSetGain[MAX_BAND];
-	s16 ulGainoffset[MAX_BAND];
-	s8 LinkBalancedOnOff[MAX_BAND];
-
-	/// Alarm
-	u16 alarmDuration;
-	char totalAlarm;
-	char AlarmLed[MAX_BAND];
-	u8 dlInputLowerAlarm[MAX_BAND];
-	/*111. DL Input Over(Spec) Alarm State   (R/A)*/
-	u8 dlInputOverSpecAlarm[MAX_BAND];
-	/*112. DL Output Over(Target) Alarm  State   (R/A)*/
-	u8 dlOutputOverTargetAlarm[MAX_BAND];
-	/*113. DL Output Over(Spec) Alarm  State  (R/A)*/
-	u8 dlOutputOverSpecAlarm[MAX_BAND];
-	/*114. DL Gain Alarm State   (R/A)*/
-	u8 dlGainAlarm[MAX_BAND];
-	/*115. UL Input Over(Spec) Alarm State   (R/A)*/
-	u8 ulInputOverSpecAlarm[MAX_BAND];
-	/*116. UL Output Over(Target) Alarm State   (R/A)*/
-	u8 ulOutputOverTargetAlarm[MAX_BAND];
-	/*117. UL Output Over(Spec) Alarm State   (R/A)*/
-	u8 ulOutputOverSpecAlarm[MAX_BAND];
-	/*118. UL Gain  Alarm State   (R/A)*/
-	u8 ulGainAlarm[MAX_BAND];
-	/*119. Low Isolation Alarm State   (R/A)*/
-	u8 lowIsolationAlarm[MAX_BAND];
-	/*120. Isolation SD Alarm State   (R/A)*/
-	u8 isolationSDAlarm[MAX_BAND];
-	/*121. PLL Alarm State   (R/A)*/
-	u8 pllAlarm[MAX_BAND];
-	/*122.High Temperature Alarm State,(R/A)*/
-	u8 temperatureAlarm;
-	/*128. Power off Alarm State 1byte (R/A) */
-	u8 powerOffAlarm;
-	/*129. PSU Alarm State (R/A) */
-	u8 psuAlarm;
-	/*130. Test Alarm State (R/W) */
-	u8 testAlarm;
-	/*131.Heartbeat Alarm (R)*/
-	u8 HeartbeatAlarm;
-
-	// Alarm mask
-	/*134. DL Input Low Alarm (R/W)*/
-	u8 dlInputLowerAlarmMask[MAX_BAND];
-	/*135. DL Input Over(Spec) Alarm Mask	(R/W)*/
-	u8 dlInputOverSpecAlarmMask[MAX_BAND];
-	/*136. DL Output Over(Target) Alarm Mask   (R/W)*/
-	u8 dlOutputOverTargetAlarmMask[MAX_BAND];
-	/*137. DL Output Over(Spec) Alarm Mask	 (R/W)*/
-	u8 dlOutputOverSpecAlarmMask[MAX_BAND];
-	/*138. DL Gain Alarm Mask	(R/W)*/
-	u8 dlGainAlarmMask[MAX_BAND];
-	/*139. UL Input Over(Spec) Alarm Mask	(R/W)*/
-	u8 ulInputOverSpecAlarmMask[MAX_BAND];
-	/*140. UL Output Over(Target) Alarm Mask   (R/W)*/
-	u8 ulOutputOverTargetAlarmMask[MAX_BAND];
-	/*141. UL Output Over(Spec) Alarm  Mask   (R/W)*/
-	u8 ulOutputOverSpecAlarmMask[MAX_BAND];
-	/*142. UL Gain	Alarm Mask	 (R/W)*/
-	u8 ulGainAlarmMask[MAX_BAND];
-	/*143. Low Isolation Alarm Mask  (R/W)*/
-	u8 lowIsolationAlarmMask[MAX_BAND];
-	/*144. Isolation SD Alarm Mask	 (R/W)*/
-	u8 isolationSDAlarmMask[MAX_BAND];
-	/*145. PLL Alarm Mask	(R/W)*/
-	u8 pllAlarmMask[MAX_BAND];
-	/*146. High Temperature Alarm Mask	 (R/W)*/
-	u8 temperatureAlarmMask;
-	/*147.External-1 Alarm Mask    (R/W)*/
-	u8 ext1AlarmMask;
-	/*148.External-2 Alarm Mask    (R/W)*/
-	u8 ext2AlarmMask;
-	/*149.External-3 Alarm Mask    (R/W)*/
-	u8 ext3AlarmMask;
-	/*150.External-4 Alarm Mask    (R/W)*/
-	u8 ext4AlarmMask;
-	/*151.External-5 Alarm Mask    (R/W)*/
-	u8 ext5AlarmMask;
-	/*152.Power off Alarm Mask	  (R/W)*/
-	u8 powerOffAlarmMask;
-	/*153.PSU Alarm Mask	(R/W)*/
-	u8 psuAlarmMask;
-
-	// EMS
-	u8 ems1Ip[4];
-	u8 ems2Ip[4];
-	u8 HeartbeatTime[2];
-		u8 FwDownload;
-	/*39.FW Download Result(R)*/
-	u8 FwDownloadResult;
-	/*40.FW Download Server IP Address(R/W)*/
-	u8 FwDownloadSvrIP[4];
-	/*41.FW Download File Path(R/W)*/
-	u8 FwDownloadFilePath[50];
-	/*42.FW Name1(R/W)*/
-	u8 FwName1[50];
-	/*43.FW Name2(R/W)*/
-	u8 FwName2[50];
-	/*44.FW Download Server User ID(R/W)*/
-	u8 FwDownloadUserID[20];
-	/*45.FW Download Server Password(R/W)*/
-	u8 FwDownloadPassword[20];
-	/*46.Authentication key(R/W)*/
-	u8 AuthenticationKey[2048];
-	/*47.Log File Upload(R/W)*/
-	u8 LogFileUpload[4];
-	/*48.Log File Result(R)*/
-	u8 LogFileResult[4];	
-	/*49.Log File Path(R/W)*/
-	u8 LogFilePath[50];
-	/*50.Log File Name1(R/W)*/
-	u8 LogFileName1[20];
-	/*51.Log File Name2(R/W)*/
-	u8 LogFileName2[20];
-
-	// Dummy alarms
-	u8 dlInputLowerAlarmDummy[MAX_BAND];
-	/*135. DL Input Over(Spec) Alarm Mask	(R/W)*/
-	u8 dlInputOverSpecAlarmDummy[MAX_BAND];
-	/*136. DL Output Over(Target) Alarm Mask   (R/W)*/
-	u8 dlOutputOverTargetAlarmDummy[MAX_BAND];
-	/*137. DL Output Over(Spec) Alarm Mask	 (R/W)*/
-	u8 dlOutputOverSpecAlarmDummy[MAX_BAND];
-	/*138. DL Gain Alarm Mask	(R/W)*/
-	u8 dlGainAlarmDummy[MAX_BAND];
-	/*139. UL Input Over(Spec) Alarm Mask	(R/W)*/
-	u8 ulInputOverSpecAlarmDummy[MAX_BAND];
-	/*140. UL Output Over(Target) Alarm Mask   (R/W)*/
-	u8 ulOutputOverTargetAlarmDummy[MAX_BAND];
-	/*141. UL Output Over(Spec) Alarm  Mask   (R/W)*/
-	u8 ulOutputOverSpecAlarmDummy[MAX_BAND];
-	/*142. UL Gain	Alarm Mask	 (R/W)*/
-	u8 ulGainAlarmDummy[MAX_BAND];
-	/*143. Low Isolation Alarm Mask  (R/W)*/
-	u8 lowIsolationAlarmDummy[MAX_BAND];
-	/*144. Isolation SD Alarm Mask	 (R/W)*/
-	u8 isolationSDAlarmDummy[MAX_BAND];
-	/*145. PLL Alarm Mask	(R/W)*/
-	u8 pllAlarmDummy[MAX_BAND];
-	/*146. High Temperature Alarm Mask	 (R/W)*/
-	u8 temperatureAlarmDummy;
-	/*147.External-1 Alarm Mask    (R/W)*/
-	u8 ext1AlarmDummy;
-	/*148.External-2 Alarm Mask    (R/W)*/
-	u8 ext2AlarmDummy;
-	/*149.External-3 Alarm Mask    (R/W)*/
-	u8 ext3AlarmDummy;
-	/*150.External-4 Alarm Mask    (R/W)*/
-	u8 ext4AlarmDummy;
-	/*151.External-5 Alarm Mask    (R/W)*/
-	u8 ext5AlarmDummy;
-	/*152.Power off Alarm Mask	  (R/W)*/
-	u8 powerOffAlarmDummy;
-	/*153.PSU Alarm Mask	(R/W)*/
-	u8 psuAlarmDummy;
-};
-
-
-struct repeater_info {
-//	Total  2048Byte
-	/*4. serial number,(S/N) (R/W)*/
-	u8 serialNumber[20];
-	/*14. EMS IP Address 1(R/W)*/
-	u8 ems1Ip[4];
-	/*15. EMS IP Address 2(R/W)*/
-	u8 ems2Ip[4];
-	/*16. APN Address (R/W)*/
-	u8 ApnAddress[20];
-	/*17. APN  ID (R/W)*/
-//	u8 ApnId[20];
-//	u8 ApnId[25];
-	u8 ApnId[30];
-	/*18. APN Password (R/W)*/
-	u8 ApnPassword[20];
-	/*20.temp high limit,(R/W)*/
-	s16 tempHighLimit;
-	/*21.Heartbeat Time,(R/W)*/
-	u8 HeartbeatTime[2];
-//	/*25. Operating Time (R) */
-//	u8 OperatingTime[11];
-	/*22.Alarm Duration,(R/W)*/
-	u16 alarmDuration;
-	/*26.External-1 Alarm Type (R/W)*/
-	u8 ext1_alarm_type;
-	/*27.External-2 Alarm Type (R/W)*/
-	u8 ext2_alarm_type;
-	/*28.External-3 Alarm Type (R/W)*/
-	u8 ext3_alarm_type;
-	/*29.External-4 Alarm Type (R/W)*/
-	u8 ext4_alarm_type;
-	/*30.External-5 Alarm Type (R/W)*/
-	u8 ext5_alarm_type;
-	/*31.External-1 Alarm Name (R/W)*/
-	u8 ext1_alarm_name[42];
-	/*32.External-2 Alarm Name (R/W)*/
-	u8 ext2_alarm_name[42];
-	/*33.External-3 Alarm Name (R/W)*/
-	u8 ext3_alarm_name[42];
-	/*34.External-4 Alarm Name (R/W)*/
-	u8 ext4_alarm_name[42];
-	/*35.External-5 Alarm Name (R/W)*/
-	u8 ext5_alarm_name[42];
-	/*38.FW Download (R/W)*/
-	u8 FwDownload;
-	/*40.FW Download Server IP Address(R/W)*/
-	u8 FwDownloadSvrIP[4];
-	/*41.FW Download File Path(R/W)*/
-	u8 FwDownloadFilePath[50];
-	/*42.FW Name1(R/W)*/
-//	u8 FwName1[50];
-	u8 Reseved_1[20];
-	/*43.FW Name2(R/W)*/
-//	u8 FwName2[50];
-	u8 Reseved_2[20];
-
-	/*44.FW Download Server User ID(R/W)*/
-	u8 FwDownloadUserID[20];
-	/*45.FW Download Server Password(R/W)*/
-	u8 FwDownloadPassword[20];
-	/*46.Authentication key(R/W)*/
-	u8 AuthenticationKey[2048];
-	/*47.Log File Upload(R/W)*/
-	u8 LogFileUpload[4];
-	/*49.Log File Path(R/W)*/
-	u8 LogFilePath[50];
-	/*50.Log File Name1(R/W)*/
-	u8 LogFileName1[20];
-	/*51.Log File Name2(R/W)*/
-	u8 LogFileName2[20];
-
-	////////////RF Config
-	/*64. DL Gain Set[3]   (R/W)*/
-	s16 dlSetGain[MAX_BAND];
-	/*66. DL Input Low Level[3]   (R/W)*/
-	s16 dlInputLowLevel[MAX_BAND];
-	/*67. DL Input Over Level(Spec)[3]	 (R/W)*/
-	s16 dlInputOverLevelSpec[MAX_BAND];
-	/*69. DL Output Over Level(Target)[3]  (R/W)*/
-	s16 dlOutputOverLevelTarget[MAX_BAND];
-	/*70. DL Output Over Level(Spec)[3]   (R/W)*/
-	s16 dlOutputOverLevelSpec[MAX_BAND];
-	/*71. DL ALC On/Off[3]	 (R/W)*/
-	s8 dlAlcOnoff[MAX_BAND];
-	/*72. Amp On/Off[3]  (R/W)*/
-	s8 AmpOnoff[MAX_BAND];
-	/*74. UL Gain SET[3]   (R/W)*/
-	s16 ulSetGain[MAX_BAND];
-	/*76. UL Input Over Level(Spec)[3]	(R/W)*/
-	s16 ulInputOverLevelSpec[MAX_BAND];
-	/*78. UL Output Over Level(Target)[3]	(R/W)*/
-	s16 ulOutputOverLevelTarget[MAX_BAND];
-	/*79. UL Output Over Level(Spec)[3]   (R/W)*/
-	s16 ulOutputOverLevelSpec[MAX_BAND];
-	/*80. UL ALC On/Off[3]	 (R/W)*/
-	s8 ulAlcOnoff[MAX_BAND];
-	/*81. Link Balanced On/Off[3]	(R/W)*/
-	s8 LinkBalancedOnOff[MAX_BAND];
-	/*82. UL Gain offset[3]   (R/W)*/
-	s16 ulGainoffset[MAX_BAND];
-	/*84. Low Isolation Level[3]   (R/W)*/
-	s16 LowIsolationLevel[MAX_BAND];
-	/*85. Isolation SD Level[3]   (R/W)*/
-	s16 IsolationSDLevel[MAX_BAND];
-	/*86. Auto Filter On/Off   (R/W)*/
-	u8 AutoFilterOnOff[MAX_BAND];
-	/*87. Bandwidth   (R/W)*/
-	u8 Bandwidth[MAX_BAND];
-	/*88. EARFCN   (R/W)*/
-	u32 EARFCN[MAX_BAND];
-	/*89. Amp Reset   (R/W)*/
-	u8 AmpReset[MAX_BAND];
-	/*90. Shutdown On/Off (R/W)*/
-	s8 ShutdownOnOff[MAX_BAND];
-	/*91. Center Frequency	 (R/W)*/
-	s32 CenterFrequency[MAX_BAND];
-
-	/*134. DL Input Low Alarm (R/W)*/
-	u8 dlInputLowerAlarmMask[MAX_BAND];
-	/*135. DL Input Over(Spec) Alarm Mask	(R/W)*/
-	u8 dlInputOverSpecAlarmMask[MAX_BAND];
-	/*136. DL Output Over(Target) Alarm Mask   (R/W)*/
-	u8 dlOutputOverTargetAlarmMask[MAX_BAND];
-	/*137. DL Output Over(Spec) Alarm Mask	 (R/W)*/
-	u8 dlOutputOverSpecAlarmMask[MAX_BAND];
-	/*138. DL Gain Alarm Mask	(R/W)*/
-	u8 dlGainAlarmMask[MAX_BAND];
-	/*139. UL Input Over(Spec) Alarm Mask	(R/W)*/
-	u8 ulInputOverSpecAlarmMask[MAX_BAND];
-	/*140. UL Output Over(Target) Alarm Mask   (R/W)*/
-	u8 ulOutputOverTargetAlarmMask[MAX_BAND];
-	/*141. UL Output Over(Spec) Alarm  Mask   (R/W)*/
-	u8 ulOutputOverSpecAlarmMask[MAX_BAND];
-	/*142. UL Gain	Alarm Mask	 (R/W)*/
-	u8 ulGainAlarmMask[MAX_BAND];
-	/*143. Low Isolation Alarm Mask  (R/W)*/
-	u8 lowIsolationAlarmMask[MAX_BAND];
-	/*144. Isolation SD Alarm Mask	 (R/W)*/
-	u8 isolationSDAlarmMask[MAX_BAND];
-	/*145. PLL Alarm Mask	(R/W)*/
-	u8 pllAlarmMask[MAX_BAND];
-	/*146. High Temperature Alarm Mask	 (R/W)*/
-	u8 temperatureAlarmMask;
-	/*147.External-1 Alarm Mask    (R/W)*/
-	u8 ext1AlarmMask;
-	/*148.External-2 Alarm Mask    (R/W)*/
-	u8 ext2AlarmMask;
-	/*149.External-3 Alarm Mask    (R/W)*/
-	u8 ext3AlarmMask;
-	/*150.External-4 Alarm Mask    (R/W)*/
-	u8 ext4AlarmMask;
-	/*151.External-5 Alarm Mask    (R/W)*/
-	u8 ext5AlarmMask;
-	/*152.Power off Alarm Mask	  (R/W)*/
-	u8 powerOffAlarmMask;
-	/*153.PSU Alarm Mask	(R/W)*/
-	u8 psuAlarmMask;
-
-	/*155.Gain Alarm Setting (R/W)*/
-	u16 GainAlarmSetting[MAX_BAND];
-	////////////////////////////////////
-	/*164.Temp Offset (R/W)*/	
-	s16 TempOffset;
-	/*165.ILC On/Off (R/W)*/   
-	u8 ilcOnoff;
-
-	/*166 Xth,	(R/W)*/
-	s16 Xth;
-	/*167 DL Output Power Offset  , (R/W)*/
-	s16 dlOutputOffset[MAX_BAND];
-	/*168 UL Output Power Offset ,	(R/W)*/
-	s16 ulOutputOffset[MAX_BAND];
-	/*174 DL DNC Gain , (R/W)*/
-	s16 dlDncGain[MAX_BAND];
-	/*175 DL UPC Gain , (R/W)*/
-	s16 dlUpcGain[MAX_BAND];
-	/*176 UL DNC Gain , (R/W)*/
-	s16 ulDncGain[MAX_BAND];
-	/*177 UL UPC Gain , (R/W)*/
-	s16 ulUpcGain[MAX_BAND];
-	/*178 DL DNC Offset ,	(R/W)*/
-	s16 dlDncGainOffset[MAX_BAND];
-	/*179 DL UPC Offset ,	(R/W)*/
-	s16 dlUpcGainOffset[MAX_BAND];
-	/*180 UL DNC Offset ,	(R/W)*/
-	s16 ulDncGainOffset[MAX_BAND];
-	/*181 UL UPC Offset ,	(R/W)*/
-	s16 ulUpcGainOffset[MAX_BAND];
-	/*182 DL DNC RF ATTN Offset ,	(R/W)*/
-	s16 dlDncAttnOffset[MAX_BAND];
-	/*183 DL DNC RF ATTN ,	(R/W)*/
-	s16 dlDncRfAttn[MAX_BAND];
-	/*184 UL DNC RF ATTN Offset  ,	(R/W)*/
-	s16 ulDncRfAttnOffset[MAX_BAND];
-	/*185 UL DNC RF ATTN ,	(R/W)*/
-	s16 ulDncRfAttn[MAX_BAND]; 
-////
-	/*186 ATT GAIN ,	(R/W)*/
-	s16 AttGain[2][MAX_BAND];
-	/*187 USR Gain ,	(R/W)*/
-	s16 UsrGain[2][MAX_BAND];
-	/*188 ALC GAIN ,	(R/W)*/
-	s16 AlcGain[2][MAX_BAND];
-
-	/*200 PLL Offset,	(R/W)*/
-	s8 pllOffset[MAX_BAND];
-	s16 AlcSetp[2][MAX_BAND];	
-
-	s16 sys_dl_dnc_attn_offset[MAX_BAND];
-	s16 sys_ul_dnc_attn_offset[MAX_BAND];
-
-	s16 sys_dl_alc_papr[MAX_BAND];
-	s16 sys_dl_alc_offset[MAX_BAND];
-	s16 sys_ul_alc_offset[MAX_BAND];
-
-	/*42.FW Name1(R/W)*/
-	u8 FwName1[50];
-	/*43.FW Name2(R/W)*/
-	u8 FwName2[50];
-	
-	s16 sys_ul_alc_papr[MAX_BAND];
-	s8 AmpoffReason[MAX_BAND];
-	/*61.Modem Band Select (R/W) */
-	u8 ModemBandSelect;
-	s16 __Xth[3];
-	u8 ApnId_New[50];
-	u8 ApnAddress_New[40];
-	/*25. Operating Time (R) */
-	u8 OperatingTime[11];	
-
-	u16 PLMN_TxCount_B700M[MAX_SB];
-	u16 PLMN_RxCount_B700M[MAX_SB];
-
-	u16 PLMN_TxCount_B800M[MAX_SB];
-	u16 PLMN_RxCount_B800M[MAX_SB];
-
-	u16 PLMN_TxCount_B1900M[MAX_SB];
-	u16 PLMN_RxCount_B1900M[MAX_SB];
-
-	s16 papr_sts[MAX_BAND];
-	s16 rsrpAlc_Att[MAX_BAND];
-	s16 papriso[MAX_BAND];
-
-	
-	u32 PwmDac;
-	s16 IsoLimit[MAX_BAND];
-	u8 InAlcOnoff;
-};
-
-
-typedef enum {
-	dlInputLowerAlarmCnt_B18 = 0,		//0
-	dlInputLowerAlarmCnt_B3,			//1
-	dlInputLowerAlarmCnt_B1,			//2
-	dlInputOverSpecAlarmCnt_B18,		//3
-	dlInputOverSpecAlarmCnt_B3,			//4
-	dlInputOverSpecAlarmCnt_B1,			//5
-	dlOutputOverTargetAlarmCnt_B18,		//6
-	dlOutputOverTargetAlarmCnt_B3,		//7
-	dlOutputOverTargetAlarmCnt_B1,		//8
-	dlOutputOverSpecAlarmCnt_B18,		//9
-	dlOutputOverSpecAlarmCnt_B3,		//10
-	dlOutputOverSpecAlarmCnt_B1,		//11
-	dlGainAlarmCnt_B18,					//12
-	dlGainAlarmCnt_B3,					//13
-	dlGainAlarmCnt_B1,					//14
-	ulInputOverSpecAlarmCnt_B18,		//15
-	ulInputOverSpecAlarmCnt_B3,			//16
-	ulInputOverSpecAlarmCnt_B1,			//17
-	ulOutputOverTargetAlarmCnt_B18,		//18
-	ulOutputOverTargetAlarmCnt_B3,		//19
-	ulOutputOverTargetAlarmCnt_B1,		//20
-	ulOutputOverSpecAlarmCnt_B18,		//21
-	ulOutputOverSpecAlarmCnt_B3,		//22
-	ulOutputOverSpecAlarmCnt_B1,		//23
-	ulGainAlarmCnt_B18,					//24
-	ulGainAlarmCnt_B3,					//25
-	ulGainAlarmCnt_B1,					//26
-	lowIsolationAlarmCnt_B18,			//27
-	lowIsolationAlarmCnt_B3,			//28
-	lowIsolationAlarmCnt_B1,			//29
-	isolationSDAlarmCnt_B18,			//30
-	isolationSDAlarmCnt_B3,				//31
-	isolationSDAlarmCnt_B1,				//32
-	pllAlarmCnt_B18,					//33
-	pllAlarmCnt_B3,						//34
-	pllAlarmCnt_B1,						//35
-	temperatureAlarmCnt,				//36
-	ext1AlarmCnt,						//37
-	ext2AlarmCnt,						//38
-	ext3AlarmCnt,						//39
-	ext4AlarmCnt,						//40
-	ext5AlarmCnt,						//41
-	powerOffAlarm_Cnt,					//42
-	psuAlarmCnt,						//43
-
-} rf_alarm_t;			
-
-#if 1
-
-
-u8 powerOffAlarm;
-u8 psuAlarm;
-
-
-#endif
-
-struct faInfo
-{
-	uint8_t lteFaCtrl;
-	uint8_t icsFaCtrl;
-
-	uint8_t sysDlPathOnoff[2];
-	uint8_t sysUlPathOnoff[2];
-};
-
-struct ampInfo
-{
-	uint8_t sysDlHpaOnoff;
-	uint8_t sysUlHpaOnoff;
-};
-
-/* �ø��� ���� ���Ͻý��ۿ� ����Ǵ� ������ ����
+#define MAX_DAU             3
+#define MAX_SAU             5
+#define MAX_MU              5
+#define MAX_RU_PER_MU       16
+#define MAX_BAND            4
+#define MAX_MNO             4   /* VZW, TMO, AT&T, PVT */
+#define MAX_BR              4
+#define MAX_SB	            6
+#define MAX_SFP	            4
+
+/*
+ * AD3T Topology Structure
+ *
+ * This structure represents the physical device topology of the AD3T system.
+ * Each array element indicates whether the corresponding device exists.
+ *
+ * Device hierarchy:
+ *
+ *   DAU (3 devices)
+ *
+ *   SAU (5 devices):
+ *     - SAU[0]: Primary SAU
+ *     - SAU[1] ~ SAU[4]: Secondary SAU 1 ~ 4
+ *
+ *   MU (5 devices):
+ *     - MU[0]: Primary MU
+ *     - MU[1] ~ MU[4]: Secondary MU 1 ~ 4
+ *
+ *   RU (16 devices per MU):
+ *     - Each MU manages a group of up to 16 RUs.
+ *     - RU[m][n] represents RU index n managed by MU index m.
+ *
+ * Array element values:
+ *     0: Device does not exist.
+ *     1: Device exists.
+ *
+ * Maximum system capacity:
+ *     - 3 DAUs
+ *     - 5 SAUs
+ *     - 5 MUs
+ *     - 80 RUs (5 MUs x 16 RUs)
+ *
+ * Total topology information size: 93 bytes.
+ * 3.2.2 Tree Lookup Response
  */
-struct sn_info
+typedef struct
 {
-	uint8_t 	serialNumber[20];
-	char  		repeater_sn[16];                    //ascii
+    uint8_t dau[MAX_DAU];
+    uint8_t sau[MAX_SAU];
+    uint8_t mu[MAX_MU];
+    uint8_t ru[MAX_MU][MAX_RU_PER_MU];
+} ad3t_topology;
 
-};
-
-struct fpga_struct
+/* 3.4.3.1 DAU Status / Control Response (Type: 0x80/0x81) */
+typedef struct
 {
-	unsigned char fpga;
-	u32 psa_base;
-	u32 reg_base;
-};
+    /* 1. Repeater Information */
+    uint8_t repeater_model_name[10];
+    uint8_t repeater_type[10];
+    uint8_t repeater_maker[10];
+    uint8_t repeater_id[2];
+    uint8_t id;
+    uint8_t boot_initialization;
+    uint8_t is_booted;
+    uint8_t serial_number_sn[20];
+    uint8_t firmware_version[2];
+    uint8_t fpga_version[2];
+    int16_t temperature;
 
-struct fpga_info
+    /* 2. DL/UL Power and AGC - Total Power 700M,800M,1.9G,2.1G */
+    int16_t dl_input_power[MAX_BAND];
+    int16_t dl_alc_level[MAX_BAND];
+    int16_t dl_alc_offset[MAX_BAND];
+    uint8_t dl_alc_on_off[MAX_BAND];
+    int16_t ul_output_power[MAX_BAND];
+    uint8_t ul_agc_on_off[MAX_BAND];
+    int16_t ul_agc_offset[MAX_BAND];
+
+    /* 3. Amplifier On/Off - 4 System Bands */
+    uint8_t dl_amp_on_off[MAX_BAND];
+    uint8_t ul_amp_on_off[MAX_BAND];
+
+    /* 4. DL ATT - 4 System Bands */
+    uint16_t dl_att[MAX_BAND];
+
+    /*
+     * 5. UL ATT
+     * System uses 4 Bands: 700M, 800M, 1700M and 2100M.
+     * Original Protocol defines 5 fields:
+     *   UL ATT 700M_B12, UL ATT 700M_B13, 800M, 1700M, 2100M.
+     * This structure uses one common 700M field for B12/B13.
+     * The additional 2 bytes originally assigned to B13 are reserved.
+     * Total size: 10 bytes (4 Bands x 2 bytes + 2 Reserved bytes).
+     */
+    uint16_t ul_att[MAX_BAND+1];
+
+    /* 6. DL ATT Offset - 4 System Bands */
+    uint16_t dl_att_offset[MAX_BAND+1];
+
+    /*
+     * 7. UL ATT Offset
+     * System uses 4 Bands: 700M, 800M, 1700M and 2100M.
+     * Original Protocol defines separate B12 and B13 fields for 700M.
+     * This structure uses one common 700M field for B12/B13.
+     * The additional 2 bytes originally assigned to B13 are reserved.
+     * Total size: 10 bytes (4 Bands x 2 bytes + 2 Reserved bytes).
+     */
+    uint16_t ul_att_offset[MAX_BAND+1];
+
+    /* 8. AGS Attenuation */
+    uint16_t dl_ags_low_att_ags_1_700_800_ags_atten;
+    uint16_t dl_ags_high_att_ags_2_ags_1_1900_2100_ags_atten;
+
+    /* 9. UL Output Power and ADC */
+    int16_t ul_output_power_lowband;
+    int16_t ul_output_power_highband;
+    uint16_t ul_800m_adc;
+    uint16_t ul_2100m_adc;
+    uint16_t dc_det_adc;
+
+    /* 10. Temperature */
+    int16_t temp_high;
+    int16_t temp_offset;
+    uint8_t high_temperature_alarm;
+
+    /* 11. Band Configuration - 4 System Bands */
+    uint8_t band_use[MAX_BAND];
+
+    /* 12. DL Temp ATT - 4 System Bands */
+    int16_t dl_temp_att[MAX_BAND];
+
+    /*
+     * 13. UL Temp ATT
+     * System uses 4 Bands: 700M, 800M, 1700M and 2100M.
+     * Original Protocol defines separate B12 and B13 fields for 700M.
+     * This structure uses one common 700M field for B12/B13.
+     * The additional 2 bytes originally assigned to B13 are reserved.
+     * Total size: 10 bytes (4 Bands x 2 bytes + 2 Reserved bytes).
+     */
+    int16_t ul_temp_att[MAX_BAND+1];
+
+    /* 14. Alarm and IR Control */
+    uint16_t alarm_duration;
+    uint16_t ir_pwm;
+    uint8_t ir_sel;
+    uint16_t ir_txcount;
+    uint16_t ir_rxcount;
+
+    /* 15. LED Status and Test */
+    uint8_t led_status[8];
+    uint8_t led_test;
+
+    /* 16. Reserved */
+    uint16_t dl_input_low_level[MAX_BAND];
+    uint8_t dl_input_low_alarm[MAX_BAND];
+
+    uint8_t plmn_fail_alarm;
+    uint8_t ask_fail_alarm;
+    uint8_t cable_loss_alarm;
+    uint8_t dc_low_alarm;
+
+} dau_status_control_t;
+
+/* 3.4.3.2 SAU Status / Control Response (Type: 0x80/0x81) */
+typedef struct
 {
-	unsigned char fpga;
-};
+    uint8_t repeater_model_name[10];
+    uint8_t repeater_type[10];
+    uint8_t repeater_maker[10];
+    uint8_t repeater_id[2];
+    uint8_t mu_id;
+    uint8_t boot_initialization;
+    uint8_t is_booted;
+    uint8_t topology_set;
+    uint8_t ags_onoff;
+    uint8_t iso_onoff;
+    uint8_t topology;
+    uint8_t ags;
+    uint8_t iso;
+    uint8_t ru_install;
+    uint8_t pvt_onoff;
+    uint8_t serial_number_sn[20];
+    uint8_t firmware_version[2];
+    uint8_t fpga_version[2];
+    
+    uint8_t mno_insert[MAX_MNO];
+    uint8_t mno_type[MAX_MNO];
+    uint8_t mno_en[MAX_MNO];
+    uint8_t type_mno[MAX_MNO];
+    uint8_t bw[MAX_MNO];
+    
+    int16_t dl_input_power[MAX_BAND][MAX_SB];
+    int16_t dl_output_power[MAX_BAND][MAX_SB];
+    uint16_t dl_gain[MAX_BAND][MAX_SB];
+    uint16_t dl_att1[MAX_BAND][MAX_SB];
+    uint16_t dl_att2[MAX_BAND][MAX_SB];
+    int16_t dl_alc_level[MAX_BAND][MAX_SB];
+    int16_t dl_alc_offset[MAX_BAND][MAX_SB];
+    uint8_t dl_alc_on_off[MAX_BAND][MAX_SB];
+    uint8_t dl_path_on_off[MAX_BAND][MAX_SB];
+    uint8_t dl_amp_on_off[MAX_BAND][MAX_SB];
+    uint16_t dl_isolation[MAX_BAND][MAX_SB];
+    uint8_t ul_agc_on_off[MAX_BAND][MAX_SB];
+    int16_t ul_agc_offset[MAX_BAND][MAX_SB];
+    int16_t ul_input_power[MAX_BAND][MAX_SB];
+    int16_t ul_output_power[MAX_BAND][MAX_SB];
+    uint16_t ul_gain[MAX_BAND][MAX_SB];
+    uint16_t ul_att[MAX_BAND][MAX_SB];
+    int16_t ul_alc_level[MAX_BAND][MAX_SB];
+    int16_t ul_alc_offset[MAX_BAND][MAX_SB];
+    uint8_t ul_alc_on_off[MAX_BAND][MAX_SB];
+    uint8_t ul_pam_on_off[MAX_BAND][MAX_SB];
+    uint8_t ul_amp_on_off[MAX_BAND][MAX_SB];
+    int16_t ul_sleep_level[MAX_BAND][MAX_SB];
+    uint8_t ul_sleep_onoff[MAX_BAND][MAX_SB];
+    uint8_t sleep_mode_status[MAX_BAND][MAX_SB];
+    uint8_t shutdown_on_off[MAX_BAND][MAX_SB];
 
-struct fpga_desc
+    
+    uint8_t band_scan_on_off;
+    uint8_t cw_onoff;
+    int16_t temp_high;
+    
+    int16_t dl_input_low_level[MAX_BAND];
+    int16_t dl_input_over_level[MAX_BAND];
+    int16_t dl_output_over_sd[MAX_BAND];
+    int16_t low_isolation_level[MAX_BAND];
+    int16_t isolation_sd_level[MAX_BAND];
+    int16_t ul_input_over_level[MAX_BAND];
+    int16_t ul_output_over_sd_level[MAX_BAND];
+    
+    uint16_t ru_isolation_value[MAX_RU_PER_MU];
+    
+    uint8_t sfp_insert[MAX_SFP];
+    int16_t pd_power[MAX_SFP];
+    int16_t ld_power[MAX_SFP];
+    uint8_t total_alarm;
+    uint8_t band_use[MAX_BAND];
+    
+    uint8_t external_1_alarm_type;
+    uint8_t external_2_alarm_type;
+    uint8_t external_3_alarm_type;
+    uint8_t external_4_alarm_type;
+    uint8_t external_5_alarm_type;
+    
+    uint8_t site_name[30];
+    uint8_t address[30];
+    uint8_t latitude[30];
+    uint8_t longitude[30];
+    uint8_t install_company[30];
+    uint8_t installer_name[30];
+    uint8_t phone[30];
+    uint8_t email[30];
+    uint8_t reserved[10];
+    
+    uint16_t alarm_duration;
+    int16_t temp_offset;
+    uint16_t vc_pwm;
+    uint16_t mno0_pwm;
+    uint8_t mno0_sel;
+    uint16_t mno1_pwm;
+    uint8_t mno1_sel;
+    uint16_t mno2_pwm;
+    uint8_t mno2_sel;
+    uint16_t ir_pwm[2];
+    
+    uint8_t ir_sel;
+    uint8_t led_status[7];
+    uint8_t led_test;
+    uint8_t reserved_2[26];
+
+    
+	/* =========================================================
+     * 3.5.3 System Status / Control Response
+     * Type: 0xA0 / 0xA1
+     * SAU only
+     * ========================================================= */
+
+    /* DL/UL Gain and Gain Offset */
+    int16_t dl_dnc_gain[MAX_BAND][MAX_SB];
+    int16_t dl_dnc_gain_offset[MAX_BAND][MAX_SB];
+    int16_t dl_upc_gain[MAX_BAND][MAX_SB];
+    int16_t dl_upc_gain_offset[MAX_BAND][MAX_SB];
+
+    int16_t ul_dnc_gain[MAX_BAND][MAX_SB];
+    int16_t ul_dnc_gain_offset[MAX_BAND][MAX_SB];
+    int16_t ul_upc_gain[MAX_BAND][MAX_SB];
+    int16_t ul_upc_gain_offset[MAX_BAND][MAX_SB];
+
+    /* DL Control Parameters */
+    int16_t dl_dnc_offset[MAX_BAND][MAX_SB];
+    int16_t dl_dnc_attn[MAX_BAND][MAX_SB];
+    int16_t dl_dnc_alc[MAX_BAND][MAX_SB];
+    int16_t dl_dsp_alc[MAX_BAND][MAX_SB];
+    int16_t dl_dsp_ilc[MAX_BAND][MAX_SB];
+    int16_t dl_dsp_sys[MAX_BAND][MAX_SB];
+    int16_t dl_dsp_ssaw[MAX_BAND][MAX_SB];
+    int16_t dl_upc_sys[MAX_BAND][MAX_SB];
+    int16_t dl_upc_att[MAX_BAND][MAX_SB];
+    int16_t dl_upc_offset[MAX_BAND][MAX_SB];
+
+    /* UL Control Parameters */
+    int16_t ul_dnc_offset[MAX_BAND][MAX_SB];
+    int16_t ul_dnc_attn[MAX_BAND][MAX_SB];
+    int16_t ul_dnc_alc[MAX_BAND][MAX_SB];
+    int16_t ul_dsp_alc[MAX_BAND][MAX_SB];
+    int16_t ul_dsp_ilc[MAX_BAND][MAX_SB];
+    int16_t ul_dsp_sys[MAX_BAND][MAX_SB];
+    int16_t ul_dsp_ssaw[MAX_BAND][MAX_SB];
+    int16_t ul_upc_sys[MAX_BAND][MAX_SB];
+
+    /* Protocol No. 35: Size = 24 bytes => 32Byte */
+    int16_t ul_upc_att[MAX_BAND][MAX_SB];
+
+    int16_t ul_upc_offset[MAX_BAND][MAX_SB];
+
+    /* ALC PAPR */
+    int16_t dl_alc_papr[MAX_BAND][MAX_SB];
+    int16_t ul_alc_papr[MAX_BAND][MAX_SB];
+
+    /* Xth and System On/Off */
+    int16_t xth[MAX_BAND];
+    uint8_t ics_on_off[MAX_BAND];
+    uint8_t ilc_on_off[MAX_BAND];
+
+    /* System Configuration */
+    uint8_t default_on_off;
+    uint8_t shipment_on_off;
+    uint8_t app_ver_change;
+    uint8_t pl_ver_change;
+
+    /* System Control Reserved */
+    uint8_t system_reserved[19];
+
+	/* =========================================================
+     * ICS Control fields (Protocol 3.6.3 - Type: 0x03)
+     *
+     * These control values also appear in the ICS Response
+     * (Protocol 3.6.3), so each field is declared only once.
+     *
+     * Matrix dimensions: [MNO][Band]
+     * Each signed parameter is stored as 2 raw bytes.
+     * Decode signedness, endianness and Value * 100 explicitly.
+     * ========================================================= */
+
+    /* DL Control Parameters */
+    int16_t ics_dl_att[MAX_BAND][MAX_SB];
+    int16_t ics_dl_alc_setpoint[MAX_BAND][MAX_SB];
+    int16_t ics_dl_man_gain[MAX_BAND][MAX_SB];
+    int16_t ics_dl_ref_gain[MAX_BAND][MAX_SB];
+    int16_t ics_dl_user_gain[MAX_BAND][MAX_SB];
+
+    uint8_t ics_dl_ics_on_off[MAX_BAND];
+    uint8_t ics_dl_agc_on_off[MAX_BAND];
+    uint8_t ics_dl_alc_on_off[MAX_BAND];
+    uint8_t ics_dl_ilc_on_off[MAX_BAND];
+
+    /* UL Control Parameters */
+    int16_t ics_ul_att[MAX_BAND][MAX_SB];
+    int16_t ics_ul_alc_setpoint[MAX_BAND][MAX_SB];
+    int16_t ics_ul_main_gain[MAX_BAND][MAX_SB];
+    int16_t ics_ul_ref_gain[MAX_BAND][MAX_SB];
+    int16_t ics_ul_user_gain[MAX_BAND][MAX_SB];
+
+    uint8_t ics_ul_ics_on_off[MAX_BAND];
+    uint8_t ics_ul_agc_on_off[MAX_BAND];
+    uint8_t ics_ul_alc_on_off[MAX_BAND];
+    uint8_t ics_ul_ilc_on_off[MAX_BAND];
+
+    /* DL Measurement Parameters */
+    int16_t ics_dl_adc_rms[MAX_BAND][MAX_SB];
+    int16_t ics_dl_adc_peak[MAX_BAND][MAX_SB];
+    int16_t ics_dl_ddc_rms[MAX_BAND][MAX_SB];
+    int16_t ics_dl_ddc_peak[MAX_BAND][MAX_SB];
+    int16_t ics_dl_lms_rms_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_dl_lms_peak_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_dl_fbk_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_dl_att_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_dl_duc_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_dl_iso[MAX_BAND][MAX_SB];
+
+    /* UL Measurement Parameters */
+    int16_t ics_ul_adc_rms[MAX_BAND][MAX_SB];
+    int16_t ics_ul_adc_peak[MAX_BAND][MAX_SB];
+    int16_t ics_ul_ddc_rms[MAX_BAND][MAX_SB];
+    int16_t ics_ul_ddc_peak[MAX_BAND][MAX_SB];
+    int16_t ics_ul_lms_rms_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_ul_lms_peak_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_ul_fbk_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_ul_att_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_ul_duc_pwr[MAX_BAND][MAX_SB];
+    int16_t ics_ul_iso[MAX_BAND][MAX_SB];
+
+	/* =========================================================
+     * 3.7 Alarm View / Control
+     * SAU only: Alarm Control Request (0xCB) / Alarm Response (0xCC)
+     * Control Variable Masks and Reserved Header are not stored.
+     * ========================================================= */
+
+    /* 3.7.3 Alarm Status (Response only) */
+    uint8_t pvt_dc_mon_alarm;
+    uint8_t mno0_dc_mon_alarm;
+    uint8_t mno1_dc_mon_alarm;
+    uint8_t mno2_dc_mon_alarm;
+    uint8_t dl_input_low_alarm[MAX_BAND];
+    uint8_t dl_input_over_alarm[MAX_BAND];
+    uint8_t dl_output_over_sd_alarm[MAX_BAND];
+    uint8_t low_isolation_alarm[MAX_BAND];
+    uint8_t isolation_sd_alarm[MAX_BAND];
+    uint8_t ul_input_over_alarm[MAX_BAND];
+    uint8_t ul_output_over_sd_alarm[MAX_BAND];
+    uint8_t high_temperature_alarm;
+    uint8_t external_1_alarm;
+    uint8_t external_2_alarm;
+    uint8_t external_3_alarm;
+    uint8_t external_4_alarm;
+    uint8_t external_5_alarm;
+    uint8_t power_off_alarm;
+    uint8_t psu_alarm;
+    uint8_t ru_low_isolation_alarm;
+    uint8_t pd_alarm[MAX_SFP];
+    uint8_t ld_alarm[MAX_SFP];
+    uint8_t pd_lower_alarm[MAX_SFP];
+    uint8_t ld_lower_alarm[MAX_SFP];
+    
+    uint8_t sau_secondary_link_fail[MAX_SAU-1];
+    
+    uint8_t mno_link_fail[MAX_MNO];  //4:pvt_link_fail
+    uint8_t mu_link_fail;
+    uint8_t ru_link_fail;
+    uint8_t ru_isolation_alarm[MAX_RU_PER_MU];
+
+    /* 3.7.2 Request / 3.7.3 Response: Alarm Mask */
+    uint8_t pvt_dc_mon_alarm_mask;
+    uint8_t mno0_dc_mon_alarm_mask;
+    uint8_t mno1_dc_mon_alarm_mask;
+    uint8_t mno2_dc_mon_alarm_mask;
+    uint8_t dl_input_low_alarm_mask[MAX_BAND];
+    uint8_t dl_input_over_alarm_mask[MAX_BAND];
+    uint8_t dl_output_over_sd_alarm_mask[MAX_BAND];
+    uint8_t low_isolation_alarm_mask[MAX_BAND];
+    uint8_t isolation_sd_alarm_mask[MAX_BAND];
+    uint8_t ul_input_over_alarm_mask[MAX_BAND];
+    uint8_t ul_output_over_sd_alarm_mask[MAX_BAND];
+    uint8_t high_temperature_alarm_mask;
+    uint8_t external_1_alarm_mask;
+    uint8_t external_2_alarm_mask;
+    uint8_t external_3_alarm_mask;
+    uint8_t external_4_alarm_mask;
+    uint8_t external_5_alarm_mask;
+    uint8_t power_off_alarm_mask;
+    uint8_t psu_alarm_mask;
+    uint8_t ru_low_isolation_alarm_mask;
+    uint8_t pd_alarm_mask[MAX_SFP];
+    uint8_t ld_alarm_mask[MAX_SFP];
+    uint8_t pd_lower_mask[MAX_SFP];
+    uint8_t ld_lower_mask[MAX_SFP];
+    uint8_t sau_secondary_link_fail_mask[MAX_SAU-1];
+    uint8_t mno_link_fail_mask[MAX_MNO]; //4:pvt_link_fail
+
+    uint8_t mu_link_fail_mask;
+    uint8_t ru_link_fail_mask;
+    uint8_t ru_isolation_alarm_mask[MAX_RU_PER_MU];
+
+    /* 3.7.2 Request / 3.7.3 Response: Alarm Dummy */
+    uint8_t pvt_dc_mon_alarm_dummy;
+    uint8_t mno0_dc_mon_alarm_dummy;
+    uint8_t mno1_dc_mon_alarm_dummy;
+    uint8_t mno2_dc_mon_alarm_dummy;
+    uint8_t dl_input_low_alarm_dummy[MAX_BAND];
+    uint8_t dl_input_over_alarm_dummy[MAX_BAND];
+    uint8_t dl_output_over_sd_alarm_dummy[MAX_BAND];
+    uint8_t low_isolation_alarm_dummy[MAX_BAND];
+    uint8_t isolation_sd_alarm_dummy[MAX_BAND];
+    uint8_t ul_input_over_alarm_dummy[MAX_BAND];
+    uint8_t ul_output_over_sd_alarm_dummy[MAX_BAND];
+    uint8_t high_temperature_alarm_dummy;
+    uint8_t external_1_alarm_dummy;
+    uint8_t external_2_alarm_dummy;
+    uint8_t external_3_alarm_dummy;
+    uint8_t external_4_alarm_dummy;
+    uint8_t external_5_alarm_dummy;
+    uint8_t power_off_alarm_dummy;
+    uint8_t psu_alarm_dummy;
+    uint8_t ru_low_isolation_alarm_dummy;
+    uint8_t pd_alarm_dummy[MAX_SFP];
+    uint8_t ld_alarm_dummy[MAX_SFP];
+    uint8_t pd_lower_dummy[MAX_SFP];
+    uint8_t ld_lower_dummy[MAX_SFP];
+    uint8_t sau_secondary_link_fail_dummy[MAX_SAU-1];
+    uint8_t mno_link_fail_dummy[MAX_MNO]; //4:pvt_link_fail
+    uint8_t mu_link_fail_dummy;
+    uint8_t ru_link_fail_dummy;
+    uint8_t ru_isolation_alarm_dummy[MAX_RU_PER_MU];
+
+    /* =========================================================
+    * 3.11 AGS Start / Status
+    * SAU - LMT AGS/ISO operation
+    * ========================================================= */
+	
+	uint8_t ags_status;
+	uint8_t ags_iso_select[2];
+	
+	uint8_t dau_progress[MAX_DAU];
+	uint8_t br_progress[MAX_BR];
+	
+	int16_t low_band_dl_output_power;
+	int16_t high_band_dl_output_power;
+
+	int16_t low_band_att;
+	int16_t high_band_att;
+
+	uint8_t cable_loss_alarm;
+	
+} sau_status_control_t;
+
+/* 3.4.3.3 MU Status / Control Response (Type: 0x80/0x81) */
+typedef struct
 {
-	char name[32];		/* Bank Name                        	*/
-	unsigned int start; /* Start Address of this fpga bank		*/
-	unsigned int end;	/* End Address of this fpga bank		*/
-	unsigned int size;	/* Size of Configuration Image			*/
-};
+    uint8_t repeater_model_name[10];
+    uint8_t repeater_type[10];
+    uint8_t repeater_maker[10];
+    uint8_t repeater_id[2];
+    uint8_t mu_id;
+    uint8_t boot_initialization;
+    uint8_t is_booted;
+    uint8_t topology_set;
+    uint8_t ags_onoff;
+    uint8_t iso_onoff;
+    uint8_t serial_number_sn[20];
+    uint8_t firmware_version[2];
+    uint8_t fpga_version[2];
+    uint8_t temperature[2];
+    uint8_t ru_connection_state[4];
+    uint8_t dc_volt[2];
+    uint8_t br1_onoff;
+    uint8_t br2_onoff;
+    uint8_t br3_onoff;
+    uint8_t br4_onoff;
+    uint8_t number_of_rus;
+    uint8_t number_of_br1;
+    uint8_t number_of_br2;
+    uint8_t number_of_br3;
+    uint8_t number_of_br4;
+    uint8_t number_of_rus_alarm;
+    uint8_t high_temperature_alarm;
+    uint8_t br1_pwr_alarm;
+    uint8_t br1_pwr_alarm_2;
+    uint8_t br1_pwr_alarm_3;
+    uint8_t br1_pwr_alarm_4;
+    uint8_t ru1_1_link_fail;
+    uint8_t ru1_2_link_fail;
+    uint8_t ru1_3_link_fail;
+    uint8_t ru1_4_link_fail;
+    uint8_t ru2_1_link_fail;
+    uint8_t ru2_2_link_fail;
+    uint8_t ru2_3_link_fail;
+    uint8_t ru2_4_link_fail;
+    uint8_t ru3_1_link_fail;
+    uint8_t ru3_2_link_fail;
+    uint8_t ru3_3_link_fail;
+    uint8_t ru3_4_link_fail;
+    uint8_t ru4_1_link_fail;
+    uint8_t ru4_2_link_fail;
+    uint8_t ru4_3_link_fail;
+    uint8_t ru4_4_link_fail;
+    
+    uint16_t ru_isolation[MAX_RU_PER_MU];
+    uint8_t band_use[MAX_BAND];
+    int16_t temp_high;
+    int16_t temp_offset;
+    uint16_t alarm_duration;
+    uint16_t tr_pwm;
+    uint8_t tr_sel;
+    uint16_t ir_pwm_br1;
+    uint16_t ir_pwm_br2;
+    uint16_t ir_pwm_br3;
+    uint16_t ir_pwm_br4;
+    uint8_t ir_sel_br1;
+    uint8_t ir_sel_br2;
+    uint8_t ir_sel_br3;
+    uint8_t ir_sel_br4;
+    uint16_t tr_txcount;
+    uint16_t tr_rxcount;
+    uint16_t ir_br1_txcount;
+    uint16_t ir_br1_rxcount;
+    uint16_t ir_br2_txcount;
+    uint16_t ir_br2_rxcount;
+    uint16_t ir_br3_txcount;
+    uint16_t ir_br3_rxcount;
+    uint16_t ir_br4_txcount;
+    uint16_t ir_br4_rxcount;
+    uint8_t psu_status;
+    uint8_t led_status[20];
+    uint8_t led_test;
+    uint8_t reserved[20];
 
-struct hpa_info {
-	unsigned char 			sys_hpa_onoff[3];
-};
+    /* 3.10.2 ADC VALUE Response */
+    uint16_t dc_det_adc;
+
+} mu_status_control_t;
+
+/* 3.4.3.4 RU Status / Control Response (Type: 0x80/0x81) */
+typedef struct
+{
+    uint8_t repeater_model_name[10];
+    uint8_t repeater_type[10];
+    uint8_t repeater_maker[10];
+    uint8_t repeater_id[2];
+    uint8_t ru_id;
+    uint8_t boot_initialization;
+    uint8_t is_booted;
+    uint8_t topology_set;
+    uint8_t ags_onoff;
+    uint8_t iso_onoff;
+    uint8_t serial_number_sn[20];
+    uint8_t firmware_version[2];
+    uint8_t fpga_version[2];
+    
+    int16_t temperature;
+    int16_t dl_output_power[MAX_BAND];
+    int16_t iso_value[MAX_BAND];
+    uint8_t dl_amp_onoff[MAX_BAND];
+    uint8_t ul_amp_onoff[MAX_BAND];
+    uint8_t ags_status;
+    int16_t ags_level_lowband;
+    int16_t ags_level_highband;
+    int16_t dl_output_power_lowband;
+    int16_t dl_output_power_highband;
+    int16_t dl_output_power_offset_lowband;
+    int16_t dl_output_power_offset_highband;
+    int16_t dl_ags_att_lowband;
+    int16_t dl_ags_att_highband;
+    uint8_t distance;
+    int16_t dl_att_gain_offset_lowband;
+    int16_t ul_att_gain_offset_highband;
+    int16_t dl_adc_lowband;
+    int16_t dl_adc_highband;
+    int16_t dc_det_adc;
+    uint8_t ir_link_fail_alarm;
+    uint8_t high_temperature_alarm;
+    int16_t temp_high;
+    int16_t temp_offset;
+    uint8_t band_use[MAX_BAND];
+    uint16_t alarm_duration;
+    uint16_t tr_pwm[2];
+    uint8_t tr_sel;
+    uint16_t ir_pwm[2];
+    uint8_t ir_sel;
+    uint8_t led_status;
+    uint8_t led_test;
+    uint16_t tr_txcount;
+    uint16_t tr_rxcount;
+    uint16_t ir_txcount;
+    uint16_t ir_rxcount;
+    uint8_t reserved[12];
+} ru_status_control_t;
+
+/* 3.8.3.1 Individual DAU / SAU Band Info Response (Type: 0xCF).
+ * Field byte sizes correspond to the [4][6] dimensions in the LMT.
+ */
+typedef struct
+{
+    uint8_t mno_carrier[MAX_BAND][MAX_SB];  //[MAX_BAND][MAX_SB]  : 4x6
+    uint8_t mno_location[MAX_BAND][MAX_SB];
+    uint32_t mcc_mnc[MAX_BAND][MAX_SB];
+    uint32_t earfcn[MAX_BAND][MAX_SB];
+    uint32_t freq[MAX_BAND][MAX_SB];
+    uint32_t rat[MAX_BAND][MAX_SB];
+    uint32_t pci[MAX_BAND][MAX_SB];
+    uint32_t gnbid_enbid[MAX_BAND][MAX_SB];
+    int16_t rsrp[MAX_BAND][MAX_SB];
+    int16_t rsrq[MAX_BAND][MAX_SB];
+    int16_t snnr[MAX_BAND][MAX_SB];
+    uint8_t bw_rbs[MAX_BAND][MAX_SB];
+    uint8_t manual_scan_on_off[MAX_BAND];
+    uint8_t lte_progress[MAX_BAND];
+    uint8_t nr_progress[MAX_BAND];
+    uint8_t scan_mode;
+} ad3t_band_info_t;
+
+/* Device-specific structures */
+
+/* SAU: 5 devices */
+typedef struct
+{
+    sau_status_control_t	controls[MAX_SAU];
+    ad3t_band_info_t		band_info[MAX_SAU];
+} sau_struct;
+
+/* DAU: 3 devices */
+typedef struct
+{
+    dau_status_control_t	controls[MAX_DAU];
+    ad3t_band_info_t		band_info[MAX_DAU];
+} dau_struct;
+
+/* MU: 5 devices */
+typedef struct
+{
+    mu_status_control_t controls[MAX_MU];
+
+} mu_struct;
 
 
-struct ApnID_info {
-	u8 ApnId_New[50];
-	u8 ApnAddress_New[40];
-};
+/* RU: 16 RUs per MU, 80 RUs total */
+typedef struct
+{
+    ru_status_control_t controls[MAX_MU][MAX_RU_PER_MU];
+
+} ru_struct;
+
+ad3t_topology *getRptDev_Top(void);
+dau_struct *getRptDev_Dau(void);
+sau_struct *getRptDev_Sau(void);
+mu_struct *getRptDev_Mu(void);
+ru_struct *getRptDev_Ru(void);
+
+#endif /* AD3T_REPEATER_STRUCT_H */
 
 
-#pragma pack()
-
-
-
-
-
-/* APIs */
-// extern struct repeater_struct *getRptDev(void);
-//extern short sys_dl_alc_over_attn[2];
-//extern short sys_ul_alc_over_attn[2];
-
-extern unsigned short dl_shutdown_alarm[2];
-extern unsigned short ul_shutdown_alarm[2];
-
-extern int loadRepeaterInfo(struct repeater_struct *pdev);
-extern void saveRepeaterInfo(struct repeater_struct *pdev);
-extern void saveRepeaterInfoDef(void);
-
-extern int loadApnIDInfo(struct repeater_struct *pdev);
-extern void saveApnIDInfo(struct repeater_struct *pdev);
-extern void saveApnIDInfoDef(struct repeater_struct *pdev);
-
-extern int loadFwdHpaInfo(struct repeater_struct *pdev);
-extern void saveFwdHpaInfo(struct repeater_struct *pdev);
-extern void saveFwdHpaInfoDef(struct repeater_struct *pdev);
-extern int loadRvsHpaInfo(struct repeater_struct *pdev);
-extern void saveRvsHpaInfo(struct repeater_struct *pdev);
-extern void saveRvsHpaInfoDef(struct repeater_struct *pdev);
-
-extern void seconds_sleep(unsigned seconds);
-extern void milliseconds_sleep(unsigned long mSec);
-
-extern struct repeater_struct *getRptDev(void);

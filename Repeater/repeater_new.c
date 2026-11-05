@@ -19,7 +19,7 @@
 #include <signal.h>
 #include <dirent.h>
 
-#include "repeater_new.h"
+#include "repeater.h"
  
 #define SHMKEY_SAU	        2222
 #define SHMKEY_DAU	        3333
@@ -343,5 +343,12 @@ void init_repeater(void)
 
     /* Initialize RU: 5 MUs x 16 RUs */
     memset(rpt_ru, 0, sizeof(*rpt_ru));
+
+    memset(rpt_topology, 1, sizeof(*rpt_topology));
+    rpt_topology->dau[0] = 0;
+    rpt_topology->dau[1] = 0;
+
+    
+    snprintf(rpt_sau->controls[0].serial_number_sn, sizeof(rpt_sau->controls[0].serial_number_sn), "%s", "SAU 2026");
 
 }

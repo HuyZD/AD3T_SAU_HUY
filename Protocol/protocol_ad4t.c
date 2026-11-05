@@ -209,9 +209,9 @@ int MainStatAck(char *buf, const frame_info *fr_info)
 	unsigned short 					crc,swap16;
 	int 							i;
 	unsigned int 					swap32;
-	struct repeater_struct			*prpt;
+	// struct repeater_struct			*prpt;
 
-	prpt = getRptDev();
+	// prpt = getRptDev();
 
 	// Fill test data
 	// TestRrpt(prpt); // Disabled to prevent race conditions on global state
@@ -222,16 +222,16 @@ int MainStatAck(char *buf, const frame_info *fr_info)
 	/*	Body */
 
 	/*1. Repeater Model Name, 10byte */
-	for(i=0;i<10;i++)
-		buf[len++] = prpt->repeaterModelName[i];
+	// for(i=0;i<10;i++)
+	// 	buf[len++] = prpt->repeaterModelName[i];
 
-	/*2. Repeater type, 10byte */
-	for(i=0;i<10;i++)
-		buf[len++] = prpt->repeaterType[i];
+	// /*2. Repeater type, 10byte */
+	// for(i=0;i<10;i++)
+	// 	buf[len++] = prpt->repeaterType[i];
 
-	/*3. Repeater Maker, 10 byte */
-	for(i=0;i<10;i++)
-		buf[len++] = prpt->repeaterMaker[i];
+	// /*3. Repeater Maker, 10 byte */
+	// for(i=0;i<10;i++)
+	// 	buf[len++] = prpt->repeaterMaker[i];
 
 // 	/*4. Repeater Capacity, 16byte */
 // 	for(i=0;i<16;i++)
@@ -793,10 +793,10 @@ void MainCtrlReq(char *buf, short *source_id, short *dest_id, short *band)
 	unsigned int 			len = 0;
 	unsigned char 			mask[10];
 	unsigned short			swap16;
-	struct repeater_struct	*prpt;
+	// struct repeater_struct	*prpt;
 
 //	lock_repeater();
-	prpt = getRptDev();
+	// prpt = getRptDev();
 
 	memcpy((void *)source_id, &buf[len], 3);
 	len += 3;
@@ -1128,7 +1128,7 @@ int SysStatAck(char *buf, int source_id, int dest_id, short band, unsigned cmd)
 	unsigned char sync = 0x16;
 	unsigned short crc, swap16;
 	int i;
-	struct repeater_struct *prpt;
+	// struct repeater_struct *prpt;
 	// struct ics_struct		*idev;
 	unsigned int swap32;
 
@@ -1906,7 +1906,7 @@ void SysCtrlReq(char *buf, int *source_id, int *dest_id, short *band)
 	unsigned int 			len = 0;
 	unsigned char 			mask[10];
 	unsigned short			swap16;
-	struct repeater_struct	*prpt;
+	// struct repeater_struct	*prpt;
 	struct ics_struct		*idev;
 	int 					delay;
 	static char 			flag =0;
@@ -1914,7 +1914,7 @@ void SysCtrlReq(char *buf, int *source_id, int *dest_id, short *band)
 	char				flink[23];
 	char				ftype[23];
 
-	prpt = getRptDev();
+	// prpt = getRptDev();
 
 	/* 3 Bytes : Source Id */
 	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
@@ -2334,7 +2334,7 @@ int FactoCtrlReq(char *buf, short *band)
 	unsigned int 			swap32;
 	unsigned int 			len = 0;
 	unsigned short			swap16;
-	struct repeater_struct	*prpt;
+	// struct repeater_struct	*prpt;
 	struct ics_struct		*idev;
 	char					mask[10];
 	char					mask1[10];
@@ -2350,7 +2350,7 @@ int FactoCtrlReq(char *buf, short *band)
 		mask1[i]=0xff;
 	}
 
-	prpt = getRptDev();
+	// prpt = getRptDev();
 
 	/* reserved */
 	len+=1;
@@ -2807,7 +2807,7 @@ int FactoLoadAck(char *buf,unsigned char cmd)
 	unsigned int 			 swap32;
 	unsigned int 			 len = 0;
 	unsigned short			 swap16;
-	struct repeater_struct	 *prpt;
+	// struct repeater_struct	 *prpt;
 	// struct ics_struct		 *idev;
 	uchar					 fpga_sel;
 //	TFILE					 *tfp;
@@ -3049,12 +3049,12 @@ int ModemStatAck(char *buf, short band, unsigned cmd)
 	unsigned short 			crc,swap16;
 	int 					i;
 	unsigned int 			swap32;
-	struct repeater_struct	*pdev;
+	// struct repeater_struct	*pdev;
  	struct ics_struct 		*idev;
 //	struct tbl_desc 		*pdesc;
 //	struct nms_struct		*pnms;
 
-    pdev = getRptDev();
+    // pdev = getRptDev();
 // 	idev = getIcsDev(band);
 
 	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
@@ -3310,14 +3310,14 @@ int sysLmtMaxBuffSize(void)
 	return (1024);
 }
 
-struct fpga_desc	fpga_list[6] = {
-	{"FPGA_X",0x0      , 0x0600000,0x00600000,'X'},
-	{"FPGA_Y",0x0600000, 0x0C00000,0x00600000,'Y'},
-	{"FPGA_Z",0x0C00000, 0x1200000,0x00600000,'Z'},
-	{"FPGA_U",0x1200000, 0x1800000,0x00600000,'U'},
-	{"FPGA_V",0x1800000, 0x2000000,0x00600000,'V'},
-	{"FPGA_W",0x2000000, 0x2400000,0x00600000,'W'},
-};
+// struct fpga_desc	fpga_list[6] = {
+// 	{"FPGA_X",0x0      , 0x0600000,0x00600000,'X'},
+// 	{"FPGA_Y",0x0600000, 0x0C00000,0x00600000,'Y'},
+// 	{"FPGA_Z",0x0C00000, 0x1200000,0x00600000,'Z'},
+// 	{"FPGA_U",0x1200000, 0x1800000,0x00600000,'U'},
+// 	{"FPGA_V",0x1800000, 0x2000000,0x00600000,'V'},
+// 	{"FPGA_W",0x2000000, 0x2400000,0x00600000,'W'},
+// };
 
 int DownKickReq(char *buf, int *source_id, int *dest_id, struct downParam *param)
 {

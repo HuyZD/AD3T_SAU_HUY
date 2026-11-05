@@ -27,7 +27,6 @@
 #include <time.h>
 #include <sys/time.h>
 #include <sys/signal.h>
-#include "kSnmpApi.h"
 #include "repeater.h"
 #include "webSvUdp.h"
 #include "config.h"

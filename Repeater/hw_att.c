@@ -4,6 +4,8 @@
 #include <sys/ioctl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <stdint.h>
+#include "stddefs.h"
 
 #include <math.h>
 #include "config.h"
