@@ -207,7 +207,7 @@ typedef struct
     uint8_t mno_insert[MAX_MNO];
     uint8_t mno_type[MAX_MNO];
     uint8_t mno_en[MAX_MNO];
-    uint8_t type_mno[MAX_MNO];
+    uint8_t type_mno[MAX_BAND][MAX_MNO];
     uint8_t bw[MAX_MNO];
     
     int16_t dl_input_power[MAX_BAND][MAX_SB];
