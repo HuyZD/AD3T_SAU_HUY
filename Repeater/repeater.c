@@ -60,12 +60,19 @@
 //  */
 struct repeater_struct *rpt_ptr;
 
+sau_status_control_t  sau_rpt;
+
 /*
  * repeater structure variable acquisition function
  */
 struct repeater_struct *getRptDev(void)
 {	
 	return rpt_ptr;
+}
+
+struct sau_status_control_t *getSauDev(void)
+{	
+	return &sau_rpt;
 }
 
 // /*

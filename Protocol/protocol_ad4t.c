@@ -20,6 +20,7 @@
 #include "topology.h"
 #include "uart.h"
 #include "protocol.h"
+#include "config.h"
 
 
 
@@ -201,6 +202,7 @@ void MainStatReq(char *buf, int *source_id, int *dest_id, short *band)
 // 	prpt->fpga_version = 0x10;
 // }
 
+
 int MainStatAck(char *buf, const frame_info *fr_info)
 {
 	unsigned short 					len = 0;
@@ -209,9 +211,9 @@ int MainStatAck(char *buf, const frame_info *fr_info)
 	unsigned short 					crc,swap16;
 	int 							i;
 	unsigned int 					swap32;
-	// struct repeater_struct			*prpt;
+	sau_status_control_t			*prpt;
 
-	// prpt = getRptDev();
+	prpt = getSauDev();
 
 	// Fill test data
 	// TestRrpt(prpt); // Disabled to prevent race conditions on global state
@@ -220,570 +222,1045 @@ int MainStatAck(char *buf, const frame_info *fr_info)
 
 	
 	/*	Body */
-
 	/*1. Repeater Model Name, 10byte */
-	// for(i=0;i<10;i++)
-	// 	buf[len++] = prpt->repeaterModelName[i];
-
-	// /*2. Repeater type, 10byte */
-	// for(i=0;i<10;i++)
-	// 	buf[len++] = prpt->repeaterType[i];
-
-	// /*3. Repeater Maker, 10 byte */
-	// for(i=0;i<10;i++)
-	// 	buf[len++] = prpt->repeaterMaker[i];
-
-// 	/*4. Repeater Capacity, 16byte */
-// 	for(i=0;i<16;i++)
-// 		buf[len++] = prpt->repeater_capacity[i];
-
-// 	/*5. Firmware version, 2byte */
-// 	buf[len++] = (prpt->firmware_version >> 8) & 0xFF;
-// 	buf[len++] = prpt->firmware_version & 0xFF;
-
-// 	/*6. FPGA version, 2byte */
-// 	buf[len++] = (prpt->fpga_version >> 8) & 0xFF;
-// 	buf[len++] = prpt->fpga_version & 0xFF;
-
-// 	/*7. Modem manufacturers, 16byte */
-// 	for(i=0;i<16;i++)
-// 		buf[len++] = prpt->modem_maker[i];
-
-// 	/*8. Modem version, 1byte */
-// 	buf[len++] = prpt->modem_version_stat;
-
-// 	/* 9. Band Information, 1byte */
-// 	buf[len++] = prpt->band_info_stat;
-
-
-// 	/* --- SB1 (Index 0) --- */
-
-// 	/*10. SB1 DL input power, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1000);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_input_pwr[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*11. Reserved (UL Input Pwr?), 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1100);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_input_pwr[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*12. SB1 DL Gain, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1200);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_gain[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*13. Reserved (UL Gain?), 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1300);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_gain[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*14. SB1 DL ALC Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1400);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_alc_level[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*15. SB1 DL ALC OFFSET , 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1500);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_alc_offset[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*16. SB1 DL ALC On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_dl_alc_onoff[band][0];
-// #endif
-
-// 	/*17. SB1 DL HPA On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_dl_hpa_onoff[band][0];
-// #endif
-
-// 	/*18. SB1 DL SD On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_dl_shutdown_onoff[band][0];
-// #endif
-
-// 	/*19. SB1 DL SD Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(1900);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_shutdown_level[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*20. SB1 DL SYS Atten, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(2000);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_sys_attn[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 21. SB1 DL AGS Atten, 2byte*/
-// #if PHASE0
-// 	swap16 = swap2(2100);
-// #else
-// 	swap16 = swap2(prpt->sys_ags_attn[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 22. SB1 AGS Level, 2byte*/
-// #if PHASE0
-// 	swap16 = swap2(2200);
-// #else
-// 	swap16 = swap2(prpt->sys_ags_level[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*23. SB1 UL input power, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(2300);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_input_pwr[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*24. Reserved, 2byte */
-// 	swap16 = swap2(2400);
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*25. SB1 UL Gain, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(2500);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_gain[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*26. Reserved, 2byte */
-// 	swap16 = swap2(2600);
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*27. SB1 UL ALC Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(2700);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_alc_level[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*28. SB1 UL ALC Offset, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(2800);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_alc_offset[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*29. SB1 UL ALC On/Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_ul_alc_onoff[band][0];
-// #endif
-
-// 	/*30. SB1 UL HPA On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_ul_hpa_onoff[band][0];
-// #endif
-
-// 	/*31. SB1 UL SD On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_ul_shutdown_onoff[band][0];
-// #endif
-
-// 	/*32. SB1 UL SD Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(3200);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_shutdown_level[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*33. SB1 UL SYS Atten, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(3300);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_sys_attn[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*34. SB1 UL_Sleep_Power, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(3400);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_sleep_pwr[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*35. SB1 UL_Sleep_Limit, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(3500);
-// #else
-// 	swap16 = swap2(prpt->sys_sleep_level[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-
-// 	/* --- SB2 (Index 1) --- */
-
-// 	/*36. SB2 DL input power, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(3600);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_input_pwr[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*37. Reserved, 2byte */
-// 	swap16 = swap2(3700);
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*38. SB2 DL Gain, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(3800);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_gain[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*39. Reserved, 2byte */
-// 	swap16 = swap2(3900);
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*40. SB2 DL ALC Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4000);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_alc_level[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*41. SB2 DL ALC Offset, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4100);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_alc_offset[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*42. SB2 DL ALC On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_dl_alc_onoff[band][1];
-// #endif
-
-// 	/*43. SB2 DL HPA On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_dl_hpa_onoff[band][1];
-// #endif
-
-// 	/*44. SB2 DL SD On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_dl_shutdown_onoff[band][1];
-// #endif
-
-// 	/*45. SB2 DL SD Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4500);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_shutdown_level[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*46. SB2 DL SYS Atten, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4600);
-// #else
-// 	swap16 = swap2(prpt->sys_dl_sys_attn[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 47. SB2 DL AGS Atten, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4700);
-// #else
-// 	swap16 = swap2(prpt->sys_ags_attn[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 48. SB1 AGS Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4800);
-// #else
-// 	swap16 = swap2(prpt->sys_ags_level[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*49. SB2 UL input power, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(4900);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_input_pwr[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*50. Reserved, 2byte */
-// 	swap16 = swap2(5000);
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*51. SB2 UL Gain, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(5100);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_gain[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*52. Reserved, 2byte */
-// 	swap16 = swap2(5200);
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*53. SB2 UL ALC Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(5300);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_alc_level[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*54. SB2 UL ALC Offset, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(5400);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_alc_offset[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*55. SB2 UL ALC On/Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_ul_alc_onoff[band][1];
-// #endif
-
-// 	/*56. SB2 UL HPA On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_ul_hpa_onoff[band][1];
-// #endif
-
-// 	/*57. SB2 UL SD On Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 1;
-// #else
-// 	buf[len++] = prpt->sys_ul_shutdown_onoff[band][1];
-// #endif
-
-// 	/*58. SB2 UL SD Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(5800);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_shutdown_level[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*59. SB2 UL SYS Atten, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(5900);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_sys_attn[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*60. SB2 UL_Sleep_Power, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(6000);
-// #else
-// 	swap16 = swap2(prpt->sys_ul_sleep_pwr[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*61. SB2 Sleep Level, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(6100);
-// #else
-// 	swap16 = swap2(prpt->sys_sleep_level[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 62. AGS Manual On/Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->ags_manual_onoff[band];
-// #endif
-
-// 	/*63. TDD Sync Path, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->TDD_Sync_Path[band];
-// #endif
-
-// 	/*64. DL On Guard Time, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->DL_On_Guard_Time[band];
-// #endif
-
-// 	/*65. DL to UL Guard Time, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->DL_to_UL_Guard_Time[band];
-// #endif
-
-// 	/*66. DL Off Guard Time, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->DL_Off_Guard_Time[band];
-// #endif
-
-// 	/*67. UL to DL Guard Time, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->UL_to_DL_Guard_Time[band];
-// #endif
-
-// 	/*68. UART Ref PWM, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(6800);
-// #else
-// 	swap16 = swap2(prpt->uart_ref_pwm[band]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*69. T_SYNC_0, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(6900);
-// #else
-// 	swap16 = swap2(prpt->t_sync_0[band][0]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/*70. T_SYNC_0, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(7000);
-// #else
-// 	swap16 = swap2(prpt->t_sync_0[band][1]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 71. Port Select, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->port_select[band];
-// #endif
-
-// 	/*72. Alarm Duration, 2byte */
-// #if PHASE0
-// 	swap16 = swap2(7200);
-// #else
-// 	swap16 = swap2(prpt->alarm_duration[band]);
-// #endif
-// 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-
-// 	/* 73. Boot Initialization, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->boot_initialization[band];
-// #endif
-
-// 	/* 74. Is Booted, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->is_booted[band];
-// #endif
-
-// 	/* 75. AGS_Status, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->ags_status[band];
-// #endif
-
-// 	/* 76. AGS On/Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->ags_onoff_stat[band];
-// #endif
-
-// 	/* 77. Service Availability, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->service_availability[band];
-// #endif
-
-// 	/* 78. Sleep Mode On/Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->sleep_mode_onoff[band];
-// #endif
-
-// 	/* 79. Gain Offset On/Off, 1byte */
-// #if PHASE0
-// 	buf[len++] = 0;
-// #else
-// 	buf[len++] = prpt->gain_offset_onoff[band];
-// #endif
+	for(i=0;i<10;i++)
+	{
+		buf[len++] = prpt->repeater_model_name[i];
+	}
+
+	/*2. Repeater type, 10byte */
+	for(i=0;i<10;i++)
+	{
+		buf[len++] = prpt->repeater_type[i];
+	}
+
+	/*3. Repeater Maker, 10 byte */
+	for(i=0;i<10;i++)
+	{
+		buf[len++] = prpt->repeater_maker[i];
+	}
+
+	/*4. Repeater ID, 2byte */
+	swap16 = swap2(prpt->repeater_id);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
+
+	/*5. MU ID, 1byte */
+	buf[len++] = prpt->mu_id;
+
+	/* 6. Boot initialization 1 byte*/
+	buf[len++] = prpt->boot_initialization;
+
+	/* 7. is_booted 1 byte*/
+	buf[len++] = prpt->is_booted;
+
+	/* No. 8 - Topology Set (1 byte total) */
+    buf[len++] = prpt->topology_set;
+
+	 /* No. 9 - AGS OnOFF (1 byte total) */
+    buf[len++] = prpt->ags_onoff;
+
+    /* No. 10 - ISO OnOFF (1 byte total) */
+    buf[len++] = prpt->iso_onoff;
+
+    /* No. 11 - Topology 진행율 (1 byte total) */
+    buf[len++] = prpt->topology;
+
+    /* No. 12 - AGS 진행율 (1 byte total) */
+    buf[len++] = prpt->ags;
+
+    /* No. 13 - ISO 진행율 (1 byte total) */
+    buf[len++] = prpt->iso;
+
+    /* No. 14 - RU Install (1 byte total) */
+    buf[len++] = prpt->ru_install;
+
+    /* No. 15 - PVT_OnOff (1 byte total) */
+    buf[len++] = prpt->pvt_onoff;
+
+    /* No. 16 - Serial Number(S/N) (20 bytes total) */
+	for (i = 0; i < 20; i++)
+	{
+    	buf[len++] =  prpt->serial_number_sn[i];
+	}
+
+ 	/* 17. Firmware version, 2byte */
+	swap16 = swap2(prpt->firmware_version);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+ 	/* 18. FPGA version, 2byte */
+	swap16 = swap2(prpt->fpga_version);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 21. mno_insert */
+	for (i = 0; i < MAX_MNO; i++)
+	{
+    	buf[len++] = prpt->mno_insert[i];
+	}
+
+	/* 22. mno_type */
+	for (i = 0; i < MAX_MNO; i++)
+	{
+    	buf[len++] = prpt->mno_type[i];
+	}
+	
+	/* 23. mno_en */
+	for (i = 0; i < MAX_MNO; i++)
+	{
+    	buf[len++] = prpt->mno_en[i];
+	}
+	
+	//////////////////////////////////////////////////////
+	//// 700M Band
+	//////////////////////////////////////////////////////
+
+	/* 24. 700M type */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->type_mno[BAND_700M][i];
+	}
+	
+	/* 25. 700M bw */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->bw[BAND_700M][i];
+	}
+
+	/* 26. dl_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_input_power[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 27. dl_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_output_power[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 28 dl_gain*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_gain[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+    	
+	/* 29. dl_att1*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att1[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 30. dl_att2*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att2[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 31. dl_alc_level */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_level[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 32. dl_alc_offset */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_offset[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 33. dl_alc_on_off */
+	buf[len++] = prpt->dl_alc_on_off[BAND_700M];
+	
+	/* 34. dl_path_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->dl_path_on_off[BAND_700M][i];
+	}    	
+
+	/* 35. dl_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->dl_amp_on_off[BAND_700M][i];
+	}
+
+	/* 36. dl_isolation*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_isolation[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 37. ul_agc_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->ul_agc_on_off[BAND_700M][i];
+	}
+
+	/* 38. ul_agc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_agc_offset[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 39. ul_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_input_power[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 40. ul_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_output_power[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 41. ul_gain */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_gain[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 42. ul_att*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_att[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 43. ul_alc_level*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_level[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 44. ul_alc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_offset[BAND_700M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 45. ul_alc_on_off*/
+	buf[len++] = prpt->ul_alc_on_off[BAND_700M];
+	
+	/* 46. ul_pam_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_pam_on_off[BAND_700M][i];
+	}
+
+	/* 47. ul_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_amp_on_off[BAND_700M][i];
+	}
+
+	/* 48. ul_sleep_level.*/
+	swap16 = swap2(prpt->ul_sleep_level[BAND_700M]);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 49. ul_sleep_onoff*/
+	buf[len++] = prpt->ul_sleep_onoff[BAND_700M];
+
+	/* 50. sleep_mode_status*/
+	buf[len++] = prpt->sleep_mode_status[BAND_700M];
+	
+	/* 51. sleep_mode_status*/
+	buf[len++] = prpt->shutdown_on_off[BAND_700M];
+	
+	//////////////////////////////////////////////////////
+	//// 800M Band
+	//////////////////////////////////////////////////////
+
+	/* 24. 800M type */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->type_mno[BAND_800M][i];
+	}
+	
+	/* 25. 800M bw */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->bw[BAND_800M][i];
+	}
+
+	/* 26. dl_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_input_power[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 27. dl_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_output_power[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 28 dl_gain*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_gain[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+    	
+	/* 29. dl_att1*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att1[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 30. dl_att2*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att2[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 31. dl_alc_level */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_level[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 32. dl_alc_offset */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_offset[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 33. dl_alc_on_off */
+	buf[len++] = prpt->dl_alc_on_off[BAND_800M];
+	
+	/* 34. dl_path_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->dl_path_on_off[BAND_800M][i];
+	}    	
+
+	/* 35. dl_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->dl_amp_on_off[BAND_800M][i];
+	}
+
+	/* 36. dl_isolation*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_isolation[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 37. ul_agc_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->ul_agc_on_off[BAND_800M][i];
+	}
+
+	/* 38. ul_agc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_agc_offset[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 39. ul_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_input_power[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 40. ul_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_output_power[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 41. ul_gain */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_gain[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 42. ul_att*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_att[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 43. ul_alc_level*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_level[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 44. ul_alc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_offset[BAND_800M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 45. ul_alc_on_off*/
+	buf[len++] = prpt->ul_alc_on_off[BAND_800M];
+	
+	/* 46. ul_pam_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_pam_on_off[BAND_800M][i];
+	}
+
+	/* 47. ul_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_amp_on_off[BAND_800M][i];
+	}
+
+	/* 48. ul_sleep_level.*/
+	swap16 = swap2(prpt->ul_sleep_level[BAND_800M]);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 49. ul_sleep_onoff*/
+	buf[len++] = prpt->ul_sleep_onoff[BAND_800M];
+
+	/* 50. sleep_mode_status*/
+	buf[len++] = prpt->sleep_mode_status[BAND_800M];
+	
+	/* 51. sleep_mode_status*/
+	buf[len++] = prpt->shutdown_on_off[BAND_800M];
+
+
+
+
+	//////////////////////////////////////////////////////
+	//// 1900M Band
+	//////////////////////////////////////////////////////
+
+
+	/* 24. 1900M type */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->type_mno[BAND_1900M][i];
+	}
+	
+	/* 25. 1900M bw */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->bw[BAND_1900M][i];
+	}
+
+	/* 26. dl_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_input_power[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 27. dl_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_output_power[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 28 dl_gain*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_gain[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+    	
+	/* 29. dl_att1*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att1[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 30. dl_att2*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att2[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 31. dl_alc_level */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_level[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 32. dl_alc_offset */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_offset[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 33. dl_alc_on_off */
+	buf[len++] = prpt->dl_alc_on_off[BAND_1900M];
+	
+	/* 34. dl_path_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->dl_path_on_off[BAND_1900M][i];
+	}    	
+
+	/* 35. dl_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->dl_amp_on_off[BAND_1900M][i];
+	}
+
+	/* 36. dl_isolation*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_isolation[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 37. ul_agc_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->ul_agc_on_off[BAND_1900M][i];
+	}
+
+	/* 38. ul_agc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_agc_offset[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 39. ul_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_input_power[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 40. ul_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_output_power[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 41. ul_gain */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_gain[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 42. ul_att*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_att[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 43. ul_alc_level*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_level[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 44. ul_alc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_offset[BAND_1900M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 45. ul_alc_on_off*/
+	buf[len++] = prpt->ul_alc_on_off[BAND_1900M];
+	
+	/* 46. ul_pam_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_pam_on_off[BAND_1900M][i];
+	}
+
+	/* 47. ul_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_amp_on_off[BAND_1900M][i];
+	}
+
+	/* 48. ul_sleep_level.*/
+	swap16 = swap2(prpt->ul_sleep_level[BAND_1900M]);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 49. ul_sleep_onoff*/
+	buf[len++] = prpt->ul_sleep_onoff[BAND_1900M];
+
+	/* 50. sleep_mode_status*/
+	buf[len++] = prpt->sleep_mode_status[BAND_1900M];
+	
+	/* 51. sleep_mode_status*/
+	buf[len++] = prpt->shutdown_on_off[BAND_1900M];
+
+
+	//////////////////////////////////////////////////////
+	//// 2100M Band
+	//////////////////////////////////////////////////////
+
+	/* 24. 2100M type */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->type_mno[BAND_2100M][i];
+	}
+	
+	/* 25. 2100M bw */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->bw[BAND_2100M][i];
+	}
+
+	/* 26. dl_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_input_power[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 27. dl_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_output_power[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 28 dl_gain*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_gain[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+    	
+	/* 29. dl_att1*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att1[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 30. dl_att2*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_att2[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 31. dl_alc_level */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_level[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 32. dl_alc_offset */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_alc_offset[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 33. dl_alc_on_off */
+	buf[len++] = prpt->dl_alc_on_off[BAND_2100M];
+	
+	/* 34. dl_path_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->dl_path_on_off[BAND_2100M][i];
+	}    	
+
+	/* 35. dl_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->dl_amp_on_off[BAND_2100M][i];
+	}
+
+	/* 36. dl_isolation*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->dl_isolation[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 37. ul_agc_on_off */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	buf[len++] = prpt->ul_agc_on_off[BAND_2100M][i];
+	}
+
+	/* 38. ul_agc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_agc_offset[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 39. ul_input_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_input_power[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 40. ul_output_power */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_output_power[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 41. ul_gain */
+	for (i = 0; i < MAX_SB; i++)
+	{
+    	swap16 = swap2(prpt->ul_gain[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 42. ul_att*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_att[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 43. ul_alc_level*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_level[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 44. ul_alc_offset*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		swap16 = swap2(prpt->ul_alc_offset[BAND_2100M][i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 45. ul_alc_on_off*/
+	buf[len++] = prpt->ul_alc_on_off[BAND_2100M];
+	
+	/* 46. ul_pam_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_pam_on_off[BAND_2100M][i];
+	}
+
+	/* 47. ul_amp_on_off*/
+	for (i = 0; i < MAX_SB; i++)
+	{
+		buf[len++] = prpt->ul_amp_on_off[BAND_2100M][i];
+	}
+
+	/* 48. ul_sleep_level.*/
+	swap16 = swap2(prpt->ul_sleep_level[BAND_2100M]);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 49. ul_sleep_onoff*/
+	buf[len++] = prpt->ul_sleep_onoff[BAND_2100M];
+
+	/* 50. sleep_mode_status*/
+	buf[len++] = prpt->sleep_mode_status[BAND_2100M];
+	
+	/* 51. sleep_mode_status*/
+	buf[len++] = prpt->shutdown_on_off[BAND_2100M];
+
+
+
+	/* 136. band_scan_on_off */
+	buf[len++] = prpt->band_scan_on_off;
+
+	/* 137. cw_onoff */
+	buf[len++] = prpt->cw_onoff;
+
+	/* 138. temp_high.*/
+	swap16 = swap2(prpt->temp_high);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 139. dl_input_low_level*/
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->dl_input_low_level[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 140. dl_input_over_level*/
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->dl_input_over_level[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 141. dl_output_over_sd */
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->dl_output_over_sd[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 142. low_isolation_level*/
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->low_isolation_level[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 143. isolation_sd_level */
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->isolation_sd_level[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 144. ul_input_over_level */
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->ul_input_over_level[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 145. ul_output_over_sd_level */
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		swap16 = swap2(prpt->ul_output_over_sd_level[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 146. ru_isolation_value */
+	for (i = 0; i < MAX_RU_PER_MU; i++)
+	{
+		swap16 = swap2(prpt->ru_isolation_value[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 147. sfp_insert */
+	for (i = 0; i < MAX_SFP; i++)
+	{
+		buf[len++] = prpt->ru_isolation_value[i];
+	}
+
+	/* 148. pd_power*/
+	for (i = 0; i < MAX_SFP; i++)
+	{
+		swap16 = swap2(prpt->pd_power[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 149. ld_power */
+	for (i = 0; i < MAX_SFP; i++)
+	{
+		swap16 = swap2(prpt->ld_power[i]);
+		memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	}
+
+	/* 150. Total alarm */
+	buf[len++] = prpt->total_alarm;
+
+	/* 151 - 154. band_use*/
+	for (i = 0; i < MAX_BAND; i++)
+	{
+		buf[len++] = prpt->band_use[i];
+	}
+	
+	/* 155. external_1_alarm_type */
+	buf[len++] = prpt->external_1_alarm_type;
+
+	/* 156. external_2_alarm_type */
+	buf[len++] = prpt->external_2_alarm_type;
+
+	/* 157. external_3_alarm_type */
+	buf[len++] = prpt->external_3_alarm_type;
+
+	/* 158. external_4_alarm_type */
+	buf[len++] = prpt->external_4_alarm_type;
+
+	/* 159. external_5_alarm_type */
+	buf[len++] = prpt->external_5_alarm_type;
+
+	/* 160. site name */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->site_name[i];
+	}
+
+	/* 161. address */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->address[i];
+	}
+
+	/* 162. latitude */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->latitude[i];
+	}
+
+	/* 163. longitude */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->longitude[i];
+	}
+
+	/* 164. install_company */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->install_company[i];
+	}
+
+	/* 165. installer_name */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->installer_name[i];
+	}
+	
+	/* 166. phone */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->phone[i];
+	}
+	
+	/* 167. email */
+	for (i = 0; i < 30; i++)
+	{
+		buf[len++] = prpt->email[i];
+	}
+
+	/* 168. reserved */
+	for (i = 0; i < 10; i++)
+	{
+		//buf[len++] = prpt->reserved[i];
+		buf[len++] = 0;
+	}
+
+	/* 169. alarm_duration*/
+	swap16 = swap2(prpt->alarm_duration);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+	
+	/* 170. temp_offset*/
+	swap16 = swap2(prpt->temp_offset);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 171. vc_pwm */
+	swap16 = swap2(prpt->vc_pwm);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 172. mno0_pwm */
+	swap16 = swap2(prpt->mno0_pwm);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 173. mno0_sel */
+	buf[len++] = prpt->mno0_sel;
+
+	/* 174. mno1_pwm */
+	swap16 = swap2(prpt->mno1_pwm);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 175. mno1_sel */
+	buf[len++] = prpt->mno1_sel;
+
+	/* 176. mno2_pwm */
+	swap16 = swap2(prpt->mno2_pwm);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 177. mno2_sel */
+	buf[len++] = prpt->mno2_sel;
+
+	/* 178. ir_pwm */
+	swap16 = swap2(prpt->ir_pwm);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); len += 2;
+
+	/* 179. ir_sel */
+	buf[len++] = prpt->ir_sel;
+
+	/* 180. led_status */
+	for (i = 0; i < 8; i++)
+	{
+		buf[len++] = prpt->led_status[i];
+	}
+
+	/* 181. led_test */
+	buf[len++] = prpt->led_test;
+
+	/* 182. cable_lost_alarm */
+	for (i = 0; i < 4; i++)
+	{
+		buf[len++] = prpt->cable_lost_alarm[i];
+	}
+
+	/* 183. ask_fail */
+	for (i = 0; i < 4; i++)
+	{
+		buf[len++] = prpt->ask_fail[i];
+	}
+
+	/* 184. rf_low_input */
+	for (i = 0; i < 4; i++)
+	{
+		buf[len++] = prpt->rf_low_input[i];
+	}
+
+	/* 185. dc_low */
+	buf[len++] = prpt->dc_low;
+	
+	/* 186. sfp_sts */
+	for (i = 0; i < 4; i++)
+	{
+		buf[len++] = prpt->sfp_sts[i];
+	}
+
+	/* 187. wan_sts */
+	buf[len++] = prpt->wan_sts;
+
+	/* 188. lan_sts */
+	buf[len++] = prpt->lan_sts;
+
+	/* 189. reserved */
+	for (i = 0; i < 3; i++)
+	{
+		buf[len++] = 0;
+	}
 
 	/* length calculation */
-	dlen = len - 13;
+	dlen = len - 15;
 	dlen = swap2(dlen);
-	memcpy((void *)&buf[11], (void *)&dlen, 2);
+	memcpy((void *)&buf[13], (void *)&dlen, 2);
 
-	crc=Generate_CRC((char *)&buf[4],len-4);
+	crc=Generate_CRC((char *)&buf[4], len-4);
 	crc = swap2(crc);
 	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;		// CRC
 
 //	unlock_repeater();
 	return len;
 }
-
 
 /* MainCtrlReq()
  */

@@ -184,7 +184,7 @@ typedef struct
 
 /* 3.4.3.2 SAU Status / Control Response (Type: 0x80/0x81) */
 typedef struct
-{
+{	
     uint8_t repeater_model_name[10];
     uint8_t repeater_type[10];
     uint8_t repeater_maker[10];
@@ -207,8 +207,9 @@ typedef struct
     uint8_t mno_insert[MAX_MNO];
     uint8_t mno_type[MAX_MNO];
     uint8_t mno_en[MAX_MNO];
-    uint8_t type_mno[MAX_BAND][MAX_MNO];
-    uint8_t bw[MAX_MNO];
+
+    uint8_t type_mno[MAX_BAND][MAX_SB];
+    uint8_t bw[MAX_MNO][MAX_SB];
     
     int16_t dl_input_power[MAX_BAND][MAX_SB];
     int16_t dl_output_power[MAX_BAND][MAX_SB];
@@ -217,7 +218,7 @@ typedef struct
     uint16_t dl_att2[MAX_BAND][MAX_SB];
     int16_t dl_alc_level[MAX_BAND][MAX_SB];
     int16_t dl_alc_offset[MAX_BAND][MAX_SB];
-    uint8_t dl_alc_on_off[MAX_BAND][MAX_SB];
+    uint8_t dl_alc_on_off[MAX_BAND];
     uint8_t dl_path_on_off[MAX_BAND][MAX_SB];
     uint8_t dl_amp_on_off[MAX_BAND][MAX_SB];
     uint16_t dl_isolation[MAX_BAND][MAX_SB];
@@ -229,13 +230,13 @@ typedef struct
     uint16_t ul_att[MAX_BAND][MAX_SB];
     int16_t ul_alc_level[MAX_BAND][MAX_SB];
     int16_t ul_alc_offset[MAX_BAND][MAX_SB];
-    uint8_t ul_alc_on_off[MAX_BAND][MAX_SB];
+    uint8_t ul_alc_on_off[MAX_BAND];
     uint8_t ul_pam_on_off[MAX_BAND][MAX_SB];
     uint8_t ul_amp_on_off[MAX_BAND][MAX_SB];
-    int16_t ul_sleep_level[MAX_BAND][MAX_SB];
-    uint8_t ul_sleep_onoff[MAX_BAND][MAX_SB];
-    uint8_t sleep_mode_status[MAX_BAND][MAX_SB];
-    uint8_t shutdown_on_off[MAX_BAND][MAX_SB];
+    int16_t ul_sleep_level[MAX_BAND];
+    uint8_t ul_sleep_onoff[MAX_BAND];
+    uint8_t sleep_mode_status[MAX_BAND];
+    uint8_t shutdown_on_off[MAX_BAND];
 
     
     uint8_t band_scan_on_off;
@@ -283,12 +284,21 @@ typedef struct
     uint8_t mno1_sel;
     uint16_t mno2_pwm;
     uint8_t mno2_sel;
-    uint16_t ir_pwm[2];
+    uint16_t ir_pwm;
     
     uint8_t ir_sel;
     uint8_t led_status[7];
     uint8_t led_test;
-    uint8_t reserved_2[26];
+
+	uint8_t cable_lost_alarm[4];
+	uint8_t ask_fail[4];
+	uint8_t rf_low_input[4];
+	uint8_t dc_low[4];
+	uint8_t sfp_sts[4];
+	uint8_t wan_sts;
+	uint8_t lan_sts;
+
+    uint8_t reserved_2[3];
 
     
 	/* =========================================================
@@ -534,6 +544,7 @@ typedef struct
 	uint8_t cable_loss_alarm;
 	
 } sau_status_control_t;
+
 
 /* 3.4.3.3 MU Status / Control Response (Type: 0x80/0x81) */
 typedef struct

@@ -92,7 +92,17 @@
 
 #define INCLUDE_REPEATER_ATT 1
 
-#define MAX_BAND				4
+
+typedef enum
+{
+	BAND_700M = 0,
+	BAND_800M = 1,
+	BAND_1900M = 2,
+	BAND_2100M = 3,
+	MAX_BAND = 4,
+} BAND_TYPE;
+
+
 #define BAND0					0    // 700Mhz
 #define BAND1					1    // 800Mhz
 #define BAND2					2    // 1900Mhz
@@ -103,7 +113,7 @@
 #define DL						0
 #define UL						1
 
-#define MAX_SB					6
+#define MAX_SB					4
 #define SB0						0
 #define SB1						1
 #define SB2						2
