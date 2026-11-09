@@ -72,7 +72,7 @@
 
 #define MASK_BYTE(lsb, msb) (uint8_t)(((1 << ((msb) - (lsb) + 1)) - 1) << (lsb))
 #define MASK_SHORT(lsb, msb) (uint16_t)(((1 << ((msb) - (lsb) + 1)) - 1) << (lsb))
-#define CFG_SPI_READ_POLL_MAX_COUNT  2     //500
+#define CFG_SPI_READ_POLL_MAX_COUNT  500
 #define AFE_REQ_SPI_ACCESS_MAX_COUNT 100
 static const uint16_t afe79jesdToSerdesLaneMappingLocal[8] = afe79jesdToSerdesLaneMapping;
 
