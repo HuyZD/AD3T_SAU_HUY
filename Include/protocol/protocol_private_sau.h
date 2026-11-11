@@ -240,19 +240,22 @@ struct __downParam {
 };
 
 struct downParam {
-  short totFrame;
-  short curFrame;
-  short max_size;
-  // unsigned long       filesize;
+	short 				totFrame;
+	short 				curFrame;
+	short 				max_size;
+	short 				filetype;
+	unsigned long       filesize;
 
-  char down_status;
-  int f_offset;
-  int f_start;
-  ////
-  int f_len;
-  unsigned short totCRC;
-  unsigned char version;
+	char down_status;
+	int f_offset;
+	int f_start;
+	////
+	int f_len;
+	unsigned short totCRC;
+	unsigned char version;
 };
+
+
 struct downDesc {
   char filename[16];
   int filesize;
@@ -281,8 +284,9 @@ extern void PsaStatReq(char *buf, int *source_id, int *dest_id, short *band,
 extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
                       short chan, char cmd);
 
-extern void MainStatReq(char *buf, int *source_id, int *dest_id, short *band);
+
 extern int MainStatAck(char *buf,  const frame_info *fr_info);
+extern void MainCtrlReq(char *buf);
 
 extern void SysStatReq(char *buf, int *source_id, int *dest_id, short *band);
 extern int SysStatAck(char *buf, int source_id, int dest_id, short band,

@@ -28,6 +28,9 @@
 
 int errorStatus(char *buf, char *errMsg);
 extern UART_DEV_NAME uart_names[UART_NUM];
+static void FillTestData(sau_status_control_t *prpt);
+extern sau_dev_info *p_sau_info;
+void logPackage(char *msg, int len, bool logSync);
 
 ////////////////////////////////////////////////////////////////////////
 // 	Test
@@ -162,64 +165,21 @@ int PsaStatAck(char *buf, int source_id, int dest_id, short band, short chan, ch
 	return (len);
 }
 
-/*
- * Protocol
- */
-void MainStatReq(char *buf, int *source_id, int *dest_id, short *band)
-{
-	unsigned int 	len = 0;
-	unsigned int	bd=0;
-
-	/* 3 Bytes : Source Id */
-	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	             ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-	/* 3 Bytes : Destination ID */
-	*dest_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	           ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-	/* 	1 Byte : Command	*/
-	len += 1;
-
-	/* 	2 Byte : Length	*/
-	len += 2;
-
-	/* Payload data: 1 byte band */
-	memcpy((void *)&bd, &buf[len], 1);	len+=1;
-	*band = bd;
-}
-
-// void TestRrpt(struct repeater_struct *prpt)
-// {
-// 	strcpy(prpt->repeater_operator, "TJ-OP");
-// 	strcpy(prpt->repeater_maker, "TJ-Maker");
-// 	strcpy(prpt->repeater_type, "LPR");
-// 	strcpy(prpt->repeater_capacity, "16dBm");
-
-// 	prpt->firmware_version = 0x10;
-// 	prpt->fpga_version = 0x10;
-// }
-
-
 int MainStatAck(char *buf, const frame_info *fr_info)
 {
 	unsigned short 					len = 0;
 	unsigned short 					dlen;
-	unsigned char 					sync = 0x16;
-	unsigned short 					crc,swap16;
+	unsigned short 					crc;
 	int 							i;
-	unsigned int 					swap32;
+	unsigned int 					swap16;
 	sau_status_control_t			*prpt;
-
+	
 	prpt = getSauDev();
 
 	// Fill test data
-	// TestRrpt(prpt); // Disabled to prevent race conditions on global state
+	FillTestData(prpt); 
 
 	len = MsgHeaderCommon2(buf, fr_info, MAIN_STAT_ACK);
-
 	
 	/*	Body */
 	/*1. Repeater Model Name, 10byte */
@@ -1262,317 +1222,1478 @@ int MainStatAck(char *buf, const frame_info *fr_info)
 	return len;
 }
 
+
+
 /* MainCtrlReq()
  */
-void MainCtrlReq(char *buf, short *source_id, short *dest_id, short *band)
+void MainCtrlReq(char *buf)
 {
 	int						i;
 	unsigned int 			len = 0;
-	unsigned char 			mask[10];
+	unsigned char 			mask[20];
 	unsigned short			swap16;
-	// struct repeater_struct	*prpt;
+	sau_status_control_t	*prpt;
 
-//	lock_repeater();
-	// prpt = getRptDev();
+	//	lock_repeater();
+	prpt = getSauDev();
 
-	memcpy((void *)source_id, &buf[len], 3);
-	len += 3;
+	/* Mask 1-20 : 20byte */
+	for (i = 0; i < 20; i++)
+	{
+		mask[i] = buf[len++];
+	}
 
-	memcpy((void *)dest_id, &buf[len], 3);
-	len += 3;
+	/* 21. Reserved 5 bytes*/
+	len += 5;
 
-	/* 	1 Byte : Command	*/
+	/* 22. boot_initialization*/
+	if (mask[0] & 0x80)
+	{
+		prpt->boot_initialization = buf[len];
+	}
 	len += 1;
 
-	/* 	2 Byte : Length	*/
+	/* 23. topology_set */
+	if (mask[0] & 0x40)
+	{
+		prpt->topology_set = buf[len];
+	}
+	len += 1;
+
+	/* 24. ags_onoff */
+	if (mask[0] & 0x20)
+	{
+		prpt->ags_onoff = buf[len];
+	}
+	len += 1;
+
+	/* 25. iso_onoff */
+	if (mask[0] & 0x10)
+	{
+		prpt->iso_onoff = buf[len];
+	}
+	len += 1;
+
+	/* 26. ru_install */
+	if (mask[0] & 0x08)
+	{
+		prpt->ru_install = buf[len];
+	}
+	len += 1;
+
+	/* 27. pvt_onoff */
+	if (mask[0] & 0x04)
+	{
+		prpt->pvt_onoff = buf[len];
+	}
+	len += 1;
+
+	/* 28. serial_number_sn */
+	if (mask[0] & 0x02)
+	{
+		memcpy((void *)&prpt->serial_number_sn, (void *)&buf[len], 20);	
+	}
+	len += 20;
+	
+
+	/* 29. mno_insert */
+	if (mask[1] & 0x80)
+	{
+		for (i = 0; i < MAX_BAND; i++)
+		{
+			prpt->mno_insert[i] = buf[len++];
+		}		
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 30. mno_type */
+	if (mask[1] & 0x40)
+	{
+		for (i = 0; i < MAX_MNO; i++)
+		{
+			prpt->mno_type[i] = buf[len++];
+		}		
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 31. mno_en */
+	if (mask[1] & 0x20)
+	{
+		for (i = 0; i < MAX_MNO; i++)
+		{
+			prpt->mno_en[i] = buf[len++];
+		}		
+	}
+	else
+	{
+		len += 4;
+	}
+
+	///////////////////////////////////////////////
+	// 700M Band
+	///////////////////////////////////////////////
+
+	/* 32. 700M type_mno*/
+	if (mask[2] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->type_mno[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 33. 700M bw */
+	if (mask[2] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->bw[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 34. 700M dl_att1 */
+	if (mask[2] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att1[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 35. 700M dl_att2 */
+	if (mask[2] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att2[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 36. 700M dl_alc_level */
+	if (mask[2] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_level[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 37. 700M dl_alc_offset */
+	if (mask[2] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_offset[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 38. 700M dl_alc_on_off */
+	if (mask[2] & 0x02)
+	{
+		prpt->dl_alc_on_off[BAND_700M] = buf[len];
+	}
+	len += 1;
+	
+	/* 39. 700M dl_path_on_off */
+	if (mask[2] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_path_on_off[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 40. 700M dl_amp_on_off */
+	if (mask[3] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_amp_on_off[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 41. 700M ul_agc_on_off */
+	if (mask[3] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_agc_on_off[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 42. 700M ul_agc_offset */
+	if (mask[3] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_agc_offset[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 43. 700M ul_att */
+	if (mask[3] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_att[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 44. 700M ul_alc_level */
+	if (mask[3] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_level[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 45. 700M ul_alc_offset*/
+	if (mask[3] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_offset[BAND_700M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 46. ul_alc_on_off */
+	if (mask[3] & 0x02)
+	{
+		prpt->ul_alc_on_off[BAND_700M] = buf[len];
+	}
+	len += 1;
+
+	/* 47. 700M ul_pam_on_off */
+	if (mask[3] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_pam_on_off[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 48. 700M ul_amp_on_off */
+	if (mask[4] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_amp_on_off[BAND_700M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 49. 700M ul_sleep_level */
+	if (mask[4] & 0x40)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->ul_sleep_level[BAND_700M] = (s16)swap2(swap16);
+	}
 	len += 2;
 
-	/* Mask 1-10 : 10byte */
-	for(i=0;i<10;i++)
-		mask[i] = buf[len++];
+	/* 50. 700M ul_sleep_onoff */
+	if (mask[4] & 0x20)
+	{
+		prpt->ul_sleep_onoff[BAND_700M] = buf[len];
+	}
+	len += 1;
 
-	/*	Item 11: 1Byte : Reserved 	*/
-	len+=1;
-
-	/*	Item 12: 1. band select : 1Byte */
-	*band = buf[len++];
-
-	/* SB1 (Index 0) */
-
-	// /* 13. SB1 DL HPA On/Off, 1byte */
-	// if (mask[1] & 0x01) prpt->sys_dl_hpa_onoff[*band][0] = buf[len];
-	// len+=1;
-
-	// /* 14. SB1 DL S/D On/Off, 1byte */
-	// if (mask[1] & 0x02) prpt->sys_dl_shutdown_onoff[*band][0] = buf[len];
-	// len+=1;
-
-	// /* 15. SB1 DL S/D Level, 2byte */
-	// if (mask[1] & 0x04) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_shutdown_level[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 16. SB1 DL ALC On/Off, 1byte */
-	// if (mask[1] & 0x08) prpt->sys_dl_alc_onoff[*band][0] = buf[len];
-	// len+=1;
-
-	// /* 17. SB1 DL ALC Level, 2byte */
-	// if (mask[1] & 0x10) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_alc_level[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 18. SB1 DL ALC offset, 2byte */
-	// if (mask[1] & 0x20) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_alc_offset[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 19. SB1 DL SYS ATTN, 2byte */
-	// if (mask[3] & 0x01) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_sys_attn[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 20. SB1 DL AGS Atten, 2byte */
-	// if (mask[3] & 0x04) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ags_attn[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 21. SB1 AGS Level, 2byte */
-	// if (mask[3] & 0x10) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ags_level[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 22. SB1 UL HPA On/Off, 1byte */
-	// if (mask[2] & 0x01) prpt->sys_ul_hpa_onoff[*band][0] = buf[len];
-	// len+=1;
-
-	// /* 23. SB1 UL S/D On/Off, 1byte */
-	// if (mask[2] & 0x02) prpt->sys_ul_shutdown_onoff[*band][0] = buf[len];
-	// len+=1;
-
-	// /* 24. SB1 UL S/D Level, 2byte */
-	// if (mask[2] & 0x04) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_shutdown_level[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 25. SB1 UL ALC On/Off, 1byte */
-	// if (mask[2] & 0x08) prpt->sys_ul_alc_onoff[*band][0] = buf[len];
-	// len+=1;
-
-	// /* 26. SB1 UL ALC Level, 2byte */
-	// if (mask[2] & 0x10) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_alc_level[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 27. SB1 UL ALC offset, 2byte */
-	// if (mask[2] & 0x20) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_alc_offset[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 28. SB1 UL SYS ATTN, 2byte */
-	// if (mask[3] & 0x02) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_sys_attn[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
-
-	// /* 29. SB1 UL_Sleep_Power, 2byte */
-	// // No mask bit defined in user table
-	// len+=2;
-
-	// /* 30. SB1 Sleep Level, 2byte */
-	// if (mask[9] & 0x01) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_sleep_level[*band][0] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 51. 700M shutdown_on_off */
+	if (mask[4] & 0x10)
+	{
+		prpt->shutdown_on_off[BAND_700M] = buf[len];
+	}
+	len += 1;
 
 
-	// /* SB2 (Index 1) */
 
-	// /* 31. SB2 DL HPA On/Off, 1byte */
-	// if (mask[5] & 0x01) prpt->sys_dl_hpa_onoff[*band][1] = buf[len];
-	// len+=1;
 
-	// /* 32. SB2 DL S/D On/Off, 1byte */
-	// if (mask[5] & 0x02) prpt->sys_dl_shutdown_onoff[*band][1] = buf[len];
-	// len+=1;
+	/////////////////////////////////////////////////////
+	// 800M Band
+	/////////////////////////////////////////////////////
 
-	// /* 33. SB2 DL S/D Level, 2byte */
-	// if (mask[5] & 0x04) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_shutdown_level[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 52. 800M type_mno*/
+	if (mask[5] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->type_mno[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 34. SB2 DL ALC On/Off, 1byte */
-	// if (mask[5] & 0x08) prpt->sys_dl_alc_onoff[*band][1] = buf[len];
-	// len+=1;
+	/* 53. 800M bw */
+	if (mask[5] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->bw[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 35. SB2 DL ALC Level, 2byte */
-	// if (mask[5] & 0x10) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_alc_level[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 54. 800M dl_att1 */
+	if (mask[5] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att1[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 36. SB2 DL ALC offset, 2byte */
-	// if (mask[5] & 0x20) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_alc_offset[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 55. 800M dl_att2 */
+	if (mask[5] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att2[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 37. SB2 DL SYS ATTN, 2byte */
-	// if (mask[7] & 0x01) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_dl_sys_attn[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 56. 800M dl_alc_level */
+	if (mask[5] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_level[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 38. SB2 DL AGS Atten, 2byte */
-	// if (mask[3] & 0x08) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ags_attn[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 57. 800M dl_alc_offset */
+	if (mask[5] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_offset[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 39. SB2 AGS Level, 2byte */
-	// if (mask[3] & 0x20) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ags_level[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 58. 800M dl_alc_on_off */
+	if (mask[5] & 0x02)
+	{
+		prpt->dl_alc_on_off[BAND_800M] = buf[len];
+	}
+	len += 1;
+	
+	/* 59. 800M dl_path_on_off */
+	if (mask[5] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_path_on_off[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 40. SB2 UL HPA On/Off, 1byte */
-	// if (mask[6] & 0x01) prpt->sys_ul_hpa_onoff[*band][1] = buf[len];
-	// len+=1;
+	/* 60. 800M dl_amp_on_off */
+	if (mask[6] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_amp_on_off[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 41. SB2 UL S/D On/Off, 1byte */
-	// if (mask[6] & 0x02) prpt->sys_ul_shutdown_onoff[*band][1] = buf[len];
-	// len+=1;
+	/* 61. 800M ul_agc_on_off */
+	if (mask[6] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_agc_on_off[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 42. SB2 UL S/D Level, 2byte */
-	// if (mask[6] & 0x04) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_shutdown_level[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 62. 800M ul_agc_offset */
+	if (mask[6] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_agc_offset[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 43. SB2 UL ALC On/Off, 1byte */
-	// if (mask[6] & 0x08) prpt->sys_ul_alc_onoff[*band][1] = buf[len];
-	// len+=1;
+	/* 63. 800M ul_att */
+	if (mask[6] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_att[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 44. SB2 UL ALC Level, 2byte */
-	// if (mask[6] & 0x10) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_alc_level[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 64. 800M ul_alc_level */
+	if (mask[6] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_level[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 45. SB2 UL ALC offset, 2byte */
-	// if (mask[6] & 0x20) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_alc_offset[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 65. 800M ul_alc_offset*/
+	if (mask[6] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_offset[BAND_800M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* 46. SB2 UL SYS ATTN, 2byte */
-	// if (mask[7] & 0x02) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_ul_sys_attn[*band][1] = (s16)swap2(swap16);
-	// }
-	// len+=2;
+	/* 66. 800M ul_alc_on_off */
+	if (mask[6] & 0x02)
+	{
+		prpt->ul_alc_on_off[BAND_800M] = buf[len];
+	}
+	len += 1;
 
-	// /* 47. SB1 Sleep Level (User says SB1 again?), 2byte */
-	// if (mask[9] & 0x02) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->sys_sleep_level[*band][1] = (s16)swap2(swap16); // Assuming this is for SB2
-	// }
-	// len+=2;
+	/* 67. 800M ul_pam_on_off */
+	if (mask[6] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_pam_on_off[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 48. AGS Manual On/Off, 1byte */
-	// // No mask bit
-	// len+=1;
+	/* 68. 800M ul_amp_on_off */
+	if (mask[7] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_amp_on_off[BAND_800M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 49. TDD Sync Path, 1byte */
-	// if (mask[8] & 0x10) prpt->TDD_Sync_Path[*band] = buf[len];
-	// len+=1;
+	/* 69. 800M ul_sleep_level */
+	if (mask[7] & 0x40)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->ul_sleep_level[BAND_800M] = (s16)swap2(swap16);
+	}
+	len += 2;
 
-	// /* 50. DL On Guard Time, 1byte */
-	// if (mask[8] & 0x08) prpt->DL_On_Guard_Time[*band] = buf[len];
-	// len+=1;
+	/* 70. 800M ul_sleep_onoff */
+	if (mask[7] & 0x20)
+	{
+		prpt->ul_sleep_onoff[BAND_800M] = buf[len];
+	}
+	len += 1;
 
-	// /* 51. DL to UL Guard Time, 1byte */
-	// if (mask[8] & 0x04) prpt->DL_to_UL_Guard_Time[*band] = buf[len];
-	// len+=1;
+	/* 71. 800M shutdown_on_off */
+	if (mask[7] & 0x10)
+	{
+		prpt->shutdown_on_off[BAND_800M] = buf[len];
+	}
+	len += 1;
 
-	// /* 52. DL Off Guard Time, 1byte */
-	// if (mask[8] & 0x02) prpt->DL_Off_Guard_Time[*band] = buf[len];
-	// len+=1;
 
-	// /* 53. UL to DL Guard Time, 1byte */
-	// if (mask[8] & 0x01) prpt->UL_to_DL_Guard_Time[*band] = buf[len];
-	// len+=1;
 
-	// /* 54. UART Ref PWM, 2byte */
-	// if (mask[9] & 0x10) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->uart_ref_pwm[*band] = swap2(swap16);
-	// }
-	// len+=2;
+	//////////////////////////////////////////////////////////////////
+	// 1900M Band
+	//////////////////////////////////////////////////////////////////
 
-	// /* 55. T_SYNC_0, 2byte */
-	// if (mask[9] & 0x04) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->t_sync_0[*band][0] = swap2(swap16);
-	// }
-	// len+=2;
+	/* 72. 1900M type_mno*/
+	if (mask[8] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->type_mno[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 56. T_SYNC_0, 2byte */
-	// if (mask[9] & 0x08) {
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->t_sync_0[*band][1] = swap2(swap16);
-	// }
-	// len+=2;
+	/* 73. 1900M bw */
+	if (mask[8] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->bw[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
 
-	// /* 57. Port Select, 1byte */
-	// if (mask[9] & 0x20) prpt->port_select[*band] = buf[len];
-	// len+=1;
+	/* 74. 1900M dl_att1 */
+	if (mask[8] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att1[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* Path On/Off (Mask 5) */
-	// if (mask[4] & 0x01) prpt->sys_dl_path_onoff[*band][0] = 1; else if (mask[4] & 0x01) prpt->sys_dl_path_onoff[*band][0] = 0; // Logic needs care if bits imply ON or OFF.
-	// // The user table says "1: Control, 0: Hold" for mask.
-	// // But mask[4] bit 0x01 is "DL Path On/Off SB1".
-	// // This usually means if bit is 1, take the value from somewhere?
-	// // But there is no Item for Path On/Off in the 13-57 list.
-	// // Maybe it's directly in the mask? No, that's unusual.
-	// // Ah, I'll ignore Mask 5 for now as there are no corresponding Items.
+	/* 75. 1900M dl_att2 */
+	if (mask[8] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att2[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
 
-	// /* Save Control Info */
-	// if (mask[0] != 0 || mask[1] != 0 || mask[2] != 0 || mask[3] != 0 ||
-	//     mask[4] != 0 || mask[5] != 0 || mask[6] != 0 || mask[7] != 0  || mask[8] != 0 || mask[9] != 0) {
-	// 	saveRepeaterInfo(prpt);
-	// }
-//	unlock_repeater();
+	/* 76. 1900M dl_alc_level */
+	if (mask[8] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_level[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 77. 1900M dl_alc_offset */
+	if (mask[8] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_offset[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 78. 1900M dl_alc_on_off */
+	if (mask[8] & 0x02)
+	{
+		prpt->dl_alc_on_off[BAND_1900M] = buf[len];
+	}
+	len += 1;
+	
+	/* 79. 1900M dl_path_on_off */
+	if (mask[8] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_path_on_off[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 80. 1900M dl_amp_on_off */
+	if (mask[9] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_amp_on_off[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 81. 1900M ul_agc_on_off */
+	if (mask[9] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_agc_on_off[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 82. 1900M ul_agc_offset */
+	if (mask[9] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_agc_offset[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 83. 1900M ul_att */
+	if (mask[9] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_att[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 84. 1900M ul_alc_level */
+	if (mask[9] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_level[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 85. 1900M ul_alc_offset*/
+	if (mask[9] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_offset[BAND_1900M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 86. 1900M ul_alc_on_off */
+	if (mask[9] & 0x02)
+	{
+		prpt->ul_alc_on_off[BAND_1900M] = buf[len];
+	}
+	len += 1;
+
+	/* 87. 1900M ul_pam_on_off */
+	if (mask[9] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_pam_on_off[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 88. 1900M ul_amp_on_off */
+	if (mask[10] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_amp_on_off[BAND_1900M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 89. 1900M ul_sleep_level */
+	if (mask[10] & 0x40)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->ul_sleep_level[BAND_1900M] = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 90. 1900M ul_sleep_onoff */
+	if (mask[10] & 0x20)
+	{
+		prpt->ul_sleep_onoff[BAND_1900M] = buf[len];
+	}
+	len += 1;
+
+	/* 91. 1900M shutdown_on_off */
+	if (mask[10] & 0x10)
+	{
+		prpt->shutdown_on_off[BAND_1900M] = buf[len];
+	}
+	len += 1;
+
+
+	//////////////////////////////////////////////////////////////////
+	// 2100M Band
+	//////////////////////////////////////////////////////////////////
+
+	/* 92. 2100M type_mno*/
+	if (mask[11] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->type_mno[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 93. 2100M bw */
+	if (mask[11] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->bw[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 94. 2100M dl_att1 */
+	if (mask[11] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att1[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 95. 2100M dl_att2 */
+	if (mask[11] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_att2[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 96. 2100M dl_alc_level */
+	if (mask[11] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_level[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 97. 2100M dl_alc_offset */
+	if (mask[11] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_alc_offset[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 98. 2100M dl_alc_on_off */
+	if (mask[11] & 0x02)
+	{
+		prpt->dl_alc_on_off[BAND_2100M] = buf[len];
+	}
+	len += 1;
+	
+	/* 99. 2100M dl_path_on_off */
+	if (mask[11] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_path_on_off[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 100. 2100M dl_amp_on_off */
+	if (mask[12] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->dl_amp_on_off[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 101. 2100M ul_agc_on_off */
+	if (mask[12] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_agc_on_off[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 102. 2100M ul_agc_offset */
+	if (mask[12] & 0x20)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_agc_offset[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 103. 2100M ul_att */
+	if (mask[12] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_att[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 104. 2100M ul_alc_level */	
+	if (mask[12] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_level[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 105. 2100M ul_alc_offset*/
+	if (mask[12] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_alc_offset[BAND_2100M][i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 106. 2100M ul_alc_on_off */
+	if (mask[12] & 0x02)
+	{
+		prpt->ul_alc_on_off[BAND_2100M] = buf[len];
+	}
+	len += 1;
+
+	/* 107. 2100M ul_pam_on_off */
+	if (mask[12] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_pam_on_off[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 108. 2100M ul_amp_on_off */	
+	if (mask[13] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			prpt->ul_amp_on_off[BAND_2100M][i] = buf[len++];
+		}
+	}
+	else
+	{
+		len += 4;
+	}
+
+	/* 109. 2100M ul_sleep_level */
+	if (mask[13] & 0x40)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->ul_sleep_level[BAND_2100M] = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 110. 2100M ul_sleep_onoff */
+	if (mask[13] & 0x20)
+	{
+		prpt->ul_sleep_onoff[BAND_2100M] = buf[len];
+	}
+	len += 1;
+
+	/* 111. 2100M shutdown_on_off */
+	if (mask[13] & 0x10)
+	{
+		prpt->shutdown_on_off[BAND_2100M] = buf[len];
+	}
+	len += 1;
+
+	/* 112. band_scan_on_off */
+	if (mask[14] & 0x80)
+	{
+		prpt->band_scan_on_off = buf[len];
+	}
+	len += 1;
+
+	/* 113. cw_onoff*/
+	if (mask[14] & 0x40)
+	{
+		prpt->cw_onoff = buf[len];
+	}
+	len += 1;
+
+	/* 114. temp_high */
+	if (mask[14] & 0x20)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->temp_high = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 115. dl_input_low_level */
+	if (mask[14] & 0x10)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_input_low_level[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 116. dl_input_over_level */
+	if (mask[14] & 0x08)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_input_over_level[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 117. dl_output_over_sd */
+	if (mask[14] & 0x04)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->dl_output_over_sd[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 118. low_isolation_level*/
+	if (mask[14] & 0x02)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->low_isolation_level[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 119. isolation_sd_level */
+	if (mask[14] & 0x01)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->isolation_sd_level[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 120. ul_input_over_level */
+	if (mask[15] & 0x80)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_input_over_level[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 121. ul_output_over_sd_level */
+	if (mask[15] & 0x40)
+	{
+		for (i = 0; i < MAX_SB; i++)
+		{
+			memcpy((void *)&swap16, (void *)&buf[len], 2);
+			prpt->ul_output_over_sd_level[i] = (s16)swap2(swap16);
+			len += 2;
+		}
+	}
+	else
+	{
+		len += 8;
+	}
+
+	/* 122. band use 700M*/
+	if (mask[15] & 0x20)
+	{
+		prpt->band_use[BAND_700M] = buf[len];
+	}
+	len += 1;
+
+	/* 123. band used 800M*/
+	if (mask[15] & 0x10)
+	{
+		prpt->band_use[BAND_800M] = buf[len];
+	}
+	len += 1;
+
+	/* 124. band use 1900M */
+	if (mask[15] & 0x08)
+	{
+		prpt->band_use[BAND_1900M] = buf[len];
+	}
+	len += 1;
+
+	/* 125. band use 2100M */
+	if (mask[15] & 0x04)
+	{
+		prpt->band_use[BAND_2100M] = buf[len];
+	}
+	len += 1;
+
+	/* 126.external_1_alarm_type */
+	if (mask[16] & 0x80)
+	{
+		prpt->external_1_alarm_type = buf[len];
+	}
+	len += 1;
+
+	/* 127.external_2_alarm_type */
+	if (mask[16] & 0x40)
+	{
+		prpt->external_2_alarm_type = buf[len];
+	}
+	len += 1;
+
+	/* 128.external_3_alarm_type */
+	if (mask[16] & 0x20)
+	{
+		prpt->external_3_alarm_type = buf[len];
+	}
+	len += 1;
+
+	/* 129.external_4_alarm_type */
+	if (mask[16] & 0x10)
+	{
+		prpt->external_4_alarm_type = buf[len];
+	}
+	len += 1;
+
+	/* 130. external_5_alarm_type */
+	if (mask[16] & 0x08)
+	{
+		prpt->external_5_alarm_type = buf[len];
+	}
+	len += 1;
+
+	/* 131. site_name */
+	if (mask[17] & 0x80)
+	{
+		memcpy(prpt->site_name, &buf[len], 30);
+	}
+	len += 30;
+
+	/* 132. address */
+	if (mask[17] & 0x40)
+	{
+		memcpy(prpt->address, &buf[len], 30);
+	}
+	len += 30;
+
+	/* 133. latitude */
+	if (mask[17] & 0x20)
+	{
+		memcpy(prpt->latitude, &buf[len], 30);
+	}		
+	len += 30;
+
+	/* 134. longitude */
+	if (mask[17] & 0x10)
+	{
+		memcpy(prpt->longitude, &buf[len], 30);
+	}
+	len += 30;
+
+	/* 135. install_company */
+	if (mask[17] & 0x08)
+	{
+		memcpy(prpt->install_company, &buf[len], 30);
+	}
+	len += 30;
+
+	/* 136. installer_name */
+	if (mask[17] & 0x04)
+	{
+		memcpy(prpt->installer_name, &buf[len], 30);
+	}
+	len += 30;
+
+
+	/* 137. phone */
+	if (mask[17] & 0x02)
+	{
+		memcpy(prpt->phone, &buf[len], 30);
+	}
+	len += 30;
+
+	
+	/* 138. email */
+	if (mask[17] & 0x01)
+	{
+		memcpy(prpt->email, &buf[len], 30);
+	}
+	len += 30;
+
+	/* 139. reserved */	
+	len += 10;
+
+	/* 140. alarm_duration */
+	if (mask[18] & 0x80)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->alarm_duration = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 141. temp_offset */
+	if (mask[18] & 0x40)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->temp_offset = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 142. vc_pwm */
+	if (mask[18] & 0x20)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->vc_pwm = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 143. mno0_pwm */
+	if (mask[18] & 0x10)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->mno0_pwm = (s16)swap2(swap16);
+	}
+	len += 2;	
+
+	/* 144. mno0_sel */
+	if (mask[18] & 0x08)
+	{
+		prpt->mno0_sel = buf[len];
+	}
+	len += 1;	
+
+	/* 145. mno1_pwm */
+	if (mask[18] & 0x04)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->mno1_pwm = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 146. mno1_sel */
+	if (mask[18] & 0x02)
+	{
+		prpt->mno1_sel = buf[len];
+	}
+	len += 1;	
+
+	/* 147. mno2_pwm */
+	if (mask[18] & 0x01)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->mno2_pwm = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 148. mno2_sel */
+	if (mask[19] & 0x80)
+	{
+		prpt->mno2_sel = buf[len];
+	}
+	len += 1;
+
+
+	/* 149. ir_pwm */
+	if (mask[19] & 0x40)
+	{
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		prpt->ir_pwm = (s16)swap2(swap16);
+	}
+	len += 2;
+
+	/* 150. ir_sel */
+	if (mask[19] & 0x20)
+	{
+		prpt->ir_sel = buf[len];
+	}
+	len += 1;
+
+	/* 151. led_test */
+	if (mask[19] & 0x10)
+	{
+		prpt->led_test = buf[len];
+	}
+	len += 1;
+
+	
+	//	unlock_repeater();
 }
+
+
+
 void SysStatReq(char *buf, int *source_id, int *dest_id, short *band)
 {
 	unsigned int len = 0;
@@ -3787,103 +4908,53 @@ int sysLmtMaxBuffSize(void)
 	return (1024);
 }
 
-// struct fpga_desc	fpga_list[6] = {
-// 	{"FPGA_X",0x0      , 0x0600000,0x00600000,'X'},
-// 	{"FPGA_Y",0x0600000, 0x0C00000,0x00600000,'Y'},
-// 	{"FPGA_Z",0x0C00000, 0x1200000,0x00600000,'Z'},
-// 	{"FPGA_U",0x1200000, 0x1800000,0x00600000,'U'},
-// 	{"FPGA_V",0x1800000, 0x2000000,0x00600000,'V'},
-// 	{"FPGA_W",0x2000000, 0x2400000,0x00600000,'W'},
-// };
-
-int DownKickReq(char *buf, int *source_id, int *dest_id, struct downParam *param)
+int DownKickReq(char *buf, struct downParam *param)
 {
 	unsigned int 	len = 0;
 	unsigned int	swap;
 	int				i;
-//	TFILE		*tfp;
 
-	/* 3 Bytes : Source Id */
-	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	             ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-	/* 3 Bytes : Destination ID */
-	*dest_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	           ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-			/* 	1 Byte : Command	*/
-			len += 1;
-
-			/* 	2 Byte : Length	*/
-			len += 2;
-
-//	memset((void *)pdesc, 0, sizeof(struct downDesc));
-
-	memcpy((void *)&swap, &buf[len], 2);	len+=2;				/*	Total Frame   */
+	/*	Total Frame   */
+	memcpy((void *)&swap, &buf[len], 2);	
 	param->totFrame = swap2(swap);
+	len += 2;	
 
-	len += 1;
+	/*	File Type   */
+	param->filetype = buf[len++]; 		
 
-//	param->max_size = sysLmtMaxBuffSize();
+	/*	File Size   */
+	memcpy((void *)&swap, &buf[len], 4);
+	param->filesize = swap4(swap);
+	len += 4;	
 
-	// memcpy((void *)&swap, &buf[len], 4);	len+=4;				/*	File Size   */
-	// pdesc->filesize = swap4(swap);
-	//param->filesize = pdesc->filesize;
-
-//	memcpy((void *)&pdesc->filetype, &buf[len], 1);	len+=1;		/*	File Type   */
-
-//	param->down_status = 0;
-//	param->f_offset = 0;
+	/* total_crc */
+	memcpy((void *)&swap, &buf[len], 2);
+	param->totCRC = swap2(swap);
+	len += 2;
 
 	return 0;
 }
 
-int DownKickAck(char *buf, int source_id, int dest_id, unsigned char cmd, struct downParam *param, int ack)
+int DownKickAck(char *buf, frame_info *fr_info, struct downParam *param, int ack)
 {
 	unsigned int 	len = 0;
 	unsigned short 	dlen;
-	unsigned char 	sync = 0x16;
 	unsigned short	swap16;
 	unsigned int 	crc;
-	unsigned long 	swap32;
 
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	len = MsgHeaderCommon2(buf, fr_info, FIRM_DOWN_START_ACK);
 
-	/* Source ID (Response Source = Request Dest) */
-	buf[len++] = (dest_id) & 0xFF;
-	buf[len++] = (dest_id >> 8) & 0xFF;
-	buf[len++] = (dest_id >> 16) & 0xFF;
-
-	/* Dest ID (Response Dest = Request Source) */
-	buf[len++] = (source_id) & 0xFF;
-	buf[len++] = (source_id >> 8) & 0xFF;
-	buf[len++] = (source_id >> 16) & 0xFF;
-
-		/* Command type */
-		buf[len++] = cmd;
-		/* lengh */
-		len+=2;
-
-
-	/* SUB DATA : 책占승졗�흸�▣�큄쨍챙�쒋꽓챌占승�책占승졗�쩔쩍 책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓 */
+	/* Total frame */
 	swap16 = swap2(param->totFrame);
 	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
 
-	// swap32 = swap4(param->filesize);
-	// memcpy((void *)&buf[len], (void *)&swap32, 4); len+=4;
-
-	//buf[len++] = pdesc->filetype;
+	/* ACK */
 	buf[len++] = ack;
 
 	/* CRC Insertion */
-	dlen = len-8-5;
+	dlen = len - 15 ;
 	dlen = swap2(dlen);
-	memcpy((void *)&buf[11], (void *)&dlen, 2);
+	memcpy((void *)&buf[13], (void *)&dlen, 2);
 
 	crc=Generate_CRC((char *)&buf[4],len-4);
 	crc = swap2(crc);
@@ -3892,66 +4963,27 @@ int DownKickAck(char *buf, int source_id, int dest_id, unsigned char cmd, struct
 	return(len);
 }
 
-int DownDataReq(char *buf, int *source_id, int *dest_id, struct downParam *param)
+int DownDataReq(char *buf, struct downParam *param)
 {
 	unsigned int 	len = 0;
 	unsigned int	swap;
-	short			realsize;
-	short 			totFrame;
-	short 			curFrame;
-	short			fileReset, share, rest, i;
 
-	/* 3 Bytes : Source Id */
-	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	             ((unsigned char)buf[len + 2] << 16);
-	len += 3;
+	/*	Total Frame   */
+	memcpy((void *)&swap, &buf[len], 2);	
+	param->totFrame = swap2(swap);
+	len += 2;	
 
-	/* 3 Bytes : Destination ID */
-	*dest_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	           ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-			/* 	1 Byte : Command	*/
-			len += 1;
-
-			/* 	2 Byte : Length	*/
-			len += 2;
-
-	memcpy((void *)&swap, &buf[len], 2);	len+=2;		/*buf[4]	Total Frame   */
-	totFrame = swap2(swap);
-
-	param->totFrame = totFrame;
-
-	memcpy((void *)&swap, &buf[len], 2);	len+=2;		/*buf[6]	Current Frame */
-	curFrame = swap2(swap);
-
-	param->curFrame = curFrame;
-
-	// TbD: calculation of real frame size and save to flash memory
-
-
-	//param->f_offset = param->curFrame*realsize;	//	2018-07-06 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 2:37:31
-//
-//	if(((param->f_start+param->f_offset) % 0x10000) == 0) {//0x10000->blk 0x1000->sector
-//		m25p16_block_erase((unsigned int)(param->f_start+param->f_offset));
-//		while (m25p16_check_busy());
-//	}
-//
-//	//	2018-07-06 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 2:38:07
-//	m25p16_write_data(param->f_start+param->f_offset + 0,(unsigned char *)&buf[len], 256, 1); len+=256;
-//	m25p16_write_data(param->f_start+param->f_offset + 256,(unsigned char *)&buf[len], 256, 1); len+=256;
-//	m25p16_write_data(param->f_start+param->f_offset + 512,(unsigned char *)&buf[len], 256, 1); len+=256;
-//	m25p16_write_data(param->f_start+param->f_offset + 768,(unsigned char *)&buf[len], 256, 1); len+=256;
-
-//	m25p16_write_data(param->f_start+param->f_offset,(unsigned char *)&buf[len], 256, 1); param->f_offset += 256; len+=256;
-//	m25p16_write_data(param->f_start+param->f_offset,(unsigned char *)&buf[len], 256, 1); param->f_offset += 256; len+=256;
-//	m25p16_write_data(param->f_start+param->f_offset,(unsigned char *)&buf[len], 256, 1); param->f_offset += 256; len+=256;
-//	m25p16_write_data(param->f_start+param->f_offset,(unsigned char *)&buf[len], 256, 1); param->f_offset += 256; len+=256;
+	/*	Current Frame   */
+	memcpy((void *)&swap, &buf[len], 2);	
+	param->curFrame = swap2(swap);
+	len += 2;	
+	
+	// TbD: save data
 
 	return 0;
 }
 
-int DownDataAck(char *buf, int source_id, int dest_id, unsigned char cmd, struct downParam *param, int ack)
+int DownDataAck(char *buf, frame_info *fr_info, struct downParam *param, int ack)
 {
 	unsigned int 	len = 0;
 	unsigned short 	dlen;
@@ -3959,38 +4991,25 @@ int DownDataAck(char *buf, int source_id, int dest_id, unsigned char cmd, struct
 	unsigned short	swap16;
 	unsigned int 	crc;
 
-	/* SYNC */
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	len = MsgHeaderCommon2(buf, fr_info, FIRM_DOWN_DATA_ACK);
 
-	/* Source ID (Response Source = Request Dest) */
-	buf[len++] = (dest_id) & 0xFF;
-	buf[len++] = (dest_id >> 8) & 0xFF;
-	buf[len++] = (dest_id >> 16) & 0xFF;
-
-	/* Dest ID (Response Dest = Request Source) */
-	buf[len++] = (source_id) & 0xFF;
-	buf[len++] = (source_id >> 8) & 0xFF;
-	buf[len++] = (source_id >> 16) & 0xFF;
-
-		/* Command type */
-		buf[len++] = cmd;
-		/* lengh */
-		len+=2;
+	/* Total frame */
 	swap16 = swap2(param->totFrame);
-	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-	/* SUB DATA : 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗�흸�▣�큄쨍챙�쒋꽓챌占승�책占승졗�쩔쩍 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓챠�쑣� */
+	memcpy((void *)&buf[len], (void *)&swap16, 2); 
+	len += 2;
+
+	/* Current frame */
 	swap16 = swap2(param->curFrame);
-	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
+	memcpy((void *)&buf[len], (void *)&swap16, 2); 
+	len += 2;
+
 	/* ACK */
 	buf[len++] = ack;		//0:ACK, 1:NACK, 2:Ready
 
 	/* CRC Insertion */
-	dlen = len-8-5;
+	dlen = len - 15;
 	dlen = swap2(dlen);
-	memcpy((void *)&buf[11], (void *)&dlen, 2);
+	memcpy((void *)&buf[13], (void *)&dlen, 2);
 
 	crc=Generate_CRC((char *)&buf[4],len-4);
 	crc = swap2(crc);
@@ -3999,176 +5018,59 @@ int DownDataAck(char *buf, int source_id, int dest_id, unsigned char cmd, struct
 	return(len);
 }
 
-int DownTermReq(char *buf, int *source_id, int *dest_id, struct downParam *param)
+int DownTermReq(char *buf, struct downParam *param)
 {
 	unsigned int 			 len = 0;
 	unsigned int			 swap;
-	short 			totFrame;
-	short 			curFrame;
 
-//	char					 finfo[23];
-//	char					 fname[30];
-//	char					 flags[23];
-//	char					 flink[23];
-//	char					 ftype[23];
-//	int						 i;
-//	TFILE					 *tfp;
-//
-//#if OS_CRITICAL_METHOD == 3
-//    OS_CPU_SR  cpu_sr = 0;
-//#endif
-//
-	/* 3 Bytes : Source Id */
-	*source_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	             ((unsigned char)buf[len + 2] << 16);
-	len += 3;
+	/*	Total Frame   */
+	memcpy((void *)&swap, &buf[len], 2);	
+	param->totFrame = swap2(swap);
+	len += 2;	
 
-	/* 3 Bytes : Destination ID */
-	*dest_id = ((unsigned char)buf[len]) | ((unsigned char)buf[len + 1] << 8) |
-	           ((unsigned char)buf[len + 2] << 16);
-	len += 3;
-
-			/* 	1 Byte : Command	*/
-			len += 1;
-
-			/* 	2 Byte : Length	*/
-			len += 2;
-
-			memcpy((void *)&swap, &buf[len], 2);	len+=2;		/*buf[4]	Total Frame   */
-			totFrame = swap2(swap);
-			param->totFrame = totFrame;
-
-			memcpy((void *)&swap, &buf[len], 2);	len+=2;		/*buf[6]	Current Frame */
-			curFrame = swap2(swap);
-			param->curFrame = curFrame;
-//
-//	memcpy((void *)&swap, &buf[len], 2);	len+=2;		/*	Total Frame   */
-//
-//	memcpy((void *)&swap, &buf[len], 2);	len+=2;		/*	Current Frame   */
-//
-//#if 0
-//	len, "curFrame:[%d:%d]\n", curFrame,param->curFrame);
-//		mon_tfsadd("term", NULL, NULL, buf, len);
-//	}
-//#endif
-//
-//	memset((void *)finfo, 0, 23);
-//	memset((void *)flags, 0, 23);
-//	memset((void *)flink, 0, 23);
-//
-//	sprintf(fname, "%s", pdesc->filename);
-//	sprintf(finfo, "%02d.%02d.%02d-%02d:%02d:%02d", pdesc->year%1000,pdesc->month,pdesc->day,pdesc->hous,pdesc->minutes,pdesc->seconds);
-//
-//	/* 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗р�뮤ㅓヅ믭옙챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 챠�믠궗책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗р�뮤Ｃヂㅲ�왗��쒋꽓 3책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗�쩔쩍 책占승졗�흸흹챙큄쨍챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓. */
-//	if(pdesc->filetype == 'b') {
-//		int tmp, status;
-//		int	dst,src,size,i;
-//		/* Load bootloader Image..*/
-//    	FLASH_Unlock();
-//    	/* 책占승졗э옙�꽓챙�쒋꽓챠힋쨍책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓챙짼쨈 128KB책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗р�뮤셌ヅ믭옙챙�쒋꽓. */
-//    	status = FLASH_EraseSector(FLASH_Sector_0,VoltageRange_3);	/* 16KB */
-//    	status = FLASH_EraseSector(FLASH_Sector_1,VoltageRange_3);	/* 16KB */
-//    	status = FLASH_EraseSector(FLASH_Sector_2,VoltageRange_3);	/* 16KB */
-//    	status = FLASH_EraseSector(FLASH_Sector_3,VoltageRange_3);	/* 16KB */
-//    	status = FLASH_EraseSector(FLASH_Sector_4,VoltageRange_3);	/* 64KB */
-//    	dst = 0x08000000;
-//    	src = 0xFC0000;
-//    	size = pdesc->filesize;
-//    	OS_ENTER_CRITICAL();
-//		for (i=0;i<size;i+=2,dst+=2,src+=2) {
-//			m25p16_read_data(src, (char *)&tmp, 2);
-//			FLASH_ProgramHalfWord((uint32_t)dst, tmp);
-//    }
-//    OS_EXIT_CRITICAL();
-//   	FLASH_Lock();
-//	}
-//	else if(pdesc->filetype == 'c') {
-//		sprintf(flink, "%s", "firmware");
-//		mon_tfsadd(flink, NULL, NULL, (uchar *)pdesc, sizeof(struct downDesc));
-//	}
-//	else if(pdesc->filetype == 'X' || 'Y' || 'Z' || 'U' || 'V'|| 'W'|| 'f') {
-//		sprintf(flink, "%s", "update");
-//		mon_tfsadd(flink, NULL, NULL, (uchar *)pdesc, sizeof(struct downDesc));
-//	}
-//  책占승졗э옙꽓챙쒋꽓챠힋쨍책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓 책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓
-//	else if(pdesc->filetype == 'f')  {
-//  	tfp = mon_tfsstat("FPGA");
-//  	if (tfp) {
-//			char 	fname[8];
-//			memcpy((void *)fname,(void *)TFS_BASE(tfp),8);
-//  		for (i=0;i<7;i++) {
-//  			if (!strncmp(fname,fpga_list[i].name,6)) {
-//  				break;
-//  			}
-//  		}
-//  	}
-//  	if (i!=7) {
-//			pdesc->filetype = fpga_list[i].filetype;
-//  		sprintf(flink, "%s", "update");
-//			mon_tfsadd(flink, NULL, NULL, (uchar *)pdesc, sizeof(struct downDesc));
-//		}
-//	}
+	/*	Transmitted Frame   */
+	memcpy((void *)&swap, &buf[len], 2);
+	param->curFrame = swap2(swap);
+	len += 2;
 
 	return 0;
 }
 
-int DownTermAck(char *buf, int source_id, int dest_id, unsigned char cmd,struct downParam *param, int ack)
+int DownTermAck(char *buf, frame_info *fr_info,struct downParam *param, int ack)
 {
 	unsigned int 	len = 0;
 	unsigned short 	dlen;
-	unsigned char 	sync = 0x16;
 	unsigned short	swap16;
 	unsigned int 	crc;
-	extern 	int Reboot();
 
-	/* SYNC */
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
-	memcpy((void *)&buf[len], (void *)&sync, 1); len+=1;
+	len = MsgHeaderCommon2(buf, fr_info, FIRM_DOWN_END_ACK);
 
-	/* Source ID (Response Source = Request Dest) */
-	buf[len++] = (dest_id) & 0xFF;
-	buf[len++] = (dest_id >> 8) & 0xFF;
-	buf[len++] = (dest_id >> 16) & 0xFF;
+	/* Total frame */
+	swap16 = swap2(param->totFrame);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); 
+	len += 2;
 
-	/* Dest ID (Response Dest = Request Source) */
-	buf[len++] = (source_id) & 0xFF;
-	buf[len++] = (source_id >> 8) & 0xFF;
-	buf[len++] = (source_id >> 16) & 0xFF;
-
-		/* Command type */
-		buf[len++] = cmd;
-		/* lengh */
-		len+=2;
-
-		swap16 = swap2(param->totFrame);
-		memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-		/* SUB DATA : 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗�흸�▣�큄쨍챙�쒋꽓챌占승�책占승졗�쩔쩍 책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓책占승졗э옙�꽓챙�쒋꽓 책占승졗э옙�꽓챙�쒋꽓챠�쑣� */
-		swap16 = swap2(param->curFrame);
-		memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-	/* SUB DATA : 책占승졗흸▣큄쨍챙쒋꽓챌占승책占승졗쩔쩍 책占승졗э옙꽓챙쒋꽓 책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓 책占승졗э옙꽓챙쒋꽓 */
-//	swap16 = swap2(totFrame);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
-//	/* SUB DATA : 책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓 책占승졗흸▣큄쨍챙쒋꽓챌占승책占승졗쩔쩍 책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓책占승졗э옙꽓챙쒋꽓 책占승졗э옙꽓챙쒋꽓챠쑣 */
-//	swap16 = swap2(curFrame);
-//	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;
+	/* Current frame */
+	swap16 = swap2(param->curFrame);
+	memcpy((void *)&buf[len], (void *)&swap16, 2); 
+	len += 2;
 
 	/* ACK */
-	buf[len++] = ack;//0:ACK, 1:NACK, 2:Ready
+	buf[len++] = ack;		//0:ACK, 1:NACK, 2:Ready
 
 	/* CRC Insertion */
-	dlen = len-8-5;
+	dlen = len - 15;
 	dlen = swap2(dlen);
-	memcpy((void *)&buf[11], (void *)&dlen, 2);
+	memcpy((void *)&buf[13], (void *)&dlen, 2);
 
 	crc=Generate_CRC((char *)&buf[4],len-4);
 	crc = swap2(crc);
 	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
 
-
 	return(len);
 }
+
+
 int TblStatReq(char *buf, int *source_id, int *dest_id, short *band, uchar *tblType, struct tbl_desc **pdesc)
 {
 //	unsigned int len = 0;
@@ -5480,4 +6382,29 @@ void logPackage(char *msg, int len, bool logSync)
 		printf(" 0x%x", msg[index]);
 	}
 	printf(" \r\n");
+}
+
+
+static void FillTestData(sau_status_control_t *prpt)
+{
+	static int count = 0;
+
+	if (count > 8)
+	{
+		count = 0;
+	}
+	
+	memset(prpt, count++, sizeof(sau_status_control_t));
+
+	strcpy(prpt->repeater_model_name, "SAU_100");
+	strcpy(prpt->repeater_type, "SAU");
+	strcpy(prpt->repeater_maker, "TJI");
+	prpt->repeater_id[0] = 0x0A;
+	prpt->repeater_id[1] = 0x0B;
+
+	strcpy(prpt->serial_number_sn, "TJ_SAU_00001");
+	prpt->firmware_version[0] = 0x11;
+	prpt->firmware_version[1] = 0x22;
+	prpt->fpga_version[0] = 0x33;
+	prpt->fpga_version[1] = 0x44;
 }

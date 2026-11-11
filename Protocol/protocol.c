@@ -150,7 +150,7 @@ void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
 	/* Download Data*/
 	// short totFrame, curFrame;
 	// struct downDesc downDesc;
-	// struct downParam param;
+	struct downParam param;
   	/* Table Type */
 	struct tbl_desc *pdesc;
 	unsigned char tblFreq, tblType;
@@ -159,148 +159,142 @@ void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
   	char errMsg[128] = "";
 	int uart_idx = UART_CLI;
 
-  switch (cmd) {
+  	switch (cmd) {
 
 
-	case TREE_REQ:		
-		len = TreeAck(tx_buf, fr_info);
-		uartWrites(uart_idx, (u8 *)tx_buf, len);
-		break;
+		case TREE_REQ:		
+			len = TreeAck(tx_buf, fr_info);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-	case PSA_STAT_REQ:
-		// PsaStatReq(rx_buf, &source_id, &dest_id, &Band_sel, &PSA_Chan);
-		// confPsaChpwr(4 * PSA_Freq + PSA_Chan, 0, 1024);
-		// len = PsaStatAck(tx_buf, source_id, dest_id, Band_sel, PSA_Chan,
-		//                  PSA_STAT_ACK);
-		// uartWrites(uart_idx, (u8 *)tx_buf, len);
-		break;
+		case PSA_STAT_REQ:
+			// PsaStatReq(rx_buf, &source_id, &dest_id, &Band_sel, &PSA_Chan);
+			// confPsaChpwr(4 * PSA_Freq + PSA_Chan, 0, 1024);
+			// len = PsaStatAck(tx_buf, source_id, dest_id, Band_sel, PSA_Chan,
+			//                  PSA_STAT_ACK);
+			// uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;	
 
-	// case DEVICE_ID_LOOKUP_REQ:	
-	// 	len = DeviceIDLookupAck(tx_buf, fr_info);
-	// 	uartWrites(uart_idx, (u8 *)tx_buf, len);
-	// 	break;
+		case MAIN_STAT_REQ:
+			len = MainStatAck(tx_buf, fr_info);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case MAIN_STAT_REQ:
-    MainStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
-    len = MainStatAck(tx_buf, fr_info);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case MAIN_CTRL_REQ:
+			MainCtrlReq(rx_buf);
+			len = MainStatAck(tx_buf, fr_info);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case MAIN_CTRL_REQ:
-    MainCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel);
-    len = MainStatAck(tx_buf, fr_info);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case SYS_STAT_REQ:
+			SysStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
+			len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_STAT_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case SYS_STAT_REQ:
-    SysStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
-    len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_STAT_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case SYS_CTRL_REQ:
+			SysCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel);
+			len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_CTRL_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case SYS_CTRL_REQ:
-    SysCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel);
-    len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_CTRL_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case MODEM_STAT_REQ:
+			ModemStatReq(rx_buf, &Band_sel);
+			len = ModemStatAck(tx_buf, Band_sel, MODEM_STAT_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case MODEM_STAT_REQ:
-    ModemStatReq(rx_buf, &Band_sel);
-    len = ModemStatAck(tx_buf, Band_sel, MODEM_STAT_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case MODEM_CTRL_REQ:
+			ModemCtrlReq(rx_buf, &Band_sel);
+			len = ModemStatAck(tx_buf, Band_sel, MODEM_CTRL_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case MODEM_CTRL_REQ:
-    ModemCtrlReq(rx_buf, &Band_sel);
-    len = ModemStatAck(tx_buf, Band_sel, MODEM_CTRL_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case ICS_STAT_REQ:
+			// IcsStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &PSA_Chan);
+			// len = IcsStatAck(tx_buf, source_id, dest_id, Band_sel, ICS_STAT_ACK);
+			// uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case ICS_STAT_REQ:
-    // IcsStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &PSA_Chan);
-    // len = IcsStatAck(tx_buf, source_id, dest_id, Band_sel, ICS_STAT_ACK);
-    // uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case ICS_CTRL_REQ:
+			// IcsCtrlReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &PSA_Chan);
+			// len = IcsStatAck(tx_buf, source_id, dest_id, Band_sel, ICS_STAT_ACK);
+			// uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case ICS_CTRL_REQ:
-    // IcsCtrlReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &PSA_Chan);
-    // len = IcsStatAck(tx_buf, source_id, dest_id, Band_sel, ICS_STAT_ACK);
-    // uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case TABLE_STAT_REQ:
+			TblStatReq(rx_buf, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
+			len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_STAT_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case TABLE_STAT_REQ:
-    TblStatReq(rx_buf, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
-    len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_STAT_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case TABLE_CTRL_REQ:
+			TblCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
+			len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_CTRL_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case TABLE_CTRL_REQ:
-    TblCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel, &tblType, &pdesc);
-    len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_CTRL_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case TABLE_OFS_CTRL_REQ:
+			retval = TblOfsCtrlReq(rx_buf, &Band_sel, &tblType, &pdesc);
+			len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_STAT_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case TABLE_OFS_CTRL_REQ:
-    retval = TblOfsCtrlReq(rx_buf, &Band_sel, &tblType, &pdesc);
-    len = TblStatAck(tx_buf, source_id, dest_id, Band_sel, tblType, pdesc, TABLE_STAT_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case ADC_REQ:
+			AdcStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
+			len = AdcStatAck(tx_buf, source_id, dest_id, Band_sel, ADC_ACK);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  case ADC_REQ:
-    AdcStatReq(rx_buf, &source_id, &dest_id, &Band_sel);
-    len = AdcStatAck(tx_buf, source_id, dest_id, Band_sel, ADC_ACK);
-    uartWrites(uart_idx, (u8 *)tx_buf, len);
-    break;
+		case FIRM_DOWN_START_REQ:
+			retval = DownKickReq(rx_buf, &param);
+			len = DownKickAck(tx_buf, fr_info, &param, retval);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  // case FIRM_DOWN_START_REQ:
-  //   retval = DownKickReq(pkt_ptr,&source_id, &dest_id, &param);
-  //   len = DownKickAck(tx_buf, source_id, dest_id, FIRM_DOWN_START_ACK, &param, retval);
-  //   uartWrites(uart_idx, (u8 *)tx_buf, len);
-  //   break;
+		// case FPGA_DOWN_START_REQ:
+		//   retval = DownKickReq(pkt_ptr,&source_id, &dest_id, &param);
+		//   len = DownKickAck(tx_buf, source_id, dest_id, FPGA_DOWN_START_ACK, &param, retval);
+		//   uartWrites(uart_idx, (u8 *)tx_buf, len);
+		//   break;
 
-  // case FPGA_DOWN_START_REQ:
-  //   retval = DownKickReq(pkt_ptr,&source_id, &dest_id, &param);
-  //   len = DownKickAck(tx_buf, source_id, dest_id, FPGA_DOWN_START_ACK, &param, retval);
-  //   uartWrites(uart_idx, (u8 *)tx_buf, len);
-  //   break;
+		// case FPGA_DOWN_DATA_REQ:
+		//   retval = DownDataReq(pkt_ptr,&source_id, &dest_id, &param);
+		//   len = DownDataAck(tx_buf, source_id, dest_id, FPGA_DOWN_DATA_ACK, &param, retval);
+		//   uartWrites(uart_idx, (u8 *)tx_buf, len);
+		//   break;
 
-  // case FPGA_DOWN_DATA_REQ:
-  //   retval = DownDataReq(pkt_ptr,&source_id, &dest_id, &param);
-  //   len = DownDataAck(tx_buf, source_id, dest_id, FPGA_DOWN_DATA_ACK, &param, retval);
-  //   uartWrites(uart_idx, (u8 *)tx_buf, len);
-  //   break;
+		case FIRM_DOWN_DATA_REQ:
+			retval = DownDataReq(rx_buf, &param);
+			len = DownDataAck(tx_buf, fr_info, &param, retval);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  // case FIRM_DOWN_DATA_REQ:
-  //   retval = DownDataReq(pkt_ptr,&source_id, &dest_id, &param);
-  //   len = DownDataAck(tx_buf, source_id, dest_id, FIRM_DOWN_DATA_ACK, &param, retval);
-  //   uartWrites(uart_idx, (u8 *)tx_buf, len);
-  //   break;
+		case FIRM_DOWN_END_REQ:
+			retval = DownTermReq(rx_buf, &param);
+			len = DownTermAck(tx_buf, fr_info, &param, retval);
+			uartWrites(uart_idx, (u8 *)tx_buf, len);
+			break;
 
-  // case FIRM_DOWN_END_REQ:
-  //   retval = DownTermReq(pkt_ptr, &source_id, &dest_id, &param);
-  //   len = DownTermAck(tx_buf, source_id, dest_id, FIRM_DOWN_END_ACK, &param, retval);
-  //   uartWrites(uart_idx, (u8 *)tx_buf, len);
-  //   break;
+		// case FPGA_DOWN_END_REQ:
+		//   retval = DownTermReq(pkt_ptr,&source_id, &dest_id, &param);
+		//   len = DownTermAck(tx_buf, source_id, dest_id, FPGA_DOWN_END_ACK, &param, retval);
+		//   uartWrites(uart_idx, (u8 *)tx_buf, len);
+		//   // OSTimeDly(1000);
+		//   // Reboot();
+		//   break;
 
-  // case FPGA_DOWN_END_REQ:
-  //   retval = DownTermReq(pkt_ptr,&source_id, &dest_id, &param);
-  //   len = DownTermAck(tx_buf, source_id, dest_id, FPGA_DOWN_END_ACK, &param, retval);
-  //   uartWrites(uart_idx, (u8 *)tx_buf, len);
-  //   // OSTimeDly(1000);
-  //   // Reboot();
-  //   break;
-
-  case SYS_RST_REQ:
-    // mon_printf("SYS_RST_REQ\n");
-    SysResetAck(tx_buf, SYS_RST_ACK, 0);
-    break;
+		case SYS_RST_REQ:
+			// mon_printf("SYS_RST_REQ\n");
+			SysResetAck(tx_buf, SYS_RST_ACK, 0);
+			break;
 
 
 
-  default:
-    break;
-  }
-  //        	continue;
+		default:
+			break;
+	}
+	//        	continue;
 }
 // #define	OS_TASK_DOWNLOAD_STK_SIZE	2048
 // static  OS_STK	TASK_DOWNLOAD_STK[OS_TASK_DOWNLOAD_STK_SIZE];
