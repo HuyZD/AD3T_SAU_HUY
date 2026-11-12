@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#define CONFIG_AFE  "./AFE.txt"
+#define CONFIG_AFE  "/data/AD3T_SAU_AFE7920.txt"
 
 /*=========================================================
  * AFE SPI Configuration

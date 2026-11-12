@@ -273,7 +273,7 @@ char *AFEHelp[] = {
     " afe -w <addr> -v <val>     Write register",
     " afe read <addr> [len]      Read register(s)",
     " afe write <addr> <val>     Write register",
-
+    " afe run <config_file>      Run AFE7920 bring-up using config file",
     "",
 
     "NOTE: addresses and values support hex (0x...) or dec",
@@ -314,6 +314,7 @@ int AFE(int argc, char *argv[])
         printf("       afe -w <addr> -v <val>     (Write register)\r\n");
         printf("       afe read <addr> [len]\r\n");
         printf("       afe write <addr> <val>\r\n");
+        printf("       afe run <config_file>\r\n");
         printf("        Type 'help afe' for more details.\r\n");
 
         return 0;
@@ -362,6 +363,7 @@ int AFE(int argc, char *argv[])
             printf("       afe -w <addr> -v <val>\r\n");
             printf("       afe read <addr> [len]\r\n");
             printf("       afe write <addr> <val>\r\n");
+            printf("       afe run <config_file>\r\n");
             return 0;
 
         default:
@@ -393,6 +395,21 @@ int AFE(int argc, char *argv[])
             }
 
             return -1;
+        }
+        /*
+        * afe run <config_file>
+        */
+        else if (strcmp(arg1, "run") == 0)
+        {
+            if (arg2 == NULL || arg3 != NULL)
+            {
+                printf("Error: missing or invalid configuration file.\r\n");
+                printf("Usage: afe run <config_file>\r\n");
+                return -1;
+            }
+
+            bringup_affe7920(arg2);
+            return 0;
         }
         /*
          * afe read <addr> [len]
@@ -440,6 +457,7 @@ int AFE(int argc, char *argv[])
             printf("       afe -w <addr> -v <val>\r\n");
             printf("       afe read <addr> [len]\r\n");
             printf("       afe write <addr> <val>\r\n");
+            printf("       afe run <config_file>\r\n");
             return -1;
         }
     }
@@ -521,6 +539,7 @@ int AFE(int argc, char *argv[])
     printf("       afe -w <addr> -v <val>\r\n");
     printf("       afe read <addr> [len]\r\n");
     printf("       afe write <addr> <val>\r\n");
+    printf("       afe run <config_file>\r\n");
 
     return -1;
 }
