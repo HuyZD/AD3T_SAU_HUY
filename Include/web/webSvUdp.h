@@ -16,10 +16,16 @@ void startRecvThread(void);
 #define ACK_NOT             0
 
 
-#define MAIN_CTRL_WEB           0x01
-#define SYSTEM_CTRL_WEB         0x02
-#define ALARM_CTRL_WEB          0x03
+#define SAU_COTRL_WEB           0x01
+#define DAU_COTRL_WEB           0x02
+#define MU_COTRL_WEB            0x03
 #define FILE_DOWNLOAD_WEB       0x04
+#define RU_COTRL_WEB            0x05
+
+typedef enum {
+    Main_Ctrl = 1,
+    Alarm_Ctrl
+}SAU_CtrlReq;
 
 typedef enum {
     Serial_Number = 1,
@@ -156,16 +162,4 @@ typedef enum {
     A_Test_Alarm
 }Index_AlarmCtrlReq;
 
-typedef enum {
-    Name_FW = 1,
-    Type_FW,
-    PLMN_Log
-}Index_DownloadCtrlReq;
-
-typedef struct {
-    u8 anp_add;
-    u8 anp_id;
-    u8 app_pw;
-    u8 ems_ip;
-} Quectel_S;
 #endif

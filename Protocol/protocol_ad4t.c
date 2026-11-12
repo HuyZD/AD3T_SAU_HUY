@@ -22,8 +22,12 @@
 #include "protocol.h"
 #include "config.h"
 
+sau_status_control_t  sau_rpt;
 
-
+struct sau_status_control_t *getSauDev(void)
+{	
+	return &sau_rpt;
+}
 // extern struct tbl_temp_info_struct			tinfo;
 
 int errorStatus(char *buf, char *errMsg);

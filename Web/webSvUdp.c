@@ -41,103 +41,8 @@ int udpsock;
 struct sockaddr_in server, cliaddr;
 socklen_t	clnt_client_sz;
 
-extern void reInitSNMP_Trap();
-extern void updateAPN();
-extern void init_snmp_ems_again();
-extern void updateHeartbeatTime();
-extern void setCGDCONT();
-extern void setQCPDPP();
 
-Quectel_S s_web = {0};
-
-extern int PLMN_LOG_DEBGUG;
-extern void setup_modem_band_config(int select_mode);
-extern void monitor_band_scanning();
-
-int RptInfoAck_Web(char *buf, unsigned cmd)
-{
-	unsigned short 	len = 0;
-	unsigned short 	dlen;	
-	unsigned short 	swap16;
-
-	/* CMD */
-	buf[len] = cmd;
-	len++;
-	/* lengh */
-	len+=2;
-	
-	/* Repeater Id*/
-	swap16 =swap2(40);	//ICS_TYPE_MOT_L_v2 : 40
-	memcpy((void *)&buf[len], (void *)&swap16, 2); len+=2;  
-
-	/* Band Type */
-	buf[len++] = 2;	// 1: CDMA  2: PCS
-	
-	/* length */
-	dlen = len-8;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[6], (void *)&dlen, 2);                     
-
-	return len;
-}
-
-void PsaStatReq_Web(char *buf, short *band, short *Chan)
-{
-	unsigned int 	len = 0;
-	unsigned int	ch=0,bd=0;
-	
-	/*	1Byte : CMD	*/
-	len+=1;
-	/* 	2Byte : Frame Len	*/
-	len+=2;
-
-	memcpy((void *)&bd, &buf[len], 1);	len+=1;  	/* PSA configuration information */
-	*band = bd;
-	
-	memcpy((void *)&ch, &buf[len], 1);	len+=1;  	/*	PSA configuration information */
-	*Chan = ch;
-} 
-
-int PsaStatAck_Web(char *buf, short band, short chan, char cmd)
-{
-	unsigned short 	len = 0;
-	unsigned short 	dlen;	
-
-	/* CMD */
-	buf[len] = cmd;
-	len++;
-	/* lengh */
-	len+=2;
-
-	/* PSA Freq */
-	buf[len++] = band;
-	
-	/* PSA ( configuration info + channel offset+ PAPR + Power + DATA) */
-	len += getPsa((char *)&buf[len]);
-
-	/* length */
-	dlen = len-8;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[6], (void *)&dlen, 2);                     
-	
-	return len;
-}
-
-void MainStatReq_Web(char *buf, short *band)
-{
-	unsigned int 	len = 0;
-	unsigned int	bd=0;
-	
-	/* CMD */
-	len+=1;
-	/* 	2Byte : Frame Len	*/
-	len+=2;
-	
-	memcpy((void *)&bd, &buf[len], 1);	len+=1;  	/*	band select 0 : cdma 1 : pcs */
-	*band = bd;
-}
-
-int DownloadStatAck_Web(char *buf, short band, unsigned cmd)
+int StatAck_Web(char *buf, short band, unsigned cmd)
 {
 	unsigned short 	len = 0;
 	/* CMD */
@@ -218,7 +123,7 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
         printf("Upgrade Firmware\n");
 
 		char path_fw[] = "/data/app/fw_update.sh";
-		len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
+		len_ack = StatAck_Web(tx_buf, 0, ACK_PASS);
 		sendPacket(tx_buf, len_ack);
 
 		execl("/bin/sh", "sh", path_fw, name_file, (char *)NULL);
@@ -229,7 +134,7 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
         printf("Upgrade FPGA\n");
 
 		char path_fpga[] = "/data/app/fpga_update.sh";
-		len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
+		len_ack = StatAck_Web(tx_buf, 0, ACK_PASS);
 		sendPacket(tx_buf, len_ack);
 
 		execl("/bin/sh", "sh", path_fpga, name_file, (char *)NULL);
@@ -240,7 +145,7 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
         printf("Upgrade WEB_UI\n");
 		char path_webui[] = "/data/app/webui_update.sh";
 
-		len_ack = DownloadStatAck_Web(tx_buf, 0, ACK_PASS);
+		len_ack = StatAck_Web(tx_buf, 0, ACK_PASS);
 		sendPacket(tx_buf, len_ack);
 
 		execl("/bin/sh", "sh", path_webui, name_file, (char *)NULL);
@@ -251,16 +156,6 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
 
 	}
 	
-}
-
-int AlarmStatAck_Web(char *buf, short band, unsigned cmd)
-{
-	unsigned short 	len = 0;
-	/* CMD */
-	buf[len] = cmd;
-	len++;
-
-	return len;
 }
 
 /* AlarmCtrlReq()
@@ -848,16 +743,6 @@ void AlarmCtrlReq_Web(char *buf, unsigned int leng)
 // 	fprintf(fp, "[%s] %s\n", prpt->RealTime, buff_log);
 //     fclose(fp);
 
-}
-
-int SysStatAck_Web(char *buf, short band, unsigned cmd)
-{
-	unsigned short 	len = 0;
-	/* CMD */
-	buf[len] = cmd;
-	len++;
-
-	return len;
 }
 
 /* SysCtrlReq()
@@ -1482,258 +1367,63 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 
 }
 
-// extern s8 AmpoffFlag[MAX_BAND];
-
-/* MainCtrlReq()
- */
-void MainCtrlReq_Web(char *buf, unsigned int leng)
+void MainCtrl_Sau(char *buf, unsigned int leng)
 {
-// 	unsigned int 			len = 0, temp;
-// 	s16 			dlSetGain[3];
-// 	s16 			ulSetGain[3];
-// 	float f_target;
-// 	unsigned short			swap16;
-// 	short curr_att;
-// 	unsigned char			index, save_flag = 0;
-// 	char buff_log[128] = {0};	
-// 	uint8_t					sb;
 
-// 	struct repeater_struct	    	*prpt;
-// 	prpt = getRptDev();
+	unsigned int 			len = 0, temp;
+	unsigned short			swap16;
+	unsigned char			index_device, save_flag = 0;
+	unsigned short			index_item;
+	char buff_log[128] = {0};	
+	uint8_t					sb;
 
-// 	/*	1Byte : CMD 	*/
-// 	len+=1;
-// 	/*	2Byte : Length	*/
-// 	len+=2;
+	sau_struct	*prpt;
+	prpt = getRptDev_Sau();
 
-// 	/*	1Byte : Index	*/
-// 	index = buf[len];
-// 	len++;
+	/*	1Byte : ID Main 	*/
+	len+=1;
+	/*	2Byte : ID Sub 	*/
+	len+=1;
+	/*	1Byte : Index device	*/
+	index_device = buf[len];
+	len+=1;
+	/*	2Byte : Index Item	*/
+	index_item = buf[len];
+	len+=2;
 
-// 	switch (index)
-// 	{
-// 	case Serial_Number:
-// 		temp = leng - len;
-// 		if (temp < 20)
-// 			strncpy((char *)prpt->serialNumber, &buf[len], temp); 
-// 		else
-// 			strncpy((char *)prpt->serialNumber, &buf[len], 20); 
-// 		save_flag = 1;
+	switch (index_item)
+	{
+	case Serial_Number:
+		temp = leng - len;
+		if (temp > 19)
+			temp =  19; 
 
-// 		snprintf(buff_log, sizeof(buff_log), "%s%s", "SN ", prpt->serialNumber);
+		if (index_device < MAX_SAU)
+	    	snprintf(prpt->controls[index_device].serial_number_sn, sizeof(prpt->controls[index_device].serial_number_sn), "%s", "SAU 2026");
+		else
+		{
+			printf("Index Device Error: %d\n", index_device);
+			break;
+		}
 
-// 		break;
+		// save_flag = 1;
+		snprintf(buff_log, sizeof(buff_log), "%s%s", "SAU SN ", prpt->controls[index_device].serial_number_sn);
+		break;
 
-// 	case DL_Gain_Set_800:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->dlSetGain[B700M] =  (swap16 * 100);
-// //		curr_att = MAX_Gain_B18 - prpt->dlSetGain[B700M];    ///20250929 Mask
-// //		prpt->sys_dl_dnc_attn_offset[B700M] = curr_att;	   ///20250929 Mask
-// 		save_flag = 1;
+	case DL_Gain_Set_800:
+		memcpy((void *)&swap16, (void *)&buf[len], 2);
+		// prpt->dlSetGain[B700M] =  (swap16 * 100);
+//		curr_att = MAX_Gain_B18 - prpt->dlSetGain[B700M];    ///20250929 Mask
+//		prpt->sys_dl_dnc_attn_offset[B700M] = curr_att;	   ///20250929 Mask
+		save_flag = 1;
 		
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Target Gain ", prpt->dlSetGain[B700M], "dB");
+		// snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Target Gain ", prpt->dlSetGain[B700M], "dB");
 
-// 		break;
-	
-// 	case DL_Gain_Set_2000:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->dlSetGain[B1900M] =  (swap16 * 100);
-// //		curr_att = MAX_Gain_B1 - prpt->dlSetGain[B1900M];	///20250929 Mask
-// //		prpt->sys_dl_dnc_attn_offset[B1900M] = curr_att;	///20250929 Mask
-// 		save_flag = 1;	
+		break;
 
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Target Gain ", prpt->dlSetGain[B1900M], "dB");
-
-// 		break;
-	
-// 	case DL_Gain_Set_1700:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->dlSetGain[B800M] =  (swap16 * 100);
-// //		curr_att = MAX_Gain_B3 - prpt->dlSetGain[B800M];	///20250929 Mask
-// //		prpt->sys_dl_dnc_attn_offset[B800M] = curr_att;	///20250929 Mask
-// 		save_flag = 1;
-		
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Target Gain ", prpt->dlSetGain[B800M], "dB");
-
-// 		break;
-
-// 	case DL_Output_Over_Level_800:
-// 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
-// 		f_target = atof(&buf[len]);
-// 		prpt->dlOutputOverLevelTarget[B700M][sb] = (f_target * 100);
-// 		save_flag = 1;	
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B700M][sb], "dBm");
-
-// 		break;	
-
-// 	case DL_Output_Over_Level_2000:
-// 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
-// 		f_target = atof(&buf[len]);
-// 		prpt->dlOutputOverLevelTarget[B1900M][sb] = (f_target * 100);	
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B1900M][sb], "dBm");
-			  
-// 		break;
-
-// 	case DL_Output_Over_Level_1700:
-// 		/*69. DL Output Over Level(Target)[3]  (R/W)*/
-// 		f_target = atof(&buf[len]);
-// 		prpt->dlOutputOverLevelTarget[B800M][sb] = (f_target * 100);
-// 		save_flag = 1;
-		
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL targrtPWR ", prpt->dlOutputOverLevelTarget[B800M][sb], "dBm");
-
-// 		break;	
-
-//     case UL_Gain_SET_800:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->ulSetGain[B700M] =  (swap16 * 100);
-// 		curr_att = MAX_Gain_B18 - prpt->ulSetGain[B700M];
-// 		prpt->sys_ul_dnc_attn_offset[B700M] = curr_att;
-// 		save_flag = 1;
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Target Gain ", prpt->ulSetGain[B700M], "dB");
-
-// 		break;
-//     case UL_Gain_SET_2000:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->ulSetGain[B1900M] =  (swap16 * 100);
-// 		curr_att = MAX_Gain_B1 - prpt->ulSetGain[B1900M];
-// 		prpt->sys_ul_dnc_attn_offset[B1900M] = curr_att;
-// 		save_flag = 1;
-		
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Target Gain ", prpt->ulSetGain[B1900M], "dB");
-
-// 		break;
-
-//     case UL_Gain_SET_1700:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->ulSetGain[B800M] =  (swap16 * 100);
-// 		curr_att = MAX_Gain_B3 - prpt->ulSetGain[B800M];
-// 		prpt->sys_ul_dnc_attn_offset[B800M] = curr_att;		
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Target Gain ", prpt->ulSetGain[B800M], "dBM");
-
-// 		break;
-
-// 	case UL_Output_Over_Level_800:
-// 		f_target = atof(&buf[len]);
-// 		prpt->ulOutputOverLevelTarget[B700M][sb] = (f_target * 100);
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B700M], "dBM");
-
-// 		break;
-
-// 	case UL_Output_Over_Level_2000:
-// 		f_target = atof(&buf[len]);
-// 		prpt->ulOutputOverLevelTarget[B1900M][sb]= (f_target * 100);
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B1900M], "dBM");
-
-// 		break;
-
-// 	case UL_Output_Over_Level_1700:
-// 		f_target = atof(&buf[len]);
-// 		prpt->ulOutputOverLevelTarget[B800M][sb] = (f_target * 100);
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL targrtPWR ", prpt->ulOutputOverLevelTarget[B800M], "dB");
-
-// 		break;
-
-// 	case UL_Gain_offset_800:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->ulGainoffset[B700M] = (swap16 * 100);
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Gain offset ", prpt->ulGainoffset[B700M], "dB");
-
-// 		break;
-
-// 	case UL_Gain_offset_2000:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->ulGainoffset[B1900M] = (swap16 * 100);
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Gain offset ", prpt->ulGainoffset[B1900M], "dB");
-
-// 		break;
-
-// 	case UL_Gain_offset_1700:
-// 		memcpy((void *)&swap16, (void *)&buf[len], 2);
-// 		prpt->ulGainoffset[B800M] = (swap16 * 100);
-// 		save_flag = 1;
-
-// 		snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Gain offset ", prpt->ulGainoffset[B800M], "dB");
-
-// 		break;
-
-//     case Amp_On_Off_800:
-// 		prpt->AmpOnoff[B700M] =  buf[len];
-// 		prpt->AmpoffReason[B700M] =  buf[len];
-		
-// 		// AmpoffFlag[B700M]	= 1;
-// 		save_flag = 1;
-
-// 		if (prpt->AmpOnoff[B700M])
-// 			snprintf(buff_log, sizeof(buff_log), "%s","800M AMP ON");
-// 		else
-// 			snprintf(buff_log, sizeof(buff_log), "%s","800M AMP OFF");
-
-// 		break;
-
-//     case Amp_On_Off_2000:
-// 		prpt->AmpOnoff[B1900M] =  buf[len];
-// 		prpt->AmpoffReason[B1900M] =  buf[len];
-		
-// 		// AmpoffFlag[B1900M]	= 1;
-// 		save_flag = 1;
-
-// 		if (prpt->AmpOnoff[B1900M])
-// 			snprintf(buff_log, sizeof(buff_log), "%s","2000M AMP ON");
-// 		else
-// 			snprintf(buff_log, sizeof(buff_log), "%s","2000M AMP OFF");
-
-// 		break;
-		
-//     case Amp_On_Off_1700:
-// 		prpt->AmpOnoff[B800M] =  buf[len];
-// 		prpt->AmpoffReason[B800M] =  buf[len];
-// 		// AmpoffFlag[B800M]	= 1;
-		
-// 		save_flag = 1;
-
-// 		if (prpt->AmpOnoff[B800M])
-// 			snprintf(buff_log, sizeof(buff_log), "%s","1700M AMP ON");
-// 		else
-// 			snprintf(buff_log, sizeof(buff_log), "%s","1700M AMP OFF");
-
-// 		break;
-
-// 	case Repeater_Reset:
-// 		// prpt->RepeaterReset = 1;
-// 		// save_flag = 1;   ///20251009
-// 		break;
-
-// 	case Amp_Reset_800:
-// 		prpt->AmpReset[B700M] =  buf[len];
-// 		break;
-
-// 	case Amp_Reset_2000:
-// 		prpt->AmpReset[B1900M] =  buf[len];
-// 		break;
-
-// 	case Amp_Reset_1700:
-// 		prpt->AmpReset[B800M] =  buf[len];
-// 		break;
-
-// 	default:
-// 		break;
-// 	}
+	default:
+		break;
+	}
 
 // 	rpt_Ctrl(prpt);
 
@@ -1752,62 +1442,27 @@ void MainCtrlReq_Web(char *buf, unsigned int leng)
  
 }
 
-int MainStatAck_Web(char *buf, short band, unsigned cmd)
+void Sau_Control(char *buf, unsigned int leng)
 {
-	unsigned short 								len = 0;
-	/* CMD */
-	buf[len] = cmd;
-	len++;
+	unsigned char	id;
+	id = buf[1];
 
-	return len;
+	switch (id)
+	{
+		case Main_Ctrl:
+			MainCtrl_Sau(buf, leng);
+			break;
+
+		case Alarm_Ctrl:
+			// MainCtrl_Sau(buf, leng);
+			break;
+
+		default :
+			break;
+
+	}
 }
 
-int ModemStatAck_Web(char *buf, short band, unsigned cmd)
-{
-	unsigned short 								len = 0;
-	unsigned short 								dlen;	
-	unsigned char 								sync = 0x16;
-	int 										i;
-	short 										index;
-	unsigned int 								swap32;
-	struct repeater_struct						*prpt;
-	
-	prpt = getRptDev();
-
-	/* CMD */
-	buf[len] = cmd;
-	len++;
-	/* lengh */
-	len+=2;
-	buf[len++] = 0x01;
-	buf[len++] = 0x02;
-	buf[len++] = 0x03;
-	buf[len++] = 0x04;
-	buf[len++] = 0x05;
-		/* length */
-	dlen = len-8;
-	dlen = swap2(dlen);
-	memcpy((void *)&buf[6], (void *)&dlen, 2);                     
-	
-	return	len;
-}
-
-void ModemCtrlReq_Web(char *buf, short *band)
-{
-
-}
-
-int FactoCtrlReq_Web(char *buf, short *band)
-{
-
-}
-
-int FactoLoadAck_Web(char *buf,unsigned cmd)
-{
-	unsigned int 			 len = 0;
-}
-
-extern gBandSelectInit;
 void messageProc(char *data, unsigned int length)
 {
 	int						len=0;
@@ -1826,9 +1481,6 @@ void messageProc(char *data, unsigned int length)
 	static	short	PSA_Freq=0;
 	static	short	table_index=0;
 
-	struct repeater_struct	    	*prpt;
-	prpt = getRptDev();
-
 	if (data == NULL) {
 		return;
 	}
@@ -1838,82 +1490,37 @@ void messageProc(char *data, unsigned int length)
 
 	switch(cmd)
 	{
-		case MAIN_CTRL_WEB : /*Main control*/
-			MainCtrlReq_Web(data, length);
+		case SAU_COTRL_WEB : /*SAU control*/
+			Sau_Control(data, length);
 
-			len = MainStatAck_Web(tx_buf, Band_sel, ACK_PASS);
+			len = StatAck_Web(tx_buf, Band_sel, ACK_PASS);
 			sendPacket(tx_buf, len);
-
-			// if(prpt->RepeaterReset) {
-			// 	char *path_file = "/data/app/reboot.sh";
-
-			// 	prpt->RepeaterReset = 0;
-			// 	if(!access(path_file, F_OK)) {
-			// 		//printf("S/W File Update.....\n");
-			// 		execl("/data/app/reboot.sh","sh", NULL);
-			// 	}
-			// 	else {
-			// 		printf("Not Exist Update Script File!\n");	               
-			// 	}    										    			    			
-	    	// }
 
 			break;
 
-		case SYSTEM_CTRL_WEB : /* Sys control */ 
+		case DAU_COTRL_WEB : /* DAU control */ 
 			SysCtrlReq_Web(data, length);
 
-			len = SysStatAck_Web(tx_buf, Band_sel, ACK_PASS);
+			len = StatAck_Web(tx_buf, Band_sel, ACK_PASS);
 			sendPacket(tx_buf, len);
 
 			break;
 
-		case ALARM_CTRL_WEB :		/* Alarm control */
+		case MU_COTRL_WEB :		/* MU control */
 			AlarmCtrlReq_Web(data, length);
 
-			len = AlarmStatAck_Web(tx_buf, Band_sel, ACK_PASS);
+			len = StatAck_Web(tx_buf, Band_sel, ACK_PASS);
 			sendPacket(tx_buf, len);		
+			break;
+
+		case RU_COTRL_WEB :		/*RU control  */
+		
 			break;
 
 		case FILE_DOWNLOAD_WEB :		/* Download Firmware*/		
 			// saveRepeaterInfo(prpt);	 ///20251009
 			DownloadCtrlReq_Web(data, length);
 			
-			break;
-
-		case MODEM_STAT_REQ :		/* Not Used */
-			len = ModemStatAck_Web(tx_buf, Band_sel, MODEM_STAT_ACK);
-			sendPacket(tx_buf,len);
-			break;
-		
-		case MODEM_CTRL_REQ :		/* Not Used */
-			ModemCtrlReq_Web(data, &Band_sel);
-			len = ModemStatAck_Web(tx_buf, Band_sel, MODEM_CTRL_ACK);
-			sendPacket(tx_buf,len);
-			
-			break;		
-			
-		case FACTO_CTRL_REQ :		/* Not Used */
-			FactoCtrlReq_Web(data, &Band_sel);
-			len = FactoLoadAck_Web(tx_buf,FACTO_CTRL_ACK);
-			sendPacket(tx_buf,len);
-			{
-				char *path_file = "/data/app/reboot.sh";
-
-				//prpt->RepeaterReset = 0;
-				if(!access(path_file, F_OK)) {
-					//printf("S/W File Update.....\n");
-					execl("/data/app/reboot.sh","sh", NULL);
-				}
-				else {
-					printf("Not Exist Update Script File!\n");	               
-				}    										    			    			
-			}
-			//Reboot();
-			break;	
-		
-		case FACTO_LOAD_REQ :		/* Not Used */
-			len = FactoLoadAck_Web(tx_buf,FACTO_LOAD_ACK);
-			sendPacket(tx_buf,len);
 			break;
 
 		default :

@@ -388,19 +388,19 @@ void Pll4106_Output(unsigned band, unsigned int fvco, unsigned int ref, unsigned
 
 void init_pll_unlock(void)
 {
-	struct repeater_struct 		*prpt;
-	prpt = getRptDev();  
+	// struct repeater_struct 		*prpt;
+	// prpt = getRptDev();  
 
-	u32 				pll_val1;			//
-	pll_val1 = 0;	///800M
-	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+	// u32 				pll_val1;			//
+	// pll_val1 = 0;	///800M
+	// Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
 
-	pll_val1 = 0; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
+	// pll_val1 = 0; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
 	
-	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+	// Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
 
-	pll_val1 = 0; ///2100M
-	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+	// pll_val1 = 0; ///2100M
+	// Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
 }
 
 
@@ -513,133 +513,133 @@ Pll(int argc, char *argv[])
 //void init_pll(void)
 int init_pll(void)
 {
-	int			status;
-	struct repeater_struct 		*prpt;
-	prpt = getRptDev();  
+// 	int			status;
+// 	struct repeater_struct 		*prpt;
+// 	prpt = getRptDev();  
 
-	u32 				pll_val1;			//
+// 	u32 				pll_val1;			//
 
-	sleep(2);
+// 	sleep(2);
 
-	pll_val1 = 2198600; ///2100M
-	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	status = isPllLocked(2);
+// 	pll_val1 = 2198600; ///2100M
+// 	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	status = isPllLocked(2);
 
-	if(status == 0)
-	{
-		sleep(1);
-		Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	}
-	sleep(1);
-	status = isPllLocked(2);
-	printf("Band[%d] : %s[%d]\n", 2, status ? "Locked":"Unlock",status);
+// 	if(status == 0)
+// 	{
+// 		sleep(1);
+// 		Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	}
+// 	sleep(1);
+// 	status = isPllLocked(2);
+// 	printf("Band[%d] : %s[%d]\n", 2, status ? "Locked":"Unlock",status);
 
-//	pll_val1 = 1545300; ///1700M
-	pll_val1 = 1545400; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
-	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	status = isPllLocked(1);
-	if(status == 0)
-	{
-		sleep(1);
-		Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	}
-	sleep(1);
-	status = isPllLocked(1);
-	printf("Band[%d] : %s[%d]\n", 1, status ? "Locked":"Unlock",status);
-//	if(status < 1)return status;
+// //	pll_val1 = 1545300; ///1700M
+// 	pll_val1 = 1545400; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
+// 	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	status = isPllLocked(1);
+// 	if(status == 0)
+// 	{
+// 		sleep(1);
+// 		Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	}
+// 	sleep(1);
+// 	status = isPllLocked(1);
+// 	printf("Band[%d] : %s[%d]\n", 1, status ? "Locked":"Unlock",status);
+// //	if(status < 1)return status;
 
 	
-	pll_val1 = 784100;	///800M
-	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
-	status = isPllLocked(0);
-	if(status == 0)
-	{
-		sleep(1);
-		Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
-	}
-	sleep(1);
-	status = isPllLocked(0);
-	printf("Band[%d] : %s[%d]\n", 0, status ? "Locked":"Unlock",status);
-//	if(status < 1)return status;
+// 	pll_val1 = 784100;	///800M
+// 	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// 	status = isPllLocked(0);
+// 	if(status == 0)
+// 	{
+// 		sleep(1);
+// 		Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// 	}
+// 	sleep(1);
+// 	status = isPllLocked(0);
+// 	printf("Band[%d] : %s[%d]\n", 0, status ? "Locked":"Unlock",status);
+// //	if(status < 1)return status;
 
 
 
 
 
-	printf("isPllLocked[%d][%d][%d]\n", isPllLocked(0), isPllLocked(1),isPllLocked(2));
+// 	printf("isPllLocked[%d][%d][%d]\n", isPllLocked(0), isPllLocked(1),isPllLocked(2));
 
-	status = isPllLocked(0)+ isPllLocked(1)+isPllLocked(2);
-
-
-	if(status != 3)return 0;
+// 	status = isPllLocked(0)+ isPllLocked(1)+isPllLocked(2);
 
 
-//	if(status < 1)return status;
+// 	if(status != 3)return 0;
 
-	return status;
+
+// //	if(status < 1)return status;
+
+// 	return status;
 
 }
 
 
 int init_pll_1(void)
 {
-	int			status;
-	struct repeater_struct 		*prpt;
-	prpt = getRptDev();  
+// 	int			status;
+// 	struct repeater_struct 		*prpt;
+// 	prpt = getRptDev();  
 
-	u32 				pll_val1;			//
-	sleep(2);
-	pll_val1 = 784100;	///800M
-	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
-	status = isPllLocked(0);
-	if(status == 0)
-	{
-		sleep(1);
-		Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
-	}
-	sleep(1);
-	status = isPllLocked(0);
-	printf("Band[%d] : %s[%d]\n", 0, status ? "Locked":"Unlock",status);
-//	if(status < 1)return status;
+// 	u32 				pll_val1;			//
+// 	sleep(2);
+// 	pll_val1 = 784100;	///800M
+// 	Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// 	status = isPllLocked(0);
+// 	if(status == 0)
+// 	{
+// 		sleep(1);
+// 		Pll4106_Output(0,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_8);
+// 	}
+// 	sleep(1);
+// 	status = isPllLocked(0);
+// 	printf("Band[%d] : %s[%d]\n", 0, status ? "Locked":"Unlock",status);
+// //	if(status < 1)return status;
 
-//	pll_val1 = 1545300; ///1700M
-	pll_val1 = 1545400; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
- 	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	status = isPllLocked(1);
-	if(status == 0)
-	{
-		sleep(1);
-		Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	}
-	sleep(1);
-	status = isPllLocked(1);
-	printf("Band[%d] : %s[%d]\n", 1, status ? "Locked":"Unlock",status);
-//	if(status < 1)return status;
+// //	pll_val1 = 1545300; ///1700M
+// 	pll_val1 = 1545400; ///1700M update 1545300 -> 1545400 change 0.1Mhz LO
+//  	Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	status = isPllLocked(1);
+// 	if(status == 0)
+// 	{
+// 		sleep(1);
+// 		Pll4106_Output(1,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	}
+// 	sleep(1);
+// 	status = isPllLocked(1);
+// 	printf("Band[%d] : %s[%d]\n", 1, status ? "Locked":"Unlock",status);
+// //	if(status < 1)return status;
 
-	pll_val1 = 2198600; ///2100M
-	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	status = isPllLocked(2);
+// 	pll_val1 = 2198600; ///2100M
+// 	Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	status = isPllLocked(2);
 
-	if(status == 0)
-	{
-		sleep(1);
-		Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
-	}
-	sleep(1);
-	status = isPllLocked(2);
-	printf("Band[%d] : %s[%d]\n", 2, status ? "Locked":"Unlock",status);
+// 	if(status == 0)
+// 	{
+// 		sleep(1);
+// 		Pll4106_Output(2,pll_val1,RefFreq_153M, FreqStep_50K, PreScl_16);
+// 	}
+// 	sleep(1);
+// 	status = isPllLocked(2);
+// 	printf("Band[%d] : %s[%d]\n", 2, status ? "Locked":"Unlock",status);
 
-	printf("isPllLocked[%d][%d][%d]\n", isPllLocked(0), isPllLocked(1),isPllLocked(2));
+// 	printf("isPllLocked[%d][%d][%d]\n", isPllLocked(0), isPllLocked(1),isPllLocked(2));
 
-	status = isPllLocked(0)+ isPllLocked(1)+isPllLocked(2);
-
-
-	if(status != 3)return 0;
+// 	status = isPllLocked(0)+ isPllLocked(1)+isPllLocked(2);
 
 
-//	if(status < 1)return status;
+// 	if(status != 3)return 0;
 
-	return status;
+
+// //	if(status < 1)return status;
+
+// 	return status;
 
 }
 

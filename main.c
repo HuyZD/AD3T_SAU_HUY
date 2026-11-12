@@ -30,7 +30,7 @@
 #include "repeater.h"
 #include "webSvUdp.h"
 #include "config.h"
-#include "sib1_decoder_util.h"
+#include "afe.h"
 
 #ifdef DEBUG
 #define DPRINT(fmt, args...) printf(fmt,args)
@@ -99,7 +99,7 @@ int main()
     if (lmk_init() < 0)
         printf("LMK initialization failed\n");
 
-    bringup_affe7920();
+    bringup_affe7920(CONFIG_AFE);
 
 	init_repeater();
 
