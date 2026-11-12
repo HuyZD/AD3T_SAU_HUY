@@ -251,6 +251,25 @@ void bringup_affe7920(const char *configFile)
     return AFE_RET_OK;
 }
 
+static void run_affe7920(const char *configFile)
+{
+    uint8_t ti_status;
+    extern afe79InstDeviceInfo tiAfe79DeviceInfo_t[2];
+    extern void init_tiAfe79DeviceInfo_t(void);
+    
+    init_tiAfe79DeviceInfo_t();
+
+    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], configFile, 0, 0);
+
+    if (ti_status != TI_AFE_RET_EXEC_PASS)
+    {
+        fprintf(stderr, "AFE79xx bring-up failed\n");
+        return AFE_RET_FAIL;
+    }
+    printf("AFE: TI AFE79xx bring-up completed successfully\n");
+
+}
+
 char *AFEHelp[] = {
     "afe",
     "-[r:a:l:w:v:h] [address] [value] [length]",
@@ -408,7 +427,7 @@ int AFE(int argc, char *argv[])
                 return -1;
             }
 
-            bringup_affe7920(arg2);
+            run_affe7920(arg2);
             return 0;
         }
         /*
