@@ -284,10 +284,11 @@ int openSharedDeviceMem(void)
         goto ERROR;
     }
 
+
     /* 4. MU Shared Memory */
     if (attachSharedMemory(
             SHMKEY_MU,
-            sizeof(mu_status_control_t) * MAX_MU,
+            sizeof(mu_struct),
             &shm_id_mu,
             (void **)&rpt_mu) < 0) {
         goto ERROR;
@@ -296,13 +297,12 @@ int openSharedDeviceMem(void)
     /* 5. RU Shared Memory */
     if (attachSharedMemory(
             SHMKEY_RU,
-            sizeof(ru_status_control_t) *
-                MAX_MU *
-                MAX_RU_PER_MU,
+            sizeof(ru_struct),
             &shm_id_ru,
             (void **)&rpt_ru) < 0) {
         goto ERROR;
     }
+
 
     printf("\n");
     printf("========================================\n");
@@ -348,7 +348,239 @@ void init_repeater(void)
     rpt_topology->dau[0] = 0;
     rpt_topology->dau[1] = 0;
 
-    
+
+
+    /* 1. SAU Information */
     snprintf(rpt_sau->controls[0].serial_number_sn, sizeof(rpt_sau->controls[0].serial_number_sn), "%s", "SAU 2026");
+
+       /* =========================================================
+     * SAU MAIN - HARDCODE TEST DATA
+     * Primary SAU: controls[0]
+     * ========================================================= */
+
+    /* ---------------------------------------------------------
+     * 1. SAU INFORMATION
+     * --------------------------------------------------------- */
+
+    /* Model */
+    snprintf((char *)rpt_sau->controls[0].repeater_model_name,
+             sizeof(rpt_sau->controls[0].repeater_model_name),
+             "%s", "AD3T-SAU");
+
+    /* Type */
+    snprintf((char *)rpt_sau->controls[0].repeater_type,
+             sizeof(rpt_sau->controls[0].repeater_type),
+             "%s", "SAU");
+
+    /* Maker */
+    snprintf((char *)rpt_sau->controls[0].repeater_maker,
+             sizeof(rpt_sau->controls[0].repeater_maker),
+             "%s", "AEROLINKA");
+
+    /* Serial Number */
+    snprintf((char *)rpt_sau->controls[0].serial_number_sn,
+             sizeof(rpt_sau->controls[0].serial_number_sn),
+             "%s", "SAU 2026");
+
+    /* Firmware Version */
+    rpt_sau->controls[0].firmware_version[0] = 1;
+    rpt_sau->controls[0].firmware_version[1] = 0;
+
+    /* FPGA Version */
+    rpt_sau->controls[0].fpga_version[0] = 1;
+    rpt_sau->controls[0].fpga_version[1] = 0;
+
+
+    /* ---------------------------------------------------------
+     * 2. STATUS & COMMON CONTROL
+     * --------------------------------------------------------- */
+
+    /* Topology */
+    rpt_sau->controls[0].topology = 1;
+
+    /* AGS */
+    rpt_sau->controls[0].ags_onoff = 1;
+    rpt_sau->controls[0].ags = 1;
+
+    /* ISO */
+    rpt_sau->controls[0].iso_onoff = 1;
+    rpt_sau->controls[0].iso = 1;
+
+    /* RU Install */
+    rpt_sau->controls[0].ru_install = 1;
+
+    /* PVT */
+    rpt_sau->controls[0].pvt_onoff = 1;
+
+    /* CW */
+    rpt_sau->controls[0].cw_onoff = 0;
+
+    /* Band Scan On/Off */
+    rpt_sau->controls[0].band_scan_on_off = 1;
+
+    /* Temp High: int16_t */
+    rpt_sau->controls[0].temp_high = 45;
+
+    /* Alarm Duration: uint16_t */
+    rpt_sau->controls[0].alarm_duration = 10;
+
+    /* Total Alarm */
+    rpt_sau->controls[0].total_alarm = 0x0A;
+
+
+    /* ---------------------------------------------------------
+     * 3. PVT PANEL
+     * PVT = independent fourth protocol position [3]
+     * --------------------------------------------------------- */
+    {
+        int band_index;
+
+        for (band_index = 0; band_index < MAX_BAND; band_index++)
+        {
+            /* DL Path - PVT */
+            rpt_sau->controls[0].dl_path_on_off[band_index][3] = 1;
+
+            /* DL PAM - PVT */
+            rpt_sau->controls[0].dl_amp_on_off[band_index][3] = 1;
+
+            /* UL PAM - PVT */
+            rpt_sau->controls[0].ul_pam_on_off[band_index][3] = 1;
+
+            /* UL Amp - PVT */
+            rpt_sau->controls[0].ul_amp_on_off[band_index][3] = 1;
+        }
+    }
+
+
+	/////////////////////////////////////
+
+    /* =========================================================
+     * SAU MAIN - BAND 700M HARDCODE TEST DATA
+     *
+     * band_index = 0 : 700M
+     * sb_index   = 0 : SB0
+     * sb_index   = 1 : SB1
+     * sb_index   = 2 : SB2
+     * ========================================================= */
+    {
+        int sb_index;
+        const int band_index = 0;
+
+        /* -----------------------------------------------------
+         * 1. BAND COMMON STATUS
+         * ----------------------------------------------------- */
+
+        /* Band Use */
+        rpt_sau->controls[0].band_use[band_index] = 1;
+
+        /* DL ALC On/Off - Global */
+        rpt_sau->controls[0].dl_alc_on_off[band_index] = 1;
+
+        /* UL ALC On/Off - Global */
+        rpt_sau->controls[0].ul_alc_on_off[band_index] = 1;
+
+        /* Sleep On/Off - Global */
+        rpt_sau->controls[0].ul_sleep_onoff[band_index] = 0;
+
+        /* Sleep Level - Global */
+        rpt_sau->controls[0].ul_sleep_level[band_index] = -10;
+
+        /* Shutdown - Global */
+        rpt_sau->controls[0].shutdown_on_off[band_index] = 0;
+
+
+        /* -----------------------------------------------------
+         * 2. SB0 / SB1 / SB2
+         * ----------------------------------------------------- */
+
+        for (sb_index = 0; sb_index < 3; sb_index++)
+        {
+            /* ================================================
+             * DOWNLINK
+             * ================================================ */
+
+            /* Input Power */
+            rpt_sau->controls[0].dl_input_power[band_index][sb_index]
+                = -30 - (sb_index * 2);
+
+            /* Output Power */
+            rpt_sau->controls[0].dl_output_power[band_index][sb_index]
+                = 20 + sb_index;
+
+            /* Gain */
+            rpt_sau->controls[0].dl_gain[band_index][sb_index]
+                = 50 + sb_index;
+
+            /* SYS ATT / DL ATT2 */
+            rpt_sau->controls[0].dl_att2[band_index][sb_index]
+                = 10 + sb_index;
+
+            /* ALC Level */
+            rpt_sau->controls[0].dl_alc_level[band_index][sb_index]
+                = -5;
+
+            /* ALC Offset */
+            rpt_sau->controls[0].dl_alc_offset[band_index][sb_index]
+                = 2 + sb_index;
+
+            /* Path On/Off */
+            rpt_sau->controls[0].dl_path_on_off[band_index][sb_index]
+                = 1;
+
+            /* PAM On/Off (DL Amp) */
+            rpt_sau->controls[0].dl_amp_on_off[band_index][sb_index]
+                = 1;
+
+            /* Isolation */
+            rpt_sau->controls[0].dl_isolation[band_index][sb_index]
+                = 30 + sb_index;
+
+
+            /* ================================================
+             * UPLINK
+             * ================================================ */
+
+            /* Input Power */
+            rpt_sau->controls[0].ul_input_power[band_index][sb_index]
+                = -35 - (sb_index * 2);
+
+            /* Output Power */
+            rpt_sau->controls[0].ul_output_power[band_index][sb_index]
+                = 18 + sb_index;
+
+            /* Gain */
+            rpt_sau->controls[0].ul_gain[band_index][sb_index]
+                = 53 + sb_index;
+
+            /* SYS ATT / UL ATT */
+            rpt_sau->controls[0].ul_att[band_index][sb_index]
+                = 12 + sb_index;
+
+            /* ALC Level */
+            rpt_sau->controls[0].ul_alc_level[band_index][sb_index]
+                = -5;
+
+            /* ALC Offset */
+            rpt_sau->controls[0].ul_alc_offset[band_index][sb_index]
+                = 2 + sb_index;
+
+            /* AGC On/Off */
+            rpt_sau->controls[0].ul_agc_on_off[band_index][sb_index]
+                = 1;
+
+            /* AGC Offset */
+            rpt_sau->controls[0].ul_agc_offset[band_index][sb_index]
+                = 1 + sb_index;
+
+            /* PAM On/Off */
+            rpt_sau->controls[0].ul_pam_on_off[band_index][sb_index]
+                = 1;
+
+            /* Amp On/Off */
+            rpt_sau->controls[0].ul_amp_on_off[band_index][sb_index]
+                = 1;
+        }
+    }
+
 
 }
