@@ -287,7 +287,7 @@ int openSharedDeviceMem(void)
     /* 4. MU Shared Memory */
     if (attachSharedMemory(
             SHMKEY_MU,
-            sizeof(mu_status_control_t) * MAX_MU,
+            sizeof(mu_struct),
             &shm_id_mu,
             (void **)&rpt_mu) < 0) {
         goto ERROR;
@@ -296,13 +296,12 @@ int openSharedDeviceMem(void)
     /* 5. RU Shared Memory */
     if (attachSharedMemory(
             SHMKEY_RU,
-            sizeof(ru_status_control_t) *
-                MAX_MU *
-                MAX_RU_PER_MU,
+            sizeof(ru_struct),
             &shm_id_ru,
             (void **)&rpt_ru) < 0) {
         goto ERROR;
     }
+
 
     printf("\n");
     printf("========================================\n");
@@ -320,9 +319,550 @@ ERROR:
     return -1;
 }
 
+/* =========================================================
+ * Map dummy/test values to Shared Memory for SAU.
+ * ========================================================= */
+void dummy_sau(void)
+{
+    rpt_topology->dau[0] = 0;
+    rpt_topology->dau[1] = 0;
+
+    /* 1. SAU Information */
+    snprintf(rpt_sau->controls[0].serial_number_sn, sizeof(rpt_sau->controls[0].serial_number_sn), "%s", "SAU 2026");
+
+       /* =========================================================
+     * SAU MAIN - HARDCODE TEST DATA
+     * Primary SAU: controls[0]
+     * ========================================================= */
+
+    /* ---------------------------------------------------------
+     * 1. SAU INFORMATION
+     * --------------------------------------------------------- */
+
+    /* Model */
+    snprintf((char *)rpt_sau->controls[0].repeater_model_name,
+             sizeof(rpt_sau->controls[0].repeater_model_name),
+             "%s", "AD3T-SAU");
+
+    /* Type */
+    snprintf((char *)rpt_sau->controls[0].repeater_type,
+             sizeof(rpt_sau->controls[0].repeater_type),
+             "%s", "SAU");
+
+    /* Maker */
+    snprintf((char *)rpt_sau->controls[0].repeater_maker,
+             sizeof(rpt_sau->controls[0].repeater_maker),
+             "%s", "AEROLINKA");
+
+    /* Serial Number */
+    snprintf((char *)rpt_sau->controls[0].serial_number_sn,
+             sizeof(rpt_sau->controls[0].serial_number_sn),
+             "%s", "SAU 2026");
+
+    /* Firmware Version */
+    rpt_sau->controls[0].firmware_version[0] = 1;
+    rpt_sau->controls[0].firmware_version[1] = 0;
+
+    /* FPGA Version */
+    rpt_sau->controls[0].fpga_version[0] = 1;
+    rpt_sau->controls[0].fpga_version[1] = 0;
+
+
+    /* ---------------------------------------------------------
+     * 2. STATUS & COMMON CONTROL
+     * --------------------------------------------------------- */
+
+    /* Topology */
+    rpt_sau->controls[0].topology = 1;
+
+    /* AGS */
+    rpt_sau->controls[0].ags_onoff = 1;
+    rpt_sau->controls[0].ags = 1;
+
+    /* ISO */
+    rpt_sau->controls[0].iso_onoff = 1;
+    rpt_sau->controls[0].iso = 1;
+
+    /* RU Install */
+    rpt_sau->controls[0].ru_install = 1;
+
+    /* PVT */
+    rpt_sau->controls[0].pvt_onoff = 1;
+
+    /* CW */
+    rpt_sau->controls[0].cw_onoff = 0;
+
+    /* Band Scan On/Off */
+    rpt_sau->controls[0].band_scan_on_off = 1;
+
+    /* Temp High: int16_t */
+    rpt_sau->controls[0].temp_high = 45;
+
+    /* Alarm Duration: uint16_t */
+    rpt_sau->controls[0].alarm_duration = 10;
+
+    /* Total Alarm */
+    rpt_sau->controls[0].total_alarm = 0x0A;
+
+
+    /* ---------------------------------------------------------
+     * 3. PVT PANEL
+     * PVT = independent fourth protocol position [3]
+     * --------------------------------------------------------- */
+    {
+        int band_index;
+
+        for (band_index = 0; band_index < MAX_BAND; band_index++)
+        {
+            /* DL Path - PVT */
+            rpt_sau->controls[0].dl_path_on_off[band_index][3] = 1;
+
+            /* DL PAM - PVT */
+            rpt_sau->controls[0].dl_amp_on_off[band_index][3] = 1;
+
+            /* UL PAM - PVT */
+            rpt_sau->controls[0].ul_pam_on_off[band_index][3] = 1;
+
+            /* UL Amp - PVT */
+            rpt_sau->controls[0].ul_amp_on_off[band_index][3] = 1;
+        }
+    }
+
+
+	/////////////////////////////////////
+
+    /* =========================================================
+     * SAU MAIN - BAND 700M HARDCODE TEST DATA
+     *
+     * band_index = 0 : 700M
+     * sb_index   = 0 : SB0
+     * sb_index   = 1 : SB1
+     * sb_index   = 2 : SB2
+     * ========================================================= */
+    {
+        int sb_index;
+        const int band_index = 0;
+
+        /* -----------------------------------------------------
+         * 1. BAND COMMON STATUS
+         * ----------------------------------------------------- */
+
+        /* Band Use */
+        rpt_sau->controls[0].band_use[band_index] = 1;
+
+        /* DL ALC On/Off - Global */
+        rpt_sau->controls[0].dl_alc_on_off[band_index] = 1;
+
+        /* UL ALC On/Off - Global */
+        rpt_sau->controls[0].ul_alc_on_off[band_index] = 1;
+
+        /* Sleep On/Off - Global */
+        rpt_sau->controls[0].ul_sleep_onoff[band_index] = 0;
+
+        /* Sleep Level - Global */
+        rpt_sau->controls[0].ul_sleep_level[band_index] = -10;
+
+        /* Shutdown - Global */
+        rpt_sau->controls[0].shutdown_on_off[band_index] = 0;
+
+	}
+    /* =========================================================
+     * SAU MAIN - HARDCODE TEST DATA FOR ALL 4 BANDS
+     *
+     * band_index: 0=700M, 1=800M, 2=1.9G, 3=2.1G
+     * sb_index:   0=SB0, 1=SB1, 2=SB2
+     * ========================================================= */
+    {
+        int band_index;
+        int sb_index;
+        int mno_index;
+
+        for (band_index = 0; band_index < MAX_BAND; band_index++)
+        {
+            /* Band common status */
+            rpt_sau->controls[0].band_use[band_index] = 1;
+            rpt_sau->controls[0].dl_alc_on_off[band_index] = 1;
+            rpt_sau->controls[0].ul_alc_on_off[band_index] = 1;
+            rpt_sau->controls[0].ul_sleep_onoff[band_index] = 1;
+            rpt_sau->controls[0].ul_sleep_level[band_index] = -10;
+            rpt_sau->controls[0].shutdown_on_off[band_index] = 0;
+
+            for (sb_index = 0; sb_index < 3; sb_index++)
+            {
+                /* DOWNLINK */
+                rpt_sau->controls[0].dl_input_power[band_index][sb_index]
+                    = -30 - (band_index * 5) - (sb_index * 2);
+                rpt_sau->controls[0].dl_output_power[band_index][sb_index]
+                    = 20 + (band_index * 2) + sb_index;
+                rpt_sau->controls[0].dl_gain[band_index][sb_index]
+                    = 50 + (band_index * 2) + sb_index;
+                rpt_sau->controls[0].dl_att2[band_index][sb_index]
+                    = 10 + band_index + sb_index;
+                rpt_sau->controls[0].dl_alc_level[band_index][sb_index] = -5;
+                rpt_sau->controls[0].dl_alc_offset[band_index][sb_index]
+                    = 2 + sb_index;
+                rpt_sau->controls[0].dl_path_on_off[band_index][sb_index] = 1;
+                rpt_sau->controls[0].dl_amp_on_off[band_index][sb_index] = 1;
+                rpt_sau->controls[0].dl_isolation[band_index][sb_index]
+                    = 30 + band_index + sb_index;
+
+                /* UPLINK */
+                rpt_sau->controls[0].ul_input_power[band_index][sb_index]
+                    = -35 - (band_index * 5) - (sb_index * 2);
+                rpt_sau->controls[0].ul_output_power[band_index][sb_index]
+                    = 18 + (band_index * 2) + sb_index;
+                rpt_sau->controls[0].ul_gain[band_index][sb_index]
+                    = 53 + (band_index * 2) + sb_index;
+                rpt_sau->controls[0].ul_att[band_index][sb_index]
+                    = 12 + band_index + sb_index;
+                rpt_sau->controls[0].ul_alc_level[band_index][sb_index] = -5;
+                rpt_sau->controls[0].ul_alc_offset[band_index][sb_index]
+                    = 2 + sb_index;
+                rpt_sau->controls[0].ul_agc_on_off[band_index][sb_index] = 1;
+                rpt_sau->controls[0].ul_agc_offset[band_index][sb_index]
+                    = 1 + sb_index;
+                rpt_sau->controls[0].ul_pam_on_off[band_index][sb_index] = 1;
+                rpt_sau->controls[0].ul_amp_on_off[band_index][sb_index] = 1;
+            }
+        }
+
+        /*
+         * bw is declared bw[MAX_MNO][MAX_SB], not
+         * bw[MAX_BAND][MAX_SB]. Set valid MNO rows only.
+         * Existing test value 1 displays as 10MHz in the WebUI.
+         */
+        for (mno_index = 0; mno_index < MAX_MNO; mno_index++)
+        {
+            for (sb_index = 0; sb_index < 3; sb_index++)
+            {
+                rpt_sau->controls[0].bw[mno_index][sb_index] = 1;
+            }
+        }
+    }
+
+}
+
+/* =========================================================
+ * Map dummy/test values to Shared Memory for DAU.
+ * ========================================================= */
+
+void dummy_dau(void)
+{
+    int dau_index;
+    int band_index;
+    int sb_index;
+    int sb_count;
+
+    if (rpt_dau == NULL)
+    {
+        printf("[ERROR] DAU Shared Memory is NULL!\n");
+        return;
+    }
+
+    /* =========================================================
+     * DAU HARDCODE TEST DATA
+     *
+     * DAU:
+     *   0 = DAU 1
+     *   1 = DAU 2
+     *   2 = DAU 3
+     *
+     * BAND:
+     *   0 = 700M
+     *   1 = 800M
+     *   2 = 1.9G
+     *   3 = 2.1G
+     *
+     * SERVICE BLOCK:
+     *   700M / 800M : SB1 ~ SB3
+     *   1.9G / 2.1G : SB1 ~ SB6
+     * ========================================================= */
+
+    for (dau_index = 0; dau_index < MAX_DAU; dau_index++)
+    {
+        /* =====================================================
+         * 1. DAU INFORMATION
+         * ===================================================== */
+
+        snprintf((char *)rpt_dau->controls[dau_index].repeater_model_name,
+                 sizeof(rpt_dau->controls[dau_index].repeater_model_name),
+                 "%s", "AD3T-DAU");
+
+        snprintf((char *)rpt_dau->controls[dau_index].repeater_type,
+                 sizeof(rpt_dau->controls[dau_index].repeater_type),
+                 "%s", "DAU");
+
+        snprintf((char *)rpt_dau->controls[dau_index].repeater_maker,
+                 sizeof(rpt_dau->controls[dau_index].repeater_maker),
+                 "%s", "AEROLINKA");
+
+        snprintf((char *)rpt_dau->controls[dau_index].serial_number_sn,
+                 sizeof(rpt_dau->controls[dau_index].serial_number_sn),
+                 "DAU 2026-%02d", dau_index + 1);
+
+        rpt_dau->controls[dau_index].repeater_id[0] = 0;
+        rpt_dau->controls[dau_index].repeater_id[1] = dau_index + 1;
+
+        rpt_dau->controls[dau_index].id = dau_index + 1;
+
+        rpt_dau->controls[dau_index].boot_initialization = 1;
+        rpt_dau->controls[dau_index].is_booted = 1;
+
+        /* Firmware Version: 1.0 */
+        rpt_dau->controls[dau_index].firmware_version[0] = 1;
+        rpt_dau->controls[dau_index].firmware_version[1] = 0;
+
+        /* FPGA Version: 1.0 */
+        rpt_dau->controls[dau_index].fpga_version[0] = 1;
+        rpt_dau->controls[dau_index].fpga_version[1] = 0;
+
+        /* Temperature */
+        rpt_dau->controls[dau_index].temperature = 35 + dau_index;
+
+
+        /* =====================================================
+         * 2. COMMON CONTROL / CONFIGURATION
+         * ===================================================== */
+
+        rpt_dau->controls[dau_index].alarm_duration = 10;
+        rpt_dau->controls[dau_index].temp_high = 60;
+        rpt_dau->controls[dau_index].temp_offset = 2;
+
+        rpt_dau->controls[dau_index].ir_pwm = 100;
+        rpt_dau->controls[dau_index].ir_sel = 1;
+
+        rpt_dau->controls[dau_index].ir_txcount = 100;
+        rpt_dau->controls[dau_index].ir_rxcount = 95;
+
+        rpt_dau->controls[dau_index].led_test = 0;
+
+        rpt_dau->controls[dau_index].high_temperature_alarm = 0;
+
+        rpt_dau->controls[dau_index].dl_ags_low_att_ags_1_700_800_ags_atten = 5;
+
+        rpt_dau->controls[dau_index].dl_ags_high_att_ags_2_ags_1_1900_2100_ags_atten = 8;
+
+        /* UL Output Power */
+        rpt_dau->controls[dau_index].ul_output_power_lowband = 20 + dau_index;
+        rpt_dau->controls[dau_index].ul_output_power_highband = 22 + dau_index;
+
+        /* ADC */
+        rpt_dau->controls[dau_index].ul_800m_adc = 1200;
+        rpt_dau->controls[dau_index].ul_2100m_adc = 1300;
+        rpt_dau->controls[dau_index].dc_det_adc = 1500;
+
+        /* Alarm status */
+        rpt_dau->controls[dau_index].plmn_fail_alarm = 0;
+        rpt_dau->controls[dau_index].ask_fail_alarm = 0;
+        rpt_dau->controls[dau_index].cable_loss_alarm = 0;
+        rpt_dau->controls[dau_index].dc_low_alarm = 0;
+
+
+        /* =====================================================
+         * 3. LED STATUS
+         * ===================================================== */
+
+        for (sb_index = 0; sb_index < 8; sb_index++)
+        {
+            rpt_dau->controls[dau_index].led_status[sb_index] = 1;
+        }
+
+
+        /* =====================================================
+         * 4. FOUR BAND PARAMETERS
+         * ===================================================== */
+
+        for (band_index = 0; band_index < MAX_BAND; band_index++)
+        {
+            /* Band Use */
+            rpt_dau->controls[dau_index].band_use[band_index] = 1;
+
+            /* Downlink */
+            rpt_dau->controls[dau_index].dl_input_power[band_index]
+                = -30 - (band_index * 5) - dau_index;
+
+            rpt_dau->controls[dau_index].dl_alc_level[band_index] = -5;
+
+            rpt_dau->controls[dau_index].dl_alc_offset[band_index]
+                = 2 + band_index;
+
+            rpt_dau->controls[dau_index].dl_alc_on_off[band_index] = 1;
+
+            rpt_dau->controls[dau_index].dl_amp_on_off[band_index] = 1;
+
+            rpt_dau->controls[dau_index].dl_att[band_index]
+                = 10 + band_index;
+
+            /* Uplink */
+            rpt_dau->controls[dau_index].ul_output_power[band_index]
+                = 18 + (band_index * 2) + dau_index;
+
+            rpt_dau->controls[dau_index].ul_agc_on_off[band_index] = 1;
+
+            rpt_dau->controls[dau_index].ul_agc_offset[band_index]
+                = 1 + band_index;
+
+            rpt_dau->controls[dau_index].ul_amp_on_off[band_index] = 1;
+
+            /* DL ATT Offset */
+            rpt_dau->controls[dau_index].dl_att_offset[band_index]
+                = 3 + band_index;
+
+            /* DL Temperature ATT */
+            rpt_dau->controls[dau_index].dl_temp_att[band_index]
+                = 1 + band_index;
+
+            /* DL Input Low Level */
+            rpt_dau->controls[dau_index].dl_input_low_level[band_index] = -50;
+
+            /* DL Input Low Alarm */
+            rpt_dau->controls[dau_index].dl_input_low_alarm[band_index] = 0;
+        }
+
+
+        /* =====================================================
+         * 5. UL ATT / UL ATT OFFSET / UL TEMP ATT
+         *
+         * MAX_BAND + 1 = 5 elements
+         * ===================================================== */
+
+        rpt_dau->controls[dau_index].ul_att[0] = 12;
+        rpt_dau->controls[dau_index].ul_att[1] = 13;
+        rpt_dau->controls[dau_index].ul_att[2] = 14;
+        rpt_dau->controls[dau_index].ul_att[3] = 15;
+        rpt_dau->controls[dau_index].ul_att[4] = 16;
+
+        rpt_dau->controls[dau_index].ul_att_offset[0] = 4;
+        rpt_dau->controls[dau_index].ul_att_offset[1] = 5;
+        rpt_dau->controls[dau_index].ul_att_offset[2] = 6;
+        rpt_dau->controls[dau_index].ul_att_offset[3] = 7;
+        rpt_dau->controls[dau_index].ul_att_offset[4] = 8;
+
+        rpt_dau->controls[dau_index].ul_temp_att[0] = 2;
+        rpt_dau->controls[dau_index].ul_temp_att[1] = 3;
+        rpt_dau->controls[dau_index].ul_temp_att[2] = 4;
+        rpt_dau->controls[dau_index].ul_temp_att[3] = 5;
+        rpt_dau->controls[dau_index].ul_temp_att[4] = 6;
+
+
+        /* =====================================================
+         * 6. BAND SELECT - BAND INFO
+         * ===================================================== */
+
+        for (band_index = 0; band_index < MAX_BAND; band_index++)
+        {
+            /* 700M / 800M: 3 SB
+             * 1.9G / 2.1G: 6 SB
+             */
+            sb_count = (band_index < 2) ? 3 : 6;
+
+            /* Manual Scan */
+            rpt_dau->band_info[dau_index].manual_scan_on_off[band_index] = 1;
+
+            /* LTE / NR Scan Progress */
+            rpt_dau->band_info[dau_index].lte_progress[band_index] = 100;
+            rpt_dau->band_info[dau_index].nr_progress[band_index] = 100;
+
+            for (sb_index = 0; sb_index < sb_count; sb_index++)
+            {
+                /* MNO */
+                rpt_dau->band_info[dau_index].mno_carrier[band_index][sb_index]
+                    = (sb_index % 4) + 1;
+
+                rpt_dau->band_info[dau_index].mno_location[band_index][sb_index] = 1;
+
+                /* PLMN */
+                rpt_dau->band_info[dau_index].mcc_mnc[band_index][sb_index]
+                    = 310410;
+
+                /* EARFCN */
+                rpt_dau->band_info[dau_index].earfcn[band_index][sb_index]
+                    = 1000 + (band_index * 100) + sb_index;
+
+                /* Frequency */
+                rpt_dau->band_info[dau_index].freq[band_index][sb_index]
+                    = 700000 + (band_index * 100000) + (sb_index * 100);
+
+                /* RAT */
+                rpt_dau->band_info[dau_index].rat[band_index][sb_index] = 4;
+
+                /* PCI */
+                rpt_dau->band_info[dau_index].pci[band_index][sb_index]
+                    = 100 + (band_index * 10) + sb_index;
+
+                /* gNBID / eNBID */
+                rpt_dau->band_info[dau_index].gnbid_enbid[band_index][sb_index]
+                    = 10000 + (band_index * 100) + sb_index;
+
+                /* SS-RSRP */
+                rpt_dau->band_info[dau_index].rsrp[band_index][sb_index]
+                    = -80 - sb_index;
+
+                /* SS-RSRQ */
+                rpt_dau->band_info[dau_index].rsrq[band_index][sb_index]
+                    = -10 - sb_index;
+
+                /* SS-SINR */
+                rpt_dau->band_info[dau_index].snnr[band_index][sb_index]
+                    = 20 - sb_index;
+
+                /* BW / RBs */
+                rpt_dau->band_info[dau_index].bw_rbs[band_index][sb_index] = 50;
+            }
+        }
+
+        /* Scan Mode */
+        rpt_dau->band_info[dau_index].scan_mode = 1;
+    }
+
+}
+
+
+/* =========================================================
+ * Map dummy/test values to Shared Memory for MU.
+ * ========================================================= */
+void dummy_mu(void)
+{
+	
+}
+
+/* =========================================================
+ * Map dummy/test values to Shared Memory for RU.
+ * ========================================================= */
+void dummy_ru(void)
+{
+	
+}
+
+/* =========================================================
+ * Map dummy/test values to Shared Memory.
+ * This function is called periodically by the repeater task.
+ * ========================================================= */
+void run_repeater(void)
+{
+	dummy_sau();
+	dummy_dau();
+	dummy_mu();
+	dummy_ru();
+}
+
+/* =========================================================
+ * Repeater task: update Shared Memory every second.
+ * ========================================================= */
+
+void *repeater()
+{
+	while (1) {
+		run_repeater();
+        sleep(1); //1s
+	}
+}
 
 void init_repeater(void)
 {
+	pthread_t p_thread;
+	char msg[] = "Repeater thread";
+
     /* Create / Attach 5 Shared Memory regions */
     if (openSharedDeviceMem() < 0) {
         printf("[ERROR] Open Shared Memory failed!\n");
@@ -345,10 +885,13 @@ void init_repeater(void)
     memset(rpt_ru, 0, sizeof(*rpt_ru));
 
     memset(rpt_topology, 1, sizeof(*rpt_topology));
-    rpt_topology->dau[0] = 0;
-    rpt_topology->dau[1] = 0;
 
-    
-    snprintf(rpt_sau->controls[0].serial_number_sn, sizeof(rpt_sau->controls[0].serial_number_sn), "%s", "SAU 2026");
+	if (0 != pthread_create(&p_thread, NULL, repeater, (void *)msg)) {
+		printf("repeater thread create fail! \n");
+		exit(1);
+	}
+
+	printf("repeater thread start... \n");	
+	pthread_detach(p_thread);
 
 }
