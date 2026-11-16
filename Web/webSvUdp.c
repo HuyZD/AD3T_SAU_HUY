@@ -1370,12 +1370,11 @@ void SysCtrlReq_Web(char *buf, unsigned int leng)
 void MainCtrl_Sau(char *buf, unsigned int leng)
 {
 
-	unsigned int 			len = 0, temp;
+	unsigned int 			len = 0;
 	unsigned short			swap16;
 	unsigned char			index_device, save_flag = 0;
 	unsigned short			index_item;
 	char buff_log[128] = {0};	
-	uint8_t					sb;
 
 	sau_struct	*prpt;
 	prpt = getRptDev_Sau();
@@ -1393,13 +1392,11 @@ void MainCtrl_Sau(char *buf, unsigned int leng)
 
 	switch (index_item)
 	{
-	case Serial_Number:
-		temp = leng - len;
-		if (temp > 19)
-			temp =  19; 
-
+	case SAU_MAIN_Serial_Number:
 		if (index_device < MAX_SAU)
-	    	snprintf(prpt->controls[index_device].serial_number_sn, sizeof(prpt->controls[index_device].serial_number_sn), "%s", "SAU 2026");
+	    	// snprintf(prpt->controls[index_device].serial_number_sn, sizeof(prpt->controls[index_device].serial_number_sn), "%s", &buf[len]);
+
+			snprintf(prpt->controls[index_device].serial_number_sn, sizeof(prpt->controls[index_device].serial_number_sn), "%.19s", &buf[len]);
 		else
 		{
 			printf("Index Device Error: %d\n", index_device);
@@ -1410,16 +1407,14 @@ void MainCtrl_Sau(char *buf, unsigned int leng)
 		snprintf(buff_log, sizeof(buff_log), "%s%s", "SAU SN ", prpt->controls[index_device].serial_number_sn);
 		break;
 
-	case DL_Gain_Set_800:
-		memcpy((void *)&swap16, (void *)&buf[len], 2);
-		// prpt->dlSetGain[B700M] =  (swap16 * 100);
-//		curr_att = MAX_Gain_B18 - prpt->dlSetGain[B700M];    ///20250929 Mask
-//		prpt->sys_dl_dnc_attn_offset[B700M] = curr_att;	   ///20250929 Mask
-		save_flag = 1;
-		
-		// snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Target Gain ", prpt->dlSetGain[B700M], "dB");
+	// case DL_Gain_Set_800:
+	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
 
-		break;
+	// 	curr_att = MAX_Gain_B18 - prpt->dlSetGain[B700M];    
+	// 	prpt->sys_dl_dnc_attn_offset[B700M] = curr_att;
+	// 	save_flag = 1;
+
+	// 	break;
 
 	default:
 		break;
@@ -1454,7 +1449,6 @@ void Sau_Control(char *buf, unsigned int leng)
 			break;
 
 		case Alarm_Ctrl:
-			// MainCtrl_Sau(buf, leng);
 			break;
 
 		default :
@@ -1468,27 +1462,16 @@ void messageProc(char *data, unsigned int length)
 	int						len=0;
 	char					tx_buf[1500];
 	short					Band_sel=0;
-	char					cmd;
-	int	retval = 0;
-	short					totFrame,curFrame;
-	unsigned char		tblFreq, tblType;
-	struct tbl_desc		*pdesc;
-	struct downDesc			downDesc;
-	struct downParam 		param;
-
-	static	short	PSA_Chan=0;
-	static	short	FA_Type=0;
-	static	short	PSA_Freq=0;
-	static	short	table_index=0;
+	char					Id_Main;
 
 	if (data == NULL) {
 		return;
 	}
 
-	cmd = data[0];
+	Id_Main = data[0];
 	memset(tx_buf,0,1500);
 
-	switch(cmd)
+	switch(Id_Main)
 	{
 		case SAU_COTRL_WEB : /*SAU control*/
 			Sau_Control(data, length);
