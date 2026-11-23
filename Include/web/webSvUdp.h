@@ -23,8 +23,8 @@ void startRecvThread(void);
 #define RU_COTRL_WEB            0x05
 
 typedef enum {
-    Main_Ctrl = 1,
-    Alarm_Ctrl
+    MAIN_CONTROL_SAU = 1,
+    ALARM_CONTROL_SAU
 }SAU_CtrlReq;
 
 typedef enum
@@ -120,7 +120,162 @@ typedef enum
     SAU_MAIN_DL_PAM_PVT = 89, /* Main row 124: DL PAM - PVT */
     SAU_MAIN_UL_PAM_PVT = 90, /* Main row 125: UL PAM - PVT */
     SAU_MAIN_UL_Amp_PVT = 91, /* Main row 126: UL Amp - PVT */
-} Index_MainCtrlReq;
+} Index_MainCtrl_SAU;
 
+
+
+typedef enum
+{
+    DAU_700M_SYS_ATT_DL          = 1,
+    DAU_700M_SYS_ATT_UL          = 2,
+    DAU_700M_ALC_LEVEL_DL        = 3,
+    DAU_700M_ALC_OFFSET_DL       = 4,
+    DAU_700M_ALC_ON_OFF_DL       = 5,
+    DAU_700M_AMP_ON_OFF_UL       = 6,
+
+    DAU_800M_SYS_ATT_DL     = 7,
+    DAU_800M_SYS_ATT_UL     = 8,
+    DAU_800M_ALC_LEVEL_DL   = 9,
+    DAU_800M_ALC_OFFSET_DL  = 10,
+    DAU_800M_ALC_ON_OFF_DL  = 11,
+    DAU_800M_AMP_ON_OFF_UL  = 12,
+
+    DAU_1900M_SYS_ATT_DL    = 13,
+    DAU_1900M_SYS_ATT_UL    = 14,
+    DAU_1900M_ALC_LEVEL_DL  = 15,
+    DAU_1900M_ALC_OFFSET_DL = 16,
+    DAU_1900M_ALC_ON_OFF_DL = 17,
+    DAU_1900M_AMP_ON_OFF_UL = 18,
+
+    DAU_2100M_SYS_ATT_DL    = 19,
+    DAU_2100M_SYS_ATT_UL    = 20,
+    DAU_2100M_ALC_LEVEL_DL  = 21,
+    DAU_2100M_ALC_OFFSET_DL = 22,
+    DAU_2100M_ALC_ON_OFF_DL = 23
+
+} Index_Rif_Ctrl_DAU;
+
+
+typedef enum
+{
+    DAU_SERIAL                  = 1,
+    DAU_TEMPERATIRE             = 2,
+    DAU_BOOT_INIT               = 3,
+    DAU_TEMP_OFFSET             = 4,
+    DAU_LED_TEST                = 5,
+
+    DAU_700M_DL_ATT_OFFSET      = 6,
+    DAU_700M_UL_ATT_OFFSET      = 7,
+    DAU_700M_DL_TEMP_ATT        = 8,
+    DAU_700M_UL_TEMP_ATT        = 9,
+
+    DAU_800M_DL_ATT_OFFSET      = 10,
+    DAU_800M_UL_ATT_OFFSET      = 11,
+    DAU_800M_DL_TEMP_ATT        = 12,
+    DAU_800M_UL_TEMP_ATT        = 13,
+
+    DAU_1900M_DL_ATT_OFFSET     = 14,
+    DAU_1900M_UL_ATT_OFFSET     = 15,
+    DAU_1900M_DL_TEMP_ATT       = 16,
+    DAU_1900M_UL_TEMP_ATT       = 17,
+
+    DAU_2100M_DL_ATT_OFFSET     = 18,
+    DAU_2100M_UL_ATT_OFFSET     = 19,
+    DAU_2100M_DL_TEMP_ATT       = 20,
+    DAU_2100M_UL_TEMP_ATT       = 21,
+
+    DAU_LOW_AGS_ATT             = 22,
+    DAU_HIGH_AGS_ATT            = 23,
+    DAU_TEMP_HIGH               = 24,
+    DAU_TEMPERATURE_ALARM       = 25
+
+} Index_Config_Ctrl_DAU;
+
+
+typedef enum {
+    RFI_CONTROL_DAU = 1,
+    CONFIG_CONTROL_DAU
+}DAU_CtrlReq;
+
+/* ==================== MU WEB CONTROL ==================== */
+
+typedef enum
+{
+    MAIN_CONTROL_MU = 1,
+    OFFSET_CONTROL_MU = 2
+} MU_CtrlReq;
+
+/* MU Main / Common: ID Main = 3, ID Sub = 1 */
+typedef enum
+{
+    MU_MAIN_BR1_On_Off = 1,
+    MU_MAIN_BR2_On_Off = 2,
+    MU_MAIN_BR3_On_Off = 3,
+    MU_MAIN_BR4_On_Off = 4
+} Index_MainCtrl_MU;
+
+/* MU Main / Offset: ID Main = 3, ID Sub = 2 */
+typedef enum
+{
+    MU_OFFSET_TR_PWM = 1,
+    MU_OFFSET_IR_PWM_BR1 = 2,
+    MU_OFFSET_IR_PWM_BR2 = 3,
+    MU_OFFSET_IR_PWM_BR3 = 4,
+    MU_OFFSET_IR_PWM_BR4 = 5,
+    MU_OFFSET_Alarm_Duration = 6,
+    MU_OFFSET_Temperature = 7,
+    MU_OFFSET_Temperature_Offset = 8,
+    MU_OFFSET_Temperature_High = 9,
+    MU_OFFSET_Boot_Initialization = 10, /* Read only */
+    MU_OFFSET_LED_Status = 11,          /* Read only */
+    MU_OFFSET_LED_Test = 12,
+    MU_OFFSET_PSU_Status = 13,          /* Read only */
+    MU_OFFSET_TR_Tx_Count = 14,         /* Read only */
+    MU_OFFSET_TR_Rx_Count = 15,         /* Read only */
+    MU_OFFSET_IR_BR1_Tx_Count = 16,     /* Read only */
+    MU_OFFSET_IR_BR1_Rx_Count = 17,     /* Read only */
+    MU_OFFSET_IR_BR2_Tx_Count = 18,     /* Read only */
+    MU_OFFSET_IR_BR2_Rx_Count = 19,     /* Read only */
+    MU_OFFSET_IR_BR3_Tx_Count = 20,     /* Read only */
+    MU_OFFSET_IR_BR3_Rx_Count = 21,     /* Read only */
+    MU_OFFSET_IR_BR4_Tx_Count = 22,     /* Read only */
+    MU_OFFSET_IR_BR4_Rx_Count = 23      /* Read only */
+} Index_OffsetCtrl_MU;
+
+/* ==================== RU WEB CONTROL ==================== */
+
+typedef enum
+{
+    MAIN_CONTROL_RU = 1,
+    OFFSET_CONTROL_RU = 2
+} RU_CtrlReq;
+
+/* RU Main / Common: ID Main = 5, ID Sub = 1 */
+typedef enum
+{
+    RU_MAIN_Serial_Number = 1,
+    RU_MAIN_Band_Use = 2,
+    RU_MAIN_DL_AMP_On_Off = 3,
+    RU_MAIN_UL_AMP_On_Off = 4,
+    RU_MAIN_Output_Power_Offset_Low = 5,
+    RU_MAIN_Output_Power_Offset_High = 6,
+    RU_MAIN_DL_Gain_Offset_Low = 7,
+    RU_MAIN_UL_Gain_Offset_High = 8
+} Index_MainCtrl_RU;
+
+/* RU Main / Offset: ID Main = 5, ID Sub = 2 */
+typedef enum
+{
+    RU_OFFSET_TR_PWM = 1,
+    RU_OFFSET_IR_PWM = 2,
+    RU_OFFSET_Output_Power_Offset_Low = 3,
+    RU_OFFSET_Output_Power_Offset_High = 4,
+    RU_OFFSET_DL_Gain_Offset_Low = 5,
+    RU_OFFSET_UL_Gain_Offset_High = 6,
+    RU_OFFSET_Temperature_High = 7,
+    RU_OFFSET_Temperature_Offset = 8,
+    RU_OFFSET_Alarm_Duration = 9,
+    RU_OFFSET_LED_Test = 10
+} Index_OffsetCtrl_RU;
 
 #endif

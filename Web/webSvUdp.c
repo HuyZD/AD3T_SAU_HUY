@@ -158,1284 +158,925 @@ void DownloadCtrlReq_Web(char *buf, unsigned int leng)
 	
 }
 
-/* AlarmCtrlReq()
- */
-void AlarmCtrlReq_Web(char *buf, unsigned int leng)
-{
-// 	unsigned int 			len = 0;
-// 	unsigned char			swap8;
-// 	unsigned char			index, save_flag = 0;
-// 	char buff_log[128] = {0};
-
-// 	struct repeater_struct	    	*prpt;
-// 	prpt = getRptDev();
-
-// 	/*	1Byte : CMD 	*/
-// 	len+=1;
-// 	/*	2Byte : Length	*/
-// 	len+=2;
-
-// 	/*	1Byte : Index	*/
-// 	index = buf[len];
-// 	len++;
-
-// 	switch (index)
-// 	{
-// 		case A_DL_Input_Low_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlInputLowerAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->dlInputOverSpecAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input Low Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input LowAlarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Input_Low_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlInputLowerAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->dlInputOverSpecAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input Low Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input LowAlarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Input_Low_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlInputLowerAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->dlInputOverSpecAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input Low Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input LowAlarm Mask OFF");
-
-// 			save_flag = 1;
-
-// 			break;
-
-// 		case A_DL_Input_Over_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlInputOverSpecAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->dlInputOverSpecAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Input Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Input_Over_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlInputOverSpecAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->dlInputOverSpecAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Input Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Input_Over_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlInputOverSpecAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->dlInputOverSpecAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Input Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Output_Over_T_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlOutputOverTargetAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->dlOutputOverTargetAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Target) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Target) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Output_Over_T_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlOutputOverTargetAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->dlOutputOverTargetAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Target) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Target) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Output_Over_T_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlOutputOverTargetAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->dlOutputOverTargetAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Target) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Target) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Output_Over_S_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlOutputOverSpecAlarmMask[B700M] =  swap8;
-		
-// 			if (prpt->dlOutputOverSpecAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Output Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Output_Over_S_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlOutputOverSpecAlarmMask[B1900M] =  swap8;
-	
-// 			if (prpt->dlOutputOverSpecAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Output Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Output_Over_S_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlOutputOverSpecAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->dlOutputOverSpecAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Output Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Gain_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlGainAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->dlGainAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Gain Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M DL Gain Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Gain_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlGainAlarmMask[B1900M] =  swap8;
-		
-// 			if (prpt->dlGainAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Gain Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M DL Gain Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_DL_Gain_1700: 
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->dlGainAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->dlGainAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Gain Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M DL Gain Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Low_Isolation_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->lowIsolationAlarmMask[B700M] =  swap8;
-		
-// 			if (prpt->lowIsolationAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M Low Isolation Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M Low Isolation Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-			
-// 		case A_Low_Isolation_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->lowIsolationAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->lowIsolationAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Low Isolation Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Low Isolation Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Low_Isolation_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->lowIsolationAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->lowIsolationAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Low Isolation Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Low Isolation Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Isolation_SD_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->isolationSDAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->isolationSDAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M Isolation SD Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M Isolation SD Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Isolation_SD_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->isolationSDAlarmMask[B1900M] =  swap8;
-	
-// 			if (prpt->isolationSDAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Isolation SD Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M Isolation SD Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Isolation_SD_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->isolationSDAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->isolationSDAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Isolation SD Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M Isolation SD Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_PLL_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->pllAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->pllAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M PLL Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M PLL Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_PLL_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->pllAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->pllAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M PLL Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M PLL Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_PLL_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->pllAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->pllAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M PLL Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M PLL Alarm Mask OFF");
-				
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Input_Over_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulInputOverSpecAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->ulInputOverSpecAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Input Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Input Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Input_Over_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulInputOverSpecAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->ulInputOverSpecAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Input Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Input Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Input_Over_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulInputOverSpecAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->ulInputOverSpecAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Input Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Input Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Output_Over_T_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulOutputOverTargetAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->ulOutputOverTargetAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Target) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Target) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Output_Over_T_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulOutputOverTargetAlarmMask[B1900M] =  swap8;
-	
-// 			if (prpt->ulOutputOverTargetAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M MUL Output Over(Target) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Output Over(Target) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Output_Over_T_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulOutputOverTargetAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->ulOutputOverTargetAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Target) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Target) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Output_Over_S_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulOutputOverSpecAlarmMask[B700M] =  swap8;
-
-// 			if (prpt->ulOutputOverSpecAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Output Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Output_Over_S_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulOutputOverSpecAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->ulOutputOverSpecAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Output Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Output Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Output_Over_S_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulOutputOverSpecAlarmMask[B800M] =  swap8;
-		
-// 			if (prpt->ulOutputOverSpecAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Spec) Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Output Over(Spec) Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Gain_800:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulGainAlarmMask[B700M] =  swap8;
-		
-// 			if (prpt->ulGainAlarmMask[B700M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Gain Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","800M UL Gain Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Gain_2000:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulGainAlarmMask[B1900M] =  swap8;
-
-// 			if (prpt->ulGainAlarmMask[B1900M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Gain Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","2000M UL Gain Alarm Mask OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_UL_Gain_1700:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ulGainAlarmMask[B800M] =  swap8;
-
-// 			if (prpt->ulGainAlarmMask[B800M])
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Gain Alarm Mask ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","1700M UL Gain Alarm Mask OFF");
-			
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_TemperatureAlarm:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->temperatureAlarmMask =  swap8;
-		
-// 			if (prpt->temperatureAlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","Temperature Alarm ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","Temperature Alarm OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Power_Off_Alarm:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->powerOffAlarmMask =  swap8;
-		
-// 			if (prpt->powerOffAlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","Power Off Alarm ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","Power Off Alarm OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_PSU_Alarm:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->psuAlarmMask =  swap8;
-
-// 			if (prpt->psuAlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","PSU Alarm ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","PSU Alarm OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_External_Alarm1:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ext1AlarmMask =  swap8;
-
-// 			if (prpt->ext1AlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_External_Alarm2:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ext2AlarmMask =  swap8;
-
-// 			if (prpt->ext2AlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_External_Alarm3:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ext3AlarmMask =  swap8;
-
-// 			if (prpt->ext4AlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_External_Alarm4:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ext4AlarmMask =  swap8;
-
-// 			if (prpt->ext4AlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_External_Alarm5:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			prpt->ext5AlarmMask =  swap8;
-
-// 			if (prpt->ext5AlarmMask)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 OFF");
-
-// 			save_flag = 1;
-// 			break;
-
-// 		case A_Test_Alarm:
-// 			memcpy((void *)&swap8, (void *)&buf[len], 1);
-// 			//makeprpt->ShipDefaultSetting =  swap8;
-// 			prpt->testAlarm = swap8;
-// 			if (prpt->testAlarm)
-// 				snprintf(buff_log, sizeof(buff_log), "%s","Test Alarm ON");
-// 			else
-// 				snprintf(buff_log, sizeof(buff_log), "%s","Test Alarm OFF");
-
-// //			if(prpt->testAlarm == 1) 	PLMN_LOG_DEBGUG = 2;
-// //			else 						PLMN_LOG_DEBGUG = 0;
-
-// //			save_flag = 1;
-			
-// 			break;
-
-// 		default:
-// 		break;
-// 	}
-
-// 	rpt_Ctrl(prpt);
-
-// 	if(save_flag)
-// 		saveRepeaterInfo(prpt);
-
-// 	FILE *fp = fopen(dirlog_control, "a");
-//     if (fp == NULL) {
-//         perror("Not open file log");
-//         return;
-//     }
-// 	fprintf(fp, "[%s] %s\n", prpt->RealTime, buff_log);
-//     fclose(fp);
-
-}
-
-/* SysCtrlReq()
- */
-void SysCtrlReq_Web(char *buf, unsigned int leng)
-{
-	// unsigned int 			len = 0, temp;
-	// float f_starget;
-	// s16 			dlSetGain[3];
-	// s16 			ulSetGain[3];
-	// unsigned short			swap16;
-	// unsigned char			swap8;
-	// short curr_att;
-	// unsigned char			index, save_flag = 0;
-	// char buff_log[128] = {0};	
-	// uint8_t sb = SB0;       // TBD: set correct sb
-
-	// struct repeater_struct	    	*prpt;
-	// prpt = getRptDev();
-
-	// /*	1Byte : CMD 	*/
-	// len+=1;
-	// /*	2Byte : Length	*/
-	// len+=2;
-
-	// /*	1Byte : Index	*/
-	// index = buf[len];
-	// len++;
-
-	// switch (index)
-	// {
-	// case DL_Input_Low_800:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlInputLowLevel[B700M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Low ", prpt->dlInputLowLevel[B700M], " (dBm)");
-
-	// 	save_flag = 1;		
-	// 	break;
-	
-	// case DL_Input_Low_2000:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlInputLowLevel[B1900M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Low ", prpt->dlInputLowLevel[B1900M], " (dBm)");
-
-	// 	save_flag = 1;		
-	// 	break;
-
-	// case DL_Input_Low_1700:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlInputLowLevel[B800M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Low ", prpt->dlInputLowLevel[B700M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-	// case DL_Input_Over_800:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlInputOverLevelSpec[B700M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Input Over ", prpt->dlInputOverLevelSpec[B700M], " (dBm)");
-
-	// 	save_flag = 1;
-
-	// 	break;
-
-	// case DL_Input_Over_2000:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlInputOverLevelSpec[B1900M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Input Over ", prpt->dlInputOverLevelSpec[B1900M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-	// case DL_Input_Over_1700:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlInputOverLevelSpec[B800M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Input Over ", prpt->dlInputOverLevelSpec[B800M], " (dBm)");
-
-
-	// 	save_flag = 1;
-	// 	break;
-
-	// case DL_Output_Over_800:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlOutputOverLevelSpec[B700M][sb]=  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M DL Output Over ", prpt->dlOutputOverLevelSpec[B700M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case DL_Output_Over_2000:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlOutputOverLevelSpec[B1900M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M DL Output Over ", prpt->dlOutputOverLevelSpec[B1900M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case DL_Output_Over_1700:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->dlOutputOverLevelSpec[B800M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M DL Output Over ", prpt->dlOutputOverLevelSpec[B800M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case DL_ALC_800:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->dlAlcOnoff[B700M][sb] =  swap8;
-
-	// 	if (prpt->dlAlcOnoff[B700M][sb])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M DL ALC OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case DL_ALC_2000:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->dlAlcOnoff[B1900M][sb] =  swap8;
-
-	// 	if (prpt->dlAlcOnoff[B1900M][sb])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M DL ALC OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case DL_ALC_1700:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->dlAlcOnoff[B800M][sb] =  swap8;
-
-	// 	if (prpt->dlAlcOnoff[B800M][sb])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M DL ALC OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Low_Isolation_800:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->LowIsolationLevel[B700M] =  (swap16 * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M Low Isolation ", prpt->LowIsolationLevel[B700M], " (dB)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Low_Isolation_2000:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->LowIsolationLevel[B1900M] =  (swap16 * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M Low Isolation ", prpt->LowIsolationLevel[B1900M], " (dB)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Low_Isolation_1700:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->LowIsolationLevel[B800M] =  (swap16 * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M Low Isolation ", prpt->LowIsolationLevel[B800M], " (dB)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Isolation_SD_800:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->IsolationSDLevel[B700M] =  (swap16 * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M Isolation SD ", prpt->IsolationSDLevel[B700M], " (dB)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Isolation_SD_2000:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->IsolationSDLevel[B1900M] =  (swap16 * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M Isolation SD ", prpt->IsolationSDLevel[B1900M], " (dB)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Isolation_SD_1700:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->IsolationSDLevel[B800M] =  (swap16 * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M Isolation SD ", prpt->IsolationSDLevel[B800M], " (dB)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Link_Balanced_800:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->LinkBalancedOnOff[B700M] =  swap8;
-
-	// 	if (prpt->LinkBalancedOnOff[B700M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Link Balanced ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Link Balanced OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Link_Balanced_2000:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->LinkBalancedOnOff[B1900M] =  swap8;
-
-	// 	if (prpt->LinkBalancedOnOff[B1900M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Link Balanced ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Link Balanced OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Link_Balanced_1700:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->LinkBalancedOnOff[B800M] =  swap8;
-
-	// 	if (prpt->LinkBalancedOnOff[B800M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M Link Balanced ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M Link Balanced OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_Input_Over_800:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->ulInputOverLevelSpec[B700M] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Input Ovev ", prpt->ulInputOverLevelSpec[B700M], " (dBm)");
-
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_Input_Over_2000:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->ulInputOverLevelSpec[B1900M] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Input Ovev ", prpt->ulInputOverLevelSpec[B1900M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_Input_Over_1700:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->ulInputOverLevelSpec[B800M] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Input Ovev ", prpt->ulInputOverLevelSpec[B800M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-		
-    // case UL_ALC_800:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->ulAlcOnoff[B700M] =  swap8;
-
-	// 	if (prpt->ulAlcOnoff[B700M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M UL ALC ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M UL ALC OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_ALC_2000:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->ulAlcOnoff[B1900M] =  swap8;
-
-	// 	if (prpt->ulAlcOnoff[B1900M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M UL ALC ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M UL ALC OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_ALC_1700:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->ulAlcOnoff[B800M] =  swap8;
-
-	// 	if (prpt->ulAlcOnoff[B800M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M UL ALC ON");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M UL ALC OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_Output_Over_800:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->ulOutputOverLevelSpec[B700M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","800M UL Output Over ", prpt->ulOutputOverLevelSpec[B700M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_Output_Over_2000:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->ulOutputOverLevelSpec[B1900M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","2000M UL Output Over ", prpt->ulOutputOverLevelSpec[B1900M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case UL_Output_Over_1700:
-	// 	f_starget = atof(&buf[len]);
-	// 	prpt->ulOutputOverLevelSpec[B800M][sb] =  (f_starget * 100);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","1700M UL Output Over ", prpt->ulOutputOverLevelSpec[B800M], " (dBm)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Auto_Filter_800:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->AutoFilterOnOff[B700M] =  swap8;
-
-	// 	if (prpt->AutoFilterOnOff[B700M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Auto Filter Auto");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Auto Filter Manual");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Auto_Filter_2000:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->AutoFilterOnOff[B1900M] =  swap8;
-		
-	// 	if (prpt->AutoFilterOnOff[B1900M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Auto Filter Auto");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Auto Filter Manual");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Auto_Filter_1700:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->AutoFilterOnOff[B800M] =  swap8;
-
-	// 	if (prpt->AutoFilterOnOff[B800M])
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M Auto Filter Auto");
-	// 	else
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M Auto Filter Manual");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Filter_BW_800:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->Bandwidth[B700M][sb] =  swap8;
-
-	// 	switch (prpt->Bandwidth[B700M][sb])
-	// 	{
-	// 	case 0:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Filter BW OFF");
-	// 		break;
-
-	// 	case 2:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Filter BW 10M");
-	// 		break;
-
-	// 	case 3:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","800M Filter BW 15M");
-	// 		break;
-	// 	default:
-	// 		break;
-	// 	}
-	// 	save_flag = 1;
-
-	// 	break;
-
-    // case Filter_BW_2000:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->Bandwidth[B1900M][sb]=  swap8;
-
-	// 	switch (prpt->Bandwidth[B1900M][sb])
-	// 	{
-	// 	case 0:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW OFF");
-	// 		break;
-
-	// 	case 1:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW 5M");
-	// 		break;
-
-	// 	case 2:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW 10M");
-	// 		break;
-
-	// 	case 3:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW 15M");
-	// 		break;
-
-	// 	case 4:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","2000M Filter BW 20M");
-	// 		break;
-	// 	default:
-	// 		break;
-	// 	}
-
-	// 	save_flag = 1;
-
-	// 	break;
-
-    // case Filter_BW_1700:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	prpt->Bandwidth[B800M][sb] =  swap8;
-	// 	save_flag = 1;
-
-	// 	switch (prpt->Bandwidth[B800M][sb])
-	// 	{
-	// 	case 0:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M Filter BW OFF");
-	// 		break;
-
-	// 	case 4:
-	// 		snprintf(buff_log, sizeof(buff_log), "%s","1700M Filter BW 20M");
-	// 		break;
-	// 	default:
-	// 		break;
-	// 	}
-
-	// 	break;
-
-    // case HighTemperature:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->tempHighLimit =  swap16;
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","High Temperature ", prpt->tempHighLimit, " (C)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Alram_Duration:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
-	// 	prpt->alarmDuration =  swap16;
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%d%s","Alarm Duration ", prpt->alarmDuration, " (S)");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm1:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	// prpt->ext1_alarm_type =  swap8;
-
-	// 	// if (prpt->ext1_alarm_type)
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 ON");
-	// 	// else
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm1 OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm2:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	// prpt->ext2_alarm_type =  swap8;
-
-	// 	// if (prpt->ext2_alarm_type)
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 ON");
-	// 	// else
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm2 OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm3:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	// prpt->ext3_alarm_type =  swap8;
-
-	// 	// if (prpt->ext3_alarm_type)
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 ON");
-	// 	// else
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm3 OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm4:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	// prpt->ext4_alarm_type =  swap8;
-
-	// 	// if (prpt->ext4_alarm_type)
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 ON");
-	// 	// else
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm4 OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm5:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	//prpt->ext5_alarm_type =  swap8;
-
-	// 	// if (prpt->ext5_alarm_type)
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 ON");
-	// 	// else
-	// 	// 	snprintf(buff_log, sizeof(buff_log), "%s","External Alarm5 OFF");
-
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm1_Name:
-	// 	// memcpy(prpt->ext1_alarm_name, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm1 Name", prpt->ext1_alarm_name);
-		
-	// 	save_flag = 1;
-	// 	break;
-
-    // case External_Alarm2_Name:
-	// 	// memcpy(prpt->ext2_alarm_name, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm2 Name", prpt->ext2_alarm_name);
-
-	// 	// save_flag = 1;
-
-	// 	break;
-
-    // case External_Alarm3_Name:
-	// 	// memcpy(prpt->ext3_alarm_name, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm3 Name", prpt->ext3_alarm_name);
-
-	// 	// save_flag = 1;
-
-	// 	break;
-
-    // case External_Alarm4_Name:
-	// 	// memcpy(prpt->ext4_alarm_name, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm4 Name", prpt->ext4_alarm_name);
-
-	// 	// save_flag = 1;
-
-	// 	break;
-
-    // case External_Alarm5_Name:
-	// 	// memcpy(prpt->ext5_alarm_name, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","External Alarm5 Name", prpt->ext5_alarm_name);
-
-	// 	// save_flag = 1;
-
-	// 	break;
-
-    // case APN_Address:
-	// 	// memcpy(prpt->ApnAddress, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","APN Address", prpt->ApnAddress);
-
-	// 	// s_web.anp_add = 1;
-	// 	// save_flag = 1;
-
-	// 	break;
-
-    // case APN_ID:
-	// 	// memcpy(prpt->ApnId_New, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","APN ID", prpt->ApnId_New);
-
-	// 	// s_web.anp_id = 1;
-	// 	// save_flag = 1;
-
-	// 	break;
-
-    // case APN_PW:
-	// 	// memcpy(prpt->ApnPassword, &buf[len], (leng - len));
-	// 	// snprintf(buff_log, sizeof(buff_log), "%s%s","APN PW", prpt->ApnPassword);
-		
-	// 	// s_web.app_pw = 1;
-	// 	// save_flag = 1;
-	// 	break;
-
-    // case EMS_1_IP:
-	// 	memcpy(prpt->ems1Ip, &buf[len], (leng - len));
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%s","EMS-1 IP", prpt->ems1Ip);
-		
-	// 	s_web.ems_ip = 1;
-	// 	save_flag = 1;
-	// 	break;
-
-    // case EMS_2_IP:
-	// 	memcpy(prpt->ems2Ip, &buf[len], (leng - len));
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%s","EMS-2 IP", prpt->ems2Ip);
-
-	// 	s_web.ems_ip = 1;
-	// 	save_flag = 1;
-	// 	break;
-
-    // case Heartbeat_Time:
-	// 	memcpy(prpt->HeartbeatTime, &buf[len], 2);
-	// 	snprintf(buff_log, sizeof(buff_log), "%s%s","Heartbeat_Time", prpt->HeartbeatTime);
-
-	// 	save_flag = 1;
-	// 	break;
-
-	// case Modem_Reset:
-	// 	//prpt->ModemReset = 1;
-	// 	break;
-
-	// case Modem_Band:
-	// 	memcpy((void *)&swap8, (void *)&buf[len], 1);
-	// 	//prpt->ModemBandSelect =  swap8;
-	// 	save_flag = 1;
-	// 	break;
-
-	// case Reset_OperatingTime:
-	// 	prpt->OperatingTime_clean += (u32)strtoul(prpt->OperatingTime, NULL, 10); // base 10;
-	//     memset(prpt->OperatingTime, 0, sizeof(prpt->OperatingTime));
-	// 	sprintf(prpt->OperatingTime, "%d", 0);
-
-	// 	save_flag = 1;
-	// 	break;
-
-	// default:
-	// 	break;
-	// }
-
-	// rpt_Ctrl(prpt);
-
-	// if(save_flag)
-	// 	saveRepeaterInfo(prpt);
-
-	// FILE *fp = fopen(dirlog_control, "a");
-    // if (fp == NULL) {
-    //     perror("Not open file log");
-    //     return;
-    // }
-	// fprintf(fp, "[%s] %s\n", prpt->RealTime, buff_log);
-    // fclose(fp);
-
-}
 
 void MainCtrl_Sau(char *buf, unsigned int leng)
 {
+    unsigned int len = 0;
+    unsigned short swap16;
+    unsigned char swap8;
+    unsigned char index_device;
+    unsigned char sb_index;
+    unsigned char band_index;
+    unsigned short index_item;
+    char buff_log[128] = {0};
+    FILE *fp;
 
-	unsigned int 			len = 0;
-	unsigned short			swap16;
-	unsigned char			index_device, save_flag = 0;
-	unsigned short			index_item;
-	char buff_log[128] = {0};	
+    sau_struct *prpt;
 
-	sau_struct	*prpt;
-	prpt = getRptDev_Sau();
+    if (buf == NULL || leng < 6)
+        return;
 
-	/*	1Byte : ID Main 	*/
-	len+=1;
-	/*	2Byte : ID Sub 	*/
-	len+=1;
-	/*	1Byte : Index device	*/
-	index_device = buf[len];
-	len+=1;
-	/*	2Byte : Index Item	*/
-	index_item = buf[len];
-	len+=2;
+    prpt = getRptDev_Sau();
+    if (prpt == NULL)
+        return;
 
-	switch (index_item)
-	{
-	case SAU_MAIN_Serial_Number:
-		if (index_device < MAX_SAU)
-	    	// snprintf(prpt->controls[index_device].serial_number_sn, sizeof(prpt->controls[index_device].serial_number_sn), "%s", &buf[len]);
+    /* 1Byte : ID Main */
+    len += 1;
 
-			snprintf(prpt->controls[index_device].serial_number_sn, sizeof(prpt->controls[index_device].serial_number_sn), "%.19s", &buf[len]);
-		else
-		{
-			printf("Index Device Error: %d\n", index_device);
-			break;
-		}
+    /* 1Byte : ID Sub */
+    len += 1;
 
-		// save_flag = 1;
-		snprintf(buff_log, sizeof(buff_log), "%s%s", "SAU SN ", prpt->controls[index_device].serial_number_sn);
-		break;
+    /* 1Byte : Index device */
+    index_device = (unsigned char)buf[len];
+    len += 1;
 
-	// case DL_Gain_Set_800:
-	// 	memcpy((void *)&swap16, (void *)&buf[len], 2);
+    /* 1Byte : Index SB */
+    sb_index = (unsigned char)buf[len];
+    len += 1;
 
-	// 	curr_att = MAX_Gain_B18 - prpt->dlSetGain[B700M];    
-	// 	prpt->sys_dl_dnc_attn_offset[B700M] = curr_att;
-	// 	save_flag = 1;
+    /* 2Byte : Index Item */
+    index_item = (unsigned char)buf[len];
+    len += 2;
 
-	// 	break;
+    if (index_device >= MAX_SAU)
+        return;
 
-	default:
-		break;
-	}
+    switch (index_item)
+    {
+        /* ==================== COMMON CONTROL ==================== */
 
-// 	rpt_Ctrl(prpt);
+        case SAU_MAIN_Serial_Number:
+            if (len + 20 > leng) break;
+            memcpy(prpt->controls[index_device].serial_number_sn,
+                   &buf[len], 20);
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] Serial Number", index_device);
+            break;
 
-// 	if(save_flag)
-// 	{
-// 		saveRepeaterInfo(prpt);
-// 	}
+        case SAU_MAIN_Topology:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].topology = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] Topology: %u", index_device, swap8);
+            break;
 
-// 	FILE *fp = fopen(dirlog_control, "a");
-//     if (fp == NULL) {
-//         perror("Not open file log");
-//         return;
-//     }
-// 	fprintf(fp, "[%s] %s\n", prpt->RealTime, buff_log);
-//     fclose(fp);
- 
+        case SAU_MAIN_AGS:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ags = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] AGS: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_ISO:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].iso = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] ISO: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_RU_Install:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ru_install = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] RU Install: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_PVT:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].pvt_onoff = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] PVT: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_CW:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].cw_onoff = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] CW: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_Band_Scan_On_Off:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].band_scan_on_off = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] Band Scan On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_Temp_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].temp_high = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] Temp High: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_Alarm_Duration:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].alarm_duration = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] Alarm Duration: %u", index_device, swap16);
+            break;
+
+
+        /* ==================== 700M ==================== */
+
+        case SAU_MAIN_BAND_700M_Uplink_SYS_ATT_UL_ATT:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[0][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL ATT: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_level[0][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_offset[0][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_alc_on_off[0] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_AGC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_agc_on_off[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL AGC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_AGC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_agc_offset[0][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL AGC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_PAM_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_pam_on_off[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_Amp_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_amp_on_off[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL Amp On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_Sleep_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_sleep_level[0] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL Sleep Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_Sleep_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_sleep_onoff[0] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M UL Sleep On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Uplink_Shutdown:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].shutdown_on_off[0] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M Shutdown: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_SYS_ATT_DL_ATT2:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att2[0][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL ATT2: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[0][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[0][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_alc_on_off[0] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_Path_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_path_on_off[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL Path On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_PAM_On_Off_DL_Amp:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_amp_on_off[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_Isolation:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_isolation[0][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M DL Isolation: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_Location:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].mno_location[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M Location: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_700M_Downlink_BW:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].bw_rbs[0][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 700M BW: %u", index_device, swap8);
+            break;
+
+
+        /* ==================== 800M ==================== */
+
+        case SAU_MAIN_BAND_800M_Uplink_SYS_ATT_UL_ATT:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[1][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL ATT: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_level[1][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_offset[1][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_alc_on_off[1] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_AGC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_agc_on_off[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL AGC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_AGC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_agc_offset[1][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL AGC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_PAM_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_pam_on_off[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_Amp_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_amp_on_off[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL Amp On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_Sleep_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_sleep_level[1] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL Sleep Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_Sleep_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_sleep_onoff[1] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M UL Sleep On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Uplink_Shutdown:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].shutdown_on_off[1] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M Shutdown: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_SYS_ATT_DL_ATT2:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att2[1][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M DL ATT2: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[1][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[1][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_alc_on_off[1] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M DL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_Path_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_path_on_off[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M DL Path On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_PAM_On_Off_DL_Amp:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_amp_on_off[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M DL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_Location:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].mno_location[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M Location: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_800M_Downlink_BW:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].bw_rbs[1][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 800M BW: %u", index_device, swap8);
+            break;
+
+
+        /* ==================== 1.9G / 1700M ==================== */
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_SYS_ATT_UL_ATT:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[2][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL ATT: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_level[2][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_offset[2][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_alc_on_off[2] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_AGC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_agc_on_off[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL AGC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_AGC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_agc_offset[2][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL AGC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_PAM_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_pam_on_off[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_Amp_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_amp_on_off[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL Amp On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_Sleep_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_sleep_level[2] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL Sleep Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_Sleep_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_sleep_onoff[2] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M UL Sleep On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Uplink_Shutdown:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].shutdown_on_off[2] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M Shutdown: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_SYS_ATT_DL_ATT2:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att2[2][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M DL ATT2: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[2][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[2][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_alc_on_off[2] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M DL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_Path_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_path_on_off[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M DL Path On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_PAM_On_Off_DL_Amp:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_amp_on_off[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M DL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_Location:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].mno_location[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M Location: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_1_9G_1700M_Downlink_BW:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].bw_rbs[2][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 1700M BW: %u", index_device, swap8);
+            break;
+
+
+        /* ==================== 2.1G / 2100M ==================== */
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_SYS_ATT_UL_ATT:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[3][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL ATT: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_level[3][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_alc_offset[3][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_alc_on_off[3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_AGC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_agc_on_off[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL AGC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_AGC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_agc_offset[3][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL AGC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_PAM_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_pam_on_off[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_Amp_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_amp_on_off[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL Amp On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_Sleep_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_sleep_level[3] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL Sleep Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_Sleep_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_sleep_onoff[3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M UL Sleep On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Uplink_Shutdown:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].shutdown_on_off[3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M Shutdown: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_SYS_ATT_DL_ATT2:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att2[3][sb_index] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M DL ATT2: %u", index_device, swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_ALC_Level:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[3][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_ALC_Offset:
+            if (sb_index >= MAX_SB) break;
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[3][sb_index] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_ALC_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_alc_on_off[3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M DL ALC On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_Path_On_Off:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_path_on_off[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M DL Path On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_PAM_On_Off_DL_Amp:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_amp_on_off[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M DL PAM On/Off: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_Location:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].mno_location[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M Location: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_BAND_2_1G_2100M_Downlink_BW:
+            if (sb_index >= MAX_SB) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->band_info[index_device].bw_rbs[3][sb_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] 2100M BW: %u", index_device, swap8);
+            break;
+
+
+        /* ==================== PVT ==================== */
+
+        case SAU_MAIN_DL_Path_PVT:
+            band_index = sb_index;
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_path_on_off[band_index][3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] DL Path PVT: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_DL_PAM_PVT:
+            band_index = sb_index;
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].dl_amp_on_off[band_index][3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] DL PAM PVT: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_UL_PAM_PVT:
+            band_index = sb_index;
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_pam_on_off[band_index][3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] UL PAM PVT: %u", index_device, swap8);
+            break;
+
+        case SAU_MAIN_UL_Amp_PVT:
+            band_index = sb_index;
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[index_device].ul_amp_on_off[band_index][3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "SAU[%u] UL Amp PVT: %u", index_device, swap8);
+            break;
+
+        default:
+            break;
+    }
+
+    /* Write Web Control Log */
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
 }
+
 
 void Sau_Control(char *buf, unsigned int leng)
 {
@@ -1444,11 +1085,8 @@ void Sau_Control(char *buf, unsigned int leng)
 
 	switch (id)
 	{
-		case Main_Ctrl:
+		case MAIN_CONTROL_SAU:
 			MainCtrl_Sau(buf, leng);
-			break;
-
-		case Alarm_Ctrl:
 			break;
 
 		default :
@@ -1456,6 +1094,1231 @@ void Sau_Control(char *buf, unsigned int leng)
 
 	}
 }
+
+
+void Rfi_Ctrl_Dau(char *buf, unsigned int leng)
+{
+    unsigned int len = 0;
+    unsigned short swap16;
+    unsigned char swap8;
+    unsigned char index_device;
+    unsigned short index_item;
+    char buff_log[128] = {0};
+    FILE *fp;
+
+    dau_struct *prpt;
+
+    if (buf == NULL || leng < 5)
+        return;
+
+    prpt = getRptDev_Dau();
+    if (prpt == NULL)
+        return;
+
+    /* 1Byte : ID Main */
+    len += 1;
+
+    /* 1Byte : ID Sub */
+    len += 1;
+
+    /* 1Byte : Index device */
+    index_device = buf[len];
+    len += 1;
+
+    /* 2Byte : Index Item */
+    index_item = (unsigned char)buf[len];
+    len += 2;
+
+    if (index_device >= MAX_DAU)
+        return;
+
+    switch (index_item)
+    {
+        /* ==================== 700M ==================== */
+
+        case DAU_700M_SYS_ATT_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att[BAND0] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M DL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_700M_SYS_ATT_UL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[BAND0] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M UL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_700M_ALC_LEVEL_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[BAND0] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_700M_ALC_OFFSET_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[BAND0] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_700M_ALC_ON_OFF_DL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].dl_alc_on_off[BAND0] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M DL ALC: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        case DAU_700M_AMP_ON_OFF_UL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].ul_amp_on_off[BAND0] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M UL AMP: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+
+        /* ==================== 800M ==================== */
+
+        case DAU_800M_SYS_ATT_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att[BAND1] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M DL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_800M_SYS_ATT_UL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[BAND1] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M UL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_800M_ALC_LEVEL_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[BAND1] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_800M_ALC_OFFSET_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[BAND1] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_800M_ALC_ON_OFF_DL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].dl_alc_on_off[BAND1] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M DL ALC: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        case DAU_800M_AMP_ON_OFF_UL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].ul_amp_on_off[BAND1] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M UL AMP: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+
+        /* ==================== 1900M ==================== */
+
+        case DAU_1900M_SYS_ATT_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att[BAND2] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M DL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_1900M_SYS_ATT_UL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[BAND2] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M UL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_1900M_ALC_LEVEL_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[BAND2] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_1900M_ALC_OFFSET_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[BAND2] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_1900M_ALC_ON_OFF_DL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].dl_alc_on_off[BAND2] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M DL ALC: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        case DAU_1900M_AMP_ON_OFF_UL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].ul_amp_on_off[BAND2] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M UL AMP: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+
+        /* ==================== 2100M ==================== */
+
+        case DAU_2100M_SYS_ATT_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att[BAND3] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M DL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_2100M_SYS_ATT_UL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att[BAND3] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M UL System ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_2100M_ALC_LEVEL_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_level[BAND3] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M DL ALC Level: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_2100M_ALC_OFFSET_DL:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_alc_offset[BAND3] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M DL ALC Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_2100M_ALC_ON_OFF_DL:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].dl_alc_on_off[BAND3] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M DL ALC: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        default:
+            break;
+    }
+
+    /* Write Web Control Log */
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
+}
+
+
+void Config_Ctrl_Dau(char *buf, unsigned int leng)
+{
+    unsigned int len = 0;
+    unsigned short swap16;
+    unsigned char swap8;
+    unsigned char index_device;
+    unsigned short index_item;
+    char buff_log[128] = {0};
+    FILE *fp;
+
+    dau_struct *prpt;
+
+    if (buf == NULL || leng < 5)
+        return;
+
+    prpt = getRptDev_Dau();
+    if (prpt == NULL)
+        return;
+
+    /* 1Byte : ID Main */
+    len += 1;
+
+    /* 1Byte : ID Sub */
+    len += 1;
+
+    /* 1Byte : Index device */
+    index_device = buf[len];
+    len += 1;
+
+    /* 2Byte : Index Item */
+    index_item = (unsigned char)buf[len];
+    len += 2;
+
+    if (index_device >= MAX_DAU)
+        return;
+
+    switch (index_item)
+    {
+        /* ==================== DAU Common ==================== */
+
+        case DAU_SERIAL:
+            if (len + sizeof(prpt->controls[index_device].serial_number_sn) > leng)
+                break;
+
+            memcpy(prpt->controls[index_device].serial_number_sn,
+                   &buf[len],
+                   sizeof(prpt->controls[index_device].serial_number_sn));
+
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] Serial Number: %.20s",
+                     index_device,
+                     prpt->controls[index_device].serial_number_sn);
+            break;
+
+        case DAU_TEMPERATIRE:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].temperature = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] Temperature: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_BOOT_INIT:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].boot_initialization = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] Boot Initialization: %u",
+                     index_device, swap8);
+            break;
+
+        case DAU_TEMP_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].temp_offset = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] Temperature Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_LED_TEST:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].led_test = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] LED Test: %u",
+                     index_device, swap8);
+            break;
+
+
+        /* ==================== 700M ==================== */
+
+        case DAU_700M_DL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att_offset[BAND0] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M DL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_700M_UL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att_offset[BAND0] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M UL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_700M_DL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_temp_att[BAND0] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M DL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_700M_UL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_temp_att[BAND0] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 700M UL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+
+        /* ==================== 800M ==================== */
+
+        case DAU_800M_DL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att_offset[BAND1] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M DL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_800M_UL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att_offset[BAND1] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M UL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_800M_DL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_temp_att[BAND1] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M DL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_800M_UL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_temp_att[BAND1] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 800M UL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+
+        /* ==================== 1900M ==================== */
+
+        case DAU_1900M_DL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att_offset[BAND2] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M DL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_1900M_UL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att_offset[BAND2] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M UL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_1900M_DL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_temp_att[BAND2] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M DL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_1900M_UL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_temp_att[BAND2] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 1900M UL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+
+        /* ==================== 2100M ==================== */
+
+        case DAU_2100M_DL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_att_offset[BAND3] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M DL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_2100M_UL_ATT_OFFSET:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_att_offset[BAND3] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M UL ATT Offset: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_2100M_DL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_temp_att[BAND3] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M DL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_2100M_UL_TEMP_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ul_temp_att[BAND3] = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] 2100M UL Temperature ATT: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+
+        /* ==================== AGS ==================== */
+
+        case DAU_LOW_AGS_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_ags_low_att_ags_1_700_800_ags_atten = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] Low AGS ATT: %u",
+                     index_device, swap16);
+            break;
+
+        case DAU_HIGH_AGS_ATT:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].dl_ags_high_att_ags_2_ags_1_1900_2100_ags_atten = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] High AGS ATT: %u",
+                     index_device, swap16);
+            break;
+
+
+        /* ==================== Temperature Alarm ==================== */
+
+        case DAU_TEMP_HIGH:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].temp_high = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] Temperature High: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case DAU_TEMPERATURE_ALARM:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].high_temperature_alarm = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "DAU[%u] High Temperature Alarm: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        default:
+            break;
+    }
+
+    /* Write Web Control Log */
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
+}
+
+
+void Dau_Control(char *buf, unsigned int leng)
+{
+	unsigned char	id;
+	id = buf[1];
+
+	switch (id)
+	{
+		case RFI_CONTROL_DAU:
+			Rfi_Ctrl_Dau(buf, leng);
+			break;
+
+		case CONFIG_CONTROL_DAU:
+			Config_Ctrl_Dau(buf, leng);
+			break;
+
+		default :
+			break;
+
+	}
+}
+
+/*
+ * MU Main / Common Control
+ *
+ * Packet layout:
+ *   1 Byte : ID Main
+ *   1 Byte : ID Sub
+ *   1 Byte : Index Device (MU index: 0..MAX_MU-1)
+ *   2 Byte : Index Item
+ *   N Byte : Value
+ */
+void MainCtrl_Mu(char *buf, unsigned int leng)
+{
+    unsigned int len = 0;
+    unsigned char index_device;
+    unsigned char swap8;
+    unsigned short index_item;
+    char buff_log[128] = {0};
+    FILE *fp;
+    mu_struct *prpt;
+
+    if (buf == NULL || leng < 5)
+        return;
+
+    prpt = getRptDev_Mu();
+    if (prpt == NULL)
+        return;
+
+    /* 1Byte : ID Main */
+    len += 1;
+
+    /* 1Byte : ID Sub */
+    len += 1;
+
+    /* 1Byte : Index device */
+    index_device = (unsigned char)buf[len];
+    len += 1;
+
+    /* 2Byte : Index Item */
+    index_item = (unsigned char)buf[len];
+    len += 2;
+
+    if (index_device >= MAX_MU)
+        return;
+
+    switch (index_item)
+    {
+        case MU_MAIN_BR1_On_Off:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].br1_onoff = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] BR1 Status: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        case MU_MAIN_BR2_On_Off:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].br2_onoff = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] BR2 Status: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        case MU_MAIN_BR3_On_Off:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].br3_onoff = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] BR3 Status: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        case MU_MAIN_BR4_On_Off:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].br4_onoff = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] BR4 Status: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        default:
+            break;
+    }
+
+    /* Write Web Control Log */
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
+}
+
+
+/*
+ * MU Main / Offset Control
+ *
+ * Packet layout:
+ *   1 Byte : ID Main
+ *   1 Byte : ID Sub
+ *   1 Byte : Index Device (MU index: 0..MAX_MU-1)
+ *   2 Byte : Index Item
+ *   N Byte : Value
+ */
+void OffsetCtrl_Mu(char *buf, unsigned int leng)
+{
+    unsigned int len = 0;
+    unsigned short swap16;
+    unsigned char swap8;
+    unsigned char index_device;
+    unsigned short index_item;
+    char buff_log[128] = {0};
+    FILE *fp;
+    mu_struct *prpt;
+
+    if (buf == NULL || leng < 5)
+        return;
+
+    prpt = getRptDev_Mu();
+    if (prpt == NULL)
+        return;
+
+    /* 1Byte : ID Main */
+    len += 1;
+
+    /* 1Byte : ID Sub */
+    len += 1;
+
+    /* 1Byte : Index device */
+    index_device = (unsigned char)buf[len];
+    len += 1;
+
+    /* 2Byte : Index Item */
+    index_item = (unsigned char)buf[len];
+    len += 2;
+
+    if (index_device >= MAX_MU)
+        return;
+
+    switch (index_item)
+    {
+        case MU_OFFSET_TR_PWM:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].tr_pwm = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] TR PWM: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_IR_PWM_BR1:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ir_pwm_br1 = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] IR PWM BR1: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_IR_PWM_BR2:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ir_pwm_br2 = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] IR PWM BR2: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_IR_PWM_BR3:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ir_pwm_br3 = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] IR PWM BR3: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_IR_PWM_BR4:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].ir_pwm_br4 = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] IR PWM BR4: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_Alarm_Duration:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].alarm_duration = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] Alarm Duration: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_Temperature:
+            if (len + 2 > leng) break;
+            memcpy(prpt->controls[index_device].temperature, &buf[len], 2);
+            memcpy(&swap16, &buf[len], 2);
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] Temperature: %u", index_device, swap16);
+            break;
+
+        case MU_OFFSET_Temperature_Offset:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].temp_offset = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] Temperature Offset: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case MU_OFFSET_Temperature_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[index_device].temp_high = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] Temperature High: %d",
+                     index_device, (int16_t)swap16);
+            break;
+
+        case MU_OFFSET_LED_Test:
+            if (len + 1 > leng) break;
+            memcpy(&swap8, &buf[len], 1);
+            prpt->controls[index_device].led_test = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "MU[%u] LED Test: %s",
+                     index_device, swap8 ? "ON" : "OFF");
+            break;
+
+        /* Read-only items are intentionally not handled here. */
+
+        default:
+            break;
+    }
+
+    /* Write Web Control Log */
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
+}
+
+
+void Mu_Control(char *buf, unsigned int leng)
+{
+    unsigned char id;
+
+    if (buf == NULL || leng < 2)
+        return;
+
+    id = (unsigned char)buf[1];
+
+    switch (id)
+    {
+        case MAIN_CONTROL_MU:
+            MainCtrl_Mu(buf, leng);
+            break;
+
+        case OFFSET_CONTROL_MU:
+            OffsetCtrl_Mu(buf, leng);
+            break;
+
+        default:
+            break;
+    }
+}
+
+/*
+ * Convert the WebUI RU sequence (0..79) to Shared Memory indices.
+ * RU sequence = mu_index * MAX_RU_PER_MU + ru_index.
+ */
+static int getRuIndex(unsigned char ru_sequence,
+                      unsigned int *mu_index,
+                      unsigned int *ru_index)
+{
+    if (mu_index == NULL || ru_index == NULL)
+        return -1;
+
+    if (ru_sequence >= (MAX_MU * MAX_RU_PER_MU))
+        return -1;
+
+    *mu_index = ru_sequence / MAX_RU_PER_MU;
+    *ru_index = ru_sequence % MAX_RU_PER_MU;
+
+    return 0;
+}
+
+
+/*
+ * RU Main / Common Control
+ *
+ * Packet layout follows the existing SAU band-card packet:
+ *   ID Main, ID Sub, RU sequence, Band index, Index Item (2 bytes), Value
+ *
+ * RU sequence 0..79 is converted to controls[mu_index][ru_index].
+ */
+void MainCtrl_Ru(char *buf, unsigned int leng)
+{
+    unsigned int len = 0;
+    unsigned int mu_index;
+    unsigned int ru_index;
+    unsigned char ru_sequence;
+    unsigned char band_index;
+    unsigned char swap8;
+    unsigned short swap16;
+    unsigned short index_item;
+    char buff_log[160] = {0};
+    FILE *fp;
+    ru_struct *prpt;
+
+    if (buf == NULL || leng < 6)
+        return;
+
+    prpt = getRptDev_Ru();
+    if (prpt == NULL)
+        return;
+
+    /* ID Main + ID Sub */
+    len += 2;
+
+    /* RU sequence (0..79) */
+    ru_sequence = (unsigned char)buf[len++];
+    if (getRuIndex(ru_sequence, &mu_index, &ru_index) != 0)
+        return;
+
+    /* Band index: 0=700M, 1=800M, 2=1.7G, 3=2.1G */
+    band_index = (unsigned char)buf[len++];
+
+    /* Index Item (2 bytes; follow existing SAU/DAU parser convention) */
+    index_item = (unsigned char)buf[len];
+    len += 2;
+
+    switch (index_item)
+    {
+        case RU_MAIN_Serial_Number:
+            if (len + sizeof(prpt->controls[mu_index][ru_index].serial_number_sn) > leng) break;
+            memcpy(prpt->controls[mu_index][ru_index].serial_number_sn,
+                   &buf[len],
+                   sizeof(prpt->controls[mu_index][ru_index].serial_number_sn));
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Serial Number", ru_sequence);
+            break;
+
+        case RU_MAIN_Band_Use:
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[mu_index][ru_index].band_use[band_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Band[%u] Use: %u",
+                     ru_sequence, band_index, swap8);
+            break;
+
+        case RU_MAIN_DL_AMP_On_Off:
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[mu_index][ru_index].dl_amp_onoff[band_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Band[%u] DL AMP: %s",
+                     ru_sequence, band_index, swap8 ? "ON" : "OFF");
+            break;
+
+        case RU_MAIN_UL_AMP_On_Off:
+            if (band_index >= MAX_BAND) break;
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[mu_index][ru_index].ul_amp_onoff[band_index] = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Band[%u] UL AMP: %s",
+                     ru_sequence, band_index, swap8 ? "ON" : "OFF");
+            break;
+
+        case RU_MAIN_Output_Power_Offset_Low:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].dl_output_power_offset_lowband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] DL Output Power Offset Low: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_MAIN_Output_Power_Offset_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].dl_output_power_offset_highband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] DL Output Power Offset High: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_MAIN_DL_Gain_Offset_Low:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].dl_att_gain_offset_lowband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] DL Gain Offset Low: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_MAIN_UL_Gain_Offset_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].ul_att_gain_offset_highband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] UL Gain Offset High: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        /* Remaining Common items are read-only. */
+        default:
+            break;
+    }
+
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
+}
+
+
+/*
+ * RU Main / Offset Control
+ *
+ * The RU sequence and Band index header are parsed in the same way as
+ * MainCtrl_Ru(). Band index is not used by the fixed Low/High parameters.
+ */
+void OffsetCtrl_Ru(char *buf, unsigned int leng)
+{
+    unsigned int len = 0;
+    unsigned int mu_index;
+    unsigned int ru_index;
+    unsigned char ru_sequence;
+    unsigned char band_index;
+    unsigned char swap8;
+    unsigned short swap16;
+    unsigned short index_item;
+    char buff_log[160] = {0};
+    FILE *fp;
+    ru_struct *prpt;
+
+    if (buf == NULL || leng < 6)
+        return;
+
+    prpt = getRptDev_Ru();
+    if (prpt == NULL)
+        return;
+
+    /* ID Main + ID Sub */
+    len += 2;
+
+    /* RU sequence (0..79) */
+    ru_sequence = (unsigned char)buf[len++];
+    if (getRuIndex(ru_sequence, &mu_index, &ru_index) != 0)
+        return;
+
+    /* Band index is present in the common packet header. */
+    band_index = (unsigned char)buf[len++];
+    (void)band_index;
+
+    /* Index Item (2 bytes; follow existing SAU/DAU parser convention) */
+    index_item = (unsigned char)buf[len];
+    len += 2;
+
+    switch (index_item)
+    {
+        case RU_OFFSET_TR_PWM:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            /* WebUI item is 2 bytes; use the first uint16_t slot. */
+            prpt->controls[mu_index][ru_index].tr_pwm[0] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] TR PWM: %u", ru_sequence, swap16);
+            break;
+
+        case RU_OFFSET_IR_PWM:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            /* WebUI item is 2 bytes; use the first uint16_t slot. */
+            prpt->controls[mu_index][ru_index].ir_pwm[0] = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] IR PWM: %u", ru_sequence, swap16);
+            break;
+
+        case RU_OFFSET_Output_Power_Offset_Low:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].dl_output_power_offset_lowband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] DL Output Power Offset Low: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_OFFSET_Output_Power_Offset_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].dl_output_power_offset_highband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] DL Output Power Offset High: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_OFFSET_DL_Gain_Offset_Low:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].dl_att_gain_offset_lowband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] DL Gain Offset Low: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_OFFSET_UL_Gain_Offset_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].ul_att_gain_offset_highband = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] UL Gain Offset High: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_OFFSET_Temperature_High:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].temp_high = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Temperature High: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_OFFSET_Temperature_Offset:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].temp_offset = (int16_t)swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Temperature Offset: %d",
+                     ru_sequence, (int16_t)swap16);
+            break;
+
+        case RU_OFFSET_Alarm_Duration:
+            if (len + 2 > leng) break;
+            memcpy(&swap16, &buf[len], 2);
+            prpt->controls[mu_index][ru_index].alarm_duration = swap16;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] Alarm Duration: %u", ru_sequence, swap16);
+            break;
+
+        case RU_OFFSET_LED_Test:
+            if (len + 1 > leng) break;
+            swap8 = (unsigned char)buf[len];
+            prpt->controls[mu_index][ru_index].led_test = swap8;
+            snprintf(buff_log, sizeof(buff_log),
+                     "RU[%u] LED Test: %s",
+                     ru_sequence, swap8 ? "ON" : "OFF");
+            break;
+
+        /* Remaining Offset items are read-only. */
+        default:
+            break;
+    }
+
+    if (buff_log[0] != '\0')
+    {
+        fp = fopen(dirlog_control, "a");
+        if (fp == NULL)
+        {
+            perror("Cannot open WebControl.log");
+            return;
+        }
+
+        fprintf(fp, "%s\n", buff_log);
+        fclose(fp);
+    }
+}
+
+
+void Ru_Control(char *buf, unsigned int leng)
+{
+    unsigned char id;
+
+    if (buf == NULL || leng < 2)
+        return;
+
+    id = (unsigned char)buf[1];
+
+    switch (id)
+    {
+        case MAIN_CONTROL_RU:
+            MainCtrl_Ru(buf, leng);
+            break;
+
+        case OFFSET_CONTROL_RU:
+            OffsetCtrl_Ru(buf, leng);
+            break;
+
+        default:
+            break;
+    }
+}
+
 
 void messageProc(char *data, unsigned int length)
 {
@@ -1482,7 +2345,7 @@ void messageProc(char *data, unsigned int length)
 			break;
 
 		case DAU_COTRL_WEB : /* DAU control */ 
-			SysCtrlReq_Web(data, length);
+			Dau_Control(data, length);
 
 			len = StatAck_Web(tx_buf, Band_sel, ACK_PASS);
 			sendPacket(tx_buf, len);
@@ -1490,14 +2353,17 @@ void messageProc(char *data, unsigned int length)
 			break;
 
 		case MU_COTRL_WEB :		/* MU control */
-			AlarmCtrlReq_Web(data, length);
+			Mu_Control(data, length);
 
 			len = StatAck_Web(tx_buf, Band_sel, ACK_PASS);
 			sendPacket(tx_buf, len);		
 			break;
 
 		case RU_COTRL_WEB :		/*RU control  */
-		
+			Ru_Control(data, length);
+
+			len = StatAck_Web(tx_buf, Band_sel, ACK_PASS);
+			sendPacket(tx_buf, len);		
 			break;
 
 		case FILE_DOWNLOAD_WEB :		/* Download Firmware*/		

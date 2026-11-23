@@ -863,10 +863,12 @@ void dummy_dau(void)
  * Only initialize MU-level data.
  * RU individual data is handled separately.
  * ========================================================= */
+
 void dummy_mu(void)
 {
     int mu_index;
     int led_index;
+    int ru_index;
 
     if (rpt_mu == NULL)
         return;
@@ -934,10 +936,10 @@ void dummy_mu(void)
         rpt_mu->controls[mu_index].ir_pwm_br4 = 130;
 
         /* Alarm Duration */
-        rpt_mu->controls[mu_index].alarm_duration = 10;
+        rpt_mu->controls[mu_index].alarm_duration = 13;
 
         /* Temperature Offset */
-        rpt_mu->controls[mu_index].temp_offset = 2;
+        rpt_mu->controls[mu_index].temp_offset = 45;
 
         /* Temperature High Limit */
         rpt_mu->controls[mu_index].temp_high = 60;
@@ -967,10 +969,61 @@ void dummy_mu(void)
 
         /* TR Rx Count */
         rpt_mu->controls[mu_index].tr_rxcount = 95;
+
+
+        /* =====================================================
+         * 3. RU CONNECTION STATE
+         * ===================================================== */
+
+        /* 4 bytes: Dummy - all bits set */
+        rpt_mu->controls[mu_index].ru_connection_state[0] = 0xFF;
+        rpt_mu->controls[mu_index].ru_connection_state[1] = 0xFF;
+        rpt_mu->controls[mu_index].ru_connection_state[2] = 0xFF;
+        rpt_mu->controls[mu_index].ru_connection_state[3] = 0xFF;
+
+
+        /* =====================================================
+         * 4. RU LINK FAIL
+         * ===================================================== */
+
+        /* 0: No link failure */
+
+        /* BR1 */
+        rpt_mu->controls[mu_index].ru1_1_link_fail = 1;
+        rpt_mu->controls[mu_index].ru1_2_link_fail = 1;
+        rpt_mu->controls[mu_index].ru1_3_link_fail = 1;
+        rpt_mu->controls[mu_index].ru1_4_link_fail = 1;
+
+        /* BR2 */
+        rpt_mu->controls[mu_index].ru2_1_link_fail = 1;
+        rpt_mu->controls[mu_index].ru2_2_link_fail = 1;
+        rpt_mu->controls[mu_index].ru2_3_link_fail = 1;
+        rpt_mu->controls[mu_index].ru2_4_link_fail = 1;
+
+        /* BR3 */
+        rpt_mu->controls[mu_index].ru3_1_link_fail = 1;
+        rpt_mu->controls[mu_index].ru3_2_link_fail = 1;
+        rpt_mu->controls[mu_index].ru3_3_link_fail = 1;
+        rpt_mu->controls[mu_index].ru3_4_link_fail = 1;
+
+        /* BR4 */
+        rpt_mu->controls[mu_index].ru4_1_link_fail = 1;
+        rpt_mu->controls[mu_index].ru4_2_link_fail = 1;
+        rpt_mu->controls[mu_index].ru4_3_link_fail = 1;
+        rpt_mu->controls[mu_index].ru4_4_link_fail = 1;
+
+
+        /* =====================================================
+         * 5. RU ISOLATION
+         * ===================================================== */
+
+        /* 16 RUs x 2 bytes = 32 bytes */
+        for (ru_index = 0; ru_index < MAX_RU_PER_MU; ru_index++)
+        {
+            rpt_mu->controls[mu_index].ru_isolation[ru_index] = 50;
+        }
     }
 }
-
-
 
 /* =========================================================
  * Map dummy/test values to Shared Memory for RU.
