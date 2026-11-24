@@ -20,7 +20,7 @@
 #include <sys/msg.h>
 #include <net/if.h>
 #include "stddefs.h"	
-#include "config.h"
+#include "repeater.h"
 #include "lte.h"
 
 
@@ -44,45 +44,45 @@ void run_lte(short xth)
 	for (band=0;band<MAX_BAND;band++) {
 		//printf(".");
 		pdev = getLteDev(band,SB0);
-		// LTE ÀÏ °æ¿ì¿¡¸¸ µ¿ÀÛÇÏµµ·Ï º¯°æ
+		// LTE ï¿½ï¿½ ï¿½ï¿½ì¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ïµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 		if (pdev->band_info.type != 'l') {
 			//printf("SB:%d, %c\n",p,pdev->band_info.type);
 			continue;
 		}
 		/* ---------------------------------------------------------------------
-		 * 	Path(DL/UL)º° POWER ¼öÁý.
+		 * 	Path(DL/UL)ï¿½ï¿½ POWER ï¿½ï¿½ï¿½ï¿½.
 		 * -------------------------------------------------------------------*/
 		for (i=0;i<2;i++) {
 				//setLteIlcXth(pdev,i,xth+50);
 			
-		     /* DDC ÆÄ¿ö ¾÷µ¥ÀÌÆ® */                                      
+		     /* DDC ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		    pdev->ddc_pwr[i] = getLteDdcPwr(pdev, i);
 		                                                                  
 
-		     /* LMS ÆÄ¿ö ¾÷µ¥ÀÌÆ® */                                      
+		     /* LMS ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		     pdev->lms_pwr[i] = getLteLmsPwr(pdev, i);
 		     pdev->lms_pk[i] = getLteLmsPk(pdev,i);
 
-		     /* ATT RMS&Peak ÆÄ¿ö ¾÷µ¥ÀÌÆ® */                                      
+		     /* ATT RMS&Peak ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		     pdev->att_pwr[i] = getLteAttPwr(pdev, i);
 		     pdev->att_pk[i]  = getLteAttPk(pdev, i); 
 
-		     /* ALC RMS&Peak ÆÄ¿ö ¾÷µ¥ÀÌÆ® */                                      
+		     /* ALC RMS&Peak ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		     pdev->alc_pwr[i] = getLteAlcPwr(pdev, i);
 		     pdev->alc_pk[i]  = getLteAlcPk(pdev, i); 
 
-		     /* ALC gain ¾÷µ¥ÀÌÆ® */                                      
+		     /* ALC gain ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		     pdev->alc_gain[i] = getLteAlcGain(pdev, i);
 		     
-		     /* DUC ÆÄ¿ö ¾÷µ¥ÀÌÆ® */                                      
+		     /* DUC ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		     //pdev->usr_pwr[i] = getLteUsrPwr(pdev, i);
 		     pdev->usr_pk[i]  = getLteUsrPk(pdev, i);
 		     
-		     /* LIM ÆÄ¿ö ¾÷µ¥ÀÌÆ® */                                      
+		     /* LIM ï¿½Ä¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */                                      
 		     pdev->lim_pwr[i] = getLteLimPwr(pdev, i);
 		     pdev->lim_pk[i]  = getLteLimPk(pdev, i); 
 
-		     /* AGC gain ¾÷µ¥ÀÌÆ® */ 
+		     /* AGC gain ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® */ 
 		     pdev->man_gain[i] = getLteManGain(pdev, i);
 		     pdev->ref_gain[i] = getLteRefGain(pdev, i);
 		     
@@ -97,8 +97,8 @@ void run_lte(short xth)
 			if(pwr != 0)pdev->AdjPwr[i] = pwr;
 
 #if 0
-			/* ISO °ªÀÌ Gain-20 ÀÌÇÏÀÌ¸é CancelÀ» ÇÏ´Â °ÍÀÌ ÀÇ¹Ì°¡ ¾øÀ½. 
-			 * ÀÌ·² °æ¿ì´Â StepSize¸¦ Å°¿ö¼­ Default EVMÀ» ÁÁ°Ô °¡Á®°¨. */
+			/* ISO ï¿½ï¿½ï¿½ï¿½ Gain-20 ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸ï¿½ Cancelï¿½ï¿½ ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ç¹Ì°ï¿½ ï¿½ï¿½ï¿½ï¿½. 
+			 * ï¿½Ì·ï¿½ ï¿½ï¿½ï¿½ï¿½ StepSizeï¿½ï¿½ Å°ï¿½ï¿½ï¿½ï¿½ Default EVMï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½. */
 			if (pdev->iso[i] < -2000) {
 				setLmsStep(pdev, i, pdev->lms_step_def);
 				setLmsTget(pdev, i, pdev->lms_tget_def);
@@ -147,9 +147,9 @@ void init_lte(void)
 	unsigned int 		band,sb,path;
 
 	/* *********************************************************************************
-	 * FPGA¸¦ Å½»öÇÏ¿© Áö¿øµÇ´Â Band¿Í SB¸¦ Ã£¾Æ³½´Ù. ±×¸®°í ÀÌ¸¦ °¢ lte_dev¿¡ µî·ÏÇÑ´Ù.
-	 *  2Â÷ FPGA Á¤º¸ È¹µæ. 
-	 *  1. °¢ ¹êµå Å¸ÀÔ. 
+	 * FPGAï¿½ï¿½ Å½ï¿½ï¿½ï¿½Ï¿ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ç´ï¿½ Bandï¿½ï¿½ SBï¿½ï¿½ Ã£ï¿½Æ³ï¿½ï¿½ï¿½. ï¿½×¸ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½ï¿½ lte_devï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
+	 *  2ï¿½ï¿½ FPGA ï¿½ï¿½ï¿½ï¿½ È¹ï¿½ï¿½. 
+	 *  1. ï¿½ï¿½ ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½. 
 	 ***********************************************************************************/
 	for (band=0;band<MAX_BAND;band++) {
 		for (sb=0;sb<MAX_SB;sb++) {
@@ -263,12 +263,12 @@ void init_lte(void)
     for (band=0;band<MAX_BAND;band++) {
     	for (sb=0;sb<MAX_SB;sb++) {
     		pdev = getLteDev(band,sb);
-			//////////////// ÆÄÀÏ¿¡¼­ ÀÐ¾îµé¿©¾ß ÇÏ´Â °Íµé //////////////////
+			//////////////// ï¿½ï¿½ï¿½Ï¿ï¿½ï¿½ï¿½ ï¿½Ð¾ï¿½é¿©ï¿½ï¿½ ï¿½Ï´ï¿½ ï¿½Íµï¿½ //////////////////
 			if (loadLteInfo(pdev) < 0) {
 				saveLteInfoDef(pdev);
 			}
 		
-			//////////////////////////// ICS ¼³Á¤ /////////////////////////////
+			//////////////////////////// ICS ï¿½ï¿½ï¿½ï¿½ /////////////////////////////
     		for (path=0;path<2;path++) {   		
 				setLteAttGain(pdev, path, pdev->att_gain[path]);
 				setLteAlcSetp(pdev, path, pdev->alc_setp[path]);

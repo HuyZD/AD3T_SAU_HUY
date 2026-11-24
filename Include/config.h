@@ -102,21 +102,8 @@ typedef enum
 	MAX_BAND = 4,
 } BAND_TYPE;
 
-
-#define BAND0					0    // 700Mhz
-#define BAND1					1    // 800Mhz
-#define BAND2					2    // 1900Mhz
-#define BAND3					3    // 2100Mhz
-
-
-
 #define DL						0
 #define UL						1
-
-#define MAX_SB					4
-#define SB0						0
-#define SB1						1
-#define SB2						2
 
 #define DEBUG                       0   
 

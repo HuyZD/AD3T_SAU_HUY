@@ -473,6 +473,7 @@ void dummy_sau(void)
     {
         int band_index;
         int sb_index;
+        int max_sb;
         int mno_index;
 
         for (band_index = 0; band_index < MAX_BAND; band_index++)
@@ -485,7 +486,13 @@ void dummy_sau(void)
             rpt_sau->controls[0].ul_sleep_level[band_index] = -10;
             rpt_sau->controls[0].shutdown_on_off[band_index] = 0;
 
-            for (sb_index = 0; sb_index < 3; sb_index++)
+            /* Select number of Sub-Bands */
+            if (band_index < 2)
+                max_sb = 3;     /* 700M, 800M */
+            else
+                max_sb = 6;     /* 1.9G, 2.1G */
+
+            for (sb_index = 0; sb_index < max_sb; sb_index++)
             {
                 /* DOWNLINK */
                 rpt_sau->controls[0].dl_input_power[band_index][sb_index]

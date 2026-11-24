@@ -29,6 +29,17 @@
 #define MAX_SB	            6
 #define MAX_SFP	            4
 
+#define BAND0					0    // 700Mhz
+#define BAND1					1    // 800Mhz
+#define BAND2					2    // 1900Mhz
+#define BAND3					3    // 2100Mhz
+
+#define SB0						0
+#define SB1						1
+#define SB2						2
+#define SB3 					3
+#define SB4						4
+#define SB5						5
 /*
  * AD3T Topology Structure
  *
