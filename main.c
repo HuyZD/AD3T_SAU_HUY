@@ -114,6 +114,8 @@ int main()
 	{
 		printf("UART init failed\r\n");
 	}	
+	/* Control DAU */
+	init_common_dau ();
 
  	/* Web UI */
 	init_webUdp();

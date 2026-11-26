@@ -1,11 +1,9 @@
+#include <math.h>
+#include <errno.h>
 
 #include "config.h"
 #include "genlib.h"
 #include "repeater.h"
-#include <math.h>
-
-// #include "modem.h"
-// #include "ics.h"
 #include "protocol_private_sau.h"
 // #include "psa.h"
 // #include "tbl.h"
@@ -37,6 +35,99 @@ int reset_flag = 0;
 #define NODATA 0xCD
 #define ETX 0x03 // Tail
 
+/* -------------------------------------------------------------------------
+ * Basic encoding helpers
+ * All 16-bit values are written Big Endian as required by the Protocol.
+ * ------------------------------------------------------------------------- */
+int value_is_integer(double value)
+{
+    /* Call only after the caller has checked a small, representable range. */
+    return isfinite(value) && value == (double)(long)value;
+}
+
+int write_u8(uint8_t *dst, double value, double min_value,
+                    double max_value)
+{
+    if (dst == NULL || !isfinite(value))
+        return -EINVAL;
+
+    if (value < min_value || value > max_value || !value_is_integer(value))
+        return -ERANGE;
+
+    *dst = (uint8_t)value;
+    return 0;
+}
+
+int write_u16(uint8_t *dst, double value, double min_value,
+                     double max_value)
+{
+    uint16_t raw;
+
+    if (dst == NULL || !isfinite(value))
+        return -EINVAL;
+
+    if (value < min_value || value > max_value || !value_is_integer(value))
+        return -ERANGE;
+
+    raw = (uint16_t)value;
+    dst[0] = (uint8_t)(raw >> 8);
+    dst[1] = (uint8_t)(raw & 0xFFU);
+    return 0;
+}
+
+/* Signed engineering value encoded as signed 16-bit Value * 100. */
+int write_s16_x100(uint8_t *dst, double value,
+                          double min_value, double max_value)
+{
+    long scaled;
+    int16_t signed_value;
+    uint16_t raw;
+
+    if (dst == NULL || !isfinite(value))
+        return -EINVAL;
+
+    if (value < min_value || value > max_value)
+        return -ERANGE;
+
+    /* Round to nearest integer after multiplying by 100. */
+    scaled = (long)((value * 100.0) + ((value >= 0.0) ? 0.5 : -0.5));
+    if (scaled < -32768L || scaled > 32767L)
+        return -ERANGE;
+
+    signed_value = (int16_t)scaled;
+    raw = (uint16_t)signed_value;
+    dst[0] = (uint8_t)(raw >> 8);
+    dst[1] = (uint8_t)(raw & 0xFFU);
+    return 0;
+}
+
+/* Signed raw 16-bit integer. Used for DL Input Low Level pending scale info. */
+int write_s16_raw(uint8_t *dst, double value)
+{
+    int16_t signed_value;
+    uint16_t raw;
+
+    if (dst == NULL || !isfinite(value))
+        return -EINVAL;
+
+    if (value < -32768.0 || value > 32767.0)
+        return -ERANGE;
+
+    if (!value_is_integer(value))
+        return -ERANGE;
+
+    signed_value = (int16_t)value;
+    raw = (uint16_t)signed_value;
+    dst[0] = (uint8_t)(raw >> 8);
+    dst[1] = (uint8_t)(raw & 0xFFU);
+    return 0;
+}
+
+void set_control_mask(uint8_t *body, uint8_t mask_index,
+                             uint8_t mask_bit)
+{
+    body[mask_index] |= mask_bit;
+}
 
 static unsigned short CRC_CCITT_TABLE(unsigned short i) {
 
