@@ -130,5 +130,20 @@ extern int FPGA_DONE(void);
 
 void getFpgaVerInt(u8 buf[3]);
 
+/* 
+    Length of FPGA file name include path like
+    /firmware/top_AD3T_AFE_US.bin
+*/
+#define FPGA_PATH_LEN               64
+
+#define FPGA_IMAGE_NAME             "top_AD3T_AFE_US.bin"
+#define FPGA_IMAGE_AGS              "top_AD3T_AGS.bin"
+
+/*
+    Load FPGA with name image_name, this image file has to be located at /firwmare
+    folder.
+    After loading FPGA will automatically run
+*/
+int init_fpga(char *image_name);
 
 #endif

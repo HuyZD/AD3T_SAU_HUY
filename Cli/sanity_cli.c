@@ -14,6 +14,7 @@
 #include "cli.h"
 #include "config.h"
 #include "console.h"
+#include "fpga.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
@@ -289,9 +290,8 @@ Sanity(int argc, char *argv[])
 	else if (strcmp(arg1, "at") == 0) {		
 		system("shellat at");
 	}
-	else if (strcmp(arg1, "conf") == 0) {		
-		extern init_fpga(void);
-		init_fpga();
+	else if (strcmp(arg1, "conf") == 0) {
+		init_fpga(FPGA_IMAGE_NAME);
 	}
 	else if (strcmp(arg1, "i2c") == 0) {		
 		

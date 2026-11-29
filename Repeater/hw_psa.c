@@ -174,7 +174,7 @@ int PsaReg(int argc, char *argv[])
 	else if (strcmp(op, "conf") == 0)
 	{
 		printf("Start to configure FPGA ...\r\n");
-		init_fpga();
+		init_fpga(FPGA_IMAGE_NAME);
 	}
 	else if (strcmp(op, "set") == 0)
 	{

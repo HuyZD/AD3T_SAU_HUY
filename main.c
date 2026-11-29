@@ -32,6 +32,7 @@
 #include "config.h"
 #include "sib1_decoder_util.h"
 #include "plmn.h"
+#include "fpga.h"
 
 #ifdef DEBUG
 #define DPRINT(fmt, args...) printf(fmt,args)
@@ -65,25 +66,28 @@ int main()
 {	
 	int			status;
 	
-	printf("=== Initialization ===\r\n");
-	
     /* Step 1 : Clock Initialization
      * designed by Van 
      */
     if (init_lmk() < 0)
         printf("LMK initialization failed\n");
 
-	/* Step 1 : FPGA dedicated to AGS configuration
-	 * FPGA Configuration with FPGA.bin which is dedicated to AGS
-	 * Configure FPGA with a name with FPGA_AGS.bin
+	/* Step 1 : Load FPGA image dedicated to AGS configuration
 	 */
-	//init_fpga("FPGA_AGS.bin");
+	//init_fpga(FPGA_IMAGE_AGS);
+
+
 
 	/* Config FPGA shared memory for access and control
 	 * Virtual<->Physical
 	 */
 	status = init_fpga_config_mem();
 	status = init_fpga_mem();
+
+	/*
+		Load default FPGA image
+	*/
+	init_fpga(FPGA_IMAGE_NAME);
 
     /* init_afe()
      * AFE : Analog Front End
