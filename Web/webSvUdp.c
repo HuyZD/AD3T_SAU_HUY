@@ -26,7 +26,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#include "lte.h"
+#include "ics.h"
 #include "psa.h"
 #include "tbl.h"
 #include "protocol_private.h"

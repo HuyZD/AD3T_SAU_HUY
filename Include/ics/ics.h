@@ -1,5 +1,5 @@
-#ifndef _lte_h
-#define _lte_h
+#ifndef _ics_h
+#define _ics_h
 
 #include "stddefs.h"   
 
@@ -213,7 +213,7 @@ struct lte_info {
 	unsigned short		lte_mask;
 };
 
-extern void init_lte(void);
+extern void init_ics(void);
 
 /* LTE Handle */
 extern struct lte_struct *getLteDev(int band, int sb);

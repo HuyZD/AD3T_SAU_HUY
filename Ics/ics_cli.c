@@ -24,7 +24,7 @@
 #include "config.h"
 //#include "genlib.h"
 #include "fpga.h"
-#include "lte.h"
+#include "ics.h"
 
 #if INCLUDE_ICS
 static int CurrentBand = 0;
@@ -73,10 +73,10 @@ void findCoePeak(struct lte_struct *pdev, uchar path)
     }
     max = (hi[idx-1]*hi[idx-1]+hq[idx-1]*hq[idx-1]) - (hi[idx+1]*hi[idx+1]+hq[idx+1]*hq[idx+1]);
     if (max > 0) {
-    	/* + µô·¹ÀÌ¸¦ ´ÃÀÓ*/
+    	/* + ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½*/
     }
     else if (max < 0) {
-    	/* - µô·¹ÀÌ¸¦ ÁÙÀÓ*/
+    	/* - ï¿½ï¿½ï¿½ï¿½ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½*/
     }
     printf("%02d>> [%6d,%6d][%6d,%6d][%6d,%6d] (%d)\n",idx,hi[idx-1],hq[idx-1],hi[idx],hq[idx],hi[idx+1],hq[idx+1],max);
 } 
@@ -624,7 +624,7 @@ Lte(int argc, char *argv[])
     }    
     
 	if (strcmp(arg1, "init") == 0) {		
-		init_lte();
+		init_ics();
 	}
     else if (strcmp(arg1, "ver") == 0) {
 //		getLteVersion(pdev);
@@ -977,11 +977,11 @@ Lte(int argc, char *argv[])
 			fa_sel--;
 			setLteFaType(pdev,chan,fa_sel);
 		}
-		/* FA µ¿ÀÛÀ» È®ÀÎÇÏ±â À§ÇÔ 
-		 * FA Level ¼³Á¤Àº Áß°è±â ÀÔ·ÂÀ» ±âÁØÀ¸·Î ÇÏ³ª, ¿©±â¼­´Â ICS ÀÔ·Â ±âÁØÀ¸·Î ÇÔ. 
+		/* FA ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È®ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½ 
+		 * FA Level ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ï¿½ ï¿½Ô·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï³ï¿½, ï¿½ï¿½ï¿½â¼­ï¿½ï¿½ ICS ï¿½Ô·ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½. 
 		 */
 		else if (arg2 && strcmp(arg2, "lvl") == 0) {
-			setLteFaThrLvl(pdev, DL, val);			/* ÀÚµ¿ µ¿ÀÛ½Ã FA ÀÓ°è°ª */
+			setLteFaThrLvl(pdev, DL, val);			/* ï¿½Úµï¿½ ï¿½ï¿½ï¿½Û½ï¿½ FA ï¿½Ó°è°ª */
 		}
 		//printf("  %s dBm|",showfloat(buf,getLteFaThrLvl(pdev, DL)));
 		//printf("\n");
@@ -1131,7 +1131,7 @@ Lte(int argc, char *argv[])
 		}
     }
     else if (strcmp(arg1, "blk") == 0) {
-		/* LTE NCO´Â ºí·Ï¸Þ¸ð¸®¿¡ CPU°¡ sin/cos Å×ÀÌºíÀ» WritingÇÏ´Â ±¸Á¶ÀÓ. ÀÌ ¸Þ¸ð¸® ¿µ¿ªÀº 2048,32bit Size ÀÌ´Ù. */
+		/* LTE NCOï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸Þ¸ð¸®¿ï¿½ CPUï¿½ï¿½ sin/cos ï¿½ï¿½ï¿½Ìºï¿½ï¿½ï¿½ Writingï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½. ï¿½ï¿½ ï¿½Þ¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2048,32bit Size ï¿½Ì´ï¿½. */
 		showRegInfo(0/*lte_reg_desc*/,pdev->lte_reg_base[DL]+0x8000,1024);
     }
     else if (strcmp(arg1, "pwr") == 0) {

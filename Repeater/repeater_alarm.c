@@ -9,7 +9,7 @@
 
 #include "config.h"
 #include "repeater.h"
-#include "lte.h"
+#include "ics.h"
 #include "fpga.h"
 
 //#include "web.h"

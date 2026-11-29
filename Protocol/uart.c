@@ -33,17 +33,17 @@ UART_DEV_NAME uart_names[UART_NUM] =
 
 static UART_PORT type_to_port[UART_NUM] =
    {
-        UART_UNDEFINED,   // UART_CLI = 0,             
-        UART_PORT_MU,     // UART_MU  = 1,             
-        UART_UNDEFINED,   // UART_SAU_SL1 = 2,         
-        UART_UNDEFINED,   // UART_SAU_SL2 = 3,         
-        UART_UNDEFINED,   // UART_SAU_SL3 = 4,        
-        UART_UNDEFINED,   // UART_SAU_SL4 = 5,                 
-        UART_PORT_MNO_0,  // UART_DAU_1 = 6,           
-        UART_PORT_MNO_1,  // UART_DAU_2 = 7,           
-        UART_PORT_MNO_2,  // UART_DAU_3 = 8,       
-        UART_PORT_PVT,    // UART_PVT = 9,      
-        UART_UNDEFINED,   // UART_MODEM = 10,           
+        UART_CLI,          // UART_CLI = 0,             
+        UART_PORT_MU,      // UART_MU  = 1,             
+        UART_SAU_SL1,      // UART_SAU_SL1 = 2,         
+        UART_SAU_SL2,      // UART_SAU_SL2 = 3,         
+        UART_SAU_SL3,      // UART_SAU_SL3 = 4,        
+        UART_SAU_SL4,      // UART_SAU_SL4 = 5,                 
+        UART_DAU_1,        // UART_DAU_1 = 6,           
+        UART_DAU_1,        // UART_DAU_2 = 7,           
+        UART_DAU_1,        // UART_DAU_3 = 8,       
+        UART_PVT,          // UART_PVT = 9,      
+        UART_UNDEFINED,    // UART_MODEM = 10,           
         UART_UNDEFINED,   // UART_MODEM_AT = 11,
    };
 
@@ -289,3 +289,22 @@ static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read)
 	}
 	printf("\r\n");
 }
+
+// void uartTest()
+// {
+//     int uartIndex = UART_DAU_1;
+//     char testStr = 0xAA;
+//     char receiverStr = 0xAA;
+
+//     while (1)
+//     {
+//         // Write 
+//         uartWrites(uartIndex, &testStr, 1);
+
+//         // Read again
+//         receiverStr = uartRead();
+
+//         printf("-> %c\n", receiverStr);
+//         sleep(1);
+//     }
+// }

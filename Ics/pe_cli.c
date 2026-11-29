@@ -24,7 +24,7 @@
 #include "config.h"
 //#include "genlib.h"
 #include "fpga.h"
-#include "lte.h"
+#include "ics.h"
 
 #if INCLUDE_ICS
 static int CurrentBand = 0;
@@ -994,7 +994,7 @@ Pe(int argc, char *argv[])
 //		}
 //    }
 //    else if (strcmp(arg1, "blk") == 0) {
-//		/* LTE NCO´Â ºí·Ï¸Þ¸ð¸®¿¡ CPU°¡ sin/cos Å×ÀÌºíÀ» WritingÇÏ´Â ±¸Á¶ÀÓ. ÀÌ ¸Þ¸ð¸® ¿µ¿ªÀº 2048,32bit Size ÀÌ´Ù. */
+//		/* LTE NCOï¿½ï¿½ ï¿½ï¿½ï¿½Ï¸Þ¸ð¸®¿ï¿½ CPUï¿½ï¿½ sin/cos ï¿½ï¿½ï¿½Ìºï¿½ï¿½ï¿½ Writingï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½. ï¿½ï¿½ ï¿½Þ¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 2048,32bit Size ï¿½Ì´ï¿½. */
 //		showRegInfo(0/*lte_reg_desc*/,pdev->lte_reg_base[DL]+0x8000,1024);
 //    }
 //    else if (strcmp(arg1, "pwr") == 0) {

@@ -59,14 +59,15 @@ static unsigned short CRC_CCITT_TABLE(unsigned short i) {
 
 } /* CRC_CCITT_TABLE */
 
-unsigned short Generate_CRC(char *buf_ptr, int len) {
-  unsigned short data, crc_16;
+unsigned short Generate_CRC(char *buf_ptr, int len) 
+{
+	unsigned short data, crc_16;
 
-  len *= 8;
-  for (crc_16 = CRC_16_SEED; len >= 8; len -= 8, buf_ptr++) {
-    // crc_16 = Crc16_Table[ (crc_16 >> 8) ^ * buf_ptr ] ^ (crc_16 << 8);
-    crc_16 = CRC_CCITT_TABLE((crc_16 >> 8) ^ *buf_ptr) ^ (crc_16 << 8);
-  }
+	len *= 8;
+	for (crc_16 = CRC_16_SEED; len >= 8; len -= 8, buf_ptr++) {
+    	// crc_16 = Crc16_Table[ (crc_16 >> 8) ^ * buf_ptr ] ^ (crc_16 << 8);
+    	crc_16 = CRC_CCITT_TABLE((crc_16 >> 8) ^ *buf_ptr) ^ (crc_16 << 8);
+  	}
 
   if (len != 0) {
     data = ((unsigned short)(*buf_ptr)) << (8);
@@ -300,14 +301,15 @@ void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
 // static  OS_STK	TASK_DOWNLOAD_STK[OS_TASK_DOWNLOAD_STK_SIZE];
 
 
-
+/* thread protocol which is dedicated to LMT serve. 
+ */
 void protocol(void) {
-    int total_len;
-    int source_id, dest_id;
-    frame_info 				fr_info;
-    char 					errMsg[128] = "";
-    UART_TYPE               uartType;
-    unsigned char 			cmd;
+    int 			total_len;
+    int 			source_id, dest_id;
+    frame_info 		fr_info;
+    char 			errMsg[128] = "";
+    UART_TYPE       uartType;
+    unsigned char 	cmd;
 
   	while (1) {
 		total_len = getPacket(UART_CLI, &cmd, rx_buf, errMsg, &fr_info); // 0 is Debug Console UART

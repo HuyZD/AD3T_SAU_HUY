@@ -30,7 +30,7 @@
 #include <sys/shm.h>
 #include <dirent.h>
 #include <errno.h>
-#include "lte.h"
+#include "ics.h"
 #include "tbl.h"
 
 #include "protocol_private.h"

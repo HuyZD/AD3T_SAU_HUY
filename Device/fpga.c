@@ -18,7 +18,7 @@
 #include "cli.h"
 #include "psa.h"
 #include "fpga.h"
-#include "lte.h"
+#include "ics.h"
 #include "plmn.h"
 
 ////RBLN

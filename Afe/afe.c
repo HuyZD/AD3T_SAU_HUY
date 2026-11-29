@@ -220,7 +220,7 @@ fail:
     return AFE_RET_FAIL;
 }
 
-int bringup_affe7920(void)
+int init_afe(void)
 {
     uint8_t ti_status;
 

@@ -31,6 +31,7 @@
 #include "webSvUdp.h"
 #include "config.h"
 #include "sib1_decoder_util.h"
+#include "plmn.h"
 
 #ifdef DEBUG
 #define DPRINT(fmt, args...) printf(fmt,args)
@@ -42,13 +43,7 @@
 
 extern void TopoThread(void);
 
-void init_fds(void) {
-    int fd;
-    /*fd 0,1,2�� stdin,out ���� fd*/
-    for(fd=3; fd<30; fd++) {
-        close(fd);   
-    }    
-}
+
 extern int init_tbl(void);
 u16	rpt_task = 0;
 extern int psu_flag;
@@ -62,56 +57,45 @@ int init_dsp(void)
 	return 0;
 }
 
-void init_Main(void)
-{
-	int			status;
-
-	init_clk();
-	status = init_adc();
-
-	printf("init_adc [%d]\n",status);
-
-	init_dac();
-	init_pll();
-	init_lte();
-
-}
 
 #define Max_Count 			10
 
 
 int main()
-{
-	int	 pid;
-	static int 						 timeout = 0;
+{	
 	int			status;
-	int tmp = 0;
-	static s16 init_cnt = 0;
-	char  fpgaVer[16];
+	
+    /* Step 1 : Clock Initialization
+     * designed by Van 
+     */
+    if (init_lmk() < 0)
+        printf("LMK initialization failed\n");
 
-	init_fds();		
-	printf("\n");  	
+	/* Step 1 : FPGA dedicated to AGS configuration
+	 * FPGA Configuration with FPGA.bin which is dedicated to AGS
+	 * Configure FPGA with a name with FPGA_AGS.bin
+	 */
+	//init_fpga("FPGA_AGS.bin");
 
-	// Config FPGA shared memory for access and control
+	/* Config FPGA shared memory for access and control
+	 * Virtual<->Physical
+	 */
 	status = init_fpga_config_mem();
 	status = init_fpga_mem();
 
-    if (lmk_init() < 0)
-        printf("LMK initialization failed\n");
+    /* init_afe()
+     * AFE : Analog Front End
+     */
+    init_afe();
 
-    bringup_affe7920();
-
-	init_repeater();
-
-	// Start Topology thread
+	// Step 2 : Creation of protocol() thread 
 	int res = init_Uart();
-	if (res == 0)
-	{
+
+	if (res == 0) {
 		printf("UART init done successfully\r\n");
-		//TopoThread();
+		TopoThread();
 	}
-	else
-	{
+	else {
 		printf("UART init failed\r\n");
 	}	
 
@@ -119,6 +103,33 @@ int main()
 	init_webUdp();
 
 	init_console();
+
+	/* Step 3 : Creation of IR Client 
+	 * init_ir()
+	 * Create ir_client() thread
+	 * 
+	 */
+	//init_ir();
+
+    /* Step 4 : initialization AGS
+     * init_ags()
+     */
+	//init_ags();
+
+    /* Step 5 : initialization of ICS structure and configuration of FPGA dedicated to ICS
+     * init_ics()
+     */
+	init_ics();
+	
+    /* Step 6 : Creation of repeater() thread
+     * init_repeater()
+     */
+	init_repeater();
+
+    /* Step 7 : Creation of plmn() thread
+     * init_plmn()
+     */
+	init_plmn();
 
     while(1)
     {       

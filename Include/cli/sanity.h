@@ -61,7 +61,7 @@ extern int 		api_checkGpioFree(unsigned int port_num);//challi_20180903
 #endif	//	CONFIG_DAS_HW_INIT_GPIO
 
 #if CONFIG_DAS_HW_INIT_LMK04828
-extern void 	lmk_init(int verbose);
+extern void 	init_lmk(int verbose);
 extern void 	lmk_close(void);
 #endif	//	CONFIG_DAS_HW_INIT_LMK04828
 
