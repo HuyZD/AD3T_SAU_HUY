@@ -22,6 +22,7 @@
 #include "stddefs.h"	
 #include "config.h"
 #include "ics.h"
+#include "repeater.h"
 
 
 static struct lte_struct lte_dev[MAX_BAND][MAX_SB];
