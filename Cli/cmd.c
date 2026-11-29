@@ -262,11 +262,10 @@ void uart_init(int mode)
 void *CommandLoop(void *arg)
 {
     unsigned char cmdline[CMDLINESIZE]={0,};
-    // extern void protocol(void); //Hau: TODO
 
     while (1)
     {
-//		protocol(); 
+		protocol(); 
 		if(boot_mode == 1)
 		{
 			exit(0);

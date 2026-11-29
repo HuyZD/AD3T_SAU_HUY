@@ -65,6 +65,8 @@ int main()
 {	
 	int			status;
 	
+	printf("=== Initialization ===\r\n");
+	
     /* Step 1 : Clock Initialization
      * designed by Van 
      */
@@ -97,12 +99,14 @@ int main()
 	}
 	else {
 		printf("UART init failed\r\n");
-	}	
+	}
+
 	/* Control DAU */
 	init_common_dau ();
 
  	/* Web UI */
 	init_webUdp();
+
 
 	init_console();
 
@@ -116,17 +120,17 @@ int main()
     /* Step 4 : initialization AGS
      * init_ags()
      */
-	//init_ags();
+	init_ags();
 
     /* Step 5 : initialization of ICS structure and configuration of FPGA dedicated to ICS
      * init_ics()
      */
-	init_ics();
+	//init_ics();
 	
     /* Step 6 : Creation of repeater() thread
      * init_repeater()
      */
-	init_repeater();
+	//init_repeater();
 
     /* Step 7 : Creation of plmn() thread
      * init_plmn()
