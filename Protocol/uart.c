@@ -20,11 +20,11 @@ static UART_DEV_NAME uart_dev_name[UART_DEV_MAX] = {
 
 
 // This array is used for file descriptors each for one UART device.
-static int uart_dev_fd[UART_DEV_MAX];
+static int uart_dev_fd[UART_DEV_MAX] = {-1, -1, -1, -1};
 
 // This array is used for file descriptors each for one UART type.
 // Serveral FDs can be the same uart_dev_fd
-static int uart_fd[UART_NUM];
+static int uart_fd[UART_NUM] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
 
 UART_DEV_NAME uart_names[UART_NUM] = 
 {
@@ -67,21 +67,21 @@ int init_UartDev(void)
     // Initialize the file descriptors for each UART device.
     for (index = 0; index < UART_DEV_MAX; index++) {
 		//printf("Initializing UART device %s...\r\n", uart_dev_name[index]);
-	
+
 		// Open UART device
 		uart_dev_fd[index] = open(uart_dev_name[index], O_RDWR | O_NOCTTY | O_SYNC);
 		if (uart_dev_fd[index] < 0) {
 				perror("Failed to open UART device");
 				return -1;
 		}
-    
+
         if (tcgetattr(uart_dev_fd[index], &tty) != 0) {
           fprintf(stderr, "tcgetattr: %s\n", strerror(errno));
           close(uart_dev_fd[index]);
           uart_dev_fd[index] = -1;
           return -1;
         }    
-      
+
         /*
         * Input/output baud rate is 115200
         */
@@ -190,84 +190,140 @@ int init_Uart(void)
 }
 
 int uartWrites(UART_TYPE uart_index, u8 *buf, int len)
-{    
-    UART_PORT port = type_to_port[uart_index];
+{
+    UART_PORT port;
+    size_t written = 0U;
 
+    if (uart_index < 0 || uart_index >= UART_NUM || buf == NULL || len < 0)
+        return -1;
+    if (uart_fd[uart_index] < 0)
+        return -1;
+
+    port = type_to_port[uart_index];
     if (port != UART_UNDEFINED)
-    {
-        // Select UART TX port
         uartSel(port, UART_TX);
+
+    while (written < (size_t)len) {
+        ssize_t n = write(uart_fd[uart_index], buf + written,
+                          (size_t)len - written);
+        if (n < 0) {
+            if (errno == EINTR)
+                continue;
+            return -1;
+        }
+        if (n == 0)
+            return -1;
+        written += (size_t)n;
     }
 
-    ssize_t n = write(uart_fd[uart_index], buf, len);
-    //logUartStr(uart_index, buf, len, false);
-    logUart(uart_index, buf, n, false);
-
-    if (n < 0)
-    {
-      return -1;
-    }
+    if (len > 0)
+        logUart(uart_index, buf, len, false);
 
     return 0;
 }
 
 int uartWriteStr(UART_TYPE uart_index, u8 *buf, int len)
-{    
-    UART_PORT port = type_to_port[uart_index];
+{
+    UART_PORT port;
+    size_t written = 0U;
 
+    if (uart_index < 0 || uart_index >= UART_NUM || buf == NULL || len < 0)
+        return -1;
+    if (uart_fd[uart_index] < 0)
+        return -1;
+
+    port = type_to_port[uart_index];
     if (port != UART_UNDEFINED)
-    {
-        // Select UART TX port
         uartSel(port, UART_TX);
+
+    while (written < (size_t)len) {
+        ssize_t n = write(uart_fd[uart_index], buf + written,
+                          (size_t)len - written);
+        if (n < 0) {
+            if (errno == EINTR)
+                continue;
+            return -1;
+        }
+        if (n == 0)
+            return -1;
+        written += (size_t)n;
     }
-    ssize_t n = write(uart_fd[uart_index], buf, len);
-    logUartStr(uart_index, buf, len, false);
-    
-    if (n < 0)
-    {
-      return -1;
-    }
+
+    if (len > 0)
+        logUartStr(uart_index, buf, len, false);
 
     return 0;
 }
 
 int uartReads(UART_TYPE uart_index, u8 *buf, int len)
 {
-    UART_PORT port = type_to_port[uart_index];
+    UART_PORT port;
+    ssize_t n;
 
+    if (uart_index < 0 || uart_index >= UART_NUM || buf == NULL || len < 0)
+        return -1;
+    if (uart_fd[uart_index] < 0)
+        return -1;
+    if (len == 0)
+        return 0;
+
+    port = type_to_port[uart_index];
     if (port != UART_UNDEFINED)
-    {
-        // Select UART RX port
         uartSel(port, UART_RX);
-    }
 
-    ssize_t n = read(uart_fd[uart_index], buf, len);
+    do {
+        n = read(uart_fd[uart_index], buf, (size_t)len);
+    } while (n < 0 && errno == EINTR);
 
-    //logUartStr(uart_index, buf, n, true);
-    logUart(uart_index, buf, n, true);
+    if (n > 0)
+        logUart(uart_index, buf, (int)n, true);
 
-    return n;
-} 
+    return (int)n; /* 0 means UART timeout; -1 means UART error. */
+}
 
 char uartRead(UART_TYPE uart_index)
 {
     char c = 0;
-    UART_PORT port = type_to_port[uart_index];
+    UART_PORT port;
+    int ret;
 
-    if (port != UART_UNDEFINED)
+    /* Check UART index */
+    if (uart_index < 0 || uart_index >= UART_NUM ||
+        uart_fd[uart_index] < 0)
     {
-        // Select UART RX port
-        uartSel(port, UART_RX);
+        return -1;
     }
 
-    read(uart_fd[uart_index], &c, 1);
+    /* Select UART port */
+    port = type_to_port[uart_index];
+    if (port != UART_UNDEFINED)
+        uartSel(port, UART_RX);
 
-    return c;
+    /* Read 1 byte */
+    ret = uartReads(uart_index, (u8 *)&c, 1);
+
+    if (ret == 1)
+    {
+        logUart(uart_index, (u8 *)&c, 1, true);
+        return c;
+    }
+
+    if (ret == 0)
+    {
+        /* Timeout */
+        return -2;
+    }
+
+    /* Read error */
+    return -1;
 }
 
 char* uartName(UART_TYPE uart_index)
 {
-  return uart_names[uart_index];
+    if (uart_index < 0 || uart_index >= UART_NUM)
+        return "UNKNOWN";
+
+    return uart_names[uart_index];
 }
 
 static void logUart(UART_TYPE uart_index, u8 *buf, int len, bool read)
@@ -277,7 +333,7 @@ static void logUart(UART_TYPE uart_index, u8 *buf, int len, bool read)
   {
     printf("0x%02x ", buf[i]);
   }
-  printf("\r\n");
+  printf("\\r\\n");
 }
 
 static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read)

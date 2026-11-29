@@ -2,6 +2,7 @@
 #define __LMK04828_H__
 
 #include <stdint.h>
+#define CONFIG_LMK  "/data/AD3T_SAU_LMK04828.txt"
 
 /*
  * Initialize SPI interface for LMK04828.

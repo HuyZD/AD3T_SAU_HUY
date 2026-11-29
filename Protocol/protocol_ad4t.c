@@ -22,8 +22,12 @@
 #include "protocol.h"
 #include "config.h"
 
+sau_status_control_t  sau_rpt;
 
-
+struct sau_status_control_t *getSauDev(void)
+{	
+	return &sau_rpt;
+}
 // extern struct tbl_temp_info_struct			tinfo;
 
 int errorStatus(char *buf, char *errMsg);
@@ -6259,22 +6263,33 @@ int MsgHeaderCommon2(char *buf, frame_info *rx_fr_info, int cmd)
 
 int getsync(int idx)
 {
-    char   	sync[4];
-	int		i;
+    u8 sync[4] = {0, 0, 0, 0};
+    u8 value;
+    int i;
+    int rc;
 
-	for(i=0;i<4;i++)
-		sync[i] = 0;
+    if (idx < 0 || idx >= UART_NUM)
+        return -1;
 
-	while (1) {
-		sync[3] = sync[2];
-		sync[2] = sync[1];
-		sync[1] = sync[0];
-		sync[0] = (char)uartRead(idx);
+    while (1)
+    {
+        /* Read 1 byte */
+        rc = uartReads((UART_TYPE)idx, &value, 1);
 
-		if (sync[0] == SYNC && sync[1] == SYNC && sync[2] == SYNC && sync[3] == SYNC) {
-			return  1;
-		}
-	}
+        if (rc != 1)
+            return -1; /* UART timeout or error */
+
+        /* Shift sync buffer */
+        for (i = 3; i > 0; i--)
+            sync[i] = sync[i - 1];
+
+        sync[0] = value;
+
+        /* Check sync pattern */
+        if (sync[0] == SYNC && sync[1] == SYNC &&
+            sync[2] == SYNC && sync[3] == SYNC)
+            return 1;
+    }
 }
 
 int getPacket(int idx, char *cmd, char *tmppkt, char *err, frame_info *fr_info)

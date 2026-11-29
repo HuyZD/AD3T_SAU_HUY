@@ -114,8 +114,12 @@ TI_AFE_API_COMP uint8_t AFE79FNP(configAfeFromFileFormat0)(AFE79_INST_TYPE afeIn
     float delay;
     int8_t ret;
     uint8_t errorStatus = 0;
+    uint32_t fileLineNumber = 0;    // line debug
+
     while ((lineLength = getline(&strLine, &lineCapacity, fp)) != -1)
     {
+        fileLineNumber++;
+
         (void)lineLength;
         memset(op, 0, sizeof(op));
         /* Latte Format 0 may contain SPIBurstWrite lines much longer than 256 bytes. */
@@ -258,7 +262,8 @@ TI_AFE_API_COMP uint8_t AFE79FNP(configAfeFromFileFormat0)(AFE79_INST_TYPE afeIn
                 afeLogDbg("AFE FROM FILE Read Check Success: 0x%04x[%d:%d] = 0x%04x", spiaddr, lsb, msb, spidata);
             else
             {
-                afeLogErr("AFE FROM FILE Read Check Fail: 0x%04x[%d:%d] = 0x%04x", spiaddr, lsb, msb, spidata);
+                // afeLogErr("AFE FROM FILE Read Check Fail: 0x%04x[%d:%d] = 0x%04x", spiaddr, lsb, msb, spidata);
+                afeLogErr("AFE FROM FILE Read Check Fail: AFE.txt line %u, ""0x%04x[%d:%d] = 0x%04x", fileLineNumber, spiaddr, lsb, msb, spidata);
                 errorStatus |= 1;
                 if (breakAtReadCheckFail)
                     return TI_AFE_RET_EXEC_PASS;

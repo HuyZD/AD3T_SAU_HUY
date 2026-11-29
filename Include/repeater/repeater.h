@@ -29,6 +29,17 @@
 #define MAX_SB	            6
 #define MAX_SFP	            4
 
+#define BAND0					0    // 700Mhz
+#define BAND1					1    // 800Mhz
+#define BAND2					2    // 1900Mhz
+#define BAND3					3    // 2100Mhz
+
+#define SB0						0
+#define SB1						1
+#define SB2						2
+#define SB3 					3
+#define SB4						4
+#define SB5						5
 /*
  * AD3T Topology Structure
  *
@@ -705,6 +716,7 @@ typedef struct
     int16_t rsrq[MAX_BAND][MAX_SB];
     int16_t snnr[MAX_BAND][MAX_SB];
     uint8_t bw_rbs[MAX_BAND][MAX_SB];
+    uint8_t enable[MAX_BAND][MAX_SB];
     uint8_t manual_scan_on_off[MAX_BAND];
     uint8_t lte_progress[MAX_BAND];
     uint8_t nr_progress[MAX_BAND];

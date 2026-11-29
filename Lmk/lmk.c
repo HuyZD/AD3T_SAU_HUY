@@ -709,7 +709,7 @@ int lmk_read_id(void)
 
     return -2;
 }
-int lmk_load_config(void)
+int lmk_load_config(const char *configFile)
 {
     FILE *fp;
     char line[128];
@@ -720,9 +720,9 @@ int lmk_load_config(void)
     int line_num = 0;
     int ret;
 
-    fp = fopen("./AD3T_SAU_LMK04828.txt", "r");
+    fp = fopen(configFile, "r");
     if (fp == NULL) {
-        printf("[LMK] ERROR: Cannot open ./AD3T_SAU_LMK04828.txt\n");
+        printf("[LMK] ERROR: Cannot open %s\n", configFile);
         return -1;
     }
 
@@ -866,7 +866,7 @@ int init_lmk(void)
         return -1;
     }
 
-    if (lmk_load_config() < 0)
+    if (lmk_load_config(CONFIG_LMK) < 0)
     {
         return -1;
     }
@@ -1020,34 +1020,32 @@ int lmkRegDumpAll(void)
 
 char *LMKHelp[] = {
     "lmk",
-    "-[r:a:l:w:v:d:h] [address] [value] [length]",
+    "<command> [arguments]",
 
-    "Options:",
+    "Commands:",
 
-    " -r <addr>       Read register at address (hex/dec)",
-    " -a <addr>       Register address (hex/dec)",
-    " -l <len>        Read length (default: 1)",
-    " -w <addr>       Write register address (use with -v)",
-    " -v <val>        Value to write (hex/dec)",
-    " -d              Dump entire LMK04828 register map",
-    " -h              Display help message",
+    " lmk dump                     Dump full LMK04828 register map",
+    " lmk read <addr> [len]        Read register(s) from address",
+    " lmk write <addr> <val>       Write register and readback verify",
+    " lmk load <config_file>       Load LMK04828 configuration file",
 
     "",
 
-    "Operations:",
+    "Examples:",
 
-    " lmk dump                   Dump full register map",
-    " lmk dump <addr> <len>      Dump address range in hex grid",
-    " lmk -r <addr>              Read single register",
-    " lmk -a <addr> [-l <len>]   Read register(s)",
-    " lmk -w <addr> -v <val>     Write register and readback verify",
-    " lmk read <addr> [len]      Read register(s)",
-    " lmk write <addr> <val>     Write register",
-    " lmk init                   Initialize LMK04828 readback and ID",
+    " lmk dump",
+    " lmk read 0x003",
+    " lmk read 0x100 16",
+    " lmk write 0x149 0x33",
+    " lmk load ./AD3T_SAU_LMK04828.txt",
 
     "",
 
-    "NOTE: addresses and values support hex (0x...) or dec",
+    "NOTE:",
+    " - Address supports hexadecimal (0x...) or decimal format",
+    " - Value supports hexadecimal (0x...) or decimal format",
+    " - Read length defaults to 1",
+    " - SPI must be initialized before executing commands",
 
     0
 };
@@ -1057,28 +1055,27 @@ char *LMKHelp[] = {
  * ============================================================
  * LMK COMMAND
  * ============================================================
+ *
+ * Supported commands:
+ *
+ *     lmk dump
+ *     lmk read <addr> [len]
+ *     lmk write <addr> <val>
+ *     lmk load <config_file>
+ *
+ * ============================================================
  */
 
 int LMK(int argc, char *argv[])
 {
-    int opt;
-
-    uint32_t addr = 0;
-    uint32_t val = 0;
-
-    int len = 1;
-
-    int is_read = 0;
-    int is_write = 0;
-    int is_dump = 0;
-
-    int is_addr_set = 0;
-    int is_val_set = 0;
-    int is_len_set = 0;
-
     char *arg1;
     char *arg2;
     char *arg3;
+    char *endp;
+
+    uint32_t addr;
+    uint32_t val;
+    int len;
 
     /*
      * --------------------------------------------------------
@@ -1089,112 +1086,39 @@ int LMK(int argc, char *argv[])
     if (argc < 2)
     {
         printf("Usage: lmk dump                     (Dump full register map)\r\n");
-        printf("       lmk -r <addr>                (Read single register)\r\n");
-        printf("       lmk -a <addr> [-l <len>]     (Read register range)\r\n");
-        printf("       lmk -w <addr> -v <val>       (Write register)\r\n");
         printf("       lmk read <addr> [len]\r\n");
         printf("       lmk write <addr> <val>\r\n");
-        printf("       lmk init\r\n");
-        printf("Type 'help lmk' for more details.\r\n");
+        printf("       lmk load <config_file>\r\n");
 
         return 0;
     }
 
     /*
-     * Reset getopt state.
-     *
-     * LMK() can be called multiple times.
+     * --------------------------------------------------------
+     * Get positional arguments
+     * --------------------------------------------------------
      */
-    optind = 1;
+
+    arg1 = argv[1];
+
+    arg2 = (argc > 2) ? argv[2] : NULL;
+    arg3 = (argc > 3) ? argv[3] : NULL;
+
 
     /*
      * --------------------------------------------------------
-     * Parse options
+     * lmk dump
      * --------------------------------------------------------
      */
 
-    while ((opt = getopt(argc, argv, "r:a:l:w:v:dh")) != -1)
+    if (strcmp(arg1, "dump") == 0)
     {
-        switch (opt)
+        if (arg2 != NULL)
         {
-        case 'r':
-
-            addr = (uint32_t)strtoul(optarg, NULL, 0);
-
-            is_read = 1;
-            is_addr_set = 1;
-
-            break;
-
-
-        case 'a':
-
-            addr = (uint32_t)strtoul(optarg, NULL, 0);
-
-            is_addr_set = 1;
-
-            break;
-
-
-        case 'l':
-
-            len = (int)strtoul(optarg, NULL, 0);
-
-            is_len_set = 1;
-
-            break;
-
-
-        case 'w':
-
-            addr = (uint32_t)strtoul(optarg, NULL, 0);
-
-            is_write = 1;
-            is_addr_set = 1;
-
-            break;
-
-
-        case 'v':
-
-            val = (uint32_t)strtoul(optarg, NULL, 0);
-
-            is_val_set = 1;
-
-            break;
-
-
-        case 'd':
-
-            is_dump = 1;
-
-            break;
-
-
-        case 'h':
-
-            return 0;
-
-
-        default:
-
+            printf("Usage: lmk dump\r\n");
             return -1;
         }
-    }
 
-
-    /*
-     * --------------------------------------------------------
-     * lmk -d
-     * --------------------------------------------------------
-     */
-
-    if (is_dump)
-    {
-        /*
-         * lmkRegDumpAll() will be added after
-         * lmkFullRegTable[] is ported.
-         */
         lmkRegDumpAll();
 
         return 0;
@@ -1203,87 +1127,40 @@ int LMK(int argc, char *argv[])
 
     /*
      * --------------------------------------------------------
-     * Flag-based WRITE
-     *
-     * lmk -w 0x149 -v 0x33
+     * lmk read <addr> [len]
      * --------------------------------------------------------
      */
 
-    if (is_write)
+    else if (strcmp(arg1, "read") == 0)
     {
-        if (!is_val_set)
+        if (arg2 == NULL || argc > 4)
         {
-            if (optind < argc)
-            {
-                val = (uint32_t)strtoul(
-                            argv[optind],
-                            NULL,
-                            0);
+            printf("Usage: lmk read <addr> [len]\r\n");
+            return -1;
+        }
 
-                is_val_set = 1;
-            }
-            else
-            {
-                printf("Error: Value not specified (-v <val>).\r\n");
+        addr = (uint32_t)strtoul(arg2, &endp, 0);
 
+        if (endp == arg2 || *endp != '\0')
+        {
+            printf("[LMK] ERROR: Invalid register address: %s\r\n", arg2);
+            return -1;
+        }
+
+        len = 1;
+
+        if (arg3 != NULL)
+        {
+            len = (int)strtol(arg3, &endp, 0);
+
+            if (endp == arg3 || *endp != '\0' || len <= 0)
+            {
+                printf("[LMK] ERROR: Invalid read length: %s\r\n", arg3);
                 return -1;
             }
         }
 
-        /*
-         * LMK write frame:
-         *
-         * bit 23    : WRITE
-         * bits 20:8 : address
-         * bits 7:0  : data
-         */
-        uint32_t frame =
-            ((addr & 0x1FFF) << 8) |
-            (val & 0xFF);
-
-        if (lmk_spi_write(frame) == 0)
-        {
-            uint8_t rval = 0;
-
-            printf("LMK04828 Write Reg[0x%04X] = 0x%02X: SUCCESS\r\n",
-                   (uint16_t)addr,
-                   (uint8_t)val);
-
-            /*
-             * Readback verify
-             */
-            if (lmk_spi_read((uint16_t)addr, &rval) == 0)
-            {
-                printf("LMK04828 Readback: 0x%02X %s\r\n",
-                       rval,
-                       (rval == (uint8_t)val) ?
-                       "(Match)" :
-                       "(Mismatch)");
-            }
-        }
-        else
-        {
-            printf("LMK04828 Write Reg[0x%04X] Failed!\r\n",
-                   (uint16_t)addr);
-        }
-
-        return 0;
-    }
-
-
-    /*
-     * --------------------------------------------------------
-     * Flag-based READ
-     *
-     * lmk -r 0x003
-     *
-     * lmk -a 0x003 -l 3
-     * --------------------------------------------------------
-     */
-
-    if (is_read || is_addr_set)
-    {
-        if (is_len_set && len > 1)
+        if (len > 1)
         {
             lmkRegDump((uint16_t)addr, len);
         }
@@ -1300,8 +1177,10 @@ int LMK(int argc, char *argv[])
             }
             else
             {
-                printf("LMK04828 Read Reg[0x%04X] Failed!\r\n",
+                printf("[LMK] ERROR: Read register 0x%04X failed\r\n",
                        (uint16_t)addr);
+
+                return -1;
             }
         }
 
@@ -1311,296 +1190,125 @@ int LMK(int argc, char *argv[])
 
     /*
      * --------------------------------------------------------
-     * Positional commands
+     * lmk write <addr> <val>
      * --------------------------------------------------------
      */
 
-    if (optind < argc)
+    else if (strcmp(arg1, "write") == 0)
     {
-        arg1 = argv[optind];
-
-        arg2 = (optind + 1 < argc) ?
-               argv[optind + 1] : NULL;
-
-        arg3 = (optind + 2 < argc) ?
-               argv[optind + 2] : NULL;
-
-
-        /*
-         * ----------------------------------------------------
-         * lmk init
-         * ----------------------------------------------------
-         *
-         * SPI itself is NOT initialized here.
-         *
-         * lmk_spi_init() is called from another file.
-         *
-         * Here we only configure LMK readback and verify ID.
-         */
-
-        if (strcmp(arg1, "init") == 0 ||
-            strcmp(arg1, "reset") == 0)
+        if (arg2 == NULL || arg3 == NULL || argc != 4)
         {
-            uint8_t id_type;
-            uint8_t id_prod_msb;
-            uint8_t id_prod_lsb;
-
-            printf("Initializing LMK04828...\r\n");
-
-            if (lmk_spi_readback_init() < 0)
-            {
-                printf("LMK04828 readback initialization failed.\r\n");
-
-                return -1;
-            }
-
-            if (lmk_spi_read(0x003, &id_type) < 0 ||
-                lmk_spi_read(0x004, &id_prod_msb) < 0 ||
-                lmk_spi_read(0x005, &id_prod_lsb) < 0)
-            {
-                printf("LMK04828 Device ID read failed.\r\n");
-
-                return -1;
-            }
-
-            if (id_type == 0x06 &&
-                id_prod_msb == 0xD0 &&
-                id_prod_lsb == 0x5B)
-            {
-                printf("LMK04828 initialized successfully.\r\n");
-                printf("Device ID: 06 D0 5B\r\n");
-
-                return 0;
-            }
-
-            printf("LMK04828 Device ID mismatch.\r\n");
-            printf("Read: %02X %02X %02X\r\n",
-                   id_type,
-                   id_prod_msb,
-                   id_prod_lsb);
-
+            printf("Usage: lmk write <addr> <val>\r\n");
             return -1;
         }
 
+        addr = (uint32_t)strtoul(arg2, &endp, 0);
 
-        /*
-         * ----------------------------------------------------
-         * lmk read <addr> [len]
-         * ----------------------------------------------------
-         */
-
-        else if (strcmp(arg1, "read") == 0 ||
-                 strcmp(arg1, "r") == 0)
+        if (endp == arg2 || *endp != '\0' || addr > 0x1FFF)
         {
-            if (!arg2)
-            {
-                printf("Usage: lmk read <addr> [len]\r\n");
-
-                return -1;
-            }
-
-            addr = (uint32_t)strtoul(
-                        arg2,
-                        NULL,
-                        0);
-
-            len = arg3 ?
-                  (int)strtoul(arg3, NULL, 0) :
-                  1;
-
-            if (len > 1)
-            {
-                lmkRegDump(
-                    (uint16_t)addr,
-                    len);
-            }
-            else
-            {
-                uint8_t rval = 0;
-
-                if (lmk_spi_read(
-                        (uint16_t)addr,
-                        &rval) == 0)
-                {
-                    printf(
-                        "LMK04828 Reg[0x%04X] = 0x%02X (%d)\r\n",
-                        (uint16_t)addr,
-                        rval,
-                        (int)rval);
-                }
-                else
-                {
-                    printf(
-                        "LMK04828 Read Reg[0x%04X] Failed!\r\n",
-                        (uint16_t)addr);
-                }
-            }
-
-            return 0;
-        }
-
-
-        /*
-         * ----------------------------------------------------
-         * lmk write <addr> <val>
-         * ----------------------------------------------------
-         */
-
-        else if (strcmp(arg1, "write") == 0 ||
-                 strcmp(arg1, "w") == 0)
-        {
-            if (!arg2 || !arg3)
-            {
-                printf(
-                    "Usage: lmk write <addr> <val>\r\n");
-
-                return -1;
-            }
-
-            addr = (uint32_t)strtoul(
-                        arg2,
-                        NULL,
-                        0);
-
-            val = (uint32_t)strtoul(
-                        arg3,
-                        NULL,
-                        0);
-
-            {
-                uint32_t frame =
-                    ((addr & 0x1FFF) << 8) |
-                    (val & 0xFF);
-
-                if (lmk_spi_write(frame) == 0)
-                {
-                    uint8_t rval = 0;
-
-                    printf(
-                        "LMK04828 Write Reg[0x%04X] = 0x%02X: SUCCESS\r\n",
-                        (uint16_t)addr,
-                        (uint8_t)val);
-
-                    if (lmk_spi_read(
-                            (uint16_t)addr,
-                            &rval) == 0)
-                    {
-                        printf(
-                            "LMK04828 Readback: 0x%02X %s\r\n",
-                            rval,
-                            (rval == (uint8_t)val) ?
-                            "(Match)" :
-                            "(Mismatch)");
-                    }
-                }
-                else
-                {
-                    printf(
-                        "LMK04828 Write Reg[0x%04X] Failed!\r\n",
-                        (uint16_t)addr);
-                }
-            }
-
-            return 0;
-        }
-
-
-        /*
-         * ----------------------------------------------------
-         * lmk dump [addr] [len]
-         * ----------------------------------------------------
-         */
-
-        else if (strcmp(arg1, "dump") == 0)
-        {
-            if (!arg2 ||
-                strcmp(arg2, "all") == 0)
-            {
-                lmkRegDumpAll();
-            }
-            else
-            {
-                addr = (uint32_t)strtoul(
-                            arg2,
-                            NULL,
-                            0);
-
-                len = arg3 ?
-                      (int)strtoul(arg3, NULL, 0) :
-                      16;
-
-                lmkRegDump(
-                    (uint16_t)addr,
-                    len);
-            }
-
-            return 0;
-        }
-
-
-        /*
-         * ----------------------------------------------------
-         * lmk <addr> [len]
-         *
-         * Example:
-         *
-         *     lmk 0x003
-         *     lmk 0x100 16
-         * ----------------------------------------------------
-         */
-
-        else
-        {
-            char *endp;
-
-            addr = (uint32_t)strtoul(
-                        arg1,
-                        &endp,
-                        0);
-
-            if (endp != arg1)
-            {
-                len = arg2 ?
-                      (int)strtoul(arg2, NULL, 0) :
-                      1;
-
-                if (len > 1)
-                {
-                    lmkRegDump(
-                        (uint16_t)addr,
-                        len);
-                }
-                else
-                {
-                    uint8_t rval = 0;
-
-                    if (lmk_spi_read(
-                            (uint16_t)addr,
-                            &rval) == 0)
-                    {
-                        printf(
-                            "LMK04828 Reg[0x%04X] = 0x%02X (%d)\r\n",
-                            (uint16_t)addr,
-                            rval,
-                            (int)rval);
-                    }
-                    else
-                    {
-                        printf(
-                            "LMK04828 Read Reg[0x%04X] Failed!\r\n",
-                            (uint16_t)addr);
-                    }
-                }
-
-                return 0;
-            }
-
-            printf("Unknown LMK command: %s\r\n",
-                   arg1);
-
+            printf("[LMK] ERROR: Invalid register address: %s\r\n", arg2);
             return -1;
         }
+
+        val = (uint32_t)strtoul(arg3, &endp, 0);
+
+        if (endp == arg3 || *endp != '\0' || val > 0xFF)
+        {
+            printf("[LMK] ERROR: Invalid register value: %s\r\n", arg3);
+            return -1;
+        }
+
+        /*
+         * LMK write frame:
+         *
+         * bit 23    : WRITE
+         * bits 20:8 : address
+         * bits 7:0  : data
+         */
+
+        {
+            uint32_t frame =
+                ((addr & 0x1FFF) << 8) |
+                (val & 0xFF);
+
+            if (lmk_spi_write(frame) != 0)
+            {
+                printf("[LMK] ERROR: Write register 0x%04X failed\r\n",
+                       (uint16_t)addr);
+
+                return -1;
+            }
+        }
+
+        printf("LMK04828 Write Reg[0x%04X] = 0x%02X: SUCCESS\r\n",
+               (uint16_t)addr,
+               (uint8_t)val);
+
+        /*
+         * Readback verify
+         */
+
+        {
+            uint8_t rval = 0;
+
+            if (lmk_spi_read((uint16_t)addr, &rval) == 0)
+            {
+                printf("LMK04828 Readback: 0x%02X %s\r\n",
+                       rval,
+                       (rval == (uint8_t)val) ?
+                       "(Match)" :
+                       "(Mismatch)");
+            }
+            else
+            {
+                printf("[LMK] WARNING: Readback failed\r\n");
+            }
+        }
+
+        return 0;
     }
 
-    return 0;
+
+    /*
+     * --------------------------------------------------------
+     * lmk load <config_file>
+     * --------------------------------------------------------
+     */
+
+    else if (strcmp(arg1, "load") == 0)
+    {
+        if (arg2 == NULL || argc != 3)
+        {
+            printf("Usage: lmk load <config_file>\r\n");
+            return -1;
+        }
+
+        printf("[LMK] Loading configuration: %s\r\n", arg2);
+
+        if (lmk_load_config(arg2) < 0)
+        {
+            printf("[LMK] Configuration loading FAILED\r\n");
+            return -1;
+        }
+
+        printf("[LMK] Configuration loading SUCCESS\r\n");
+
+        return 0;
+    }
+
+
+    /*
+     * --------------------------------------------------------
+     * Unknown command
+     * --------------------------------------------------------
+     */
+
+    printf("[LMK] Unknown command: %s\r\n", arg1);
+
+    printf("Usage: lmk dump                     (Dump full register map)\r\n");
+    printf("       lmk read <addr> [len]\r\n");
+    printf("       lmk write <addr> <val>\r\n");
+    printf("       lmk load <config_file>\r\n");
+
+    return -1;
 }

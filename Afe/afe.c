@@ -237,9 +237,9 @@ int init_afe(void)
 
 
     /* Enable AFE debug logging */
-    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_DEBUG);    // AFE_LOG_LEVEL_DEBUG  AFE_LOG_LEVEL_ERROR
+    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_ERROR);    // AFE_LOG_LEVEL_DEBUG  AFE_LOG_LEVEL_ERROR
 
-    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], "./AFE.txt", 0, 0);
+    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], configFile, 0, 0);
 
     if (ti_status != TI_AFE_RET_EXEC_PASS)
     {
@@ -249,6 +249,25 @@ int init_afe(void)
 
     printf("AFE: TI AFE79xx bring-up completed successfully\n");
     return AFE_RET_OK;
+}
+
+static void run_affe7920(const char *configFile)
+{
+    uint8_t ti_status;
+    extern afe79InstDeviceInfo tiAfe79DeviceInfo_t[2];
+    extern void init_tiAfe79DeviceInfo_t(void);
+    
+    init_tiAfe79DeviceInfo_t();
+
+    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], configFile, 0, 0);
+
+    if (ti_status != TI_AFE_RET_EXEC_PASS)
+    {
+        fprintf(stderr, "AFE79xx bring-up failed\n");
+        return AFE_RET_FAIL;
+    }
+    printf("AFE: TI AFE79xx bring-up completed successfully\n");
+
 }
 
 char *AFEHelp[] = {
@@ -273,7 +292,7 @@ char *AFEHelp[] = {
     " afe -w <addr> -v <val>     Write register",
     " afe read <addr> [len]      Read register(s)",
     " afe write <addr> <val>     Write register",
-
+    " afe run <config_file>      Run AFE7920 bring-up using config file",
     "",
 
     "NOTE: addresses and values support hex (0x...) or dec",
@@ -314,6 +333,7 @@ int AFE(int argc, char *argv[])
         printf("       afe -w <addr> -v <val>     (Write register)\r\n");
         printf("       afe read <addr> [len]\r\n");
         printf("       afe write <addr> <val>\r\n");
+        printf("       afe run <config_file>\r\n");
         printf("        Type 'help afe' for more details.\r\n");
 
         return 0;
@@ -362,6 +382,7 @@ int AFE(int argc, char *argv[])
             printf("       afe -w <addr> -v <val>\r\n");
             printf("       afe read <addr> [len]\r\n");
             printf("       afe write <addr> <val>\r\n");
+            printf("       afe run <config_file>\r\n");
             return 0;
 
         default:
@@ -393,6 +414,21 @@ int AFE(int argc, char *argv[])
             }
 
             return -1;
+        }
+        /*
+        * afe run <config_file>
+        */
+        else if (strcmp(arg1, "run") == 0)
+        {
+            if (arg2 == NULL || arg3 != NULL)
+            {
+                printf("Error: missing or invalid configuration file.\r\n");
+                printf("Usage: afe run <config_file>\r\n");
+                return -1;
+            }
+
+            run_affe7920(arg2);
+            return 0;
         }
         /*
          * afe read <addr> [len]
@@ -440,6 +476,7 @@ int AFE(int argc, char *argv[])
             printf("       afe -w <addr> -v <val>\r\n");
             printf("       afe read <addr> [len]\r\n");
             printf("       afe write <addr> <val>\r\n");
+            printf("       afe run <config_file>\r\n");
             return -1;
         }
     }
@@ -521,6 +558,7 @@ int AFE(int argc, char *argv[])
     printf("       afe -w <addr> -v <val>\r\n");
     printf("       afe read <addr> [len]\r\n");
     printf("       afe write <addr> <val>\r\n");
+    printf("       afe run <config_file>\r\n");
 
     return -1;
 }

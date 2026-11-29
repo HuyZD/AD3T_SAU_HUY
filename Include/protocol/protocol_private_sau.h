@@ -328,7 +328,7 @@ extern void NR1821_SystemStatusReq(char *buf, short *band);
 extern void NR1821_SystemCtrlReq(char *buf, short *band);
 extern void NR1821_SystemCtrlReq_Type(char *buf, short *band);
 
-extern struct repeater_struct *getRptDev(void);
+// extern struct repeater_struct *getRptDev(void);
 
 extern void NR1821_IcsStatusReq(char *buf, short *band);
 extern int NR1821_IcsStatAck(char *buf, short band);

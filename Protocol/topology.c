@@ -6,7 +6,7 @@ mu_dev_info  mu_info;
 sau_dev_info *p_sau_info = NULL;
 static dev_info dau_info;
 
-extern struct repeater_struct *getRptDev(void);
+// extern struct repeater_struct *getRptDev(void);
 
 void InitSauTopology(void)
 {
