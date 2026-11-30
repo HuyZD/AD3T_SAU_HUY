@@ -962,8 +962,8 @@ static void DAU_ProcessReadTransaction(uint8_t dau_index)
     memset(topology_body, 0, sizeof(topology_body));
     memset(main_body, 0, sizeof(main_body));
 
-    printf("\n========== DAU%u READ START ==========\n",
-           dau_index);
+    // printf("\n========== DAU%u READ START ==========\n",
+    //        dau_index);
 
     /*
      * 1. Read TOPOLOGY
@@ -981,8 +981,8 @@ static void DAU_ProcessReadTransaction(uint8_t dau_index)
     }
     else
     {
-        printf("[DAU%u] TOPOLOGY READ FAILED: %d\n",
-               dau_index, topology_rc);
+        // printf("[DAU%u] TOPOLOGY READ FAILED: %d\n",
+        //        dau_index, topology_rc);
     }
 
     /*
@@ -1001,12 +1001,12 @@ static void DAU_ProcessReadTransaction(uint8_t dau_index)
     }
     else
     {
-        printf("[DAU%u] MAIN READ FAILED: %d\n",
-               dau_index, main_rc);
+        // printf("[DAU%u] MAIN READ FAILED: %d\n",
+        //        dau_index, main_rc);
     }
 
-    printf("========== DAU%u READ END ==========\n",
-           dau_index);
+    // printf("========== DAU%u READ END ==========\n",
+    //        dau_index);
 }
 
 /*
@@ -1134,8 +1134,8 @@ static int ad3t_dau_read_main(uint8_t dau_index,
      */
     if (uartWrites(uart_index, tx_frame, tx_len) != 0)
     {
-        printf("[DAU%u] Send MAIN READ Request failed\n",
-               dau_index);
+        // printf("[DAU%u] Send MAIN READ Request failed\n",
+        //        dau_index);
         return -1;
     }
 
@@ -1372,9 +1372,7 @@ static int ad3t_dau_read_topology(uint8_t dau_index,
 
     if (tx_len <= 0)
     {
-        printf("[DAU%u] Build TOPOLOGY READ Request failed\n",
-               dau_index);
-
+        // printf("[DAU%u] Build TOPOLOGY READ Request failed\n", dau_index);
         return tx_len;
     }
 
@@ -1383,9 +1381,7 @@ static int ad3t_dau_read_topology(uint8_t dau_index,
      */
     if (uartWrites(uart_index, tx_frame, tx_len) != 0)
     {
-        printf("[DAU%u] Send TOPOLOGY READ Request failed\n",
-               dau_index);
-
+        // printf("[DAU%u] Send TOPOLOGY READ Request failed\n", dau_index);
         return -EIO;
     }
 
@@ -1413,9 +1409,7 @@ static int ad3t_dau_read_topology(uint8_t dau_index,
 
     if (rx_len <= 0)
     {
-        printf("[DAU%u] Receive TOPOLOGY READ Response failed: %d\n",
-               dau_index, rx_len);
-
+        // printf("[DAU%u] Receive TOPOLOGY READ Response failed: %d\n", dau_index, rx_len);
         return -EIO;
     }
 

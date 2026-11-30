@@ -200,6 +200,7 @@ void MainCtrl_Sau(char *buf, unsigned int leng)
 
     if (index_device >= MAX_SAU)
         return;
+    printf ("index_item: %d\n",index_item);
 
     switch (index_item)
     {
@@ -211,6 +212,7 @@ void MainCtrl_Sau(char *buf, unsigned int leng)
                    &buf[len], 20);
             snprintf(buff_log, sizeof(buff_log),
                      "SAU[%u] Serial Number", index_device);
+            printf ("SERIAL: %s\n",prpt->controls[index_device].serial_number_sn);
             break;
 
         case SAU_MAIN_Topology:
