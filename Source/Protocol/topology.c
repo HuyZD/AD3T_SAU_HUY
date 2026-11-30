@@ -122,7 +122,7 @@ int ReadMuTopology(const unsigned char *buf, mu_dev_info *pmu)
     return 0;
 }
 
-void TopologyReset(void)
+static void TopologyReset(void)
 {
     memset(&mu_info, 0, sizeof(mu_info));
     memset(&dau_info, 0, sizeof(dau_info));
