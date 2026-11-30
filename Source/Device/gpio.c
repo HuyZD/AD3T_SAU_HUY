@@ -10,7 +10,7 @@
 #include <fcntl.h>
 #include <sys/mman.h>
 #include "stddefs.h"
-#include "sanity.h"
+#include "gpio.h"
 #include "cli.h"
 #include "config.h"
 #include "console.h"
