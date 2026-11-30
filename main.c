@@ -107,6 +107,9 @@ int main()
 
 	/* Control DAU */
 	init_common_dau ();
+	
+	/* Control MU and RU */
+	init_common_mu();
 
  	/* Web UI */
 	init_webUdp();
