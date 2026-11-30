@@ -47,8 +47,8 @@ file(GLOB_RECURSE HEADER_FILES
     CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/Include/*.h
     # PLMN headers
-    ${CMAKE_CURRENT_SOURCE_DIR}/Plmn/asn1c_runtime/*.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/Plmn/asn1c_sib1/*.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/Source/Plmn/asn1c_runtime/*.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/Source/Plmn/asn1c_sib1/*.h
 )
 
 set(PROJECT_INCLUDE_DIRS)
