@@ -53,9 +53,6 @@ extern 	char *FpgaHelp[];
 extern 	int Eq();
 extern 	char *EqHelp[];
 
-extern 	int Pll();
-extern 	char *PllHelp[];
-
 extern 	int Att();
 extern 	char *AttHelp[];
 
@@ -130,22 +127,16 @@ struct Command cmdlist[80] = {
 	{ "?",          Help,       HelpHelp,       0 },
 	{ "reboot",		Reboot,		RebootHelp,		0 },
 	{ "sanity", 	Sanity, 	SanityHelp, 	0 },
-	{ "fpga",		Fpga,      	FpgaHelp,      	0 }, 
-	{ "pll",		Pll,      	PllHelp,      	0 }, 	    
-	{ "att",		Att,	  	AttHelp,		0 },		
-//	{ "hpa",		Hpa,	  	HpaHelp,		0 },		
-//	{ "lna",		Lna,	  	LnaHelp,		0 },		
-//	{ "lpc",		Lpc,		LpcHelp,		0 },
+	{ "fpga",		Fpga,      	FpgaHelp,      	0 },		    
+	{ "att",		Att,	  	AttHelp,		0 },
 	{ "pe",			Pe,			PeHelp,			0 },
 	{ "pwm",		Pwm,		PwmHelp,		0 },
 	{ "fir",		Fir,		FirHelp,		0 },
-	{ "eq", 		Eq, 		EqHelp, 		0 },	
-	// { "rf", 		Rpt, 		RptHelp, 		0 },	
+	{ "eq", 		Eq, 		EqHelp, 		0 },
 	{ "psa", 		Psa, 		PsaHelp, 		0 },	
 	{ "clk", 		Clk, 		ClkHelp, 		0 },	
 	{ "led",		Led,		LedHelp,		0 },	
 	{ "lte",		Lte,		LteHelp,		0 },	
-//	{ "at",			AtCmd,		AtCmdHelp,		0 },	
 	// { "rpt",		Rpt,		RptHelp,		0 },	
 	{ "plmn",       Plmn,       PlmnHelp,       0 }, 
 	{ "tbl",		Tbl,		TblHelp,		0 },
