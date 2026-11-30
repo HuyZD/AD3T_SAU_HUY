@@ -226,7 +226,7 @@ static	short	PSA_Chan=0;
 // extern unsigned char	Dn_version;
 static	short	table_index=0;
 
-void _protocolUdp(int fd, struct sockaddr_in client_addr, socklen_t clnt_adr_sz)
+void protocol_udp_cmd(int fd, struct sockaddr_in client_addr, socklen_t clnt_adr_sz)
 {
 	static int 				init_flag = 0;
 	unsigned char 			cmd,rcmd;
@@ -318,39 +318,8 @@ void _protocolUdp(int fd, struct sockaddr_in client_addr, socklen_t clnt_adr_sz)
 			//len = MainStatAck(tx_buf, 0, 0x81);
 			len = MainStatAck(tx_buf, Band_sel, MAIN_CTRL_ACK);
 		 	sendto(udpServerFd,tx_buf,len,0, (struct sockaddr*)&client_addr, clnt_adr_sz);
-			break;
+			break;		
 
-		 case MODEM_STAT_REQ : // Modem status
-		 	len = ModemStatAck(tx_buf, 0, 0xB0);
-		 	sendto(udpServerFd,tx_buf,len,0, (struct sockaddr*)&client_addr, clnt_adr_sz);
-			break;
-
-		case MODEM_CTRL_REQ : // Modem control
-			//printf("==MODEM CTRL START==\n");
-			ModemCtrlReq(rx_buf, &Band_sel);
-			//printf("len:%d\n", status);
-
-    		if(reset_flag) {
-				
-				char *path_file = "/data/app/reboot.sh";
-				reset_flag = 0;
-				if(!access(path_file, F_OK)) {
-					execl("/data/app/reboot.sh","sh", NULL);
-				}
-				else {
-					printf("Not Exist reboot Script File!\n");	               
-				}    										    			    			
-    		}
-
-			//for(i=0;i<status;i++) {			
-			//	printf("%02x ",rx_buf[i]);
-			//}
-			//printf("\n");
-
-		 	//len = ModemStatAck(tx_buf, 0, 0xB1);
-		 	//sendto(udpServerFd,tx_buf,len,0, (struct sockaddr*)&client_addr, clnt_adr_sz);		
-
-			break;
 #if 0
 		case DOWN_END_REQ : //0x12
 			memset(file_name,0,50);
@@ -768,7 +737,7 @@ static void *protocol_udp(void) {
 				}   
 				else {		
 					selfd = fds;	
-					_protocolUdp(fds, client_addr, clnt_adr_sz);		
+					protocol_udp_cmd(fds, client_addr, clnt_adr_sz);		
 					memset(rx_buf,0x0,sizeof(rx_buf));	
 				}
 			}

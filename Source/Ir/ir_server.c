@@ -37,7 +37,7 @@ extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
 extern unsigned short swap2(unsigned short sval_in);
 
 
-extern int UART_GetFd(UART_TYPE idx);
+extern int uartGetFd(UART_TYPE idx);
 extern void TopoAckReceived(uint32_t source_id);
 extern void PrintTopology(void);
 
@@ -540,7 +540,7 @@ static int IrServerPollInit(void)
         /*
          * UART index in project is 1..8.
          */
-        fd = UART_GetFd(i);
+        fd = uartGetFd(i);
 
         if (fd < 0)
         {

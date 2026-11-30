@@ -286,19 +286,7 @@ void protocolHandleCmd(char cmd, char *rx_buf, const frame_info *fr_info) {
 			SysCtrlReq(rx_buf, &source_id, &dest_id, &Band_sel);
 			len = SysStatAck(tx_buf, source_id, dest_id, Band_sel, SYS_CTRL_ACK);
 			uartWrites(uart_idx, (u8 *)tx_buf, len);
-			break;
-
-		case MODEM_STAT_REQ:
-			ModemStatReq(rx_buf, &Band_sel);
-			len = ModemStatAck(tx_buf, Band_sel, MODEM_STAT_ACK);
-			uartWrites(uart_idx, (u8 *)tx_buf, len);
-			break;
-
-		case MODEM_CTRL_REQ:
-			ModemCtrlReq(rx_buf, &Band_sel);
-			len = ModemStatAck(tx_buf, Band_sel, MODEM_CTRL_ACK);
-			uartWrites(uart_idx, (u8 *)tx_buf, len);
-			break;
+			break;		
 
 		case ICS_STAT_REQ:
 			// IcsStatReq(pkt_ptr, &source_id, &dest_id, &Band_sel, &PSA_Chan);

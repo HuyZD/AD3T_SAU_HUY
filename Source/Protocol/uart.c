@@ -65,7 +65,7 @@ static UART_PORT type_to_port[UART_NUM] = {
 static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read);
 static void logUart(UART_TYPE uart_index, u8 *buf, int len, bool read);
 
-int UART_GetFd(UART_TYPE idx)
+int uartGetFd(UART_TYPE idx)
 {
     if (idx < 0 || idx >= UART_NUM)
         return -1;
@@ -74,7 +74,7 @@ int UART_GetFd(UART_TYPE idx)
 }
 
 
-int init_UartDev(void) 
+static int init_UartDev(void) 
 {
 	int index;
 	struct termios tty; 
