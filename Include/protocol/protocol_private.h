@@ -169,34 +169,34 @@
 #define	FIRM_MAX_SIZE		1024*1024			/* 512KB */
 #define	FPGA_MAX_SIZE		7*1024*1024			/*   7MB */
 
-struct downParam {
-	short				totFrame;
-	short				curFrame;
-	short				max_size;
+// struct downParam {
+// 	short				totFrame;
+// 	short				curFrame;
+// 	short				max_size;
 	        			
-	int					f_offset;
-	int 				f_start;
-////////////////////////////////////////////	
-	int 				f_len;
-	unsigned short		totCRC;
-	unsigned char		version;	
-};
+// 	int					f_offset;
+// 	int 				f_start;
+// ////////////////////////////////////////////	
+// 	int 				f_len;
+// 	unsigned short		totCRC;
+// 	unsigned char		version;	
+// };
 
-struct downDesc {
-	char				filename[20];
-	int					filesize;
-	char				filetype;
-	char				compress;
-	short				year;
-	short				month;
-	short				day;
-	short				hous;
-	short				minutes;
-	short				seconds;
-	char				path[30];
-	char				date[20];
-	char				down_status;
-};
+// struct downDesc {
+// 	char				filename[20];
+// 	int					filesize;
+// 	char				filetype;
+// 	char				compress;
+// 	short				year;
+// 	short				month;
+// 	short				day;
+// 	short				hous;
+// 	short				minutes;
+// 	short				seconds;
+// 	char				path[30];
+// 	char				date[20];
+// 	char				down_status;
+// };
 
 
 
