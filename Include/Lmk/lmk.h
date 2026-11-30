@@ -107,7 +107,7 @@ int lmk_read_id(void);
  *     0  : success
  *    -1  : error
  */
-int lmk_init(void);
+int init_lmk(void);
 
 extern char *LMKHelp[];
 

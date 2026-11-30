@@ -220,7 +220,7 @@ fail:
     return AFE_RET_FAIL;
 }
 
-void bringup_affe7920(const char *configFile)
+int init_afe(void)
 {
     uint8_t ti_status;
 
@@ -237,9 +237,9 @@ void bringup_affe7920(const char *configFile)
 
 
     /* Enable AFE debug logging */
-    ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_ERROR);    // AFE_LOG_LEVEL_DEBUG  AFE_LOG_LEVEL_ERROR
+    // ti_afe79_setAfeLogLvl(&tiAfe79DeviceInfo_t[0], AFE_LOG_LEVEL_ERROR);    // AFE_LOG_LEVEL_DEBUG  AFE_LOG_LEVEL_ERROR
 
-    ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], configFile, 0, 0);
+    //ti_status = ti_afe79_configAfeFromFileFormat0(&tiAfe79DeviceInfo_t[0], configFile, 0, 0);
 
     if (ti_status != TI_AFE_RET_EXEC_PASS)
     {

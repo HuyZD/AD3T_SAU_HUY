@@ -18,7 +18,7 @@
 #include "cli.h"
 #include "psa.h"
 #include "fpga.h"
-#include "lte.h"
+#include "ics.h"
 #include "plmn.h"
 
 ////RBLN
@@ -168,31 +168,16 @@ static int configFpga(uint *buf, int size)
 	FPGA_RESET_LOW();	
 }
  
-int	init_fpga(void)
+int	init_fpga(char *image_name)
 {
-	int		i;
-
-	char	f_name[32];
-	FILE    *pFile;
+	char		f_name[FPGA_PATH_LEN];
+	FILE    	*pFile;
 	uint32_t	*fpga_buf;
 	uint32_t	f_size	= 0;
-	char    *f_buffer;
+	char    	*f_buffer;
 
-	/*	fpga 
-	*/
-#if	0//
-	printf("RBLN FPGA config Test!!!!\n");
-	sprintf(f_name,"./top_RBLN_DFE.bin");
-//	sprintf(f_name,"./top_RBLN_DFE.bit");
-//	sprintf(f_name,"./au15p_test_TP76_High.bit");
-
+	sprintf(f_name,"/firmware/%s", image_name);
 	pFile = fopen(f_name, "rb");
-#else // link
-	sprintf(f_name,"/firmware/top_AD3T_AFE_US.bin");
-
-	//sprintf(f_name,"./fpga");
-	pFile = fopen(f_name, "rb");
-#endif
 
 	if(pFile == NULL) {
 		printf("FPGA File(%s) Open Error..\n", f_name);
@@ -225,7 +210,7 @@ int	init_fpga(void)
 
     /*	FPGA Reset High->Low	*/
 	FPGA_RESET_LOW();
-	printf("Configuration Done..\n");
+	printf("FPGA configuration done!\n");
 }
  
 
@@ -293,10 +278,6 @@ int init_fpga_mem(void)
 	else {
 		msync((void *)FPGA_ADDR_V, FPGA_ADDR_SIZE, MS_SYNC);
 	}
-
-
-	/* FPGA Config */
-	init_fpga();
 
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);

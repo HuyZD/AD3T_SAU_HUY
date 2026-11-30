@@ -91,7 +91,7 @@ int afe_write_reg(uint16_t addr, uint8_t data);
 int afe_read_id(void);
 
 /* Run TI CAFE79xx V2.5 configuration sequence using ./AFE.txt. */
-void bringup_affe7920(const char *configFile);
+int init_afe(void);
 
 void afeWaitMs(uint32_t ms);
 

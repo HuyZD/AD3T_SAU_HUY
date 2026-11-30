@@ -20,8 +20,9 @@
 #include <sys/msg.h>
 #include <net/if.h>
 #include "stddefs.h"	
+#include "config.h"
+#include "ics.h"
 #include "repeater.h"
-#include "lte.h"
 
 
 static struct lte_struct lte_dev[MAX_BAND][MAX_SB];
@@ -141,7 +142,7 @@ static int nco_freq[4] = {-3000,-1000,+1000,+3000};
 char *band_name[MAX_BAND] = {"BAND8 800M","BAND3 1.7G","BAND1 2.1G"};
 char *sb_name[MAX_SB] = {"SB0","SB1"};
 
-void init_lte(void)
+void init_ics(void)
 {
     struct lte_struct 	*pdev;
 	unsigned int 		band,sb,path;

@@ -18,6 +18,9 @@
 #include <ifaddrs.h>
 #include <signal.h>
 #include <dirent.h>
+#include <errno.h>
+#include "ics.h"
+#include "tbl.h"
 
 #include "repeater.h"
  

@@ -70,35 +70,35 @@ int TopoReq(char *buf, uint32_t source_id, uint32_t dest_id, unsigned cmd)
 	unsigned int 						dlen;
 	unsigned short					swap;
 	unsigned short 					crc,swap16;
-	   /* 4-byte Sync */
-	    for (int i = 0; i < 4; i++)
+
+	/* 4-byte Sync */
+	for (int i = 0; i < 4; i++)
 	        buf[len++] = SYNC;
 
-	    /* Source ID (3 byte, Big Endian) */
-		buf[len++] = (source_id) & 0xFF;
-		buf[len++] = (source_id >> 8) & 0xFF;
-		buf[len++] = (source_id >> 16) & 0xFF;
-		buf[len++] = (source_id >> 24) & 0xFF;
+    /* Source ID (3 byte, Big Endian) */
+	buf[len++] = (source_id) & 0xFF;
+	buf[len++] = (source_id >> 8) & 0xFF;
+	buf[len++] = (source_id >> 16) & 0xFF;
+	buf[len++] = (source_id >> 24) & 0xFF;
 
-		/* Dest ID */
-		buf[len++] = (dest_id) & 0xFF;
-		buf[len++] = (dest_id >> 8) & 0xFF;
-		buf[len++] = (dest_id >> 16) & 0xFF;
-		buf[len++] = (dest_id >> 24) & 0xFF;
+	/* Dest ID */
+	buf[len++] = (dest_id) & 0xFF;
+	buf[len++] = (dest_id >> 8) & 0xFF;
+	buf[len++] = (dest_id >> 16) & 0xFF;
+	buf[len++] = (dest_id >> 24) & 0xFF;
 
+	buf[len++] = cmd;
 
-		buf[len++] = cmd;
+	/* lengh */
+	len+=2;
+	dlen = len-15;
+	swap = swap2(dlen);
+	memcpy((void *)&buf[13], (void *)&swap, 2);
+	crc=Generate_CRC((char *)&buf[4],len-4);
+	crc = swap2(crc);
+	memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
 
-		/* lengh */
-		len+=2;
-		dlen = len-15;
-		swap = swap2(dlen);
-		memcpy((void *)&buf[13], (void *)&swap, 2);
-		crc=Generate_CRC((char *)&buf[4],len-4);
-		crc = swap2(crc);
-		memcpy((void *)&buf[len], (void *)&crc, 2); len+=2;
-
-	    return len;
+	return len;
 }
 
 
@@ -205,18 +205,16 @@ void *TopologyLoop(void *arg)
 
 void TopoThread(void)
 {
-    pthread_t p_thread;
-    int thr_id;
-    char msg[] = "Topology thread";
+    pthread_t 	p_thread;
+    int 		thr_id;
+    char 		msg[] = "Topology thread";
 
     thr_id = pthread_create(&p_thread, NULL, TopologyLoop, (void *)msg);
-    if (thr_id < 0)
-    {
+    if (thr_id < 0) {
         printf("pthread topology create fail!\n");
         exit(0);
     }
-    else
-    {
+    else {
         pthread_detach(p_thread);
         printf("Topology Task start... [%d]\n", thr_id);
     }

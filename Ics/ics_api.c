@@ -9,7 +9,7 @@
 //#include "genlib.h"
 #include "config.h"
 #include "fpga.h"
-#include "lte.h"
+#include "ics.h"
 #include "psa.h"
 
 static struct lte_info 		pinfo;
@@ -1453,7 +1453,7 @@ int getLtePapr(struct lte_struct *pdev, uchar path)
 //	ioaddr = pdev->lte_pwr_base[path] + LTE_ALC_PWR;
     ioaddr = pdev->lte_pwr_base[path] + LTE_LMS_PWR;
     mean = FPGA_inl(ioaddr);	 
-	if(mean == 0)  mean = 1;	///mean°ª ÀÌ 0ÀÌ ³ª¿À¸é ¿À·ç¹ß»ýÇÏ¿© Ã³¸®
+	if(mean == 0)  mean = 1;	///meanï¿½ï¿½ ï¿½ï¿½ 0ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ß»ï¿½ï¿½Ï¿ï¿½ Ã³ï¿½ï¿½
 
     papr = cal_papr(peak, mean);
     return (papr);

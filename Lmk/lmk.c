@@ -833,7 +833,7 @@ int lmk_load_config(const char *configFile)
  * ============================================================
  */
 
-int lmk_init(void)
+int init_lmk(void)
 {
     /*
      * Step 1:
