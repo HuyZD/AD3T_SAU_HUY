@@ -83,12 +83,6 @@ extern  char *PsaHelp[];
 extern  int Clk();
 extern  char *ClkHelp[]; 
 
-extern 	int Adc();
-extern 	char *AdcHelp[];
-
-extern  int Dac();
-extern  char *DacHelp[];
-
 extern  int Fir();
 extern  char *FirHelp[];
 
@@ -149,8 +143,6 @@ struct Command cmdlist[80] = {
 	// { "rf", 		Rpt, 		RptHelp, 		0 },	
 	{ "psa", 		Psa, 		PsaHelp, 		0 },	
 	{ "clk", 		Clk, 		ClkHelp, 		0 },	
-	{ "dac", 		Dac, 		DacHelp, 		0 },	
-	{ "adc", 		Adc, 		AdcHelp, 		0 },	
 	{ "led",		Led,		LedHelp,		0 },	
 	{ "lte",		Lte,		LteHelp,		0 },	
 //	{ "at",			AtCmd,		AtCmdHelp,		0 },	
