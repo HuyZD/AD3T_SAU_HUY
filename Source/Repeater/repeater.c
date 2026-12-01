@@ -1294,7 +1294,7 @@ void init_repeater(void)
     // /* Initialize RU: 5 MUs x 16 RUs */
     // memset(rpt_ru, 0, sizeof(*rpt_ru));
 
-    memset(rpt_topology, 1, sizeof(*rpt_topology));
+    memset(rpt_topology, 0, sizeof(*rpt_topology));
 
 	if (0 != pthread_create(&p_thread, NULL, repeater, (void *)msg)) {
 		printf("repeater thread create fail! \n");

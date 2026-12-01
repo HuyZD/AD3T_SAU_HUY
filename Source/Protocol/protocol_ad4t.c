@@ -296,8 +296,8 @@ int MainStatAck(char *buf, const frame_info *fr_info, unsigned char cmd) {
   }
 
   /*4. Repeater ID, 2byte */
-  swap16 = swap2(prpt->repeater_id);
-  memcpy((void *)&buf[len], (void *)&swap16, 2);
+  //swap16 = swap2(prpt->repeater_id);
+  memcpy((void *)&buf[len], (void *)prpt->repeater_id, 2);
   len += 2;
 
   /*5. MU ID, 1byte */
@@ -339,13 +339,13 @@ int MainStatAck(char *buf, const frame_info *fr_info, unsigned char cmd) {
   }
 
   /* 17. Firmware version, 2byte */
-  swap16 = swap2(prpt->firmware_version);
-  memcpy((void *)&buf[len], (void *)&swap16, 2);
+//  swap16 = swap2(prpt->firmware_version);
+  memcpy((void *)&buf[len], (void *)prpt->firmware_version, 2);
   len += 2;
 
   /* 18. FPGA version, 2byte */
-  swap16 = swap2(prpt->fpga_version);
-  memcpy((void *)&buf[len], (void *)&swap16, 2);
+  //swap16 = swap2(prpt->fpga_version);
+  memcpy((void *)&buf[len], (void *)prpt->fpga_version, 2);
   len += 2;
 
   /* 21. mno_insert */
@@ -6140,12 +6140,21 @@ static void FillTestData(sau_status_control_t *prpt) {
   strcpy(prpt->repeater_model_name, "SAU_100");
   strcpy(prpt->repeater_type, "SAU");
   strcpy(prpt->repeater_maker, "TJI");
-  prpt->repeater_id[0] = 0x0A;
-  prpt->repeater_id[1] = 0x0B;
+  prpt->repeater_id[0] = 0x02;
+  prpt->repeater_id[1] = 0x00;
 
   strcpy(prpt->serial_number_sn, "TJ_SAU_00001");
-  prpt->firmware_version[0] = 0x11;
-  prpt->firmware_version[1] = 0x22;
-  prpt->fpga_version[0] = 0x33;
-  prpt->fpga_version[1] = 0x44;
+  prpt->firmware_version[0] = 0x02;
+  prpt->firmware_version[1] = 0x00;
+  prpt->fpga_version[0] = 0x02;
+  prpt->fpga_version[1] = 0x00;
+
+  for(int i = 0; i< MAX_BAND; i++){
+	for(int j = 0; j< MAX_SB; j++){
+		prpt->dl_input_power[i][j] = i;
+		prpt->dl_output_power[i][j] = j;
+		prpt->dl_gain[i][j] = 10 * i;
+	}
+  }
+
 }
