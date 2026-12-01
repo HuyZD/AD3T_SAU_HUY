@@ -263,6 +263,8 @@ void *CommandLoop(void *arg)
 {
     unsigned char cmdline[CMDLINESIZE]={0,};
 
+    // - To switch from LMT mode to CLI mode: enter Ctrl-D
+    // - To switch from CLI mode to LMT mode: enter "exit"
     while (1)
     {
 		protocol(); 
@@ -278,17 +280,19 @@ console:
         {
             goto console;
         }
-
-        docommand((char *)cmdline, 0);
+        
+        docommand((char *)cmdline, 0);        
         if (strcmp((char *)cmdline, "exit") == 0)
         {
+            printf("Switching to LMT mode ...\n");
 			uart_init(1);
 			continue;
         }
-		else if (strcmp((char *)cmdline, "reset") == 0){     
-			uart_init(1);
+		else if (strcmp((char *)cmdline, "reset") == 0){			
 			exit(0);
-		}  
+		} 
+
+        goto console;
     }
 }
 

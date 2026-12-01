@@ -61,7 +61,7 @@ int init_dsp(void)
 
 #define Max_Count 			10
 
-#if 0
+
 int main()
 {	
 	int			status;
@@ -87,7 +87,7 @@ int main()
 	/*
 		Load default FPGA image
 	*/
-	init_fpga(FPGA_IMAGE_NAME);
+	//init_fpga(FPGA_IMAGE_NAME);
 
     /* init_afe()
      * AFE : Analog Front End
@@ -155,18 +155,5 @@ int main()
 #endif
 	}
 	
-    return 0;
-}
-#endif
-extern void init_udp(void);
-int main()
-{
-
-	init_repeater();
-
-	init_udp();
-    while (1) {
-        sleep(1);
-    }
     return 0;
 }

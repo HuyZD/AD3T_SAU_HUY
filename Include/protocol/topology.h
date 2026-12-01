@@ -12,7 +12,7 @@ void InitSauTopology(void);
 int ReadMuTopology(const unsigned char *buf, mu_dev_info *pmu);
 
 /* Clear topology */
-void TopologyReset(void);
+static void TopologyReset(void);
 
 /* Debug */
 //void PrintTopology(void);

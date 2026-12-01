@@ -103,8 +103,8 @@ char *IcsHelp[];
 int MnoPlmn();
 char *MnoPlmnHelp[];
 
-int Mno();
-char *MnoHelp[];
+extern int Mno();
+extern char *MnoHelp[];
 
 extern  int PsaReg();
 extern  char *PsaRegHelp[];
@@ -121,10 +121,27 @@ int UartPwm(int argc, char *argv[]);
 extern  int AFE();
 extern  char *AFEHelp[];
 
+char *ResetHelp[] = {
+    "Exit APP and back to linux",
+    "",
+    0
+};
+
+/*
+    Function for doing nothing, purpose is only to print help text
+    without doing.
+*/
+int 
+DoNothing(int argc, char *argv[])
+{
+
+}
+
 struct Command cmdlist[80] = {
-	{ "exit",		Exit,		ExitHelp,		0 },
-	{ "help",       Help,       HelpHelp,       0 },
+    { "help",       Help,       HelpHelp,       0 },
 	{ "?",          Help,       HelpHelp,       0 },
+	{ "exit",		DoNothing,	ExitHelp,		0 },
+    { "reset",		DoNothing,	ResetHelp,		0 },	
 	{ "reboot",		Reboot,		RebootHelp,		0 },
 	{ "sanity", 	Sanity, 	SanityHelp, 	0 },
 	{ "fpga",		Fpga,      	FpgaHelp,      	0 },		    
@@ -156,6 +173,7 @@ char cmdUlvl[1024];
 
 char *RebootHelp[] = {
     "reboot",
+    "",
     0
 };
 
@@ -182,7 +200,8 @@ Reboot(int argc, char *argv[])
 }
 
 char *ExitHelp[] = {
-    "reboot",
+    "Switch to LMT mode",
+    "",
     0
 };
 

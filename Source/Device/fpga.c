@@ -279,6 +279,8 @@ int init_fpga_mem(void)
 		msync((void *)FPGA_ADDR_V, FPGA_ADDR_SIZE, MS_SYNC);
 	}
 
+	init_fpga(FPGA_IMAGE_NAME);
+
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);
  	plte->lte_reg_base[DL] = (uint)FPGA_ADDR_V + 0x008000;
