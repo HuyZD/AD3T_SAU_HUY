@@ -52,8 +52,8 @@ typedef enum
 } UART_DIRECTION;
 
 
-#define CTLC 0x03
-#define SYNC 0x16
+#define CTLC    0x03        // Ctrl+C
+#define SYNC    0x16
 
 typedef char UART_DEV_NAME[16];
 

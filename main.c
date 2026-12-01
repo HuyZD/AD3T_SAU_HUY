@@ -87,7 +87,7 @@ int main()
 	/*
 		Load default FPGA image
 	*/
-	init_fpga(FPGA_IMAGE_NAME);
+	//init_fpga(FPGA_IMAGE_NAME);
 
     /* init_afe()
      * AFE : Analog Front End
