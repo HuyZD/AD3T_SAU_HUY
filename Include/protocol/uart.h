@@ -60,7 +60,7 @@ typedef char UART_DEV_NAME[16];
 int init_Uart(void);
 
 
-int uartGetFd(UART_TYPE idx);
+int UART_GetFd(UART_TYPE idx);
 
 
 int uartWrites(UART_TYPE uart_index, u8 *buf, int len);

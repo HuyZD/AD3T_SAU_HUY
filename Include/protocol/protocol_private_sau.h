@@ -18,7 +18,7 @@ typedef struct  {
 	uint8_t    			destID_port;
 	uint8_t    			destID_id;
 } frame_info;
-
+#define AD3T_SAU_Type 514
 #define TRY_NO 0x30
 
 #define SerBuffNo 4096
@@ -285,15 +285,15 @@ extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
                       short chan, char cmd);
 
 
-extern int MainStatAck(char *buf,  const frame_info *fr_info);
+extern int MainStatAck(char *buf,  const frame_info *fr_info, unsigned char cmd);
 extern void MainCtrlReq(char *buf);
 
 extern void SysStatReq(char *buf, int *source_id, int *dest_id, short *band);
 extern int SysStatAck(char *buf, int source_id, int dest_id, short band,
                       unsigned cmd);
 
-extern int TblStatReq(char *buf, int *source_id, int *dest_id, short *band, uchar *tblType, struct tbl_desc **pdesc);
-extern int TblStatAck(char *buf, int source_id, int dest_id, short band, uchar tblType, struct tbl_desc *pdesc, unsigned cmd);
+// extern int TblStatReq(char *buf, int *source_id, int *dest_id, short *band, uchar *tblType, struct tbl_desc **pdesc);
+// extern int TblStatAck(char *buf, int source_id, int dest_id, short band, uchar tblType, struct tbl_desc *pdesc, unsigned cmd);
 
 // extern int TblCtrlReq(char *buf, short *band, unsigned char *tblType, struct
 // tbl_desc **pdesc); extern int TblOfsCtrlReq(char *buf, short *band, unsigned

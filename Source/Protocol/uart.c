@@ -379,3 +379,11 @@ static void logUartStr(UART_TYPE uart_index, u8 *buf, int len, bool read)
 //         sleep(1);
 //     }
 // }
+
+int UART_GetFd(UART_TYPE idx)
+{
+    if (idx < 0 || idx >= UART_NUM)
+        return -1;
+
+    return uart_fd[idx];
+}

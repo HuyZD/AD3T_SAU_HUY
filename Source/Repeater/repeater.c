@@ -1282,17 +1282,17 @@ void init_repeater(void)
     /* Initialize TOPOLOGY */
     memset(rpt_topology, 0, sizeof(*rpt_topology));
 
-    /* Initialize DAU: 3 devices */
-    memset(rpt_dau, 0, sizeof(*rpt_dau));
+    // /* Initialize DAU: 3 devices */
+    // memset(rpt_dau, 0, sizeof(*rpt_dau));
 
-    /* Initialize SAU: 5 devices */
-    memset(rpt_sau, 0, sizeof(*rpt_sau));
+    // /* Initialize SAU: 5 devices */
+    // memset(rpt_sau, 0, sizeof(*rpt_sau));
 
-    /* Initialize MU: 5 devices */
-    memset(rpt_mu, 0, sizeof(*rpt_mu));
+    // /* Initialize MU: 5 devices */
+    // memset(rpt_mu, 0, sizeof(*rpt_mu));
 
-    /* Initialize RU: 5 MUs x 16 RUs */
-    memset(rpt_ru, 0, sizeof(*rpt_ru));
+    // /* Initialize RU: 5 MUs x 16 RUs */
+    // memset(rpt_ru, 0, sizeof(*rpt_ru));
 
     memset(rpt_topology, 1, sizeof(*rpt_topology));
 
