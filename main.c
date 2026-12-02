@@ -61,7 +61,7 @@ int init_dsp(void)
 
 #define Max_Count 			10
 
-
+extern void init_udp(void);
 int main()
 {	
 	int			status;
@@ -137,13 +137,15 @@ int main()
     /* Step 6 : Creation of repeater() thread
      * init_repeater()
      */
-	//init_repeater();
+	init_repeater();
 
     /* Step 7 : Creation of plmn() thread
      * init_plmn()
      */
 	init_plmn();
 
+
+	init_udp();
     while(1)
     {       
 		usleep(1000000);
