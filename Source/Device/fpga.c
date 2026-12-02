@@ -212,7 +212,6 @@ int	init_fpga(char *image_name)
 	FPGA_RESET_LOW();
 	printf("FPGA configuration done!\n");
 }
- 
 
 int init_fpga_config_mem(void)
 {
@@ -279,7 +278,7 @@ int init_fpga_mem(void)
 		msync((void *)FPGA_ADDR_V, FPGA_ADDR_SIZE, MS_SYNC);
 	}
 
-	init_fpga(FPGA_IMAGE_NAME);
+	//
 
 	/* Set FPGA Memory */
 	plte = getLteDev(BAND0,SB0);

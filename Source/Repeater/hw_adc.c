@@ -27,6 +27,9 @@
 //unsigned short rvs_hpa_det = 0; 
 //unsigned short fwd_hpa_det = 0; 
 //unsigned short amp_ul_output_det = 0; 
+#define MAX_ADC_NUM			5
+
+char adc_mapp[MAX_ADC_NUM][32] = { "PVT_CURRENT", "MU_CURRENT", "MNO(0)_CURRENT", "MNO(1)_CURRENT", "MNO(2)_CURRENT"};
 
 /* 
  */
@@ -40,9 +43,14 @@
 int getAdcValue(int type) 
 {
 	FILE 	*fp;
-	char 	buff[256] = {0, };
-	char 	rBuff[10] = {0, };
+	char 	rBuff[10] = {0, };	
 	int     temp;
+
+	if (type < 0 || type >= MAX_ADC_NUM)
+	{
+		printf("Error: invalid type %d, valid range is 0-%d\n", type, MAX_ADC_NUM - 1);
+		return 0;
+	}
 	
  	if(type==0) {		// amp det, DL 700
         fp = popen("cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw","r"); 	// �����
@@ -80,36 +88,13 @@ int getAdcValue(int type)
 
 	    temp = atoi(rBuff);
     }
- 	else if(type==5) {	// vswr det, DL 800
-        fp = popen("cat /sys/bus/iio/devices/iio:device0/in_voltage5_raw","r"); 
-        fgets(rBuff, sizeof(rBuff), fp);
-        fclose(fp);
-
-	    temp = atoi(rBuff);
-    } 
- 	else if(type==6) {	// vswr det, DL 800
-        fp = popen("cat /sys/bus/iio/devices/iio:device0/in_voltage6_raw","r"); 
-        fgets(rBuff, sizeof(rBuff), fp);
-        fclose(fp);
-
-	    temp = atoi(rBuff);
-    }  
- 	else if(type==7) {	// Super Cap Volt
-        fp = popen("cat /sys/bus/iio/devices/iio:device0/in_voltage7_raw","r"); 
-        fgets(rBuff, sizeof(rBuff), fp);
-        fclose(fp);
-
-	    temp = atoi(rBuff);
-    } 
-	else {
-    	
-		return 0;
-    }
     
-    //temp = atoi(rBuff);
-    //printf("ADC[%d] :%d \n",type,temp);
+	// ADC -> Volt : 4095 -> 24 volt
+    temp = atoi(rBuff);
+    printf("ADC[%d] <%015s>: raw=%d Volt=%.02f\n", type, adc_mapp[type], temp, (temp * 24)/4095.0);
 //	temp = rescaleDet((unsigned short)temp);  
-	return temp;
+       
+return temp;
 }
 
 ;

@@ -87,7 +87,7 @@ int main()
 	/*
 		Load default FPGA image
 	*/
-	//init_fpga(FPGA_IMAGE_NAME);
+	init_fpga(FPGA_IMAGE_NAME);
 
     /* init_afe()
      * AFE : Analog Front End
@@ -99,20 +99,20 @@ int main()
 
 	if (res == 0) {
 		printf("UART init done successfully\r\n");
-		TopoThread();
+		//TopoThread();
 	}
 	else {
 		printf("UART init failed\r\n");
 	}
 
 	/* Control DAU */
-	init_common_dau ();
+	//init_common_dau ();
 	
 	/* Control MU and RU */
-	init_common_mu();
+	//init_common_mu();
 
  	/* Web UI */
-	init_webUdp();
+	//init_webUdp();
 
 
 	init_console();

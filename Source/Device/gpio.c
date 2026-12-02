@@ -411,15 +411,13 @@ Sanity(int argc, char *argv[])
 		printf("### Temperature is [%d] celsius ###\r\n", (signed short)(getTemperature()>>7));
 	}	
 	else if (strcmp(arg1, "adc") == 0) {
-		/* example : sanity cpld reset on/off */
-				//if(ret != -1)
-//		getAdcValue(0);
-//		getAdcValue(1);
-//		getAdcValue(2);
-//		getAdcValue(3);
-//		getAdcValue(4);
-//		getAdcValue(5);
-//		getAdcValue(6);
+		// Read and print all 5 ADC detections:
+		// "PVT_CURRENT", "MU_CURRENT", "MNO(0)_CURRENT", "MNO(1)_CURRENT", "MNO(2)_CURRENT"
+		getAdcValue(0);
+		getAdcValue(1);
+		getAdcValue(2);
+		getAdcValue(3);
+		getAdcValue(4);
 	}
 
 	
