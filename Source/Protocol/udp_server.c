@@ -302,13 +302,13 @@ void _protocolUdp(int fd, struct sockaddr_in client_addr,
 //            clnt_adr_sz);
 //     break;
 
-//   case PSA_STAT_REQ:
-//     PsaStatReq(rx_buf, &Band_sel, &PSA_Chan);
-//     confPsaChpwr(PSA_Chan, 0, 1023);
-//     len = PsaStatAck(tx_buf, Band_sel, PSA_Chan, PSA_STAT_ACK);
-//     sendto(udpServerFd, tx_buf, len, 0, (struct sockaddr *)&client_addr,
-//            clnt_adr_sz);
-//     break;
+  case PSA_STAT_REQ:
+  //confPsaChpwr(PSA_Chan, 0, 1023);
+  PsaStatReq(rx_buf, &Band_sel, &PSA_Chan);
+    len = PsaStatAck(tx_buf,  &fr_info, Band_sel, PSA_Chan, PSA_STAT_ACK);
+    sendto(udpServerFd, tx_buf, len, 0, (struct sockaddr *)&client_addr,
+           clnt_adr_sz);
+    break;
 
   case MAIN_STAT_REQ:
     len = MainStatAck(tx_buf, &fr_info, MAIN_STAT_ACK);
@@ -322,6 +322,13 @@ void _protocolUdp(int fd, struct sockaddr_in client_addr,
     len = MainStatAck(tx_buf, &fr_info, MAIN_CTRL_ACK);
     sendto(udpServerFd, tx_buf, len, 0, (struct sockaddr *)&client_addr,
            clnt_adr_sz);
+    break;
+
+
+  case SYS_STAT_REQ:
+    SysStatReq(rx_buf,&fr_info,  &Band_sel);
+    len = SysStatAck(tx_buf,&fr_info, Band_sel, SYS_STAT_ACK);
+    uartWrites(uart_idx, (u8 *)tx_buf, len);
     break;
 
   case MODEM_STAT_REQ:

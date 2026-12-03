@@ -270,6 +270,12 @@ struct downDesc {
   char down_status;
 };
 
+struct psaStruct {
+  short psa_chan_offset;
+  short psa_papr;
+  short psa_chan_pwr;
+  short psa_data[1024];
+};
 #define _local_B1 231820000
 #define _local_B3 135400000
 #define _local_N78 368640000
@@ -279,9 +285,9 @@ extern unsigned short Generate_CRC(char *buf_ptr, int len);
 /* Protocol Requirement (Req) and Acknowledge (Ack) Functions */
 extern int TreeAck(char *buf, const frame_info* fr_info);
 
-extern void PsaStatReq(char *buf, int *source_id, int *dest_id, short *band,
+extern void PsaStatReq(char *buf, short *band,
                        short *Chan);
-extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
+extern int PsaStatAck(char *buf, const frame_info *fr_info, short band,
                       short chan, char cmd);
 
 
@@ -362,6 +368,4 @@ struct __WRCS_Format {
 
 extern struct __WRCS_Format *getWRCSRecv(void);
 extern struct __WRCS_Format *getWRCSSend(void);
-
-
 #endif

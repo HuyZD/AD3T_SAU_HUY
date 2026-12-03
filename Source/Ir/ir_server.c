@@ -30,9 +30,9 @@ extern unsigned short Generate_CRC(char *buf_ptr, int len);
 extern void SysStatReq(char *buf, int *source_id, int *dest_id, short *band);
 extern int SysStatAck(char *buf, int source_id, int dest_id, short band,
                       unsigned cmd);
-extern void PsaStatReq(char *buf, int *source_id, int *dest_id, short *band,
+extern void PsaStatReq(char *buf,  short *band,
                        short *Chan);
-extern int PsaStatAck(char *buf, int source_id, int dest_id, short band,
+extern int PsaStatAck(char *buf, const frame_info *fr_info, short band,
                       short chan, char cmd);
 extern unsigned short swap2(unsigned short sval_in);
 
